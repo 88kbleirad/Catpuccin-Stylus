@@ -1,0 +1,24 @@
+{
+  "flavors": ["mocha", "latte"],
+  "checks": [
+    { "selector": "body", "property": "background-color", "equals": "@mantle" },
+    { "selector": "body", "property": "color", "equals": "@text" },
+    { "selector": "body", "property": "--accent", "equals": "@accent" },
+    { "selector": "body", "property": "--primary-button-background", "equals": "@accent" },
+    { "selector": "body", "property": "--page-background", "equals": "@base" },
+    { "selector": "body", "property": "--links", "equals": "@accent" },
+    { "selector": "body", "property": "--hover-overlay", "equals": "@text", "alpha": 0.08 },
+    { "selector": "body", "property": "--positive-deemphasized", "equals": "@green", "alpha": 0.15 },
+    { "selector": ".x59bu0s", "property": "--web-always-white", "matches": "^[0-9]+, [0-9]+, [0-9]+$" },
+    { "selector": ".x12moxeu", "property": "--web-always-black", "matches": "^[0-9]+, [0-9]+, [0-9]+$" },
+    { "selector": "html", "property": "color-scheme", "matches": "^(light|dark)$" },
+    { "selector": "button", "property": "border-radius", "equals": "0px" },
+    { "selector": "input[type='search']", "property": "border-radius", "equals": "0px" },
+    { "selector": "textarea", "property": "border-radius", "equals": "0px" },
+    { "selector": "[role='dialog']", "property": "border-radius", "equals": "0px" },
+    { "selector": ".x59bu0s", "property": "--card-corner-radius", "equals": "0px" },
+    { "selector": "pre", "property": "font-family", "contains": "Maple Mono" },
+    { "selector": "textarea", "property": "font-family", "contains": "Maple Mono" },
+    { "selector": "input[type='search']", "property": "font-family", "contains": "Maple Mono" }
+  ]
+}

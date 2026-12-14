@@ -1,0 +1,150 @@
+// vietnamlinuxfamily.net — port of baseline id 67 ("Vietnam Linux Family - Catppuccin Mocha", enabled in the export).
+//
+// Written by tools/port-baseline.mjs, then reviewed: every palette value is a token
+// from src/lib/palette.less and everything the palette cannot express is kept
+// byte-identical (mapping report: docs/evidence/vietnamlinuxfamily.net/baseline-map.json).
+//
+// Reviewed changes against the baseline (build/check.mjs asserts each one):
+//   * the site's brand and accent (`--brand`, `--auth-brand`, `.auth-submit`, the
+//     accent text) follow @accent; defaultAccent is mauve, the baseline's own
+//     value, so the default output is byte-identical. `--brand-strong` and
+//     `--brand-soft` are hand-mixed mauve/crust steps kept literal: they do not
+//     follow another accent (recorded as a limitation)
+//   * the hardcoded `color-scheme: dark !important` is dropped: #lib.scheme() sets
+//     the scheme per flavor
+//   * the collection's square policy comes from #lib.square() (the baseline
+//     declared no radius of its own)
+//
+// The metadata pointer (meta.json > baseline) makes `npm run check` prove that no
+// declaration of the baseline was lost, and the live gate is the evidence that the
+// port still fits the page: docs/evidence/vietnamlinuxfamily.net/.
+
+// mocha/macchiato/frappe -> dark, latte -> light.
+#lib.scheme();
+#lib.semantics();
+
+ * {
+    --bg: @base !important;            /* Base */
+    --paper: @surface0 !important;         /* Surface0 */
+    --surface: @surface0 !important;       /* Surface0 */
+    --surface-soft: @surface1 !important;  /* Surface1 */
+    --cream: @surface1 !important;         /* Surface1 */
+
+    --ink: @text !important;           /* Text */
+    --muted: @subtext0 !important;         /* Subtext0 */
+    --text-subtle: @overlay1 !important;   /* Overlay1 */
+    --line: @surface1 !important;          /* Surface1 */
+
+    --brand: @accent !important;         /* Mauve - diem nhan tim Catppuccin (doi tu Green theo yeu cau) */
+    --brand-strong: #65547e !important;  /* Mauve pha Crust - sac dam cua brand */
+    --brand-soft: #36314a !important;    /* Mauve pha Base - nen nhat cua brand */
+
+    --orange: @peach !important;        /* Peach */
+    --red: @red !important;           /* Red */
+    --blue: @blue !important;          /* Blue */
+
+    --warm: @surface1 !important;          /* Surface1 - trang goc cho warm bang surface-soft o che do toi */
+    --warm-ink: @text !important;      /* Text */
+    --warm-muted: @subtext0 !important;    /* Subtext0 */
+
+    --shadow: 0 1px 2px #00000059 !important;
+    --shadow-hard: 0 16px 40px #0000008c, 0 2px 8px #00000059 !important;
+
+    /* Token cua trang dang nhap (.auth-shell dung bo rieng) */
+    --auth-bg: @base !important;       /* Base */
+    --auth-surface: @surface0 !important;  /* Surface0 */
+    --auth-ink: @text !important;      /* Text */
+    --auth-muted: @subtext0 !important;    /* Subtext0 */
+    --auth-line: @surface1 !important;     /* Surface1 */
+    --auth-brand: @accent !important;    /* Mauve - nut va diem nhan trang dang nhap */
+
+    /* Token phu bi sot o cac ban truoc */
+    --chat-on-brand: @crust !important;   /* Crust - chu/icon tren nen brand trong chat */
+    --preview-muted: @subtext0 !important;   /* Subtext0 - chu mo o ban xem truoc */
+  }
+
+  /* ============================================================
+     2. MAU ICON VA MAU CUC BO CON SOT
+     Mot so icon va thanh phan khong doc token ma ghi mau truc
+     tiep trong CSS cua trang (da doi chieu tung selector voi
+     file goc). Gan lai cac mau do ve bang Mocha.
+     Khong dung: bo dem retro web2000 (fill #0f6, chu vang tren
+     nen navy) la phong cach co y cua trang; cac huy hieu
+     distro va mau rieng cua Discord giu nguyen.
+     ============================================================ */
+
+  /* Nut dang nhap: ban toi cua trang ghi thang mau xanh la
+     vao nut, khong qua token nen phai gan lai ca nen lan chu. */
+  .auth-submit {
+    background: @accent !important;      /* Mauve */
+    color: @crust !important;           /* Crust */
+  }
+
+  /* Chu/icon tren nen brand va huy hieu dem so: trang dung
+     muc xanh reu gan den (#0c1f14, #102016), doi ve Crust. */
+  .app-shell.dark .nav-count,
+  .app-shell.dark .dm-row em,
+  html.vnlf-dark .app-shell .nav-count,
+  html.vnlf-dark .app-shell .dm-row em,
+  .app-shell.dark .voice-people a,
+  html.vnlf-dark .app-shell .voice-people a {
+    color: @crust !important;           /* Crust */
+  }
+
+  /* Icon trang thai va diem nhan vang cua streak/voice:
+     cham live do gach, icon streak va chu de voice. */
+  .live-dot {
+    color: @red !important;           /* Red */
+  }
+  .score-streak svg,
+  .voice-topic svg {
+    color: @peach !important;           /* Peach */
+  }
+  .score-streak span {
+    color: @yellow !important;           /* Yellow */
+  }
+  .entrance-boot p span,
+  .profile-pet .pet-fixed {
+    color: @accent !important;           /* the site's own accent, was emerald #2ecc71 */
+  }
+
+  /* Nhom chu xanh xam (#b7c8b5) va xanh trang (#dfeee0,
+     #eef5e9, #d7e8d4) ma vai thanh phan ghi thang, khong
+     qua token muted/ink: banner, score, voice stage, code. */
+  .welcome-banner p,
+  .stats-hero p,
+  .streak-number span,
+  .voice-stage p,
+  .voice-stage-meta,
+  .voice-stage-meta button,
+  .voice-topic {
+    color: @subtext0 !important;           /* Subtext0 */
+  }
+  .score-card,
+  .voice-stage,
+  .voice-topic strong {
+    color: @text !important;           /* Text */
+  }
+  .score-card .chip,
+  .score-meta strong {
+    color: @subtext1 !important;           /* Subtext1 */
+  }
+  .voice-topic {
+    background: #45475a33 !important;    /* Surface1 trong suot - thay xanh la trong suot cua trang */
+  }
+
+  /* Khoi code trong bai viet va nut copy code: nen xanh reu
+     gan den cua trang doi ve Crust, chu sang Text. */
+  .detail-copy pre,
+  .thread-detail-copy pre,
+  .article-prosemirror pre,
+  .article-content-renderer pre {
+    color: @text !important;           /* Text */
+  }
+  .code-copy {
+    background: @crust !important;      /* Crust */
+    color: @text !important;           /* Text */
+  }
+
+#lib.square();
+#lib.typography();

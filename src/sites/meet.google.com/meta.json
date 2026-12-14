@@ -1,0 +1,104 @@
+{
+  "name": "Google Meet Catppuccin",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/meet.google.com",
+  "description": "Soothing pastel theme for Google Meet",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Sylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "mauve",
+  "status": "experimental",
+  "statusNote": "implementation coverage only: https://meet.google.com/ answers this environment with a redirect to the Google Workspace marketing page (docs/evidence/meet.google.com/access-meet.google.com.json: 5037 elements, 0 of the baseline's 123 custom-property names), so the meeting room, the control bar, the participant tiles and the in-call chat panel were never inspected. The port is declaration-complete against baseline id 87's Meet sections (`npm run check` compares it declaration by declaration; every mail.google.com- and chat.google.com-scoped declaration is listed in baseline.dropped with those adapters as the reason) and the fixture proves each rule does what it declares, but no surface of the app is measured. The in-call chat panel reusing the Chat message/composer component is an inference from the component-level selectors (div[data-message-id], [role=log], [contenteditable]) and from 14.2's own .aeF:not(:has(.zA)):not(:has(.a3s)) guards, not a measurement (docs/design/decisions/0019-gmail.md)",
+  "match": [
+    "domain(\"meet.google.com\")"
+  ],
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "ids": [
+      87
+    ],
+    "winner": 87,
+    "dropped": [
+      {
+        "pattern": "^--(?:md-sys|mat-sys|mdc-theme|google-neutral)-[a-z0-9-]+: #[0-9a-f]{6} !important$",
+        "reason": "the MD3 / Angular-Material / Material-Web / Google-neutral token families id 87 declares in section 13.0 under the comment “Bổ sung Tokens MD3 / GM3 / Material Web cho Google Chat”. They are Chat's component tokens — `chat-app` is a Material-Web app — and no Meet-scoped selector of the baseline declares a single custom property, so this adapter carries none of them: chat.google.com carries all 43, and mail.google.com keeps the GM3 set its own DOM reads. The universal `*` GM3 block id 87 applies to every host of its scope *is* carried here"
+      },
+      {
+        "pattern": "^--gm3-(?:dialog-refactored|button-text)-[a-z-]+: #(?:1e1e2e|cdd6f4|bac2de|11111b)$",
+        "reason": "id 87's GM3 dialog/button component tokens, declared on `:root div[aria-modal=\"true\"]` and its ok/cancel buttons — Gmail's MDC dialog. mail.google.com's modal vocabulary; this port styles the menus and dialogs it carries through the `[role=\"dialog\"|\"menu\"|\"listbox\"]` and `[role=\"menuitem\"|\"option\"]` rules"
+      },
+      {
+        "pattern": "^content: url\\(\\\"data:image/svg\\+xml",
+        "reason": "the Gmail wordmark swap (id 87 replaces `logo_gmail_lockup_*_r5.png` with an inline palette SVG) in Gmail's own header; mail.google.com's"
+      },
+      {
+        "pattern": "^(?:height|width): unset !important$",
+        "reason": "the other two declarations of that Gmail logo rule; mail.google.com's"
+      },
+      {
+        "pattern": "^filter: (?:invert\\(1\\)|brightness\\(0\\)|drop-shadow\\(0 0 1px #a6adc8\\))",
+        "reason": "the icon-recolouring filters: Gmail's three `brightness(0) saturate(100%) invert(25|75|85 %) sepia … hue-rotate(…)` ladders for its black PNG glyphs, the plain `invert(1)` on the reply/forward PNGs, and the `drop-shadow` on Chat's “No conversation selected” illustration. This port colours Meet's icons through the shared `button svg`/`.material-icons*`/`stroke: currentColor` rules it carries; the glyphs above belong to mail.google.com and chat.google.com"
+      },
+      {
+        "pattern": "^(?:background|background-color): #(?:11111b|181825|1e1e2e|262639|313244|45475a|585b70|6c7086|9399b2|a6adc8|bd8ff5|cba6f7|cdd6f4)(?: !important)?$",
+        "reason": "a paint of Gmail's own chrome: the compose button and its hover (`#bd8ff5`), the inbox rows `.zA`/`.zE`/`.yO`/`.x7`, the reader block and its footer, the left rail, the tab strip, the calendar pop-out, the autocomplete panel and the storage bar. 27 declarations across id 87's Gmail sections; mail.google.com carries them, and Meet's surfaces are the ones 14.1/14.2/14.3 and the shared menu rules of this port declare"
+      },
+      {
+        "pattern": "^background(?:-color)?: transparent !important$",
+        "reason": "two declarations with the same text: the Chat hint cards' transparent background (id 87's 13.2, carried by chat.google.com) and the `background` reset of the Meet-tab `.aeF` images (Gmail's canvas, carried by mail.google.com). Meet's own transparent surfaces are declared inline in the rules this port carries"
+      },
+      {
+        "pattern": "^background-image: (?:none|linear-gradient\\((?:90|270)deg, #(?:1e1e2e|262639), rgba\\([0-9, ]+\\)\\)) !important$",
+        "reason": "Gmail's `.bfY`/`.bf0` row-end fade gradients and its search field's `background-image: none`; the `#262639` twin is the baseline's hand-mixed unread tint (the check folds the `#262637` spelling into `@surface0`). mail.google.com's inbox list"
+      },
+      {
+        "pattern": "^background(?:-color)?: rgba\\((?:203, 166, 247|249, 226, 175), [0-9.]+\\)(?: !important)?$",
+        "reason": "the accent and star tints Gmail paints on a selected row, a hovered calendar day and the starred icon; mail.google.com's list and calendar pop-out"
+      },
+      {
+        "pattern": "^color: (?:inherit|#(?:11111b|181825|a6adc8|bac2de|cba6f7|cdd6f4|f38ba8|f9e2af))(?: !important)?$",
+        "reason": "a text colour of Gmail's chrome (row children's `inherit`, the reader's sender/subject/date ladder, the starred icon's Yellow, the error text, the calendar's day numbers, the selected tab) and of the Chat shell's own tab strip; carried by mail.google.com and chat.google.com respectively"
+      },
+      {
+        "pattern": "^(?:fill|stroke): (?:none|#(?:11111b|45475a|bac2de|f9e2af|89b4fa))(?: !important)?$",
+        "reason": "Gmail's SVG recolouring and the two colours of Chat's “No conversation selected” illustration, plus the Chat search field's `stroke: none`. All belong to the adapters that own those surfaces (mail.google.com, chat.google.com); Meet's icons come from the shared `button svg`/`.material-icons*` rules this port carries"
+      },
+      {
+        "pattern": "^(?:border-color|border-(?:top|bottom|left|right)-color): #(?:11111b|313244|45475a|585b70|7f849c|a6adc8|cdd6f4|cba6f7)(?: !important)?$",
+        "reason": "the border paint of Gmail's search field, autocomplete panel, rows, dialog buttons and calendar cells; mail.google.com's. Meet's own borders are the `@surface0`/`@surface1` declarations 14.1/14.3 and the shared menu rules of this port carry"
+      },
+      {
+        "pattern": "^border(?:-(?:top|bottom|left|right))?: (?:1px|2px) solid #(?:313244|45475a|585b70|cba6f7)(?: !important)?$",
+        "reason": "the 1 px/2 px border shorthand of Gmail's autocomplete row, its selected tab underline and its attachment chips, and of the Chat navigation rail's two edges; mail.google.com's and chat.google.com's"
+      },
+      {
+        "pattern": "^border-(?:style|width): (?:solid|1px)$",
+        "reason": "the `solid`/`1px` halves of those declarations (id 87 splits the shorthand); mail.google.com's and chat.google.com's"
+      },
+      {
+        "pattern": "^box-shadow: (?:none|inset [0-9a-z ,#.()-]+|0 0 0 1px #cba6f7|0 1px 3px rgba\\(0, 0, 0, 0\\.35\\))(?: !important)?$",
+        "reason": "the shadows of Gmail's chrome (row separators, the row checkbox ring, the hovered-row glow, the raised compose window, the search focus ring), the Chat navigation rail's selected-row indicator (`inset 3px 0 0`) and the Chat “New chat” button's elevation. Carried by mail.google.com and chat.google.com; this port keeps `box-shadow: none` only where the baseline sets it on a Meet control (14.2)"
+      },
+      {
+        "pattern": "^border-radius: (?:revert|9999px|50%) !important$",
+        "reason": "the baseline's circular exceptions — the `[role=\"switch\"]`/`.mdc-switch` track and thumb, the avatar/progress-ring images and the rounded `[style*=\"border-radius: 50%\"]` avatars of P7 (which belongs to Meet's participant tiles), plus the Chat unread switch. The collection's square policy squares every radius through the `squareUI` switch (docs/design/square-ui.md); a hand-written radius is geometry that switch cannot reach (docs/design/decisions/0003-tiktok-scoping.md), the disposition x.com, reddit, tiktok and gemini also record"
+      },
+      {
+        "pattern": "^(?:align-items: center|box-sizing: border-box|display: (?:flex|inline-block)|font-size: 15px|height: (?:36px|40px|44px)|margin: 1px 4px|max-height: (?:36px|40px|44px)|min-height: (?:36px|40px|44px|auto)|opacity: 1|outline: none|padding: 4px 8px|width: calc\\(100% - 8px\\)) !important$",
+        "reason": "the fixed metrics of the Chat shell id 87's 13.2/13.3 declare: its 44 px search box with a 40 px input and 36 px buttons, the navigation rail's row padding and margins, the selected row's width and the hint cards' padding, plus Gmail's search-focus `outline: none`. Chat's and Gmail's DOM, carried by chat.google.com and mail.google.com; Meet has no such shell and this port declares no fixed metric of its own"
+      },
+      {
+        "pattern": "^(?:padding: (?:6px|8px 16px)|transition: background-color 0\\.15s ease, border-color 0\\.15s ease) !important$",
+        "reason": "the Meet-tab icon buttons of id 87's 14.2 (`.aeF`, Gmail's canvas — mail.google.com's) paired with the padding/transition the same section declares on the Meet home-page buttons. The latter is carried by this port where the rule's own selector is Meet's (`button[aria-label*=\"meeting\" i]` …); the pattern covers the `.aeF`-only rule that this port excludes"
+      }
+    ],
+    "added": [
+      {
+        "pattern": "^border-(?:start-start|start-end|end-start|end-end)-radius: 0 !important$",
+        "reason": "logical corner longhands from #lib.square() and #lib.square-hard(): the shorthand already zeroes them at computed-value time, the longhands matter when a site rule sets one on an equal-specificity selector (docs/design/square-ui.md)"
+      }
+    ]
+  }
+}

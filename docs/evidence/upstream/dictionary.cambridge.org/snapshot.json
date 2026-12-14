@@ -1,0 +1,15 @@
+{
+  "slug": "dictionary.cambridge.org",
+  "url": "https://dictionary.cambridge.org/",
+  "status": "unreachable",
+  "httpStatus": 403,
+  "title": null,
+  "html": null,
+  "bundles": [],
+  "markers": {
+    "classes": [],
+    "ids": [],
+    "attributes": []
+  },
+  "error": "HTTP 403"
+}

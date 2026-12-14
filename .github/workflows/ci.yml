@@ -1,0 +1,137 @@
+# Continuous integration: every gate the repository ships, in two jobs so the
+# dependency-free ones report fast and the Chromium ones stay isolated.
+#
+#   static   lint, build, check, the static verify gates, the audit gate,
+#            release:check, then proof that the committed dist/ is exactly what
+#            the build produces
+#   browser  the Chromium gates: the fixture validation matrix, the injection
+#            benchmark, the two live website gates and the Stylus install
+#            acceptance test
+#
+# The browser job needs network access (the public websites and the pinned Stylus
+# release); it installs stable Chrome itself and points the tools at that binary
+# through CHROME. Everything the gates write under docs/evidence/ is uploaded as
+# an artifact on every outcome, including failure.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A newer push or pull request supersedes the run in flight for the same ref.
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: static gates
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: install dependencies
+        run: npm ci
+      # zbarimg reads the machine-readable codes in the committed screenshots
+      # (verify:evidence-privacy). The browser job installs it too: every capture
+      # is redacted by tools/lib/redact.mjs *as it is taken*, and that redaction
+      # needs zbarimg — without it a capture fails rather than publishing an
+      # unredacted screenshot (docs/design/decisions/0022-evidence-privacy.md).
+      - name: install zbar (evidence privacy)
+        run: sudo apt-get update -qq && sudo apt-get install -y -q zbar-tools
+      - name: lint
+        run: npm run lint
+      - name: build
+        run: npm run build
+      - name: check generated styles
+        run: npm run check
+      - name: verify architecture
+        run: npm run verify:architecture
+      - name: verify palette
+        run: npm run verify:palette
+      - name: verify square
+        run: npm run verify:square
+      - name: verify typography
+        run: npm run verify:typography
+      - name: verify repository identity
+        run: npm run verify:repo-identity
+      - name: verify evidence privacy
+        run: npm run verify:evidence-privacy
+      - name: audit gate
+        run: npm run audit:gate
+      - name: release check
+        run: npm run release:check
+      # The build above rewrote dist/; anything porcelain reports — modified,
+      # added, deleted or untracked — means the commit ships artifacts that do
+      # not correspond to its own src/ and build scripts.
+      - name: dist is committed and up to date
+        run: |
+          if [ -n "$(git status --porcelain dist)" ]; then
+            echo "::error::dist/ differs from a fresh build; commit the regenerated artifacts"
+            git status --porcelain dist
+            exit 1
+          fi
+
+  browser:
+    name: browser gates
+    needs: static
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: install Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+      # The tools resolve the browser from CHROME (tools/lib/cdp.mjs); the job
+      # environment must not reference a step output, so pass it through.
+      - name: point CHROME at the installed browser
+        run: echo "CHROME=${{ steps.chrome.outputs.chrome-path }}" >> "$GITHUB_ENV"
+      - name: install dependencies
+        run: npm ci
+      # The gates below capture screenshots (live rendered, Stylus install, the
+      # benchmark), and every capture is redacted as it is taken, which needs
+      # zbarimg (docs/design/decisions/0022-evidence-privacy.md).
+      - name: install zbar (screenshot redaction)
+        run: sudo apt-get update -qq && sudo apt-get install -y -q zbar-tools
+      - name: validation matrix
+        run: npm run test:validate
+      - name: injection benchmark
+        run: npm run test:bench
+      - name: live gate (senglish.net)
+        run: >-
+          npm run verify:live -- senglish.net https://senglish.net/
+          --flavor mocha,latte
+      - name: live rendered gate (tiktok.com)
+        run: >-
+          npm run verify:live:rendered -- tiktok.com https://www.tiktok.com/
+          --wait '[data-e2e="recommend-list-item-container"]' --dismiss Skip
+          --flavor mocha,latte
+      - name: Stylus install acceptance
+        run: npm run verify:install
+      # Evidence is the point of the browser job, so it is kept even when a gate
+      # above failed.
+      - name: upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-evidence
+          path: |
+            docs/evidence/**/*.json
+            docs/evidence/**/*.png

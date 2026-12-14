@@ -1,0 +1,140 @@
+{
+  "name": "X (x.com) Catppuccin",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/x.com",
+  "description": "Soothing pastel theme for X (x.com, twitter.com)",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Stylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "mauve",
+  "status": "supported",
+  "statusNote": "live-verified on the logged-out landing page and the login flow (docs/evidence/x.com/live-rendered.json): 92/92 custom properties the page itself defines take over, 13/12 rounded elements go to 0 (and stay 12 with the switches off), mocha and latte paint the canvas and ink of the flavor, page height unchanged. The signed-in surfaces (timeline, composer, DMs, notifications, search results) and the subdomains are unmeasured; the live gate needs --user-agent because x.com answers the headless Chromium agent with HTTP 403 (docs/design/decisions/0012-x-consolidation.md)",
+  "match": [
+    "domain(\"x.com\")",
+    "domain(\"twitter.com\")"
+  ],
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "ids": [
+      34,
+      62,
+      74,
+      81
+    ],
+    "winner": 81,
+    "dropped": [
+      {
+        "pattern": "^--x-(btn-brand|btn-primary|fg-brand|fg-subscribe): #89b4fa !important$",
+        "reason": "X's brand and primary-action tokens follow @accent (the shipped adapter already did that for --x-btn-brand, and meta.json defaults the accent to mauve, the value id 74 hardcoded); the state ramps keep their palette hue (docs/design/decisions/0012-x-consolidation.md)"
+      },
+      {
+        "pattern": "^--x-(brand-subtle|brand-wash|bg-subscribe): rgba\\(137, 180, 250, 0\\.(12|15)\\) !important$",
+        "reason": "the brand washes are tints of the accent, not of Blue: fade(@accent, 12|15%) keeps the baseline's alpha and follows the accent switch"
+      },
+      {
+        "pattern": "^--x-(border-active|shadow-focus): .*(#b4befe|#cba6f7).*$",
+        "reason": "the active border and the focus ring follow the accent; id 81 used Lavender and id 74 Mauve, which differ once the accent is not mauve"
+      },
+      {
+        "pattern": "^--x-btn-primary: #cdd6f4 !important$",
+        "reason": "id 81 declared --x-btn-primary twice: Text in section 02 and the brand colour in its own 02b correction. The port carries the correction (the accent)"
+      },
+      {
+        "pattern": "^--color-blue-200: 198 76% 69% !important$",
+        "reason": "id 81 hardcoded the floor of the hue (198) where the palette computes 198.7 -> 199; the computed value is kept so the Jetfuel layer follows the flavor"
+      },
+      {
+        "pattern": "^background-color: rgba\\(137, 180, 250, 0\\.35\\) !important$",
+        "reason": "the ::selection tint follows the accent (id 74's translucent accent selection); id 81 used the fixed Blue tint"
+      },
+      {
+        "pattern": "^color: #cdd6f4$",
+        "reason": "ids 34 (body, #react-root) declared the ink without !important; the port keeps the same value with !important, because X injects its own style element after load and an unmarked rule loses the cascade"
+      },
+      {
+        "pattern": "^--(tw-ring-color|color-brand): (#b4befe|#89b4fa) !important$",
+        "reason": "the Tailwind ring colour and the Jetfuel brand colour are the same token family as --x-btn-brand: the accent"
+      },
+      {
+        "pattern": "^caret-color: #89b4fa !important$",
+        "reason": "the caret follows the accent (id 74's rule); id 81 fixed it to Blue on the same four selectors"
+      },
+      {
+        "pattern": "^outline: 2px solid #b4befe !important$",
+        "reason": "the focus outline follows the accent; id 81 used its --xm-focus alias (Lavender)"
+      },
+      {
+        "pattern": "^outline-color: #b4befe !important$",
+        "reason": "same focus colour, same reason: the accent, not the fixed Lavender"
+      },
+      {
+        "pattern": "^color: #89b4fa !important$",
+        "reason": "id 81 set every [role=button][aria-pressed=true]/[aria-selected=true] to Blue; a blanket colour on a toggle would flatten X's semantic state colours (like = red, repost = green, bookmark = blue), which the --x-* ramps already carry. Unverifiable logged out, so it is not carried"
+      },
+      {
+        "pattern": "^accent-color: #89b4fa !important$",
+        "reason": "the native checkbox and radio take the accent, as every other artifact in the collection does"
+      },
+      {
+        "pattern": "^scrollbar-color: #585b70 #181825$",
+        "reason": "the Firefox scrollbar track is the crust, matching the ::-webkit-scrollbar rules id 81 measured; id 74 used the mantle for the track"
+      },
+      {
+        "pattern": "^color: #fff$",
+        "reason": "id 34 set the ::selection text to literal white; white-on-accent is not a palette value and fails the collection's no-literals rule. The selection keeps @text ink (id 81 does the same)"
+      },
+      {
+        "pattern": "^background: #585b70$",
+        "reason": "id 34's ::selection painted a solid Surface2 block with a `background` shorthand; the translucent accent tint (id 74/81) is kept instead"
+      },
+      {
+        "pattern": "^background-color: #cba6f7 !important$",
+        "reason": "id 62 painted a mauve background on elements that only carry a blue text colour (links, translated labels); id 74 fixed exactly this in v3.2.0 by changing the colour only, and that fix is what the adapter carries"
+      },
+      {
+        "pattern": "^color: #cba6f7 !important$",
+        "reason": "id 62 used mauve ink on an accent-filled button where id 74 (and this port) use crust ink: mauve on the mauve default accent is invisible"
+      },
+      {
+        "pattern": "^border-radius: 50% !important$",
+        "reason": "id 62 kept avatars and progress rings round; the square policy of the winning baseline (and of the collection) squares everything, and this is the shape the squareUI switch governs. The images keep their pixels, only the clipping box changes"
+      }
+    ],
+    "added": [
+      {
+        "pattern": "^border-(start-start|start-end|end-start|end-end)-radius: 0 !important$",
+        "reason": "logical corner longhands from #lib.square-hard()/the square engine: the shorthand already zeroes them at computed-value time, the longhands matter when the site sets one on an equal-specificity selector (docs/design/square-ui.md)"
+      },
+      {
+        "pattern": "^--x-radius-m: 0px !important$",
+        "reason": "#lib.square-tokens() zeroes X's own radius token, switch-guarded; the value is the one id 81 declared"
+      },
+      {
+        "pattern": "^(--h-(base|blue|crust|green|overlay0|overlay1|overlay2|pink|red|sapphire|sky|subtext0|subtext1|surface1|text)|--s-.*|--l-.*)",
+        "reason": "the Less helpers that compute the Jetfuel HSL triplets from the flavor's palette (they compile away; listed because the fidelity diff normalizes `~\"@{h-base} @{s-base} @{l-base}\"` as a declaration)"
+      },
+      {
+        "pattern": "^--x-(btn-primary|fg-subscribe|brand-subtle|brand-wash|bg-subscribe|shadow-focus): .*(#cba6f7|rgba\\(203, 166, 247).*$",
+        "reason": "the brand and primary-action tokens resolve to @accent (mauve by default, the value id 74 hardcoded for --x-btn-brand/--x-fg-brand); a baseline could only hardcode Blue or Mauve, so the accent-resolved value of a token only id 81 declared is an addition the palette engine needs"
+      },
+      {
+        "pattern": "^--(color-brand|tw-ring-color): #cba6f7 !important$",
+        "reason": "same accent family: the Jetfuel brand colour and the Tailwind ring colour were Blue and Lavender in id 81"
+      },
+      {
+        "pattern": "^outline: 2px solid #cba6f7 !important$",
+        "reason": "the focus outline follows the accent (id 81 wrote its Lavender alias)"
+      },
+      {
+        "pattern": "^accent-color: #cba6f7 !important$",
+        "reason": "the native checkbox and radio take the accent (id 81 fixed Blue)"
+      },
+      {
+        "pattern": "^--color-blue-200: 199 76% 69% !important$",
+        "reason": "the Jetfuel triplet computed from @sapphire (exact hue 198.7 rounds to 199) where id 81 hardcoded the floor"
+      }
+    ]
+  }
+}

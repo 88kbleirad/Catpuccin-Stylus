@@ -1,0 +1,1154 @@
+{
+ "collectedBy": "/tmp/live-probe.mjs (throwaway) — phase 9.4",
+ "requested": "https://web.telegram.org/a/",
+ "css": "/tmp/base/65.css",
+ "loadedAt": "https://web.telegram.org/a/",
+ "elements": 605,
+ "sampledElements": 607,
+ "declaredBy": {},
+ "tokenStats": {
+  "declared": 170,
+  "read": 0,
+  "live": 89,
+  "dead": [
+   "--color-background-compact-menu-reactions",
+   "--color-background-own-apple",
+   "--color-peer-0",
+   "--color-peer-1",
+   "--color-peer-10",
+   "--color-peer-11",
+   "--color-peer-12",
+   "--color-peer-13",
+   "--color-peer-14",
+   "--color-peer-15",
+   "--color-peer-16",
+   "--color-peer-17",
+   "--color-peer-18",
+   "--color-peer-19",
+   "--color-peer-2",
+   "--color-peer-20",
+   "--color-peer-3",
+   "--color-peer-4",
+   "--color-peer-5",
+   "--color-peer-6",
+   "--color-peer-7",
+   "--color-peer-8",
+   "--color-peer-9",
+   "--color-peer-bg-0",
+   "--color-peer-bg-1",
+   "--color-peer-bg-10",
+   "--color-peer-bg-11",
+   "--color-peer-bg-12",
+   "--color-peer-bg-13",
+   "--color-peer-bg-14",
+   "--color-peer-bg-15",
+   "--color-peer-bg-16",
+   "--color-peer-bg-17",
+   "--color-peer-bg-18",
+   "--color-peer-bg-19",
+   "--color-peer-bg-2",
+   "--color-peer-bg-20",
+   "--color-peer-bg-3",
+   "--color-peer-bg-4",
+   "--color-peer-bg-5",
+   "--color-peer-bg-6",
+   "--color-peer-bg-7",
+   "--color-peer-bg-8",
+   "--color-peer-bg-9",
+   "--color-peer-bg-active-0",
+   "--color-peer-bg-active-1",
+   "--color-peer-bg-active-10",
+   "--color-peer-bg-active-11",
+   "--color-peer-bg-active-12",
+   "--color-peer-bg-active-13",
+   "--color-peer-bg-active-14",
+   "--color-peer-bg-active-15",
+   "--color-peer-bg-active-16",
+   "--color-peer-bg-active-17",
+   "--color-peer-bg-active-18",
+   "--color-peer-bg-active-19",
+   "--color-peer-bg-active-2",
+   "--color-peer-bg-active-20",
+   "--color-peer-bg-active-3",
+   "--color-peer-bg-active-4",
+   "--color-peer-bg-active-5",
+   "--color-peer-bg-active-6",
+   "--color-peer-bg-active-7",
+   "--color-peer-bg-active-8",
+   "--color-peer-bg-active-9",
+   "--color-peer-gradient-10",
+   "--color-peer-gradient-11",
+   "--color-peer-gradient-12",
+   "--color-peer-gradient-13",
+   "--color-peer-gradient-14",
+   "--color-peer-gradient-15",
+   "--color-peer-gradient-16",
+   "--color-peer-gradient-17",
+   "--color-peer-gradient-18",
+   "--color-peer-gradient-19",
+   "--color-peer-gradient-20",
+   "--color-peer-gradient-7",
+   "--color-peer-gradient-8",
+   "--color-peer-gradient-9",
+   "--color-reply-own-active-apple",
+   "--color-reply-own-hover-apple"
+  ]
+ },
+ "selectorStats": {
+  "parts": 15,
+  "live": 0,
+  "dead": [
+   "html.theme-dark",
+   ".component-theme-dark",
+   "html.theme-dark .participant-menu"
+  ],
+  "unsupported": []
+ },
+ "tokens": {
+  "--color-accent-own": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#3f8c00"
+   ]
+  },
+  "--color-accent-own-rgb": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "63, 140, 0"
+   ]
+  },
+  "--color-active": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#3390EC"
+   ]
+  },
+  "--color-active-darker": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#2f84d9"
+   ]
+  },
+  "--color-background": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#FFFFFF"
+   ]
+  },
+  "--color-background-compact-menu": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#FFFFFFBB"
+   ]
+  },
+  "--color-background-compact-menu-hover": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#00000011"
+   ]
+  },
+  "--color-background-compact-menu-reactions": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-background-menu-separator": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#0000001a"
+   ]
+  },
+  "--color-background-own": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#E1FFC7"
+   ]
+  },
+  "--color-background-own-apple": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-background-own-selected": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#cbe6b3"
+   ]
+  },
+  "--color-background-secondary": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#F4F4F5"
+   ]
+  },
+  "--color-background-secondary-accent": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#E4E4E5"
+   ]
+  },
+  "--color-background-selected": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#F4F4F5"
+   ]
+  },
+  "--color-background-sidebar": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#E4E4E5"
+   ]
+  },
+  "--color-borders": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#DADCE0"
+   ]
+  },
+  "--color-borders-alternate": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#0000001a"
+   ]
+  },
+  "--color-borders-input": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#DADCE0"
+   ]
+  },
+  "--color-chat-active": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#3390EC"
+   ]
+  },
+  "--color-chat-active-greyed": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#2973bd"
+   ]
+  },
+  "--color-chat-hover": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#F4F4F5"
+   ]
+  },
+  "--color-chat-username": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#3C7EB0"
+   ]
+  },
+  "--color-code": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#4a729a"
+   ]
+  },
+  "--color-code-bg": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#70757914"
+   ]
+  },
+  "--color-code-own": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#3f8c00"
+   ]
+  },
+  "--color-code-own-bg": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#70757914"
+   ]
+  },
+  "--color-composer-button": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#000000"
+   ]
+  },
+  "--color-default-shadow": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#72727240"
+   ]
+  },
+  "--color-dividers": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#C8C6CC"
+   ]
+  },
+  "--color-dividers-android": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#E7E7E7"
+   ]
+  },
+  "--color-error": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#ff3b30"
+   ]
+  },
+  "--color-error-rgb": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "255, 59, 48"
+   ]
+  },
+  "--color-error-shade": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#b3261e"
+   ]
+  },
+  "--color-forum-hover-unread-topic-hover": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#e2e2e2"
+   ]
+  },
+  "--color-forum-unread-topic-hover": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#e9e9e9"
+   ]
+  },
+  "--color-gray": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#C4C9CC"
+   ]
+  },
+  "--color-green": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#00C73E"
+   ]
+  },
+  "--color-green-darker": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#00A734"
+   ]
+  },
+  "--color-green-rgb": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "0, 199, 62"
+   ]
+  },
+  "--color-icon-secondary": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#707579"
+   ]
+  },
+  "--color-item-active": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#EDEDED"
+   ]
+  },
+  "--color-item-hover": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#F4F4F5"
+   ]
+  },
+  "--color-light-coral": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#d08a3133"
+   ]
+  },
+  "--color-light-shadow": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#7272722B"
+   ]
+  },
+  "--color-links": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#3390EC"
+   ]
+  },
+  "--color-list-icon": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#ABAFB1"
+   ]
+  },
+  "--color-marked": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#fdd76480"
+   ]
+  },
+  "--color-message-meta-own": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#3f8c00cc"
+   ]
+  },
+  "--color-message-non-contact": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#cceebf"
+   ]
+  },
+  "--color-message-reaction": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#ebf3fd"
+   ]
+  },
+  "--color-message-reaction-chosen-hover": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#1a82ea"
+   ]
+  },
+  "--color-message-reaction-chosen-hover-own": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#3f8c00"
+   ]
+  },
+  "--color-message-reaction-hover": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#c5def9"
+   ]
+  },
+  "--color-message-reaction-hover-own": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#b5e0a4"
+   ]
+  },
+  "--color-message-reaction-own": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#c6eab2"
+   ]
+  },
+  "--color-orange": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#d08a31"
+   ]
+  },
+  "--color-own-links": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#3390EC"
+   ]
+  },
+  "--color-peer-0": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-1": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-10": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-11": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-12": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-13": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-14": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-15": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-16": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-17": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-18": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-19": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-2": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-20": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-3": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-4": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-5": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-6": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-7": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-8": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-9": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-0": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-1": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-10": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-11": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-12": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-13": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-14": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-15": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-16": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-17": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-18": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-19": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-2": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-20": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-3": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-4": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-5": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-6": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-7": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-8": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-9": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-0": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-1": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-10": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-11": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-12": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-13": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-14": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-15": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-16": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-17": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-18": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-19": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-2": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-20": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-3": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-4": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-5": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-6": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-7": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-8": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-bg-active-9": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-gradient-10": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-gradient-11": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-gradient-12": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-gradient-13": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-gradient-14": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-gradient-15": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-gradient-16": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-gradient-17": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-gradient-18": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-gradient-19": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-gradient-20": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-gradient-7": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-gradient-8": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-peer-gradient-9": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-placeholders": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#a2acb4"
+   ]
+  },
+  "--color-primary": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#3390EC"
+   ]
+  },
+  "--color-primary-shade": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#2f84d9"
+   ]
+  },
+  "--color-primary-shade-darker": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#2b79c6"
+   ]
+  },
+  "--color-primary-shade-rgb": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "47, 132, 217"
+   ]
+  },
+  "--color-reply-active": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#E8E9E9"
+   ]
+  },
+  "--color-reply-hover": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#F4F4F4"
+   ]
+  },
+  "--color-reply-own-active": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#BEECAA"
+   ]
+  },
+  "--color-reply-own-active-apple": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-reply-own-hover": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#CFF5B8"
+   ]
+  },
+  "--color-reply-own-hover-apple": {
+   "matched": 0,
+   "of": 607,
+   "values": []
+  },
+  "--color-success": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#00C73E"
+   ]
+  },
+  "--color-text": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#000000"
+   ]
+  },
+  "--color-text-green": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#4fae4e"
+   ]
+  },
+  "--color-text-green-rgb": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "79, 174, 78"
+   ]
+  },
+  "--color-text-meta": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#707579"
+   ]
+  },
+  "--color-text-meta-colored": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#4DCD5E"
+   ]
+  },
+  "--color-text-meta-rgb": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "112, 117, 121"
+   ]
+  },
+  "--color-text-rgb": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "0, 0, 0"
+   ]
+  },
+  "--color-text-secondary": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#707579"
+   ]
+  },
+  "--color-text-secondary-apple": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#707579"
+   ]
+  },
+  "--color-text-secondary-rgb": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "112, 117, 121"
+   ]
+  },
+  "--color-toast-background": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#202020"
+   ]
+  },
+  "--color-topic-blue": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#2F7772"
+   ]
+  },
+  "--color-topic-green": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#44774A"
+   ]
+  },
+  "--color-topic-grey": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#6C6C6C"
+   ]
+  },
+  "--color-topic-red": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#EB6858"
+   ]
+  },
+  "--color-topic-rose": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#9B576B"
+   ]
+  },
+  "--color-topic-violet": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#8B5A96"
+   ]
+  },
+  "--color-topic-yellow": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#7F693B"
+   ]
+  },
+  "--color-voice-transcribe-button": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#e8f3ff"
+   ]
+  },
+  "--color-voice-transcribe-button-own": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#cceebf"
+   ]
+  },
+  "--color-warning": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#fb8c00"
+   ]
+  },
+  "--color-webpage-initial-background": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#2e3939"
+   ]
+  },
+  "--color-yellow": {
+   "matched": 607,
+   "of": 607,
+   "values": [
+    "#fdd764"
+   ]
+  }
+ },
+ "selectors": {
+  "html.theme-dark": {
+   "matched": 0,
+   "error": null,
+   "whole": "html.theme-dark, .component-theme-dark"
+  },
+  ".component-theme-dark": {
+   "matched": 0,
+   "error": null,
+   "whole": "html.theme-dark, .component-theme-dark"
+  },
+  "html.theme-dark .participant-menu": {
+   "matched": 0,
+   "error": null,
+   "whole": "html.theme-dark .participant-menu"
+  }
+ }
+}

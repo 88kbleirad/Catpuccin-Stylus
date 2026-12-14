@@ -1,0 +1,37 @@
+{
+  "name": "GitHub Catppuccin",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/github.com",
+  "description": "Soothing pastel theme for GitHub (github.com)",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Stylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "blue",
+  "status": "supported",
+  "statusNote": "live-verified on github.com's logged-out home page (mocha and latte): 152 -> 0 rounded elements, page height 13135 -> 13187 px; repository, settings and notification pages were not measured separately",
+  "match": [
+    "domain(\"github.com\")"
+  ],
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "id": 68,
+    "dropped": [
+      {
+        "pattern": "^color-scheme: dark !important$",
+        "reason": "#lib.scheme() sets color-scheme per flavor with the same importance and comes first, so a hardcoded dark would win in Latte; the shared mixin is the single source"
+      }
+    ],
+    "added": [
+      {
+        "pattern": "^border-radius: 0 !important$",
+        "reason": "the collection's square policy is applied through #lib.square(); the baseline declared no radius of its own (docs/design/square-ui.md)"
+      },
+      {
+        "pattern": "^border-(start-start|start-end|end-start|end-end)-radius: 0 !important$",
+        "reason": "logical corner longhands from #lib.square(): the shorthand already zeroes them at computed-value time, the longhands matter when a site sets one on an equal-specificity selector"
+      }
+    ]
+  }
+}

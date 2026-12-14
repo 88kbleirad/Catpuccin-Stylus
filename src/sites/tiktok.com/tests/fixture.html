@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Synthetic page for src/sites/tiktok.com/style.less: the TUX/Semi token layer,
+     the search box, a TUX button, a tablist with the folded transparency rule and
+     a comment field. The live feed is measured by `npm run verify:live:rendered`
+     (docs/evidence/tiktok.com/live-rendered.json). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>tiktok.com fixture</title>
+  </head>
+  <body>
+    <header>
+      <form data-e2e="search-box"><input type="search" data-e2e="search-user-input" placeholder="Search" /></form>
+      <button class="TUXButton TUXButton--default">Follow</button>
+      <button class="TUXButton TUXButton--capsule">Live</button>
+    </header>
+    <div role="tablist">
+      <div class="tab">Comments</div>
+    </div>
+    <main>
+      <div data-e2e="recommend-list-item-container">
+        <div class="DivVideoInfoContainer"><div class="DivContentContainer">caption</div></div>
+      </div>
+      <div data-e2e="comment-input"><div contenteditable="true"></div></div>
+      <pre>code sample</pre>
+    </main>
+  </body>
+</html>

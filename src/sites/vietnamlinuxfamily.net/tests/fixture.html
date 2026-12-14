@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Vietnam Linux Family structures named by this adapter. The site is a
+     client-rendered app, so the shell classes below come from the fetched page
+     (`app-shell`, `vnlf-dark`) and the component classes are the ones the baseline
+     measured on the live app (nav, score, voice, article, auth). Fixture for
+     tools/test-adapter.mjs; the live page is measured by verify:live. -->
+<html lang="vi" class="vnlf-dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Vietnam Linux Family fixture</title>
+  </head>
+  <body>
+    <div class="app-shell dark">
+      <nav>
+        <span class="nav-count">3</span>
+      </nav>
+      <div class="dm-row"><em>2</em></div>
+      <div class="score-card">
+        <span class="chip">streak</span>
+        <div class="score-streak"><svg></svg><span>7</span></div>
+        <div class="score-meta"><strong>120</strong></div>
+      </div>
+      <div class="welcome-banner"><p>Welcome back</p></div>
+      <div class="stats-hero"><p>Stats</p></div>
+      <div class="streak-number"><span>7</span></div>
+      <div class="live-dot"></div>
+      <div class="voice-stage">
+        <p>Voice stage</p>
+        <div class="voice-stage-meta"><button>Join</button></div>
+      </div>
+      <div class="voice-topic"><strong>Topic</strong></div>
+      <div class="voice-people"><a href="/u/1">1</a></div>
+      <article class="article-content-renderer">
+        <pre>const answer = 42;</pre>
+        <button class="code-copy">Copy</button>
+      </article>
+      <div class="profile-pet"><span class="pet-fixed">pet</span></div>
+      <input type="text" placeholder="Message" />
+    </div>
+    <div class="auth-shell">
+      <button class="auth-submit">Đăng nhập</button>
+    </div>
+  </body>
+</html>

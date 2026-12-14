@@ -1,0 +1,26 @@
+{
+  "slug": "senglish.net",
+  "url": "https://senglish.net/",
+  "fetchedAt": "2026-12-11",
+  "cssBundles": [
+    "https://senglish.net/_next/static/css/8336a9fdc7ebcd3b.css",
+    "https://senglish.net/_next/static/css/7232359708e7cb5f.css"
+  ],
+  "window": "1280x1000",
+  "flavours": {
+    "mocha": {
+      "roundbefore": 99,
+      "roundAfter": 0,
+      "heightBefore": 13637,
+      "heightAfter": 13637,
+      "screenshot": "docs/evidence/senglish.net/senglish.net-after-mocha.png"
+    },
+    "latte": {
+      "roundbefore": 99,
+      "roundAfter": 0,
+      "heightBefore": 13637,
+      "heightAfter": 13637,
+      "screenshot": "docs/evidence/senglish.net/senglish.net-after-latte.png"
+    }
+  }
+}

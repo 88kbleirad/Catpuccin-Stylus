@@ -1,0 +1,88 @@
+{
+  "name": "Reddit Catppuccin",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/reddit.com",
+  "description": "Soothing pastel theme for Reddit (www.reddit.com, old.reddit.com)",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Stylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "blue",
+  "status": "partial",
+  "statusNote": "no live verification possible from this environment (HTTP 403, docs/audit/risk-register.md R-11 — authenticated surfaces never inspected); the port is a declaration-level transcription of the baselines",
+  "match": [
+    "domain(\"reddit.com\")",
+    "domain(\"www.reddit.com\")",
+    "domain(\"old.reddit.com\")"
+  ],
+  "vars": [
+    {
+      "type": "checkbox",
+      "name": "minimalLayout",
+      "label": "Minimal layout (hide nav extras, full-width feed)",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "name": "hideOverlays",
+      "label": "Hide login/NSFW overlays and the blurred backdrop",
+      "default": 0
+    }
+  ],
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "ids": [
+      33,
+      75,
+      82
+    ],
+    "winner": 82,
+    "profiles": {
+      "33": {
+        "minimalLayout": 1,
+        "hideOverlays": 1
+      }
+    },
+    "dropped": [
+      {
+        "pattern": "^background-color: #232337 !important$",
+        "reason": "comment hover: id 33 read its --ctp-comment-hover, a hand-mixed grey with no palette step; folded into @surface0"
+      },
+      {
+        "pattern": "^color: #9399b2 !important$",
+        "reason": "placeholder: id 82 sets @subtext0 with opacity 1, which is the readable value; id 33 used @overlay2"
+      },
+      {
+        "pattern": "^outline: (1px|2px) solid #cba6f7 !important$",
+        "reason": "focus ring: id 82's 2px @lavender wins over id 33's @mauve rings"
+      },
+      {
+        "pattern": "^outline-offset: (0|2px) !important$",
+        "reason": "focus ring: id 82's 1px offset wins over id 33's 0px and 2px offsets"
+      },
+      {
+        "pattern": "^border-radius: 50% !important$",
+        "reason": "avatars are squared like the rest of the UI; only id 33 kept them round"
+      },
+      {
+        "pattern": "^background: #585b70$",
+        "reason": "selection: id 82's accent-tinted selection wins over id 33's @surface2 fill"
+      },
+      {
+        "pattern": "^color: #ffffff$",
+        "reason": "selection: id 82's @text wins over id 33's white on @surface2"
+      },
+      {
+        "pattern": "^scrollbar-color: #585b70 #181825$",
+        "reason": "scrollbar track: ids 33 and 75 used @mantle, id 82 @crust, which matches the scrollbar background it sets"
+      }
+    ],
+    "added": [
+      {
+        "pattern": "^border-(start-start|start-end|end-start|end-end)-radius: 0 !important$",
+        "reason": "logical corner longhands from #lib.square-hard(): the shorthand already zeroes them at computed-value time, the longhands matter when a site sets one on an equal-specificity selector (docs/design/square-ui.md)"
+      }
+    ]
+  }
+}

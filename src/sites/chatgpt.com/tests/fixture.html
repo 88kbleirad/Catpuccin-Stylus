@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Synthetic page for src/sites/chatgpt.com/style.less: the structures the port's
+     selectors name, as the logged-out home measured them on 2026-12-14
+     (docs/evidence/chatgpt.com/live-rendered.json, live-probe.json,
+     live-architecture.json): the application root, `aside#ds-sidebar`, the
+     composer `form` with its `textarea`, the dialogs and popovers the model/action
+     menus open, buttons and links — plus the element hooks the port paints on the
+     authenticated surfaces it does not measure (a code fence, inline code, `kbd`,
+     a rule, a table, a status and an alert). It is the executable contract of the
+     port's rules, not a copy of the live DOM: the build's own class names are
+     content-hashed StyleX atoms, so the fixture carries the *hooks*, not the
+     hashes (docs/design/decisions/0020-chatgpt-recovery.md). -->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>chatgpt.com fixture</title>
+    <style>
+      /* What the build paints, as plain (non-`!important`) rules and a few
+         `!important` radius declarations standing in for the atomic classes the
+         square engine has to outrank: the plain `*` reset is 0,0,0 and loses, the
+         `:root:root`-escalated one (0,2,0) wins (docs/design/square-ui.md). The
+         five radius tokens are the build's own (live-paint-map.json), so the
+         `#lib.square-tokens()` route is asserted rather than assumed. */
+      :root {
+        --d-field-radius: 24px;
+        --d-segment-radius: 8px;
+        --d-segment-inner-radius: 6px;
+        --d-select-radius: 12px;
+        --popover-radius: 16px;
+      }
+      body { font-family: ui-serif, Georgia, serif; }
+      .x1composer { background-color: rgb(33, 33, 33); border-color: rgb(64, 64, 64); color: rgb(236, 236, 236); }
+      .x1sidebar { background-color: rgb(0, 0, 0); }
+      .x1link { color: rgb(152, 152, 152); }
+      .x1btn { border-radius: 999px !important; }
+      .x1dialog { border-radius: 16px !important; }
+      img.avatar { border-radius: 50% !important; }
+    </style>
+  </head>
+  <body>
+    <div id="web-mobile-root">
+      <aside id="ds-sidebar" class="x1sidebar" aria-label="Sidebar">
+        <nav aria-label="Sidebar shortcuts">
+          <a class="x1link" href="/c/1">Earlier chat</a>
+        </nav>
+      </aside>
+      <main>
+        <form class="x1composer" data-composer-surface-variant="default">
+          <textarea id="mobile-composer-prompt" placeholder="Ask anything"></textarea>
+          <select aria-label="Model"><option>Auto</option></select>
+          <input type="text" placeholder="Search chats" />
+          <div contenteditable="true" role="textbox">draft</div>
+          <button type="submit" class="x1btn">Send</button>
+        </form>
+        <article>
+          <p>Run <code id="inline-code">npm test</code> and press <kbd>Ctrl</kbd>.</p>
+          <pre><code>const answer = 42;</code></pre>
+          <hr />
+          <table>
+            <tbody>
+              <tr><th>Column</th><td id="cell">value</td></tr>
+            </tbody>
+          </table>
+        </article>
+        <div role="dialog" class="x1dialog" aria-label="New chat">
+          <h2>New chat</h2>
+          <div role="menu" aria-label="Actions">
+            <button role="menuitem">Rename</button>
+            <button role="option" data-highlighted>GPT-5</button>
+            <div role="listbox" aria-label="Models"></div>
+            <span role="tooltip">Keyboard shortcut</span>
+          </div>
+        </div>
+        <p role="status">Draft saved</p>
+        <p role="alert">Something went wrong</p>
+        <img class="avatar" alt="avatar" width="24" height="24" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
+      </main>
+    </div>
+  </body>
+</html>

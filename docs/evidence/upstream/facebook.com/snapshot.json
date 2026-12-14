@@ -1,0 +1,47 @@
+{
+  "slug": "facebook.com",
+  "url": "https://facebook.com/",
+  "status": "ok",
+  "httpStatus": 200,
+  "title": "Facebook – Anmelden oder Registrieren",
+  "html": {
+    "sha256": "c698ca183f8dfceb55a3e25699408dcb1527dc6d4a6ce53dcc72ba54763b73a7",
+    "bytes": 332165
+  },
+  "bundles": [],
+  "markers": {
+    "classes": [
+      "_6s5d",
+      "_71pn",
+      "_9dls",
+      "__fb-light-mode",
+      "system-fonts--body",
+      "x1ja2u2z",
+      "x1n2onr6",
+      "x78zum5",
+      "x9f619",
+      "xat3117",
+      "xdt5ytf",
+      "xxzkxad"
+    ],
+    "ids": [
+      "__eqmc",
+      "deferred-scripts",
+      "envjson",
+      "facebook",
+      "has-finished-comet-page",
+      "mount_0_0_wt",
+      "ssr-finished-successfully"
+    ],
+    "attributes": [
+      "data-badged-icon",
+      "data-bootloader-hash",
+      "data-c",
+      "data-content-len",
+      "data-default-icon",
+      "data-p",
+      "data-sjs"
+    ]
+  },
+  "error": null
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- Synthetic page for src/sites/gemini.google.com/style.less: the token carriers
+     and the structures the port's selectors name, in the state the live logged-out
+     shell was measured in (https://gemini.google.com/app: body class
+     `… light-theme …`, scheme `normal`, docs/evidence/gemini.google.com/access.json).
+     Not a copy of the live DOM — it is the contract the adapter must keep.
+     Every custom property and every selector part below is one the live probe
+     found alive on that shell (docs/evidence/gemini.google.com/live-probe.json:
+     585 of the baseline's 745 token declarations, 101 of its 382 selector parts). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>gemini.google.com fixture</title>
+    <!-- Gemini's own logged-out light values, as the probe read them off the live
+         shell (--gem-sys-color--surface "#fff", --on-surface "#1f1f1f",
+         --surface-container-high "#e9eef6", --primary "#0b57d0",
+         --outline "#747775", --lumi-sys-color--surface
+         "#faf9f9" = the measured body canvas rgb(250, 249, 249),
+         --gem-sys-shape--corner-medium "12px"). The fixture reproduces the state
+         that was measured, so the port has to win the cascade against it. -->
+    <style>
+      :root {
+        --gem-sys-color--surface: #fff;
+        --gem-sys-color--on-surface: #1f1f1f;
+        --gem-sys-color--surface-container-high: #e9eef6;
+        --gem-sys-color--primary: #0b57d0;
+        --gem-sys-color--outline: #747775;
+        --lumi-sys-color--surface: #faf9f9;
+        --bard-color-sidenav-background-desktop: #e9eef6;
+        --gem-sys-shape--corner-medium: 12px;
+      }
+      body { background-color: #faf9f9; }
+      button, textarea, .mat-mdc-menu-panel, .mat-mdc-progress-spinner { border-radius: 8px; }
+    </style>
+  </head>
+  <body class="light-theme">
+    <div class="theme-host">
+      <chat-app>
+        <bard-sidenav>
+          <side-navigation-content>
+            <mat-nav-list>
+              <gem-nav-list-item class="gem-nav-list-item">
+                <span class="gemini-sidenav-text">New chat</span>
+                <mat-icon
+                  class="mat-ligature-font lumi-symbols"
+                  data-mat-icon-type="font"
+                  data-mat-icon-name="side_nav_expand"
+                  fonticon="side_nav_expand"
+                  >side_nav_expand</mat-icon
+                >
+              </gem-nav-list-item>
+            </mat-nav-list>
+          </side-navigation-content>
+        </bard-sidenav>
+        <bard-sidenav-content>
+          <chat-window>
+            <div class="chat-window-content">
+              <div class="md-content">
+                <p>Answer body with a <a href="/link">link</a>.</p>
+                <pre><code>const answer = 1;</code></pre>
+                <p>Inline <code>x = 1</code> and <kbd>Ctrl</kbd>.</p>
+              </div>
+            </div>
+            <div>
+              <input-container>
+                <input-area-v2>
+                  <fieldset>
+                    <rich-textarea>
+                      <textarea placeholder="Ask Gemini"></textarea>
+                    </rich-textarea>
+                  </fieldset>
+                </input-area-v2>
+              </input-container>
+            </div>
+          </chat-window>
+          <button class="mdc-icon-button mat-mdc-icon-button">send</button>
+          <div class="mat-mdc-progress-spinner"><div class="mdc-circular-progress"></div></div>
+        </bard-sidenav-content>
+      </chat-app>
+    </div>
+    <div class="lm-component-theme">
+      <div class="mat-mdc-menu-panel gem-menu"><div class="gem-menu-item-content">item</div></div>
+      <div class="mdc-dialog__surface" role="dialog">dialog</div>
+    </div>
+    <div class="cdk-overlay-container">
+      <div class="cdk-overlay-dark-backdrop cdk-overlay-backdrop-showing"></div>
+      <div class="mdc-dialog__surface" role="dialog">overlay dialog</div>
+    </div>
+  </body>
+</html>

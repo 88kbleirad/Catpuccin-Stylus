@@ -1,0 +1,25 @@
+{
+  "slug": "dictionary.cambridge.org",
+  "url": "https://dictionary.cambridge.org/",
+  "fetchedAt": "2026-12-11",
+  "cssBundles": [
+    "https://cdn.polarbyte.com/idm/cdo/iaw.min.css"
+  ],
+  "window": "1280x1000",
+  "flavours": {
+    "mocha": {
+      "roundbefore": 51,
+      "roundAfter": 0,
+      "heightBefore": 4712,
+      "heightAfter": 4712,
+      "screenshot": "docs/evidence/dictionary.cambridge.org/dictionary.cambridge.org-after-mocha.png"
+    },
+    "latte": {
+      "roundbefore": 51,
+      "roundAfter": 0,
+      "heightBefore": 4712,
+      "heightAfter": 4712,
+      "screenshot": "docs/evidence/dictionary.cambridge.org/dictionary.cambridge.org-after-latte.png"
+    }
+  }
+}

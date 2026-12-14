@@ -1,0 +1,60 @@
+{
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "id": 67,
+    "name": "Vietnam Linux Family - Catppuccin Mocha",
+    "enabled": true
+  },
+  "generatedBy": "tools/port-baseline.mjs",
+  "bytesIn": 4921,
+  "bytesOut": 5699,
+  "paletteCopiesDropped": [],
+  "prefixCandidates": [],
+  "copiesKeptWithToken": [],
+  "literalsKept": [
+    {
+      "literal": "#65547e",
+      "count": 1
+    },
+    {
+      "literal": "#36314a",
+      "count": 1
+    },
+    {
+      "literal": "#0c1f14",
+      "count": 1
+    },
+    {
+      "literal": "#102016",
+      "count": 1
+    },
+    {
+      "literal": "#2ecc71",
+      "count": 1
+    },
+    {
+      "literal": "#b7c8b5",
+      "count": 1
+    },
+    {
+      "literal": "#dfeee0",
+      "count": 1
+    },
+    {
+      "literal": "#eef5e9",
+      "count": 1
+    },
+    {
+      "literal": "#d7e8d4",
+      "count": 1
+    }
+  ],
+  "review": {
+    "radiusDeclarations": 0,
+    "radiusZero": 0,
+    "fontFamilyDeclarations": 0,
+    "layoutDeclarations": 0,
+    "importantDeclarations": 43,
+    "customPropertiesKept": 28
+  }
+}

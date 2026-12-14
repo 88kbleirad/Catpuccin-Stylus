@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- Synthetic page for src/sites/web.telegram.org/style.less: Telegram Web A's
+     token carriers, in the state the live logged-out shell was measured in
+     (`theme-light`, plus a `.component-theme-light` island), and the structures
+     the port's engine calls touch (form controls, code blocks, dialogs). Not a
+     copy of the live DOM — it is the contract the adapter must keep.
+     Evidence: docs/evidence/web.telegram.org/{access,live-probe}.json. -->
+<html class="notranslate theme-light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Telegram Web fixture</title>
+    <!-- Telegram's own light-theme declarations, as the live logged-out shell
+         served them (docs/evidence/web.telegram.org/live-probe.json: --color-background
+         #FFFFFF, --color-active #3390EC, …). The fixture therefore reproduces the
+         state that was measured: the port has to win the cascade against these. -->
+    <style>
+      html {
+        --color-background: #ffffff;
+        --color-text: #000000;
+        --color-text-rgb: 0, 0, 0;
+        --color-active: #3390ec;
+        --color-borders: #dfe1e5;
+        --border-radius-default: 1rem;
+        --border-radius-messages: 0.9375rem;
+      }
+      html.theme-light {
+        --color-background-secondary: #ffffff;
+      }
+    </style>
+  </head>
+  <body class="is-1-column">
+    <div id="root">
+      <div id="main-columns">
+        <div id="LeftColumn" class="LeftColumn">
+          <div class="LeftMainHeader">
+            <input id="telegram-search-input" class="form-control" placeholder="Search" />
+          </div>
+          <div class="chat-list custom-scroll">
+            <div class="Chat chat-item-clickable">chat</div>
+          </div>
+        </div>
+        <div id="MiddleColumn" class="MiddleColumn">
+          <div id="middle-column">conversation</div>
+          <div class="Message message-list-item">
+            <div class="bubble is-out">own message</div>
+            <div class="message-content">
+              <pre><code>const x = 1;</code></pre>
+            </div>
+          </div>
+          <div class="composer">
+            <div id="message-input" contenteditable="true"></div>
+          </div>
+        </div>
+        <div id="RightColumn" class="RightColumn">
+          <div class="participant-menu">members</div>
+        </div>
+      </div>
+    </div>
+    <div class="component-theme-light">
+      <div class="bubble">embedded widget</div>
+    </div>
+    <div class="component-theme-dark">
+      <div class="bubble">embedded widget, dark</div>
+    </div>
+    <div class="popup">
+      <div class="menu">
+        <div class="menu-item">item</div>
+      </div>
+    </div>
+    <div class="sticker">🧡</div>
+    <svg class="icon"><path d="M0 0h1v1H0z" /></svg>
+    <img class="avatar" alt="avatar" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
+    <button class="btn-primary">Send</button>
+    <input type="checkbox" checked />
+    <textarea class="form-control"></textarea>
+  </body>
+</html>

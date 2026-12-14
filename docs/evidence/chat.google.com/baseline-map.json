@@ -1,0 +1,458 @@
+{
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "ids": [
+      63,
+      87
+    ],
+    "winner": 87
+  },
+  "generatedBy": "tools/port-baseline.mjs (transcription and palette mapping) + the product split documented in docs/design/decisions/0019-gmail.md",
+  "style": "src/sites/chat.google.com/style.less",
+  "method": "chat.google.com folds baseline ids 63 and 87, split by product. It carries: id 63's `*` GM3 token block (22 names id 87 does not declare) and its product-neutral layer (`:root`/`html`/`body`, the landmark roles, the dialog/menu/listbox/alertdialog surfaces, the menuitem/option hover pair, `::selection`, the input caret); id 87's `:root`/`html`/`body` layer, its universal `*` GM3 block, the Google-Chat sections 13.0-13.8 and the \u201cCHAT & MEET\u201d safety net 13.9. It drops every Gmail-only declaration of both ids (mail.google.com owns them) and every Meet-only declaration of id 87 (meet.google.com). Each loss is a `baseline.dropped` entry in meta.json naming the mechanism and the owning adapter.",
+  "metric": "counted per source id against the adapter's own style.less: `selectorParts` are the comma-separated selectors of the style, `selectorPartsCarried` those the adapter also uses; a rule group counts as carried when at least one of its selectors is used, and `declarations` counts the declarations of the style with the engine-owned radius declarations excluded (every `border-radius` declaration of the baselines is removed from the port; the zeroing is #lib.square()/#lib.square-hard(), the circular exceptions are baseline.dropped)",
+  "port": {
+    "ruleGroups": 111,
+    "declarations": 378
+  },
+  "sources": {
+    "63": {
+      "name": "Gmail \u2014 Catppuccin Mocha",
+      "enabled": false,
+      "bytes": 15678,
+      "paletteCopiesDropped": [
+        {
+          "name": "--gm-rosewater",
+          "hex": "#f5e0dc",
+          "token": "rosewater"
+        },
+        {
+          "name": "--gm-flamingo",
+          "hex": "#f2cdcd",
+          "token": "flamingo"
+        },
+        {
+          "name": "--gm-pink",
+          "hex": "#f5c2e7",
+          "token": "pink"
+        },
+        {
+          "name": "--gm-mauve",
+          "hex": "#cba6f7",
+          "token": "mauve"
+        },
+        {
+          "name": "--gm-red",
+          "hex": "#f38ba8",
+          "token": "red"
+        },
+        {
+          "name": "--gm-maroon",
+          "hex": "#eba0ac",
+          "token": "maroon"
+        },
+        {
+          "name": "--gm-peach",
+          "hex": "#fab387",
+          "token": "peach"
+        },
+        {
+          "name": "--gm-yellow",
+          "hex": "#f9e2af",
+          "token": "yellow"
+        },
+        {
+          "name": "--gm-green",
+          "hex": "#a6e3a1",
+          "token": "green"
+        },
+        {
+          "name": "--gm-teal",
+          "hex": "#94e2d5",
+          "token": "teal"
+        },
+        {
+          "name": "--gm-sky",
+          "hex": "#89dceb",
+          "token": "sky"
+        },
+        {
+          "name": "--gm-sapphire",
+          "hex": "#74c7ec",
+          "token": "sapphire"
+        },
+        {
+          "name": "--gm-blue",
+          "hex": "#89b4fa",
+          "token": "blue"
+        },
+        {
+          "name": "--gm-lavender",
+          "hex": "#b4befe",
+          "token": "lavender"
+        },
+        {
+          "name": "--gm-text",
+          "hex": "#cdd6f4",
+          "token": "text"
+        },
+        {
+          "name": "--gm-subtext1",
+          "hex": "#bac2de",
+          "token": "subtext1"
+        },
+        {
+          "name": "--gm-subtext0",
+          "hex": "#a6adc8",
+          "token": "subtext0"
+        },
+        {
+          "name": "--gm-overlay2",
+          "hex": "#9399b2",
+          "token": "overlay2"
+        },
+        {
+          "name": "--gm-overlay1",
+          "hex": "#7f849c",
+          "token": "overlay1"
+        },
+        {
+          "name": "--gm-overlay0",
+          "hex": "#6c7086",
+          "token": "overlay0"
+        },
+        {
+          "name": "--gm-surface2",
+          "hex": "#585b70",
+          "token": "surface2"
+        },
+        {
+          "name": "--gm-surface1",
+          "hex": "#45475a",
+          "token": "surface1"
+        },
+        {
+          "name": "--gm-surface0",
+          "hex": "#313244",
+          "token": "surface0"
+        },
+        {
+          "name": "--gm-base",
+          "hex": "#1e1e2e",
+          "token": "base"
+        },
+        {
+          "name": "--gm-mantle",
+          "hex": "#181825",
+          "token": "mantle"
+        },
+        {
+          "name": "--gm-crust",
+          "hex": "#11111b",
+          "token": "crust"
+        }
+      ],
+      "copiesKeptWithToken": [],
+      "literalsKept": [
+        {
+          "literal": "#262639",
+          "count": 3
+        },
+        {
+          "literal": "#252536",
+          "count": 1
+        },
+        {
+          "literal": "#9c81c0",
+          "count": 1
+        },
+        {
+          "literal": "#4e4466",
+          "count": 1
+        },
+        {
+          "literal": "#aa8bcf",
+          "count": 1
+        },
+        {
+          "literal": "#9379b5",
+          "count": 1
+        },
+        {
+          "literal": "#6b8bc2",
+          "count": 1
+        },
+        {
+          "literal": "#3c4867",
+          "count": 1
+        },
+        {
+          "literal": "#7397d2",
+          "count": 1
+        },
+        {
+          "literal": "#6583b7",
+          "count": 1
+        },
+        {
+          "literal": "#5a4c62",
+          "count": 1
+        },
+        {
+          "literal": "#cca2c2",
+          "count": 1
+        },
+        {
+          "literal": "#b18daa",
+          "count": 1
+        },
+        {
+          "literal": "#5a3d50",
+          "count": 1
+        },
+        {
+          "literal": "#f4f3f4",
+          "count": 1
+        },
+        {
+          "literal": "#2b2b2c",
+          "count": 1
+        },
+        {
+          "literal": "#2d2d30",
+          "count": 1
+        },
+        {
+          "literal": "#2e2e30",
+          "count": 1
+        }
+      ],
+      "review": {
+        "radiusDeclarations": 0,
+        "radiusZero": 0,
+        "fontFamilyDeclarations": 0,
+        "layoutDeclarations": 0,
+        "importantDeclarations": 168,
+        "customPropertiesKept": 112
+      },
+      "split": {
+        "ruleGroups": 43,
+        "ruleGroupsCarried": 15,
+        "ruleGroupsDropped": 28,
+        "selectorParts": 64,
+        "selectorPartsCarried": 20,
+        "selectorPartsDropped": 44,
+        "declarations": 199,
+        "declarationsInCarriedRules": 165,
+        "declarationsDropped": 34
+      }
+    },
+    "87": {
+      "name": "Gmail \u2013 Catppuccin Mocha (Unified Square)",
+      "enabled": false,
+      "bytes": 81418,
+      "paletteCopiesDropped": [],
+      "copiesKeptWithToken": [
+        {
+          "name": "--pkw-background",
+          "hex": "#181825",
+          "token": "mantle"
+        },
+        {
+          "name": "--pkw-outline",
+          "hex": "#313244",
+          "token": "surface0"
+        },
+        {
+          "name": "--pkw-outline-variant",
+          "hex": "#313244",
+          "token": "surface0"
+        },
+        {
+          "name": "--pkw-on-surface-variant",
+          "hex": "#cdd6f4",
+          "token": "text"
+        },
+        {
+          "name": "--gm3-dialog-refactored-container-color",
+          "hex": "#1e1e2e",
+          "token": "base"
+        },
+        {
+          "name": "--gm3-dialog-refactored-supporting-text-color",
+          "hex": "#cdd6f4",
+          "token": "text"
+        },
+        {
+          "name": "--gm3-dialog-refactored-headline-color",
+          "hex": "#cdd6f4",
+          "token": "text"
+        },
+        {
+          "name": "--gm3-button-text-label-text-color",
+          "hex": "#11111b",
+          "token": "crust"
+        },
+        {
+          "name": "--gm3-button-text-hover-label-text-color",
+          "hex": "#11111b",
+          "token": "crust"
+        },
+        {
+          "name": "--gm3-button-text-pressed-label-text-color",
+          "hex": "#11111b",
+          "token": "crust"
+        },
+        {
+          "name": "--gm3-button-text-label-text-color",
+          "hex": "#bac2de",
+          "token": "subtext1"
+        },
+        {
+          "name": "--gm3-button-text-hover-label-text-color",
+          "hex": "#cdd6f4",
+          "token": "text"
+        },
+        {
+          "name": "--gm3-button-text-focus-label-text-color",
+          "hex": "#cdd6f4",
+          "token": "text"
+        },
+        {
+          "name": "--gm3-button-text-pressed-label-text-color",
+          "hex": "#cdd6f4",
+          "token": "text"
+        }
+      ],
+      "literalsKept": [
+        {
+          "literal": "#202124",
+          "count": 4
+        },
+        {
+          "literal": "#1f1f1f",
+          "count": 4
+        },
+        {
+          "literal": "#262639",
+          "count": 3
+        },
+        {
+          "literal": "#000000",
+          "count": 2
+        },
+        {
+          "literal": "#1a1a1a",
+          "count": 2
+        },
+        {
+          "literal": "#3c4867",
+          "count": 2
+        },
+        {
+          "literal": "#ffffff",
+          "count": 2
+        },
+        {
+          "literal": "#5f6368",
+          "count": 2
+        },
+        {
+          "literal": "#bd8ff5",
+          "count": 1
+        },
+        {
+          "literal": "#111111",
+          "count": 1
+        },
+        {
+          "literal": "#222222",
+          "count": 1
+        },
+        {
+          "literal": "#333333",
+          "count": 1
+        },
+        {
+          "literal": "#252536",
+          "count": 1
+        },
+        {
+          "literal": "#9c81c0",
+          "count": 1
+        },
+        {
+          "literal": "#4e4466",
+          "count": 1
+        },
+        {
+          "literal": "#5a4c62",
+          "count": 1
+        },
+        {
+          "literal": "#5a3d50",
+          "count": 1
+        },
+        {
+          "literal": "#eaf0f6",
+          "count": 1
+        },
+        {
+          "literal": "#c2e7ff",
+          "count": 1
+        },
+        {
+          "literal": "#f8fafd",
+          "count": 1
+        },
+        {
+          "literal": "#eaeff8",
+          "count": 1
+        },
+        {
+          "literal": "#f0f4f9",
+          "count": 1
+        },
+        {
+          "literal": "#e3e9f4",
+          "count": 1
+        },
+        {
+          "literal": "#f1f3f4",
+          "count": 1
+        },
+        {
+          "literal": "#444746",
+          "count": 1
+        },
+        {
+          "literal": "#70757a",
+          "count": 1
+        },
+        {
+          "literal": "#80868b",
+          "count": 1
+        }
+      ],
+      "review": {
+        "radiusDeclarations": 28,
+        "radiusZero": 0,
+        "fontFamilyDeclarations": 0,
+        "layoutDeclarations": 16,
+        "importantDeclarations": 450,
+        "customPropertiesKept": 130
+      },
+      "split": {
+        "ruleGroups": 331,
+        "ruleGroupsCarried": 108,
+        "ruleGroupsDropped": 223,
+        "selectorParts": 1202,
+        "selectorPartsCarried": 343,
+        "selectorPartsDropped": 859,
+        "declarations": 643,
+        "declarationsInCarriedRules": 328,
+        "declarationsDropped": 315
+      }
+    }
+  }
+}

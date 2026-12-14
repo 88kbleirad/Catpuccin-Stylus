@@ -1,0 +1,24 @@
+{
+  "flavors": ["mocha", "latte"],
+  "checks": [
+    { "selector": "html", "property": "background-color", "equals": "@base" },
+    { "selector": "ytd-app", "property": "color", "equals": "@text" },
+    { "selector": "#masthead-container", "property": "background-color", "equals": "@mantle" },
+    { "selector": "html", "property": "--yt-sys-color-baseline--call-to-action", "equals": "@accent" },
+    { "selector": ".ytSearchboxComponentInputBox", "property": "background-color", "equals": "@surface0" },
+    { "selector": ".ytSearchboxComponentInputBox", "property": "border-radius", "equals": "0px" },
+    { "selector": "#subscribe-button button", "property": "background-color", "equals": "@accent" },
+    { "selector": "#subscribe-button button", "property": "color", "equals": "@crust" },
+    { "selector": "#video-title", "property": "color", "equals": "@text" },
+    { "selector": "ytd-comment-view-model #content-text a", "property": "color", "equals": "@accent" },
+    { "selector": "#placeholder-area", "property": "background-color", "equals": "rgba(0, 0, 0, 0)" },
+    { "selector": "#contenteditable-root", "property": "caret-color", "equals": "@accent" },
+    { "selector": "yt-live-chat-item-list-renderer", "property": "background-color", "equals": "rgba(0, 0, 0, 0)" },
+    { "selector": "yt-live-chat-author-chip[is-owner] #author-name", "property": "color", "equals": "@yellow" },
+    { "selector": "ytd-permission-role-bottom-bar-renderer", "property": "background-color", "equals": "@surface0" },
+    { "selector": "#cinematics-container", "property": "display", "equals": "none" },
+    { "selector": "input[type=checkbox]", "property": "border-radius", "equals": "0px" },
+    { "selector": "input[type=radio]", "property": "accent-color", "equals": "@accent" },
+    { "selector": "pre", "property": "font-family", "contains": "Maple Mono" }
+  ]
+}

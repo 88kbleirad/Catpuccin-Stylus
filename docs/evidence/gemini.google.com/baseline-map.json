@@ -1,0 +1,28 @@
+{
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "id": 77,
+    "name": "Gemini — Catppuccin Mocha",
+    "enabled": true
+  },
+  "generatedBy": "tools/port-baseline.mjs",
+  "bytesIn": 116953,
+  "bytesOut": 117543,
+  "paletteCopiesDropped": [],
+  "prefixCandidates": [],
+  "copiesKeptWithToken": [],
+  "literalsKept": [
+    {
+      "literal": "#393249",
+      "count": 1
+    }
+  ],
+  "review": {
+    "radiusDeclarations": 5,
+    "radiusZero": 0,
+    "fontFamilyDeclarations": 8,
+    "layoutDeclarations": 5,
+    "importantDeclarations": 936,
+    "customPropertiesKept": 769
+  }
+}

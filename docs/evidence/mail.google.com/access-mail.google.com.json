@@ -1,0 +1,330 @@
+{
+ "collectedBy": "/tmp/collect.mjs (throwaway) — phase 9.4 access evidence",
+ "requested": "https://mail.google.com/",
+ "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+ "blockingClass": "auth-redirect",
+ "responses": [
+  {
+   "type": "Document",
+   "status": 200,
+   "url": "https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com/mail/u/0/&emr=1&followup=https://mail.google.com/mail/u/0/&osid=1&passive=1209600&service=mail&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-385650582:1797174011543471",
+   "mime": "text/html"
+  },
+  {
+   "type": "Document",
+   "status": 200,
+   "url": "https://accounts.youtube.com/accounts/CheckConnection?pmpo=https%3A%2F%2Faccounts.google.com&v=656839946&timestamp=1797174012037",
+   "mime": "text/html"
+  },
+  {
+   "type": "Document",
+   "status": 200,
+   "url": "https://accounts.google.com/_/bscframe",
+   "mime": "text/html"
+  }
+ ],
+ "failures": [],
+ "url": "https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com/mail/u/0/&emr=1&followup=https://mail.google.com/mail/u/0/&osid=1&passive=1209600&service=mail&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-385650582:1797174011543471",
+ "title": "Gmail",
+ "ready": "complete",
+ "theme": {
+  "htmlClass": "eC9N2e",
+  "bodyClass": "AfoeCd jR8x9d nyoS7c UzCXuf EIlDfe",
+  "dataTheme": null,
+  "dataColorMode": null,
+  "colorScheme": "normal"
+ },
+ "canvas": {
+  "html": "rgba(0, 0, 0, 0)",
+  "body": "rgb(255, 255, 255)",
+  "ink": "rgb(31, 31, 31)"
+ },
+ "counts": {
+  "elements": 602,
+  "round": 33,
+  "visible": 97,
+  "inputs": 8,
+  "rounded": 33
+ },
+ "heights": {
+  "scrollingElement": 913,
+  "body": 913,
+  "documentElement": 913,
+  "viewport": 913
+ },
+ "declaredCustomProperties": 10,
+ "adoptedStyleSheets": 0,
+ "adoptedRules": 0,
+ "inlineCustomPropertySamples": [
+  "div.rxb0oe[style] { --mdc-linear-progress-primary-half: 676.0650736px }",
+  "div.rxb0oe[style] { --mdc-linear-progress-primary-half-neg: -676.0650736px }",
+  "div.rxb0oe[style] { --mdc-linear-progress-primary-full: 1620.9373405600002px }",
+  "div.rxb0oe[style] { --mdc-linear-progress-primary-full-neg: -1620.9373405600002px }",
+  "div.rxb0oe[style] { --mdc-linear-progress-secondary-quarter: 304.22745704px }",
+  "div.rxb0oe[style] { --mdc-linear-progress-secondary-quarter-neg: -304.22745704px }",
+  "div.rxb0oe[style] { --mdc-linear-progress-secondary-half: 681.8402132px }",
+  "div.rxb0oe[style] { --mdc-linear-progress-secondary-half-neg: -681.8402132px }",
+  "div.rxb0oe[style] { --mdc-linear-progress-secondary-full: 1295.04447856px }",
+  "div.rxb0oe[style] { --mdc-linear-progress-secondary-full-neg: -1295.04447856px }"
+ ],
+ "declared": {
+  "--mdc-linear-progress-primary-half": [
+   "div.rxb0oe[style] { --mdc-linear-progress-primary-half: 676.0650736px }"
+  ],
+  "--mdc-linear-progress-primary-half-neg": [
+   "div.rxb0oe[style] { --mdc-linear-progress-primary-half-neg: -676.0650736px }"
+  ],
+  "--mdc-linear-progress-primary-full": [
+   "div.rxb0oe[style] { --mdc-linear-progress-primary-full: 1620.9373405600002px }"
+  ],
+  "--mdc-linear-progress-primary-full-neg": [
+   "div.rxb0oe[style] { --mdc-linear-progress-primary-full-neg: -1620.9373405600002px }"
+  ],
+  "--mdc-linear-progress-secondary-quarter": [
+   "div.rxb0oe[style] { --mdc-linear-progress-secondary-quarter: 304.22745704px }"
+  ],
+  "--mdc-linear-progress-secondary-quarter-neg": [
+   "div.rxb0oe[style] { --mdc-linear-progress-secondary-quarter-neg: -304.22745704px }"
+  ],
+  "--mdc-linear-progress-secondary-half": [
+   "div.rxb0oe[style] { --mdc-linear-progress-secondary-half: 681.8402132px }"
+  ],
+  "--mdc-linear-progress-secondary-half-neg": [
+   "div.rxb0oe[style] { --mdc-linear-progress-secondary-half-neg: -681.8402132px }"
+  ],
+  "--mdc-linear-progress-secondary-full": [
+   "div.rxb0oe[style] { --mdc-linear-progress-secondary-full: 1295.04447856px }"
+  ],
+  "--mdc-linear-progress-secondary-full-neg": [
+   "div.rxb0oe[style] { --mdc-linear-progress-secondary-full-neg: -1295.04447856px }"
+  ]
+ },
+ "computedOnRoot": {},
+ "stylesheets": [
+  {
+   "href": null,
+   "rules": 3981,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 75,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 2,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 2,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 1814,
+   "error": null
+  }
+ ],
+ "dom": {
+  "ids": [
+   "yDmH0d",
+   "i7",
+   "headingText",
+   "headingSubtext",
+   "identifierId",
+   "i8",
+   "captchaimg",
+   "playCaptchaButton",
+   "captchaAudio",
+   "ca",
+   "i9",
+   "ct",
+   "fidoUserHandle",
+   "i10",
+   "i11",
+   "i12",
+   "identifierNext",
+   "i6",
+   "_ij",
+   "wiz_jd",
+   "WIZ-footer",
+   "ZCHFDb",
+   "i2",
+   "i3",
+   "i5",
+   "i1"
+  ],
+  "testids": [],
+  "attributes": [
+   "jscontroller",
+   "jsaction",
+   "class",
+   "jsname",
+   "aria-hidden",
+   "data-progressvalue",
+   "data-buffervalue",
+   "style",
+   "role",
+   "aria-label",
+   "id",
+   "jsrenderer",
+   "data-view-id",
+   "data-locale",
+   "data-allow-sign-up-types",
+   "jsshadow",
+   "jsdata",
+   "data-p",
+   "data-node-index",
+   "jsmodel",
+   "view",
+   "c-wiz",
+   "src",
+   "width",
+   "height",
+   "alt",
+   "data-iml",
+   "data-atf",
+   "data-a11y-title-piece",
+   "jsslot",
+   "data-allow-at-sign",
+   "data-hide-suffix-with-phone-number",
+   "data-is-rendered",
+   "type",
+   "autocomplete",
+   "spellcheck",
+   "tabindex",
+   "aria-describedby",
+   "name",
+   "value",
+   "aria-disabled",
+   "autocapitalize",
+   "dir",
+   "data-initial-dir",
+   "data-initial-value",
+   "aria-live",
+   "data-is-touch-wrapper",
+   "data-idom-class",
+   "fill",
+   "focusable",
+   "viewBox",
+   "xmlns",
+   "d",
+   "href",
+   "target",
+   "data-is-consent",
+   "data-is-primary-action-disabled",
+   "data-is-secondary-action-disabled",
+   "data-primary-action-label",
+   "data-disable-idom"
+  ],
+  "tagNames": [
+   "div",
+   "span",
+   "c-wiz",
+   "main",
+   "img",
+   "c-data",
+   "h1",
+   "section",
+   "header",
+   "input",
+   "button",
+   "svg",
+   "path",
+   "audio",
+   "a",
+   "ul",
+   "li",
+   "script",
+   "footer",
+   "polygon",
+   "iframe"
+  ],
+  "classSamples": [
+   "bdCvOd",
+   "X9monf",
+   "S7xv8",
+   "LZgQXe",
+   "TcuCfd",
+   "NQ5OL",
+   "wuMMWb",
+   "rxb0oe",
+   "E2obDf",
+   "VfPpkd-qNpTzb-Mr8B3-V67aGc",
+   "VfPpkd-qNpTzb-P1ekSe",
+   "VfPpkd-qNpTzb-P1ekSe-OWXEXe-A9y3zc",
+   "VfPpkd-qNpTzb-P1ekSe-OWXEXe-xTMeO",
+   "VfPpkd-qNpTzb-P1ekSe-OWXEXe-xTMeO-OiiCO-Xhs9z",
+   "VfPpkd-qNpTzb-P1ekSe-OWXEXe-OiiCO-IhfUye",
+   "VfPpkd-qNpTzb-ajuXxc",
+   "VfPpkd-qNpTzb-ajuXxc-ZMv3u",
+   "VfPpkd-qNpTzb-ajuXxc-RxYbNe",
+   "VfPpkd-qNpTzb-P4pF8c",
+   "VfPpkd-qNpTzb-Vw3Xuf-ZMv3u",
+   "VfPpkd-qNpTzb-P4pF8c-SmKAyb",
+   "VfPpkd-qNpTzb-ncAuFb-ZMv3u",
+   "fAlnEc",
+   "A77ntc",
+   "Svhjgc",
+   "zIgDIc",
+   "Wf6lSd",
+   "a19L2",
+   "TrZEUc",
+   "ObDc3",
+   "ZYOIke",
+   "vAV9bf",
+   "gNJDp",
+   "UXFQgc",
+   "qWK5J",
+   "xKcayf",
+   "AcKKx",
+   "Em2Ord",
+   "vYeFie",
+   "yTaH4c",
+   "AFTWye",
+   "vEQsqe",
+   "rFrNMe",
+   "X3mtXb",
+   "UOsO2",
+   "ToAxb",
+   "zKHdkd",
+   "sdJrJc",
+   "u3bW4e",
+   "aCsJod",
+   "oJeWuf",
+   "aXBtI",
+   "Wic03c",
+   "Xb9hP",
+   "whsOnd",
+   "zHQkBf",
+   "AxOyFc",
+   "snByac",
+   "i9lrp",
+   "mIZh1c",
+   "OabDMe",
+   "cXrdqd",
+   "Y2Zypf",
+   "LXRPh",
+   "ovnfwe",
+   "Is7Fhb",
+   "dMNVAe",
+   "Hvu6D",
+   "lbFS4d",
+   "bG0xG",
+   "FZFVAd",
+   "XjS9D",
+   "iLMoFc",
+   "VfPpkd-dgl2Hf-ppHlrf-sM5MNb",
+   "VfPpkd-LgbsSe",
+   "VfPpkd-LgbsSe-OWXEXe-Bz112c-M1Soyc",
+   "VfPpkd-LgbsSe-OWXEXe-dgl2Hf",
+   "ksBjEc",
+   "lKxP2d",
+   "LQeN7"
+  ],
+  "text": "Loading Sign in with your Google Account to continue to Gmail. This account will be available to other Google apps in the browser. Email or phone Forgot email? Not your computer? Use Guest mode to sign in privately. Learn more about using Guest mode Next Create account English (United States) Help Privacy Terms"
+ },
+ "notes": []
+}

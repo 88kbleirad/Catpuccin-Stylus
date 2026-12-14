@@ -1,0 +1,78 @@
+# Upstream change detection: weekly, plus on demand.
+#
+#   snapshot the live pages and selectors  -> docs/evidence/upstream/
+#   audit the adapters against the new snapshot
+#   if the fingerprints changed, open (or comment on) one issue labelled
+#   `upstream-change` with the report as its body
+#
+# A site that cannot be reached (reddit.com answers 403 to this runner as well) is
+# recorded as unreachable by the snapshot tool and does not fail the job; an
+# obsolete token does (tools/upstream-audit.mjs --fail), which is the signal the
+# issue exists for. Nothing is published.
+
+name: Upstream
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: upstream
+  cancel-in-progress: false
+
+jobs:
+  upstream:
+    name: snapshot and audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: install dependencies
+        run: npm ci
+      - name: snapshot the live pages
+        run: npm run upstream:snapshot
+      - name: audit the adapters against the snapshot
+        run: npm run upstream:audit -- --fail
+      # Only the fingerprints count as change: report.md carries the run date and
+      # is regenerated every time.
+      - name: did the fingerprints change?
+        id: change
+        run: |
+          set -euo pipefail
+          if [ -n "$(git status --porcelain -- docs/evidence/upstream/*/inventory.json docs/evidence/upstream/*/snapshot.json)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git status --porcelain -- docs/evidence/upstream
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: open or update the upstream-change issue
+        if: steps.change.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          existing="$(gh issue list --label upstream-change --state open --limit 1 --json number --jq '.[0].number')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file docs/evidence/upstream/report.md
+          else
+            gh issue create \
+              --title "upstream: a live website or its stylesheet changed" \
+              --label upstream-change \
+              --body-file docs/evidence/upstream/report.md
+          fi
+      - name: upload the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-evidence
+          path: docs/evidence/upstream/**

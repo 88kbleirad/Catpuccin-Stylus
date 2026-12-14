@@ -1,0 +1,117 @@
+{
+  "name": "Google Chat Catppuccin",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/chat.google.com",
+  "description": "Soothing pastel theme for Google Chat",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Sylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "mauve",
+  "status": "experimental",
+  "statusNote": "implementation coverage only: https://chat.google.com/ answers this environment with a redirect to the Google Workspace marketing page (docs/evidence/chat.google.com/access-chat.google.com.json: 5358 elements, 21 --gws-* custom properties, 0 of the baseline's 192 custom-property names), so no authenticated surface — conversation list, message bubbles, composer, search, dialogs — was inspected. The port is declaration-complete against baseline ids 63 and 87 (`npm run check` compares it declaration by declaration; every Gmail-only declaration of both ids is listed in baseline.dropped with the mail.google.com adapter as the reason) and the fixture proves each rule does what it declares, but no surface of the app is measured (docs/design/decisions/0019-gmail.md)",
+  "match": [
+    "domain(\"chat.google.com\")"
+  ],
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "ids": [
+      63,
+      87
+    ],
+    "winner": 87,
+    "dropped": [
+      {
+        "pattern": "^--gm-[a-z0-9]+: #[0-9a-f]{6}$",
+        "reason": "id 63's own copy of the 26 palette colours under a private prefix (`--gm-rosewater` … `--gm-crust`), the layer every rule of that id reads as `var(--gm-*)`. The port writes the shared palette token where each rule needs a colour, which is the collection's single-source-of-palette rule and the disposition every port records for its style's own palette copy"
+      },
+      {
+        "pattern": ": var\\(--gm-",
+        "reason": "a declaration of id 63 whose value is that private copy (`background-color: var(--gm-base) !important`, `caret-color: var(--gm-mauve) !important`, `border-color: var(--gm-surface1) !important`, `color: var(--gm-text) !important`, `background: var(--gm-surface2)`, `scrollbar-color: var(--gm-surface2) var(--gm-mantle)`). The port carries the same selector with the token the variable resolved to (`@base`, `@accent`, `@line`, `@ink`, `@surface2` …), so the colour is unchanged and only its spelling differs"
+      },
+      {
+        "pattern": "^--gm3-sys-color-[a-z0-9-]+-rgb: \\d+,\\d+,\\d+ !important$",
+        "reason": "the `R, G, B` companion of a GM3 colour token, which the port derives from the colour's own token (`red(@accent), green(@accent), blue(@accent)`); id 63 wrote 30 of them compact and Less serialises the derived form with a space after each comma, so only the spacing differs (the matching entry in `added` lists the spaced form)"
+      },
+      {
+        "pattern": "^--gm3-(?:dialog-refactored|button-text)-[a-z-]+: #(?:1e1e2e|cdd6f4|bac2de|11111b)$",
+        "reason": "id 87's GM3 dialog/button component tokens, declared on `:root div[aria-modal=\"true\"]` and its ok/cancel buttons — Gmail's MDC dialog. Gmail's modal vocabulary, carried by the mail.google.com adapter; this port styles Chat's own dialogs and menus through the `[role=\"dialog\"|\"menu\"|\"listbox\"]`, `div[aria-modal=\"true\"]` and `[role=\"menuitem\"|\"option\"]` rules it carries"
+      },
+      {
+        "pattern": "^content: url\\(\\\"data:image/svg\\+xml",
+        "reason": "the Gmail wordmark swap: id 87 replaces `logo_gmail_lockup_*_r5.png` with an inline SVG drawn in the palette, in Gmail's own header. mail.google.com's"
+      },
+      {
+        "pattern": "^(?:height|width): unset !important$",
+        "reason": "the other two declarations of that Gmail logo rule (it lets the SVG carry the box); mail.google.com's"
+      },
+      {
+        "pattern": "^filter: (?:invert\\(1\\)|brightness\\(0\\)|drop-shadow\\(0 0 1px #a6adc8\\))",
+        "reason": "the icon-recolouring filters: Gmail's three `brightness(0) saturate(100%) invert(25|75|85 %) sepia … hue-rotate(…)` ladders that re-tint its black PNG glyphs, the plain `invert(1)` on the reply/forward PNGs, and the `drop-shadow` on Chat's “No conversation selected” illustration. The port colours Chat's icons through the `color`/`fill`/`stroke` rules it carries (`button svg`, `[role=\"button\"] svg`, `.google-symbols`, `.material-icons*`); the first two are Gmail's, carried by mail.google.com"
+      },
+      {
+        "pattern": "^(?:background|background-color): #(?:11111b|181825|1e1e2e|262639|313244|45475a|585b70|6c7086|9399b2|a6adc8|bd8ff5|cba6f7|cdd6f4)(?: !important)?$",
+        "reason": "a paint of Gmail's own chrome: the compose button and its hover (`#bd8ff5`), the inbox rows `.zA`/`.zE`/`.yO`/`.x7`, the reader block and its footer, the left rail, the tab strip, the calendar pop-out, the autocomplete panel and the storage bar. 23 declarations across id 87's Gmail sections and id 63's; carried by the mail.google.com adapter. Chat's own surfaces are the Base/Mantle/Surface ladder the 13.x rules of this port declare"
+      },
+      {
+        "pattern": "^background-image: (?:none|linear-gradient\\((?:90|270)deg, #(?:1e1e2e|262639), rgba\\([0-9, ]+\\)\\)) !important$",
+        "reason": "Gmail's `.bfY`/`.bf0` row-end fade gradients and the `background-image: none` of its search field. Id 63 writes them with the palette's own row colours; the `#262639` twin is the baseline's hand-mixed unread tint, which the check folds into `@surface0` for the `#262637` spelling only. mail.google.com's inbox list"
+      },
+      {
+        "pattern": "^background(?:-color)?: rgba\\((?:203, 166, 247|249, 226, 175), [0-9.]+\\)(?: !important)?$",
+        "reason": "the accent and star tints Gmail paints on a selected row (`rgba(203, 166, 247, 0.16)`), a hovered calendar day (0.7) and the starred icon (`rgba(249, 226, 175, 0.3)`); mail.google.com's list and calendar pop-out"
+      },
+      {
+        "pattern": "^color: (?:inherit|#(?:11111b|181825|a6adc8|bac2de|cba6f7|cdd6f4|f38ba8|f9e2af))(?: !important)?$",
+        "reason": "a text colour of Gmail's chrome: the row children's `inherit`, the reader's sender/subject/date ladder, the starred icon's Yellow, the error text, the calendar's day numbers and the selected tab. mail.google.com's"
+      },
+      {
+        "pattern": "^(?:fill|stroke): (?:none|#(?:11111b|45475a|bac2de|f9e2af|89b4fa))(?: !important)?$",
+        "reason": "Gmail's SVG recolouring (the star, the attachment chips, the row checkbox) and the two colours of Chat's “No conversation selected” illustration. Each belongs to the adapter that owns the surface: mail.google.com for the Gmail paths, this port for the illustration (`[role=\"region\"] svg` above does carry `stroke: #89b4fa`/`fill: #45475a` for it)"
+      },
+      {
+        "pattern": "^(?:border-color|border-(?:top|bottom|left|right)-color): #(?:11111b|313244|45475a|585b70|7f849c|a6adc8|cdd6f4|cba6f7)(?: !important)?$",
+        "reason": "the border paint of Gmail's search field, autocomplete panel, rows, dialog buttons and calendar cells; mail.google.com's. Chat's borders are the `@surface0`/`@surface1`/`@accent` declarations this port carries"
+      },
+      {
+        "pattern": "^border(?:-(?:top|bottom|left|right))?: (?:1px|2px) solid #(?:313244|45475a|585b70|cba6f7)(?: !important)?$",
+        "reason": "the 1/2 px border shorthand Gmail writes on the autocomplete row, the selected inbox tab's underline and the reader's attachment chips; mail.google.com's"
+      },
+      {
+        "pattern": "^border-(?:style|width): (?:solid|1px)$",
+        "reason": "the `solid`/`1px` halves of those same Gmail declarations (id 87 splits the shorthand); mail.google.com's"
+      },
+      {
+        "pattern": "^box-shadow: (?:none|inset [0-9a-z ,#.()-]+)(?: !important)?$",
+        "reason": "the shadows of Gmail's chrome: the row separators (`inset 0 -1px 0 0 …`), the row checkbox ring, the hovered-row glow and the raised compose window. mail.google.com's; this port declares `box-shadow: none` where Gmail's elevation would fight Chat's flat surfaces"
+      },
+      {
+        "pattern": "^border-radius: (?:revert|9999px|50%) !important$",
+        "reason": "the baselines' circular exceptions — the `[role=\"switch\"]`/`.mdc-switch` track and thumb, the Gmail avatar and progress-ring images, and the Chat unread switch. The collection's square policy squares every radius through the `squareUI` switch (docs/design/square-ui.md); a hand-written radius is geometry that switch cannot reach (docs/design/decisions/0003-tiktok-scoping.md), the disposition x.com, reddit, tiktok and gemini also record. The elements keep their box, only the clipping shape changes"
+      },
+      {
+        "pattern": "^(?:padding: (?:6px|8px 16px)|transition: background-color 0\\.15s ease, border-color 0\\.15s ease) !important$",
+        "reason": "id 87's 14.2 declarations — the Meet home-page buttons' padding and transition, and the icon buttons of the Meet tab inside Gmail (`.aeF`). Belong to meet.google.com and to mail.google.com respectively; this port carries the Chat shell's own metrics only"
+      },
+      {
+        "pattern": "^outline: none !important$",
+        "reason": "Gmail's search field focus reset (`.gb_hd:focus-within`); mail.google.com's. This port's Chat search field declares its focus through `border-color`/`box-shadow` instead, as the baseline's 13.2 group does"
+      }
+    ],
+    "added": [
+      {
+        "pattern": "^border-(?:start-start|start-end|end-start|end-end)-radius: 0 !important$",
+        "reason": "logical corner longhands from #lib.square() and #lib.square-hard(): the shorthand already zeroes them at computed-value time, the longhands matter when a site rule sets one on an equal-specificity selector (docs/design/square-ui.md)"
+      },
+      {
+        "pattern": "^background: #585b70$",
+        "reason": "id 63's `::selection` background, whose baseline text is `background: var(--gm-surface2)`: the port resolves the style's private palette copy to the shared token (the matching entry in `dropped`), and that entry cannot cover the resolved spelling in the same list"
+      },
+      {
+        "pattern": "^--gm3-sys-color-[a-z0-9-]+-rgb: \\d+, \\d+, \\d+ !important$",
+        "reason": "the `R, G, B` companion of a GM3 colour token, which the port derives from that colour's own token (`red(@accent), green(@accent), blue(@accent)`). Less serialises a comma-separated expression with a space after each comma, so the 30 companions id 63 wrote compact (`203,166,247`) are reported here; the matching entry in `dropped` lists the compact spelling. The companions id 87 also declares spaced are in the baseline already and need no entry"
+      }
+    ]
+  }
+}

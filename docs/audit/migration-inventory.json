@@ -1,0 +1,1014 @@
+{
+  "generatedBy": "tools/audit/migration.mjs",
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "styles": 32,
+    "nonEmpty": 27
+  },
+  "totals": {
+    "migrated": 26,
+    "pending": 0,
+    "duplicate": 0,
+    "superseded": 1,
+    "blocked": 0,
+    "excluded": 5,
+    "unaccounted": 0
+  },
+  "adapters": [
+    {
+      "slug": "chat.google.com",
+      "name": "Google Chat Catppuccin",
+      "status": "experimental",
+      "ids": [
+        63,
+        87
+      ],
+      "hasBaseline": true
+    },
+    {
+      "slug": "chatgpt.com",
+      "name": "ChatGPT Catppuccin",
+      "status": "experimental",
+      "ids": [
+        57
+      ],
+      "hasBaseline": true
+    },
+    {
+      "slug": "claude.ai",
+      "name": "Claude Catppuccin",
+      "status": "experimental",
+      "ids": [
+        61
+      ],
+      "hasBaseline": true
+    },
+    {
+      "slug": "dictionary.cambridge.org",
+      "name": "Cambridge Dictionary Catppuccin",
+      "status": "supported",
+      "ids": [
+        56
+      ],
+      "hasBaseline": true
+    },
+    {
+      "slug": "facebook.com",
+      "name": "Facebook Catppuccin",
+      "status": "experimental",
+      "ids": [
+        30,
+        69
+      ],
+      "hasBaseline": true
+    },
+    {
+      "slug": "gemini.google.com",
+      "name": "Gemini Catppuccin",
+      "status": "partial",
+      "ids": [
+        77
+      ],
+      "hasBaseline": true
+    },
+    {
+      "slug": "github.com",
+      "name": "GitHub Catppuccin",
+      "status": "supported",
+      "ids": [
+        68
+      ],
+      "hasBaseline": true
+    },
+    {
+      "slug": "mail.google.com",
+      "name": "Gmail Catppuccin",
+      "status": "experimental",
+      "ids": [
+        76,
+        63,
+        87
+      ],
+      "hasBaseline": true
+    },
+    {
+      "slug": "meet.google.com",
+      "name": "Google Meet Catppuccin",
+      "status": "experimental",
+      "ids": [
+        87
+      ],
+      "hasBaseline": true
+    },
+    {
+      "slug": "news.ycombinator.com",
+      "name": "Hacker News Catppuccin",
+      "status": "supported",
+      "ids": [],
+      "hasBaseline": false
+    },
+    {
+      "slug": "reddit.com",
+      "name": "Reddit Catppuccin",
+      "status": "partial",
+      "ids": [
+        33,
+        75,
+        82
+      ],
+      "hasBaseline": true
+    },
+    {
+      "slug": "senglish.net",
+      "name": "Senglish Catppuccin",
+      "status": "supported",
+      "ids": [
+        83,
+        85
+      ],
+      "hasBaseline": true
+    },
+    {
+      "slug": "tiktok.com",
+      "name": "TikTok Catppuccin",
+      "status": "supported",
+      "ids": [
+        32,
+        72,
+        84
+      ],
+      "hasBaseline": true
+    },
+    {
+      "slug": "vietnamlinuxfamily.net",
+      "name": "Vietnam Linux Family Catppuccin",
+      "status": "supported",
+      "ids": [
+        67
+      ],
+      "hasBaseline": true
+    },
+    {
+      "slug": "web.telegram.org",
+      "name": "Telegram Web Catppuccin",
+      "status": "partial",
+      "ids": [
+        65
+      ],
+      "hasBaseline": true
+    },
+    {
+      "slug": "x.com",
+      "name": "X (x.com) Catppuccin",
+      "status": "supported",
+      "ids": [
+        34,
+        62,
+        74,
+        81
+      ],
+      "hasBaseline": true
+    },
+    {
+      "slug": "youtube.com",
+      "name": "YouTube Catppuccin",
+      "status": "supported",
+      "ids": [
+        80,
+        79
+      ],
+      "hasBaseline": true
+    }
+  ],
+  "groups": {
+    "x.com": {
+      "winner": 74,
+      "adapter": "x.com",
+      "note": "the shipped adapter carries ids 74 and 81 (winner 81; 81 adds 1,202 keys to 74, reviewed row by row in docs/audit/x-consolidation.json) and folds 62 (its 5 extra keys are a known-bad variant and the square policy) and 34 (its scope `domains: [\"x.com/home\"]` is not a domain, so it never applied); measured against 74 as the reference, as phase 8 published it",
+      "members": []
+    },
+    "youtube.com": {
+      "winner": 80,
+      "adapter": "youtube.com",
+      "note": "80 (enabled, the winner) and 79 (enabled) are the same implementation lineage and are carried by the adapter; 70 (disabled, 27 KiB) targets the pre-2026 markup id 80 documents as dead, so it is superseded rather than merged",
+      "members": [
+        {
+          "id": 70,
+          "name": "YouTube – Catppuccin Mocha",
+          "state": "superseded",
+          "role": "review",
+          "keys": 874,
+          "identicalToWinner": 124,
+          "sameKeyDifferentValue": 28,
+          "absentFromWinner": 722,
+          "absentExamples": [
+            "html|--ctp-rosewater --ctp-rosewater: #f5e0dc",
+            "html|--ctp-flamingo --ctp-flamingo: #f2cdcd",
+            "html|--ctp-pink --ctp-pink: #f5c2e7",
+            "html|--ctp-mauve --ctp-mauve: #cba6f7",
+            "html|--ctp-red --ctp-red: #f38ba8",
+            "html|--ctp-maroon --ctp-maroon: #eba0ac",
+            "html|--ctp-peach --ctp-peach: #fab387",
+            "html|--ctp-yellow --ctp-yellow: #f9e2af",
+            "html|--ctp-green --ctp-green: #a6e3a1",
+            "html|--ctp-teal --ctp-teal: #94e2d5"
+          ]
+        }
+      ]
+    },
+    "gmail.google.com": {
+      "winner": 76,
+      "adapter": "mail.google.com",
+      "note": "76 (enabled, mail.google.com), 63 (disabled, mail+chat) and 87 (disabled, mail+chat+meet, the largest at 81 KiB)",
+      "members": [
+        {
+          "id": 63,
+          "name": "Gmail — Catppuccin Mocha",
+          "state": "migrated",
+          "role": "merge-source",
+          "keys": 227,
+          "identicalToWinner": 44,
+          "sameKeyDifferentValue": 51,
+          "absentFromWinner": 132,
+          "absentExamples": [
+            ":root|--gm-rosewater --gm-rosewater: #f5e0dc",
+            ":root|--gm-flamingo --gm-flamingo: #f2cdcd",
+            ":root|--gm-pink --gm-pink: #f5c2e7",
+            ":root|--gm-mauve --gm-mauve: #cba6f7",
+            ":root|--gm-red --gm-red: #f38ba8",
+            ":root|--gm-maroon --gm-maroon: #eba0ac",
+            ":root|--gm-peach --gm-peach: #fab387",
+            ":root|--gm-yellow --gm-yellow: #f9e2af",
+            ":root|--gm-green --gm-green: #a6e3a1",
+            ":root|--gm-teal --gm-teal: #94e2d5"
+          ]
+        },
+        {
+          "id": 76,
+          "name": "Gmail – Catppuccin Mocha",
+          "state": "migrated",
+          "role": "winner",
+          "keys": 1077,
+          "identicalToWinner": 1078,
+          "sameKeyDifferentValue": 0,
+          "absentFromWinner": 0,
+          "absentExamples": []
+        },
+        {
+          "id": 87,
+          "name": "Gmail – Catppuccin Mocha (Unified Square)",
+          "state": "migrated",
+          "role": "merge-source",
+          "keys": 2322,
+          "identicalToWinner": 1056,
+          "sameKeyDifferentValue": 1,
+          "absentFromWinner": 1267,
+          "absentExamples": [
+            ":root|--md-sys-color-background --md-sys-color-background: #1e1e2e !important",
+            ":root|--md-sys-color-on-background --md-sys-color-on-background: #cdd6f4 !important",
+            ":root|--md-sys-color-surface --md-sys-color-surface: #1e1e2e !important",
+            ":root|--md-sys-color-surface-dim --md-sys-color-surface-dim: #181825 !important",
+            ":root|--md-sys-color-surface-bright --md-sys-color-surface-bright: #313244 !important",
+            ":root|--md-sys-color-surface-container-lowest --md-sys-color-surface-container-lowest: #11111b !important",
+            ":root|--md-sys-color-surface-container-low --md-sys-color-surface-container-low: #181825 !important",
+            ":root|--md-sys-color-surface-container --md-sys-color-surface-container: #1e1e2e !important",
+            ":root|--md-sys-color-surface-container-high --md-sys-color-surface-container-high: #262637 !important",
+            ":root|--md-sys-color-surface-container-highest --md-sys-color-surface-container-highest: #313244 !important"
+          ]
+        }
+      ]
+    },
+    "facebook.com": {
+      "winner": 30,
+      "adapter": "facebook.com",
+      "note": "30 (enabled, 123 KiB, the heaviest style in the export) and 69 (disabled, 5 KiB) both scope facebook.com; messenger.com comes from 30",
+      "members": [
+        {
+          "id": 30,
+          "name": "facebook.com",
+          "state": "migrated",
+          "role": "winner",
+          "keys": 1747,
+          "identicalToWinner": 1747,
+          "sameKeyDifferentValue": 0,
+          "absentFromWinner": 0,
+          "absentExamples": []
+        },
+        {
+          "id": 69,
+          "name": "Facebook – Catppuccin Mocha",
+          "state": "migrated",
+          "role": "merge-source",
+          "keys": 162,
+          "identicalToWinner": 32,
+          "sameKeyDifferentValue": 95,
+          "absentFromWinner": 35,
+          "absentExamples": [
+            ":root|--page-background --page-background: #1e1e2e !important",
+            ":root|--card-background-over-page --card-background-over-page: #1e1e2e !important",
+            ":root|--accent-text --accent-text: #89b4fa !important",
+            ":root|--links --links: #89b4fa !important",
+            ":root|--button-background --button-background: #89b4fa !important",
+            ":root|--positive-deemphasized --positive-deemphasized: rgba(166, 227, 161, 0.15) !important",
+            ":root|--warning-deemphasized --warning-deemphasized: rgba(249, 226, 175, 0.15) !important",
+            ":root|--card-background-emphasized-green --card-background-emphasized-green: rgba(166, 227, 161, 0.2) !important",
+            ":root|--card-background-emphasized-purple --card-background-emphasized-purple: rgba(203, 166, 247, 0.2) !important",
+            ":root|--card-background-emphasized-teal --card-background-emphasized-teal: rgba(148, 226, 213, 0.2) !important"
+          ]
+        }
+      ]
+    }
+  },
+  "styles": [
+    {
+      "id": 30,
+      "name": "facebook.com",
+      "enabled": true,
+      "bytes": 122629,
+      "declarations": 596,
+      "scope": {
+        "domains": [
+          "facebook.com",
+          "messenger.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "facebook.com"
+      ],
+      "group": "facebook.com",
+      "role": "winner",
+      "reason": "carried by the facebook.com adapter",
+      "evidence": "src/sites/facebook.com/meta.json baseline"
+    },
+    {
+      "id": 32,
+      "name": "TikTok Catppuccin Mocha — UI Fix v4 (Unified Comment Names)",
+      "enabled": false,
+      "bytes": 68442,
+      "declarations": 238,
+      "scope": {
+        "domains": [
+          "tiktok.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "tiktok.com"
+      ],
+      "group": null,
+      "role": null,
+      "reason": "carried by the tiktok.com adapter",
+      "evidence": "src/sites/tiktok.com/meta.json baseline"
+    },
+    {
+      "id": 33,
+      "name": "reddit.com",
+      "enabled": false,
+      "bytes": 14868,
+      "declarations": 108,
+      "scope": {
+        "domains": [
+          "reddit.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "reddit.com"
+      ],
+      "group": null,
+      "role": null,
+      "reason": "carried by the reddit.com adapter",
+      "evidence": "src/sites/reddit.com/meta.json baseline"
+    },
+    {
+      "id": 34,
+      "name": "x.com/home",
+      "enabled": false,
+      "bytes": 5205,
+      "declarations": 46,
+      "scope": {
+        "domains": [
+          "x.com/home"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "x.com"
+      ],
+      "group": null,
+      "role": null,
+      "reason": "carried by the x.com adapter",
+      "evidence": "src/sites/x.com/meta.json baseline"
+    },
+    {
+      "id": 36,
+      "name": "Dark Docs",
+      "enabled": true,
+      "bytes": 0,
+      "declarations": 0,
+      "scope": {
+        "domains": [],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "excluded",
+      "adapter": [],
+      "group": null,
+      "role": null,
+      "reason": "empty style: 0 bytes of code in its only section, so it declares nothing to migrate",
+      "evidence": "sections[].code length 0"
+    },
+    {
+      "id": 37,
+      "name": "Google GTA",
+      "enabled": true,
+      "bytes": 0,
+      "declarations": 0,
+      "scope": {
+        "domains": [],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "excluded",
+      "adapter": [],
+      "group": null,
+      "role": null,
+      "reason": "empty style: 0 bytes of code",
+      "evidence": "sections[].code length 0"
+    },
+    {
+      "id": 39,
+      "name": "Google AI Mode - UltraWide",
+      "enabled": true,
+      "bytes": 0,
+      "declarations": 0,
+      "scope": {
+        "domains": [],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "excluded",
+      "adapter": [],
+      "group": null,
+      "role": null,
+      "reason": "empty style: 0 bytes of code",
+      "evidence": "sections[].code length 0"
+    },
+    {
+      "id": 40,
+      "name": "Google Classroom Rose Pine",
+      "enabled": true,
+      "bytes": 0,
+      "declarations": 0,
+      "scope": {
+        "domains": [],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "excluded",
+      "adapter": [],
+      "group": null,
+      "role": null,
+      "reason": "empty style: 0 bytes of code (its name also refers to Rose Pine, a different palette)",
+      "evidence": "sections[].code length 0"
+    },
+    {
+      "id": 45,
+      "name": "Gmail dark loading screen",
+      "enabled": true,
+      "bytes": 0,
+      "declarations": 0,
+      "scope": {
+        "domains": [],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "excluded",
+      "adapter": [],
+      "group": null,
+      "role": null,
+      "reason": "empty style: 0 bytes of code",
+      "evidence": "sections[].code length 0"
+    },
+    {
+      "id": 56,
+      "name": "dictionary.cambridge.org",
+      "enabled": true,
+      "bytes": 11796,
+      "declarations": 63,
+      "scope": {
+        "domains": [
+          "dictionary.cambridge.org"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "dictionary.cambridge.org"
+      ],
+      "group": "dictionary.cambridge.org",
+      "role": "winner",
+      "reason": "carried by the dictionary.cambridge.org adapter",
+      "evidence": "src/sites/dictionary.cambridge.org/meta.json baseline"
+    },
+    {
+      "id": 57,
+      "name": "chatgpt.com",
+      "enabled": true,
+      "bytes": 24543,
+      "declarations": 251,
+      "scope": {
+        "domains": [
+          "chatgpt.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "chatgpt.com"
+      ],
+      "group": "chatgpt.com",
+      "role": "winner",
+      "reason": "carried by the chatgpt.com adapter",
+      "evidence": "src/sites/chatgpt.com/meta.json baseline"
+    },
+    {
+      "id": 61,
+      "name": "Claude — Catppuccin Mocha",
+      "enabled": true,
+      "bytes": 44968,
+      "declarations": 794,
+      "scope": {
+        "domains": [
+          "claude.ai",
+          "claude.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "claude.ai"
+      ],
+      "group": "claude.ai",
+      "role": "winner",
+      "reason": "carried by the claude.ai adapter",
+      "evidence": "src/sites/claude.ai/meta.json baseline"
+    },
+    {
+      "id": 62,
+      "name": "X.com — Catppuccin Mocha",
+      "enabled": false,
+      "bytes": 15702,
+      "declarations": 139,
+      "scope": {
+        "domains": [
+          "twitter.com",
+          "x.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "x.com"
+      ],
+      "group": null,
+      "role": null,
+      "reason": "carried by the x.com adapter",
+      "evidence": "src/sites/x.com/meta.json baseline"
+    },
+    {
+      "id": 63,
+      "name": "Gmail — Catppuccin Mocha",
+      "enabled": false,
+      "bytes": 15678,
+      "declarations": 163,
+      "scope": {
+        "domains": [
+          "chat.google.com",
+          "mail.google.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "chat.google.com",
+        "mail.google.com"
+      ],
+      "group": "gmail.google.com",
+      "role": "merge-source",
+      "reason": "carried by the chat.google.com, mail.google.com adapters",
+      "evidence": "src/sites/chat.google.com/meta.json baseline; src/sites/mail.google.com/meta.json baseline"
+    },
+    {
+      "id": 65,
+      "name": "Telegram Web — Catppuccin Mocha",
+      "enabled": true,
+      "bytes": 11114,
+      "declarations": 172,
+      "scope": {
+        "domains": [
+          "web.telegram.org"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "web.telegram.org"
+      ],
+      "group": "web.telegram.org",
+      "role": "winner",
+      "reason": "carried by the web.telegram.org adapter",
+      "evidence": "src/sites/web.telegram.org/meta.json baseline"
+    },
+    {
+      "id": 67,
+      "name": "Vietnam Linux Family - Catppuccin Mocha",
+      "enabled": true,
+      "bytes": 4921,
+      "declarations": 40,
+      "scope": {
+        "domains": [
+          "vietnamlinuxfamily.net"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "vietnamlinuxfamily.net"
+      ],
+      "group": "vietnamlinuxfamily.net",
+      "role": "winner",
+      "reason": "carried by the vietnamlinuxfamily.net adapter",
+      "evidence": "src/sites/vietnamlinuxfamily.net/meta.json baseline"
+    },
+    {
+      "id": 68,
+      "name": "GitHub – Catppuccin Mocha",
+      "enabled": true,
+      "bytes": 9942,
+      "declarations": 135,
+      "scope": {
+        "domains": [
+          "github.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "github.com"
+      ],
+      "group": "github.com",
+      "role": "winner",
+      "reason": "carried by the github.com adapter",
+      "evidence": "src/sites/github.com/meta.json baseline"
+    },
+    {
+      "id": 69,
+      "name": "Facebook – Catppuccin Mocha",
+      "enabled": false,
+      "bytes": 5211,
+      "declarations": 55,
+      "scope": {
+        "domains": [
+          "facebook.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "facebook.com"
+      ],
+      "group": "facebook.com",
+      "role": "merge-source",
+      "reason": "carried by the facebook.com adapter",
+      "evidence": "src/sites/facebook.com/meta.json baseline"
+    },
+    {
+      "id": 70,
+      "name": "YouTube – Catppuccin Mocha",
+      "enabled": false,
+      "bytes": 26586,
+      "declarations": 144,
+      "scope": {
+        "domains": [
+          "youtube.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "superseded",
+      "adapter": [],
+      "group": "youtube.com",
+      "role": "review",
+      "reason": "an older lineage of the same theme, disabled in the export, whose selectors are the classic YouTube vocabulary id 80 measured as dead (ytd-searchbox/#search-icon-legacy, ytd-compact-video-renderer, ytd-commentbox/#contenteditable-root, .yt-spec-button-shape-next*); its unique declarations are measured against 80 in the inventory and have not been merged",
+      "evidence": "id 70 disabled, 27 KiB, 72 rules, 722 (selector, property) keys absent from 80 (docs/audit/migration-inventory.json groups.youtube.com)"
+    },
+    {
+      "id": 72,
+      "name": "TikTok – Catppuccin Mocha",
+      "enabled": false,
+      "bytes": 70712,
+      "declarations": 262,
+      "scope": {
+        "domains": [
+          "tiktok.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "tiktok.com"
+      ],
+      "group": null,
+      "role": null,
+      "reason": "carried by the tiktok.com adapter",
+      "evidence": "src/sites/tiktok.com/meta.json baseline"
+    },
+    {
+      "id": 74,
+      "name": "x.com",
+      "enabled": true,
+      "bytes": 16091,
+      "declarations": 139,
+      "scope": {
+        "domains": [
+          "twitter.com",
+          "x.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "x.com"
+      ],
+      "group": null,
+      "role": null,
+      "reason": "carried by the x.com adapter",
+      "evidence": "src/sites/x.com/meta.json baseline"
+    },
+    {
+      "id": 75,
+      "name": "Reddit – Catppuccin Mocha",
+      "enabled": false,
+      "bytes": 6779,
+      "declarations": 98,
+      "scope": {
+        "domains": [
+          "reddit.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "reddit.com"
+      ],
+      "group": null,
+      "role": null,
+      "reason": "carried by the reddit.com adapter",
+      "evidence": "src/sites/reddit.com/meta.json baseline"
+    },
+    {
+      "id": 76,
+      "name": "Gmail – Catppuccin Mocha",
+      "enabled": true,
+      "bytes": 49458,
+      "declarations": 181,
+      "scope": {
+        "domains": [
+          "mail.google.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "mail.google.com"
+      ],
+      "group": "gmail.google.com",
+      "role": "winner",
+      "reason": "carried by the mail.google.com adapter",
+      "evidence": "src/sites/mail.google.com/meta.json baseline"
+    },
+    {
+      "id": 77,
+      "name": "Gemini — Catppuccin Mocha",
+      "enabled": true,
+      "bytes": 116953,
+      "declarations": 920,
+      "scope": {
+        "domains": [
+          "gemini.google.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "gemini.google.com"
+      ],
+      "group": "gemini.google.com",
+      "role": "winner",
+      "reason": "carried by the gemini.google.com adapter",
+      "evidence": "src/sites/gemini.google.com/meta.json baseline"
+    },
+    {
+      "id": 79,
+      "name": "YouTube – Catppuccin Mocha",
+      "enabled": true,
+      "bytes": 56931,
+      "declarations": 438,
+      "scope": {
+        "domains": [],
+        "urlPrefixes": [],
+        "regexps": [
+          "^https?://(www\\.)?youtube\\.com/(?!embed)"
+        ]
+      },
+      "state": "migrated",
+      "adapter": [
+        "youtube.com"
+      ],
+      "group": null,
+      "role": null,
+      "reason": "carried by the youtube.com adapter",
+      "evidence": "src/sites/youtube.com/meta.json baseline"
+    },
+    {
+      "id": 80,
+      "name": "YouTube – Catppuccin Mocha",
+      "enabled": true,
+      "bytes": 65989,
+      "declarations": 449,
+      "scope": {
+        "domains": [],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "youtube.com"
+      ],
+      "group": null,
+      "role": null,
+      "reason": "carried by the youtube.com adapter",
+      "evidence": "src/sites/youtube.com/meta.json baseline"
+    },
+    {
+      "id": 81,
+      "name": "X 2",
+      "enabled": true,
+      "bytes": 39228,
+      "declarations": 391,
+      "scope": {
+        "domains": [],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "x.com"
+      ],
+      "group": null,
+      "role": null,
+      "reason": "carried by the x.com adapter",
+      "evidence": "src/sites/x.com/meta.json baseline"
+    },
+    {
+      "id": 82,
+      "name": "Reddit – Catppuccin Mocha 3",
+      "enabled": true,
+      "bytes": 31789,
+      "declarations": 417,
+      "scope": {
+        "domains": [
+          "old.reddit.com",
+          "reddit.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "reddit.com"
+      ],
+      "group": null,
+      "role": null,
+      "reason": "carried by the reddit.com adapter",
+      "evidence": "src/sites/reddit.com/meta.json baseline"
+    },
+    {
+      "id": 83,
+      "name": "senglish.net",
+      "enabled": false,
+      "bytes": 13616,
+      "declarations": 94,
+      "scope": {
+        "domains": [
+          "senglish.net"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "senglish.net"
+      ],
+      "group": null,
+      "role": null,
+      "reason": "carried by the senglish.net adapter",
+      "evidence": "src/sites/senglish.net/meta.json baseline"
+    },
+    {
+      "id": 84,
+      "name": "TikTok – Catppuccin Mocha (TUX) ",
+      "enabled": true,
+      "bytes": 83798,
+      "declarations": 264,
+      "scope": {
+        "domains": [
+          "tiktok.com",
+          "www.tiktok.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "tiktok.com"
+      ],
+      "group": null,
+      "role": null,
+      "reason": "carried by the tiktok.com adapter",
+      "evidence": "src/sites/tiktok.com/meta.json baseline"
+    },
+    {
+      "id": 85,
+      "name": "Senglish – edit 2",
+      "enabled": true,
+      "bytes": 22048,
+      "declarations": 102,
+      "scope": {
+        "domains": [
+          "senglish.net"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "senglish.net"
+      ],
+      "group": null,
+      "role": null,
+      "reason": "carried by the senglish.net adapter",
+      "evidence": "src/sites/senglish.net/meta.json baseline"
+    },
+    {
+      "id": 87,
+      "name": "Gmail – Catppuccin Mocha (Unified Square)",
+      "enabled": false,
+      "bytes": 81418,
+      "declarations": 283,
+      "scope": {
+        "domains": [
+          "chat.google.com",
+          "mail.google.com",
+          "meet.google.com"
+        ],
+        "urlPrefixes": [],
+        "regexps": []
+      },
+      "state": "migrated",
+      "adapter": [
+        "chat.google.com",
+        "mail.google.com",
+        "meet.google.com"
+      ],
+      "group": "gmail.google.com",
+      "role": "merge-source",
+      "reason": "carried by the chat.google.com, mail.google.com, meet.google.com adapters",
+      "evidence": "src/sites/chat.google.com/meta.json baseline; src/sites/mail.google.com/meta.json baseline; src/sites/meet.google.com/meta.json baseline"
+    }
+  ]
+}

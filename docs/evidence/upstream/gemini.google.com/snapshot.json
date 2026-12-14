@@ -1,0 +1,15 @@
+{
+  "slug": "gemini.google.com",
+  "url": "https://gemini.google.com/",
+  "status": "unreachable",
+  "httpStatus": null,
+  "title": null,
+  "html": null,
+  "bundles": [],
+  "markers": {
+    "classes": [],
+    "ids": [],
+    "attributes": []
+  },
+  "error": "fetch failed"
+}

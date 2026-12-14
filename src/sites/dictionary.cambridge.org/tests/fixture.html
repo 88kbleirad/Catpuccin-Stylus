@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- Cambridge Dictionary structures named by this adapter's selectors, taken from
+     the live markup (header .bh/.bs/.bhb, the .cdo-search-input field, a
+     dictionary entry .di-body/.entry-body/.dpos-h and its definition blocks).
+     Fixture for tools/test-adapter.mjs; the live page is measured by verify:live. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cambridge Dictionary fixture</title>
+  </head>
+  <body>
+    <header class="lft lpr-10 lpl-10 hdf">
+      <div class="bh lcs z1 fon hdf">
+        <a class="logo-hp hdib tc-bd" href="/">Cambridge Dictionary</a>
+      </div>
+      <div class="bs pa p0 pba pr-s chs z0">
+        <form action="/search/english/direct/">
+          <input type="text" name="q" class="ft fon pr pt0 hbr-20 lc1 lpl-15 cdo-search-input" aria-label="Search" />
+          <button type="submit" class="btn bo">Search</button>
+        </form>
+      </div>
+    </header>
+    <main id="main" class="content">
+      <div class="di-body">
+        <div class="entry">
+          <div class="entry-body">
+            <div class="pr entry-body__el">
+              <div class="pos-header dpos-h">
+                <div class="di-title">
+                  <span class="headword hdb dhw"><span class="hw dhw">cat</span></span>
+                </div>
+                <div class="posgram dpos-g"><span class="pos dpos">noun</span> <span class="gram dgram">[ C ]</span></div>
+                <span class="dpron"><span class="ipa dipa">/kæt/</span></span>
+              </div>
+              <div class="dsense">
+                <div class="ddef_block">
+                  <div class="ddef_d ddef_b">
+                    <span class="def">a small animal with fur and four legs</span>
+                    <span class="examp"><span class="eg deg">Our cat likes to sleep.</span></span>
+                  </div>
+                  <div class="daccord">More examples</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bp obp">promoted block</div>
+      <blockquote>a quotation</blockquote>
+      <table>
+        <tr><th>head</th><td>cell</td></tr>
+      </table>
+      <hr />
+      <p><a href="/dictionary/english/dog">dog</a></p>
+    </main>
+  </body>
+</html>

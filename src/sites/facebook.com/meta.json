@@ -1,0 +1,175 @@
+{
+  "name": "Facebook Catppuccin",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/facebook.com",
+  "description": "Soothing pastel theme for Facebook and Messenger",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Stylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "blue",
+  "status": "experimental",
+  "statusNote": "implementation coverage only: no authenticated Facebook surface is reachable from this environment. The log-in pages the audit fetched declare 3 (facebook.com) and 0 (messenger.com) custom properties, and none of them is a name the two baselines set (docs/evidence/facebook.com/access-facebook.com.json, docs/evidence/facebook.com/access-messenger.com.json), so the token map, the 82-token radius vocabulary and the component rules are accounted for declaration by declaration (`npm run check`) and exercised by the fixture, but no surface of the app is measured — the feed, the post cards, the search field, the conversation list, the message bubbles and the composer, and the dialog/menu/tooltip family are all unverified (docs/design/decisions/0018-facebook.md)",
+  "match": [
+    "domain(\"facebook.com\")",
+    "domain(\"www.facebook.com\")",
+    "domain(\"messenger.com\")"
+  ],
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "ids": [
+      30,
+      69
+    ],
+    "winner": 30,
+    "dropped": [
+      {
+        "pattern": "^(--accent|--barcelona-liked-text|--base-blue|--blue-link|--blue-primary|--border-selected|--button-icon-secondary|--button-icon-secondary-calling|--button-icon-secondary-calling-toggled|--button-icon-secondary-on-media|--button-icon-secondary-on-media-toggled|--button-icon-secondary-toggled|--button-icon-tertiary|--button-icon-tertiary-toggled|--button-tonal-primary-icon|--button-tonal-primary-text|--chat-bubble-emphasis-ring-before|--communication-liked|--fb-logo|--icon-accent|--input-label-color-highlighted|--primary-button-background|--primary-button-pressed|--primary-deemphasized-button-text|--radio-border-color-selected|--secondary-emphasized-button-stroke|--slider-handle|--slider-track-filled|--switch-active|--text-and-icon-link|--toast-text-link|--toggle-active-background|--toggle-on-icon|accent-color|background-color|caret-color|color): var\\(--ct-blue\\)( !important)?$",
+        "reason": "the accent policy of the merge: the winner resolved Facebook's brand and primary-action tokens through its private copy of the palette's Blue (`var(--ct-blue)`); the port re-points them at `@accent`, so the palette-copy spelling is dropped and the compiled value follows the accent switch. With the default accent (Blue) every one of them resolves to the baseline's own colour (docs/design/decisions/0012-x-consolidation.md, \"one accent policy decides every disagreement\")"
+      },
+      {
+        "pattern": "^--accent: #89b4fa !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #89b4fa !important, the winner wrote var(--ct-blue) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--always-black: #11111b !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #11111b !important, the winner wrote var(--ct-crust) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--always-white: #cdd6f4 !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #cdd6f4 !important, the winner wrote var(--ct-text) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--badge-cancelled-background-color: #45475a !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #45475a !important, the winner wrote var(--ct-surface1) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--badge-neutral-background-color: #313244 !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #313244 !important, the winner wrote var(--ct-surface0) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--card-background-filled: #313244 !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #313244 !important, the winner wrote var(--ct-base) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--card-background-flat: #181825 !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #181825 !important, the winner wrote var(--ct-base) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--card-background: #1e1e2e !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #1e1e2e !important, the winner wrote var(--ct-surface0) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--disabled-icon: #585b70 !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #585b70 !important, the winner wrote var(--ct-overlay0) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--divider: #45475a !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #45475a !important, the winner wrote var(--ct-surface1) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--nav-bar-background: #181825 !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #181825 !important, the winner wrote var(--ct-mantle) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--negative-deemphasized: rgba\\(243, 139, 168, 0\\.15\\) !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote rgba(243, 139, 168, 0.15) !important, the winner wrote rgba(243, 139, 168, 0.4) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--negative: #f38ba8 !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #f38ba8 !important, the winner wrote var(--ct-red) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--notification-badge: #f38ba8 !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #f38ba8 !important, the winner wrote var(--ct-red) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--popover-background: #313244 !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #313244 !important, the winner wrote var(--ct-surface0) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--positive: #a6e3a1 !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #a6e3a1 !important, the winner wrote var(--ct-green) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--primary-deemphasized-button-background: rgba\\(137, 180, 250, 0\\.15\\) !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote rgba(137, 180, 250, 0.15) !important, the winner wrote rgba(137, 180, 250, 0.2) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--primary-icon-on-light-media: #11111b !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #11111b !important, the winner wrote var(--ct-crust) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--primary-icon-on-media: #cdd6f4 !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #cdd6f4 !important, the winner wrote var(--ct-text) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--primary-icon: #cdd6f4 !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #cdd6f4 !important, the winner wrote var(--ct-text) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--primary-text-on-light-media: #11111b !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #11111b !important, the winner wrote var(--ct-crust) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--primary-text-on-media: #cdd6f4 !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #cdd6f4 !important, the winner wrote var(--ct-text) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--primary-text: #cdd6f4 !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #cdd6f4 !important, the winner wrote var(--ct-text) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--scroll-thumb: #45475a !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #45475a !important, the winner wrote var(--ct-surface2) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--secondary-button-background-on-color: #313244 !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #313244 !important, the winner wrote var(--ct-surface1) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--secondary-button-background: #45475a !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #45475a !important, the winner wrote var(--ct-surface1) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--secondary-icon: #a6adc8 !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #a6adc8 !important, the winner wrote var(--ct-subtext0) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--secondary-text: #bac2de !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #bac2de !important, the winner wrote var(--ct-subtext0) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--surface-background: #1e1e2e !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #1e1e2e !important, the winner wrote var(--ct-base) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--warning: #f9e2af !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #f9e2af !important, the winner wrote var(--ct-yellow) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^--web-wash: #1e1e2e !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #1e1e2e !important, the winner wrote var(--ct-mantle) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      },
+      {
+        "pattern": "^background-color: #1e1e2e !important$",
+        "reason": "id 69 and the winner (id 30) disagree on this property: id 69 wrote #1e1e2e !important, the winner wrote var(--ct-mantle) !important; the merge keeps the winner's declaration (meta.json > baseline.winner) and records id 69's as dropped (docs/design/decisions/0012-x-consolidation.md, \"the winner wins\")"
+      }
+    ],
+    "added": [
+      {
+        "pattern": "^(--barcelona-liked-text|--base-blue|--blue-link|--blue-primary|--border-selected|--button-icon-secondary|--button-icon-secondary-calling|--button-icon-secondary-calling-toggled|--button-icon-secondary-on-media|--button-icon-secondary-on-media-toggled|--button-icon-secondary-toggled|--button-icon-tertiary|--button-icon-tertiary-toggled|--button-tonal-primary-icon|--button-tonal-primary-text|--chat-bubble-emphasis-ring-before|--communication-liked|--fb-logo|--icon-accent|--input-label-color-highlighted|--primary-button-background|--primary-button-pressed|--primary-deemphasized-button-text|--radio-border-color-selected|--secondary-emphasized-button-stroke|--slider-handle|--slider-track-filled|--switch-active|--text-and-icon-link|--toast-text-link|--toggle-active-background|--toggle-on-icon|accent-color|background-color|caret-color|color): #[0-9a-f]{6}( !important)?$",
+        "reason": "the accent family, inlined instead of the palette-copy alias: the winner's `var(--ct-blue)` resolved to Blue, the default accent, so the compiled value equals the baseline's; another accent re-tints every one of them"
+      },
+      {
+        "pattern": "^--web-always-black: [0-9]+, [0-9]+, [0-9]+ !important$",
+        "reason": "Facebook consumes this token as `rgb(var(--web-always-black))` (its own bundle, static.xx.fbcdn.net/rsrc.php/…/0,cross/….css); the winner never declared it, so the overlays it paints kept Facebook's own value. The port binds the Crust triplet, the same palette step `--always-black` uses"
+      },
+      {
+        "pattern": "^border-(start-start|start-end|end-start|end-end)-radius: 0 !important$",
+        "reason": "logical corner longhands from #lib.square() and #lib.square-hard(): the shorthand already zeroes them at computed-value time, the longhands matter when a site sets one on an equal-specificity selector (docs/design/square-ui.md)"
+      }
+    ]
+  }
+}

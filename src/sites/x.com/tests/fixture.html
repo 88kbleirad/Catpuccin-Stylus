@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Synthetic page for src/sites/x.com/style.less: the structures the adapter's
+     selectors name — header nav, search box, composer, dialog/menu/tooltip, the
+     input group, states, progress track, atomic classes. Not a copy of the live
+     DOM; it is the contract the adapter must keep. x.com answers with a network
+     error from this environment, so this fixture is the only executable evidence
+     for the rules (docs/design/decisions/0012-x-consolidation.md). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>x.com fixture</title>
+  </head>
+  <body>
+    <div id="react-root">
+      <header role="banner">
+        <nav role="navigation"><a href="/home">Home</a></nav>
+        <form role="search">
+          <div>
+            <input data-testid="SearchBox_Search_Input" placeholder="Search" />
+          </div>
+        </form>
+      </header>
+      <main role="main">
+        <div data-testid="primaryColumn">
+          <div role="tablist">
+            <div role="tab" aria-selected="true">For you</div>
+            <div role="tab">Following</div>
+          </div>
+          <article data-testid="tweet">
+            <div data-testid="tweetText">post <a href="/x">link</a></div>
+            <div data-testid="tweetTextarea_0">
+              <div class="public-DraftEditor-content" contenteditable="true"></div>
+            </div>
+          </article>
+          <div data-testid="cellInnerDiv">timeline row</div>
+        </div>
+        <div data-testid="sidebarColumn">
+          <section>trends</section>
+        </div>
+        <button data-testid="tweetButtonInline">Post</button>
+        <div role="progressbar"></div>
+        <div role="separator"></div>
+        <hr />
+        <button class="r-kemksi">atomic</button>
+        <div class="r-1roi411">border probe</div>
+        <input name="username_or_email" placeholder="Phone, email or username" />
+        <textarea placeholder="Message"></textarea>
+        <div role="textbox" contenteditable="true"></div>
+        <div contenteditable="false">read only</div>
+        <input type="checkbox" checked />
+        <input type="radio" />
+        <button disabled>disabled</button>
+        <a href="/explore">Explore</a>
+        <pre>code sample</pre>
+      </main>
+    </div>
+    <div role="dialog" aria-label="login"><button>Continue</button></div>
+    <div role="menu"><div role="menuitem" aria-selected="true">item</div></div>
+    <div role="tooltip">tip</div>
+    <div data-testid="mask"></div>
+  </body>
+</html>

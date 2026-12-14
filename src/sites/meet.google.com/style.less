@@ -1,0 +1,606 @@
+// meet.google.com — Google Meet Catppuccin.
+//
+// What this is: the meet.google.com half of baseline id 87 "Gmail – Catppuccin
+// Mocha (Unified Square)" (disabled, 81 KiB, 331 rule groups, 450 `!important`,
+// scope mail.google.com + chat.google.com + meet.google.com). A slug is a host, so
+// Gmail, Chat and Meet are three adapters; this one carries Meet's declarations and
+// names the mail.google.com and chat.google.com adapters as the reason for every
+// declaration it drops. Id 63 (scope mail + chat) never covered Meet.
+//
+//   * Section 13.9, which the baseline itself labels "LƯỚI AN TOÀN TOÀN DIỆN CHO
+//     CHAT & MEET" (the inline light-background / dark-text net).
+//   * Section 14.1 the call frame (`iframe[src*="meet.google.com"]`), 14.2 the
+//     home-page surfaces and their buttons (`a[href*="meet.google.com"]`,
+//     `button[aria-label*="meeting"|"join"|"cuộc họp"|"tham gia" i]`, `c-wiz`
+//     headings) and 14.3 the meeting room (`div[data-meeting-code]`,
+//     `div[data-is-muted]`, `div[role="region"][aria-label*="call controls" i]`).
+//     The `.aeF`-prefixed parts of 14.2 are Gmail's canvas for the embedded Meet
+//     (`#calls`), i.e. mail.google.com's DOM, and are dropped.
+//   * The Chat *component* vocabulary (div[data-message-id] bubbles, the
+//     `[role="log"]` transcript, the composer and its send button, the
+//     `[role="menu"]`/`[role="dialog"]` surfaces, the Material icon elements),
+//     which Meet's in-call chat panel renders: the selectors name the component by
+//     data attribute and ARIA role rather than by a Chat page, the baseline's own
+//     14.2 guards (`.aeF:not(:has(.zA)):not(:has(.a3s))`) show that the same
+//     component serves the Meet canvas, and 14.3 already names
+//     `.google-material-icons`. This reuse is an inference, not a measurement — see
+//     the status note in meta.json.
+//   * The `:root`/`html` layer and the universal `*` GM3 token block, because 87's
+//     own scope includes meet.google.com and `--gm3-sys-color-*` is Google
+//     Material's product-neutral sys-colour vocabulary. The *Chat-only* families 87
+//     declares in 13.0 under the comment "Bổ sung Tokens MD3 / GM3 / Material Web
+//     cho Google Chat" (`--md-sys-color-*`, `--mat-sys-*`, `--google-neutral-*`,
+//     `--mdc-theme-*`, and the four `:root, html, body, c-wiz` overrides) are NOT
+//     carried here: no Meet-scoped selector of the baseline declares a custom
+//     property, so they are listed in meta.json > baseline.dropped with the
+//     chat.google.com adapter as the reason.
+//
+// Accent policy: as chat.google.com — the baseline's brand colour is Mauve, so
+// `defaultAccent` is "mauve" and the "New meeting" button, the focus/indicator
+// accent and the GM3 `primary`/`surface-tint` family follow `@accent` (hover:
+// `@accent-hover`, text on an accent fill: `@ink-on-accent`), i.e. they move with
+// the Stylus accent switch. Google's link blue stays `@blue`.
+//
+// Geometry: every `border-radius` declaration of the baseline is removed; zeroing
+// is the engines' (`#lib.square()` + `#lib.square-hard()`, escalated because
+// Google's Material classes write `!important` radii) behind the collection-wide
+// `squareUI` switch (docs/design/decisions/0003). The baseline's circular
+// exceptions (switch/avatar/spinner `revert`/`9999px`/`50%`) are dropped and listed
+// in meta.json > baseline.dropped.
+//
+// Fonts: `#lib.typography()` owns them; this adapter declares no `font-family`.
+//
+// Status: experimental. https://meet.google.com/ redirects this environment to
+// workspace.google.com/products/meet (docs/evidence/meet.google.com/access-meet.google.com.json:
+// 5037 elements, none of the baseline's 123 custom properties), so no surface of
+// the app was inspected. The port is declaration-complete against its baseline and
+// the fixture proves each rule does what it declares, but nothing here is measured
+// on the live app. docs/design/decisions/0019-gmail.md records the split.
+
+// --- the shared engines and the port ------------------------------------------
+
+// `#lib.scheme()` publishes the flavor's `color-scheme` (`:root, html`), so Latte
+// is a light scheme and the three dark flavors a dark one; the baselines hardcoded
+// `dark`.
+#lib.scheme();
+#lib.semantics();
+
+  :root {
+    color-scheme: dark;
+    --pkw-background: @mantle;
+    --pkw-outline: @surface0;
+    --pkw-outline-variant: @surface0;
+    --pkw-on-surface-variant: @text;
+  }
+
+  :root ::selection {
+    background-color: fade(@accent, 30%);
+  }
+
+  :root input::placeholder,
+  :root textarea::placeholder {
+    color: @subtext0 !important;
+  }
+
+  :root input,
+  :root textarea {
+    caret-color: @text;
+  }
+
+  :root * {
+    text-shadow: none !important;
+  }
+
+  :root {
+    color-scheme: dark !important;
+  }
+
+  html {
+    scrollbar-color: @surface2 @mantle;
+  }
+
+  /*--- P12 (v4.3). INTEL TỪ DUMP CSS GMAIL — token gm3 ĐẦY ĐỦ
+     (cả biến -rgb cho rgba()) đặt universal: HTML người gửi không
+     tiêu thụ var gm3 nên an toàn với nội dung thư. ---*/
+  * {
+    --gm3-sys-color-background: @base !important;
+    --gm3-sys-color-background-rgb: red(@base), green(@base), blue(@base) !important;
+    --gm3-sys-color-on-background: @text !important;
+    --gm3-sys-color-on-background-rgb: red(@text), green(@text), blue(@text) !important;
+    --gm3-sys-color-surface: @base !important;
+    --gm3-sys-color-surface-rgb: red(@base), green(@base), blue(@base) !important;
+    --gm3-sys-color-surface-dim: @mantle !important;
+    --gm3-sys-color-surface-dim-rgb: red(@mantle), green(@mantle), blue(@mantle) !important;
+    --gm3-sys-color-surface-bright: @surface1 !important;
+    --gm3-sys-color-surface-bright-rgb: red(@surface1), green(@surface1), blue(@surface1) !important;
+    --gm3-sys-color-surface-container-lowest: @crust !important;
+    --gm3-sys-color-surface-container-lowest-rgb: red(@crust), green(@crust), blue(@crust) !important;
+    --gm3-sys-color-surface-container-low: @mantle !important;
+    --gm3-sys-color-surface-container-low-rgb: red(@mantle), green(@mantle), blue(@mantle) !important;
+    --gm3-sys-color-surface-container: #252536 !important;
+    --gm3-sys-color-surface-container-rgb: 37, 37, 54 !important;
+    --gm3-sys-color-surface-container-high: @surface0 !important;
+    --gm3-sys-color-surface-container-high-rgb: red(@surface0), green(@surface0), blue(@surface0) !important;
+    --gm3-sys-color-surface-container-highest: @surface1 !important;
+    --gm3-sys-color-surface-container-highest-rgb: red(@surface1), green(@surface1), blue(@surface1) !important;
+    --gm3-sys-color-surface-variant: @surface0 !important;
+    --gm3-sys-color-surface-variant-rgb: red(@surface0), green(@surface0), blue(@surface0) !important;
+    --gm3-sys-color-on-surface: @text !important;
+    --gm3-sys-color-on-surface-rgb: red(@text), green(@text), blue(@text) !important;
+    --gm3-sys-color-on-surface-variant: @subtext0 !important;
+    --gm3-sys-color-on-surface-variant-rgb: red(@subtext0), green(@subtext0), blue(@subtext0) !important;
+    --gm3-sys-color-surface-tint: @accent !important;
+    --gm3-sys-color-surface-tint-rgb: red(@accent), green(@accent), blue(@accent) !important;
+    --gm3-sys-color-outline: @overlay0 !important;
+    --gm3-sys-color-outline-rgb: red(@overlay0), green(@overlay0), blue(@overlay0) !important;
+    --gm3-sys-color-outline-variant: @surface1 !important;
+    --gm3-sys-color-outline-variant-rgb: red(@surface1), green(@surface1), blue(@surface1) !important;
+    --gm3-sys-color-hairline: @surface1 !important;
+    --gm3-sys-color-hairline-rgb: red(@surface1), green(@surface1), blue(@surface1) !important;
+    --gm3-sys-color-primary: @accent !important;
+    --gm3-sys-color-primary-rgb: red(@accent), green(@accent), blue(@accent) !important;
+    --gm3-sys-color-primary-variant: #9c81c0 !important;
+    --gm3-sys-color-primary-variant-rgb: 156, 129, 192 !important;
+    --gm3-sys-color-on-primary: @ink-on-accent !important;
+    --gm3-sys-color-on-primary-rgb: red(@crust), green(@crust), blue(@crust) !important;
+    --gm3-sys-color-primary-container: #4e4466 !important;
+    --gm3-sys-color-primary-container-rgb: 78, 68, 102 !important;
+    --gm3-sys-color-on-primary-container: @accent-hover !important;
+    --gm3-sys-color-on-primary-container-rgb: red(@accent-hover), green(@accent-hover), blue(@accent-hover) !important;
+    --gm3-sys-color-secondary: @blue !important;
+    --gm3-sys-color-secondary-rgb: red(@blue), green(@blue), blue(@blue) !important;
+    --gm3-sys-color-secondary-container: #3c4867 !important;
+    --gm3-sys-color-secondary-container-rgb: 60, 72, 103 !important;
+    --gm3-sys-color-on-secondary-container: @sapphire !important;
+    --gm3-sys-color-on-secondary-container-rgb: red(@sapphire), green(@sapphire), blue(@sapphire) !important;
+    --gm3-sys-color-tertiary: @pink !important;
+    --gm3-sys-color-tertiary-rgb: red(@pink), green(@pink), blue(@pink) !important;
+    --gm3-sys-color-on-tertiary: @crust !important;
+    --gm3-sys-color-tertiary-container: #5a4c62 !important;
+    --gm3-sys-color-on-tertiary-container: @flamingo !important;
+    --gm3-sys-color-error: @red !important;
+    --gm3-sys-color-error-rgb: red(@red), green(@red), blue(@red) !important;
+    --gm3-sys-color-on-error: @crust !important;
+    --gm3-sys-color-error-container: #5a3d50 !important;
+    --gm3-sys-color-on-error-container: @maroon !important;
+    --gm3-sys-color-inverse-surface: @text !important;
+    --gm3-sys-color-inverse-on-surface: @crust !important;
+    --gm3-sys-color-inverse-primary: @accent-hover !important;
+    --gm3-sys-color-scrim: @crust !important;
+    --gm3-sys-color-shadow: @crust !important;
+    --gm3-sys-color-shadow-color: @crust !important;
+    --gm3-sys-color-textfield-primary: @accent !important;
+    --gm3-sys-color-textfield-surface: @surface0 !important;
+    --gm3-sys-color-textfield-surface-variant: @surface1 !important;
+  }
+
+  /*13.1 — Nền tổng thể Iframe Chat & Root Container*/
+  html,
+  body {
+    background-color: @base !important;
+    color: @text !important;
+  }
+
+  /*13.5 — KHUNG HỘI THOẠI CHI TIẾT (Transcript, Tin nhắn, Bong bóng)*/
+  [role="log"],
+  [role="log"] > *,
+  div[data-message-id],
+  div[jsname="pa3q8e"] {
+    background-color: @base !important;
+    color: @text !important;
+  }
+
+  /*Tin nhắn hover*/
+  div[data-message-id]:hover {
+    background-color: fade(@surface0, 45%) !important;
+  }
+
+  /*Tên người gửi tin*/
+  div[data-message-id] [role="heading"],
+  div[data-message-id] span[style*="font-weight"] {
+    color: @accent !important;
+  }
+
+  /*Nội dung tin nhắn & link*/
+  div[data-message-id] [dir="ltr"],
+  div[data-message-id] [dir="auto"] {
+    color: @text !important;
+  }
+
+  [role="log"] a,
+  div[data-message-id] a {
+    color: @blue !important;
+  }
+
+  /*Thời gian tin nhắn*/
+  div[data-message-id] time {
+    color: @subtext0 !important;
+  }
+
+  /*Bong bóng tin nhắn*/
+  div[data-message-id] [style*="background-color: rgb(234, 240, 246)"],
+  div[data-message-id] [style*="background-color: #eaf0f6"],
+  div[data-message-id] [style*="background-color: rgb(240, 244, 249)"] {
+    background-color: @surface0 !important;
+    color: @text !important;
+  }
+
+  div[data-message-id] [style*="background-color: rgb(194, 231, 255)"],
+  div[data-message-id] [style*="background-color: #c2e7ff"] {
+    background-color: fade(@accent, 25%) !important;
+    color: @text !important;
+  }
+
+  /*Card bot / App trong tin nhắn (Google Drive card, webhook cards, add-on cards...)*/
+  div[data-message-id] [role="region"],
+  div[data-message-id] [data-card-id],
+  div[data-card-id],
+  div[class*="card" i]:not([role="navigation"]),
+  div[data-message-id] div:has(> a[href*="support.google.com"]),
+  div[data-message-id] div:has(> a):not([role="toolbar"]):not([role="toolbar"] *),
+  div[data-message-id] div:has(> button[aria-label*="Drive" i]),
+  div:has(> a[href*="support.google.com"]) {
+    background-color: @surface0 !important;
+    color: @text !important;
+    border: 1px solid @surface1 !important;
+    box-shadow: none !important;
+  }
+
+  /*Toàn bộ chữ bên trong Card rõ nét Text @text*/
+  div[data-message-id] [role="region"] *,
+  div[data-message-id] [data-card-id] *,
+  div[data-card-id] *,
+  div:has(> a[href*="support.google.com"]) * {
+    color: @text !important;
+  }
+
+  /*Link "Learn more" / trợ giúp bên trong Card*/
+  div[data-message-id] a,
+  div[data-card-id] a,
+  a[href*="support.google.com"] {
+    color: @blue !important;
+    text-decoration: underline !important;
+    font-weight: 500 !important;
+  }
+
+  div[data-message-id] a:hover,
+  div[data-card-id] a:hover,
+  a[href*="support.google.com"]:hover {
+    color: @accent-hover !important;
+  }
+
+  /*Nút hành động đính kèm Card ("Drive settings")*/
+  div[data-message-id] button:not([role="toolbar"] button),
+  div[data-message-id] [role="button"]:not([aria-label*="Action" i]):not([role="toolbar"] *) {
+    background-color: @surface0 !important;
+    border: 1px solid @surface1 !important;
+    color: @text !important;
+    padding: 6px 14px !important;
+  }
+
+  div[data-message-id] button:not([role="toolbar"] button):hover,
+  div[data-message-id] [role="button"]:not([aria-label*="Action" i]):hover {
+    background-color: @surface1 !important;
+    border-color: @accent !important;
+    color: @text !important;
+  }
+
+  div[data-message-id] button:not([role="toolbar"] button) *,
+  div[data-message-id] [role="button"]:not([aria-label*="Action" i]) * {
+    color: @text !important;
+  }
+
+  /*Thông báo hệ thống trong Transcript (Tạo chat, History is on/off, thông báo ngày)*/
+  [role="log"] [role="presentation"],
+  [role="log"] [aria-live="polite"],
+  [role="log"] div:not([data-message-id]) span,
+  [role="log"] div:not([data-message-id]) p,
+  [role="log"] div:has(> svg):has(> span),
+  div[aria-label*="history" i],
+  div[aria-label*="lịch sử" i] {
+    color: @subtext1 !important;
+  }
+
+  [role="log"] div:not([data-message-id]) svg {
+    color: @subtext1 !important;
+    fill: currentColor !important;
+  }
+
+  /*Thanh hành động khi hover tin nhắn (Emoji, Thread, Quote...)*/
+  div[data-message-id] [role="toolbar"],
+  div[aria-label*="Action bar" i],
+  div[aria-label*="Message actions" i] {
+    background-color: @surface0 !important;
+    border: 1px solid @surface1 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  div[data-message-id] [role="toolbar"] button,
+  div[aria-label*="Action bar" i] button {
+    color: @text !important;
+  }
+
+  div[data-message-id] [role="toolbar"] button:hover,
+  div[aria-label*="Action bar" i] button:hover {
+    background-color: @surface1 !important;
+  }
+
+  /*Huy hiệu cảm xúc (Emoji reaction chips)*/
+  div[data-reaction-key],
+  button:has(> [data-emoji]) {
+    background-color: @surface0 !important;
+    border: 1px solid @surface1 !important;
+    color: @text !important;
+  }
+
+  div[data-reaction-key]:hover {
+    background-color: @surface1 !important;
+  }
+
+  /*Phân cách ngày trong transcript*/
+  div[role="separator"],
+  div:has(> time)[style*="text-align: center"],
+  div:has(> span)[style*="text-align: center"] {
+    border-color: @surface0 !important;
+  }
+
+  div[role="separator"] span,
+  div:has(> time)[style*="text-align: center"] span,
+  div:has(> span)[style*="text-align: center"] span {
+    background-color: @surface0 !important;
+    color: @subtext0 !important;
+    border: 1px solid @surface1 !important;
+  }
+
+  /*13.6 — HỘP SOẠN THẢO TIN NHẮN (Message Composer)*/
+  footer,
+  [role="contentinfo"],
+  div:has(> textarea),
+  div:has(> [contenteditable="true"]) {
+    background-color: @mantle !important;
+    border-top: 1px solid @surface0 !important;
+  }
+
+  textarea,
+  [contenteditable="true"] {
+    background-color: @surface0 !important;
+    color: @text !important;
+    border: 1px solid @surface1 !important;
+    caret-color: @accent !important;
+  }
+
+  textarea::placeholder,
+  [contenteditable="true"]::placeholder,
+  [data-placeholder] {
+    color: @subtext0 !important;
+  }
+
+  /*Nút Send / Gửi tin*/
+  button[aria-label*="Send" i],
+  button[aria-label*="Gửi" i] {
+    background-color: @accent !important;
+    color: @crust !important;
+  }
+
+  button[aria-label*="Send" i] svg,
+  button[aria-label*="Gửi" i] svg {
+    fill: @crust !important;
+    stroke: @crust !important;
+  }
+
+  button[aria-label*="Send" i][disabled],
+  button[aria-label*="Gửi" i][disabled] {
+    background-color: @surface0 !important;
+    color: @overlay0 !important;
+    opacity: 0.6;
+  }
+
+  button[aria-label*="Send" i][disabled] svg,
+  button[aria-label*="Gửi" i][disabled] svg {
+    fill: @overlay0 !important;
+  }
+
+  /*13.7 — MENU POPUP, DROPDOWN, EMOJI PICKER, SEARCH AUTOCOMPLETE*/
+  [role="dialog"],
+  [role="menu"],
+  [role="listbox"],
+  div[aria-modal="true"],
+  div[jsname="V67aGc"] {
+    background-color: @mantle !important;
+    border: 1px solid @surface1 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+    color: @text !important;
+  }
+
+  [role="menuitem"],
+  [role="option"] {
+    color: @text !important;
+  }
+
+  [role="menuitem"]:hover,
+  [role="option"]:hover,
+  [role="menuitem"][aria-selected="true"],
+  [role="option"][aria-selected="true"] {
+    background-color: @surface0 !important;
+    color: @text !important;
+  }
+
+  /*13.8 — ICON & SVG TRONG GOOGLE CHAT*/
+  button svg,
+  [role="button"] svg,
+  .google-symbols,
+  .material-icons,
+  .material-icons-extended {
+    color: @text !important;
+  }
+
+  button:hover svg,
+  [role="button"]:hover svg {
+    color: @accent !important;
+  }
+
+  button svg path[fill="none"] {
+    fill: none !important;
+    stroke: currentColor !important;
+  }
+
+  /*13.9 — LƯỚI AN TOÀN TOÀN DIỆN CHO CHAT & MEET: ĐÈ CÁC NỀN TRẮNG VÀ CHỮ TỐI INLINE*/
+  [style*="background-color: rgb(255, 255, 255)"],
+  [style*="background-color: #ffffff"],
+  [style*="background-color: white"],
+  [style*="background: rgb(255, 255, 255)"],
+  [style*="background: #ffffff"],
+  [style*="background: white"],
+  [style*="background-color: rgb(248, 250, 253)"],
+  [style*="background-color: #f8fafd"],
+  [style*="background-color: rgb(205, 214, 244)"],
+  [style*="background-color: @{text}"],
+  [style*="background: rgb(205, 214, 244)"],
+  [style*="background: @{text}"],
+  [style*="background-color: rgb(234, 238, 248)"],
+  [style*="background-color: #eaeff8"],
+  [style*="background-color: rgb(240, 244, 249)"],
+  [style*="background-color: #f0f4f9"],
+  [style*="background-color: rgb(227, 233, 244)"],
+  [style*="background-color: #e3e9f4"],
+  [style*="background-color: rgb(241, 243, 244)"],
+  [style*="background-color: #f1f3f4"] {
+    background-color: @surface0 !important;
+    color: @text !important;
+  }
+
+  [style*="color: rgb(31, 31, 31)"],
+  [style*="color: #1f1f1f"],
+  [style*="color: rgb(68, 71, 70)"],
+  [style*="color: #444746"],
+  [style*="color: rgb(0, 0, 0)"],
+  [style*="color: #000"],
+  [style*="color: rgb(95, 99, 104)"],
+  [style*="color: #5f6368"],
+  [style*="color: rgb(112, 117, 122)"],
+  [style*="color: #70757a"],
+  [style*="color: rgb(128, 134, 139)"],
+  [style*="color: #80868b"] {
+    color: @subtext1 !important;
+  }
+
+  /*============================================================
+     --- P14 (v4.6.2). GOOGLE MEET TÍCH HỢP (#calls, #meet & meet.google.com) ---
+     Đồng bộ toàn diện Catppuccin Mocha cho Google Meet nhúng trong Gmail (.aeF)
+     và standalone meet.google.com: góc vuông toàn diện, không ảnh hưởng .a3s/.zA.
+     ============================================================*/
+  /*14.1 — Iframe Meet & Container cuộc gọi*/
+  iframe[src*="meet.google.com"],
+  iframe[title*="Meet" i],
+  iframe[title*="Cuộc họp" i],
+  div:has(> iframe[src*="meet"]) {
+    background-color: @base !important;
+    color-scheme: dark !important;
+    border-color: @surface0 !important;
+  }
+
+  /*14.2 — Khử toàn bộ nền trắng khi mở tab Meet (#calls) trong Gmail (.aeF canvas)*/
+  div:has(> a[href*="meet.google.com"]),
+  div:has(> button[aria-label*="meeting" i]),
+  [role="main"] {
+    background-color: @base !important;
+    color: @text !important;
+    border-color: @surface0 !important;
+  }
+
+  /*Cột sidebar điều hướng bên trái của Meet (#calls)*/
+  div:has(> a[href*="meet.google.com"]):first-child,
+  div:has(> button[aria-label*="meeting" i]):first-child {
+    background-color: @mantle !important;
+    border-right: 1px solid @surface0 !important;
+  }
+
+  /*Tiêu đề & Heading trong Meet*/
+  c-wiz h1,
+  c-wiz h2,
+  c-wiz h3 {
+    color: @text !important;
+  }
+
+  /*Nút hành động chính Meet: "New meeting" & "Join a meeting" (VUÔNG VỨC)*/
+  button[aria-label*="meeting" i],
+  button[aria-label*="cuộc họp" i],
+  button[aria-label*="join" i],
+  button[aria-label*="tham gia" i],
+  a[href*="meet.google.com"],
+  div:has(> a[href*="meet.google.com"]) button,
+  div:has(> a[href*="meet.google.com"]) a {
+    background-color: @surface0 !important;
+    color: @text !important;
+    border: 1px solid @surface1 !important;
+    box-shadow: none !important;
+    padding: 8px 16px !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+  }
+
+  button[aria-label*="meeting" i]:hover,
+  button[aria-label*="cuộc họp" i]:hover,
+  button[aria-label*="join" i]:hover,
+  button[aria-label*="tham gia" i]:hover,
+  a[href*="meet.google.com"]:hover {
+    background-color: @surface1 !important;
+    border-color: @accent !important;
+    color: @text !important;
+  }
+
+  /*Đảm bảo text và icon bên trong nút Meet hiển thị rõ nét*/
+  button[aria-label*="meeting" i] *,
+  button[aria-label*="cuộc họp" i] *,
+  button[aria-label*="join" i] *,
+  a[href*="meet.google.com"] * {
+    color: @text !important;
+  }
+
+  /*Nút "New meeting" nổi bật với Mauve accent*/
+  button[aria-label*="new meeting" i],
+  button[aria-label*="cuộc họp mới" i] {
+    background-color: @accent !important;
+    color: @crust !important;
+    border: none !important;
+  }
+
+  button[aria-label*="new meeting" i]:hover,
+  button[aria-label*="cuộc họp mới" i]:hover {
+    background-color: @accent-hover !important;
+  }
+
+  button[aria-label*="new meeting" i] *,
+  button[aria-label*="cuộc họp mới" i] * {
+    color: @crust !important;
+  }
+
+  /*14.3 — Standalone meet.google.com giao diện phòng họp & trang chủ*/
+  div[data-meeting-code],
+  div[jscontroller][data-promo-anchor-id],
+  div[jsname][data-is-call-redirect],
+  .google-material-icons {
+    color: @text !important;
+  }
+
+  div[data-is-muted],
+  div[role="region"][aria-label*="call controls" i],
+  div[role="region"][aria-label*="điều khiển" i] {
+    background-color: @mantle !important;
+    border-top: 1px solid @surface0 !important;
+  }
+
+// --- the engines --------------------------------------------------------------
+//
+// Square UI: `#lib.square()` resets every element and pseudo-element at
+// specificity 0,0,0 and `#lib.square-hard()` repeats it on `:root:root` (0,2,0),
+// which is what outranks Google's own `!important` Material radii without writing
+// a hand radius the `squareUI` switch could not reach. Both compile to nothing
+// when the switch is off.
+#lib.square();
+#lib.square-hard();
+
+// Forms: `input`/`textarea` are covered by the typography engine; the icon fonts
+// (`Material Symbols*`, `Google Symbols*`, `.material-icons*`) are content, not
+// prose, and keep the site's own family — the baseline declared those families
+// itself and an adapter may not (`tools/test-adapter.mjs` fails on `font-family`).
+#lib.typography();

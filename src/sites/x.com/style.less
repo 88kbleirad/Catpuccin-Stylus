@@ -1,0 +1,802 @@
+// x.com — merged port of the four baseline styles this domain has:
+//
+//   * id 81 "X 2"   (enabled, 39 KiB) — the winner. It maps X's *native* token
+//     layers (`--x-*`, 303 variables of which 213 are theme-dependent, plus the
+//     Jetfuel `--color-*` HSL triplets and the Tailwind `--tw-*` ring/shadow) by
+//     role, from values the author read out of the live DOM and out of X's own
+//     bundle (`styles-BR7GNT3q.css`, 350,796 bytes, 4,505 rules). It carries no
+//     selector for a surface it could not measure.
+//   * id 74 "x.com" (enabled, 16 KiB) — the previous port's base: the page-level
+//     overrides X's tokens do not reach (testids, the composer, the side
+//     columns, the action buttons, the media viewer), the inline `style=`
+//     matchers, the `r-*` atomic classes and the progress track.
+//   * id 62 "X.com — Catppuccin Mocha" (disabled, 15 KiB) — 420 of its 425 keys
+//     are already in 74; its five others are the known-bad variant (see
+//     baseline.dropped) and are not carried.
+//   * id 34 "x.com/home" (disabled, 5 KiB) — 106 of its 112 keys are in 74. Its
+//     scope is `domains: ["x.com/home"]`, which is not a domain (a Stylus
+//     `domain()` value has no path), so as shipped it never applied to any page.
+//     Its intent — the `/home` timeline — is what this adapter's `domain("x.com")`
+//     scope covers.
+//
+// Scope: `domain("x.com")` + `domain("twitter.com")`. That covers all nine
+// url-prefixes id 81 listed (x.com, www.x.com, twitter.com, www.twitter.com,
+// mobile.twitter.com, pro.x.com, ads.x.com, both schemes) because a Stylus
+// `domain()` matches the domain and its subdomains, and it drops id 34's
+// unusable `x.com/home`. The same quoted values are what build/generic.mjs reads
+// to keep the generic fallback away from x.com.
+//
+// Accent policy (the one rule that decides between the two mappings): X's brand
+// and primary-action tokens (`--x-btn-brand*`, `--x-btn-primary*`, `--x-fg-brand`,
+// `--x-fg-subscribe`, `--x-brand-*`, `--color-brand`, `--tw-ring-color`, the
+// focus and active borders) follow `@accent`, as the shipped adapter already did
+// for `--x-btn-brand`; X's state ramps (`--x-blue-*` verified badge, `--x-red-*`
+// like, `--x-green-*` repost, `--x-yellow-*`, `--x-purple-*`, `--x-magenta-*`,
+// `--x-orange-*`, `--x-teal-*`) keep their palette hue, so a like is still red
+// and a repost still green whatever the accent is. With the default accent
+// (mauve) the brand tokens resolve to the exact value id 74 hardcoded.
+//
+// Fidelity: `npm run check` accounts for every declaration of ids 34/62/74/81
+// against this file; the deliberate deviations are in meta.json > baseline
+// (dropped/added) with their reason, and every one of the 1,202 keys id 81 adds
+// to 74 has a machine-readable disposition in docs/audit/x-consolidation.json
+// (tools/audit/x-consolidation.mjs checks that no key is missing or double-counted).
+//
+// Verification status: **none of this is measured live**. x.com is unreachable
+// from this environment (`chrome-error://chromewebdata/`), so the adapter stays
+// `partial`: `npm run test:adapter -- x.com` proves the mechanism (the compiled
+// rules do what their declarations say on a fixture in Chromium), not the site.
+// What the baseline authors measured, and what remains unverified, is recorded
+// in docs/design/decisions/0012-x-consolidation.md.
+
+#lib.scheme();
+
+// The page canvas (both enabled styles declared it).
+html,
+body {
+  background-color: @base !important;
+  color: @text !important;
+}
+
+// ---------------------------------------------------------------------------
+// 01. X's own token layers (ids 81 + 74), by role.
+//
+// Declared on `:root, html, body, body *` with `!important`: X sets these
+// variables on elements at runtime and defines them inside `@layer properties`,
+// so an unlayered rule with equal specificity would lose to a class-level
+// utility. Setting the whole token set on every element also defeats X's three
+// `data-theme` branches (light/dark/dim), so the result does not depend on the
+// viewer's own theme choice.
+//
+// Values: `var(--xm-*)` and every `rgba()` of a palette colour are replaced by
+// the shared palette (fade() keeps the baseline's alpha); nothing here is a
+// literal. The Jetfuel triplets (`--color-*`) are the HSL or RGB of the flavor's
+// own palette step, so latte is not painted with mocha's numbers.
+// ---------------------------------------------------------------------------
+
+// Jetfuel layer: the HSL triplets X hardcodes are computed from the flavor's own palette.
+@h-base: round(hue(@base)); @s-base: round(saturation(@base)); @l-base: round(lightness(@base));
+@h-text: round(hue(@text)); @s-text: round(saturation(@text)); @l-text: round(lightness(@text));
+@h-surface1: round(hue(@surface1)); @s-surface1: round(saturation(@surface1)); @l-surface1: round(lightness(@surface1));
+@h-blue: round(hue(@blue)); @s-blue: round(saturation(@blue)); @l-blue: round(lightness(@blue));
+@h-sapphire: round(hue(@sapphire)); @s-sapphire: round(saturation(@sapphire)); @l-sapphire: round(lightness(@sapphire));
+@h-sky: round(hue(@sky)); @s-sky: round(saturation(@sky)); @l-sky: round(lightness(@sky));
+@h-red: round(hue(@red)); @s-red: round(saturation(@red)); @l-red: round(lightness(@red));
+@h-green: round(hue(@green)); @s-green: round(saturation(@green)); @l-green: round(lightness(@green));
+@h-pink: round(hue(@pink)); @s-pink: round(saturation(@pink)); @l-pink: round(lightness(@pink));
+@h-subtext1: round(hue(@subtext1)); @s-subtext1: round(saturation(@subtext1)); @l-subtext1: round(lightness(@subtext1));
+@h-subtext0: round(hue(@subtext0)); @s-subtext0: round(saturation(@subtext0)); @l-subtext0: round(lightness(@subtext0));
+@h-overlay2: round(hue(@overlay2)); @s-overlay2: round(saturation(@overlay2)); @l-overlay2: round(lightness(@overlay2));
+@h-overlay1: round(hue(@overlay1)); @s-overlay1: round(saturation(@overlay1)); @l-overlay1: round(lightness(@overlay1));
+@h-overlay0: round(hue(@overlay0)); @s-overlay0: round(saturation(@overlay0)); @l-overlay0: round(lightness(@overlay0));
+@r-crust: red(@crust); @g-crust: green(@crust); @b-crust: blue(@crust);
+
+  :root, html, body, body * {
+    --x-bg-primary: @base !important;
+    --x-bg-secondary: @mantle !important;
+    --x-bg-tertiary: @mantle !important;
+    --x-bg-quaternary: @surface0 !important;
+    --x-bg-modal: @surface0 !important;
+    --x-bg-inputs: @surface0 !important;
+    --x-bg-info: fade(@blue, 12%) !important;
+    --x-bg-destructive: fade(@red, 15%) !important;
+    --x-brand-subtle: fade(@accent, 12%) !important;
+    --x-bg-gradient-from: transparent !important;
+    --x-bg-gradient-to: transparent !important;
+    --x-fg-primary: @text !important;
+    --x-fg-secondary: @subtext1 !important;
+    --x-fg-tertiary: fade(@text, 60%) !important;
+    --x-fg-inverted: @crust !important;
+    --x-btn-brand: @accent !important;
+    --x-btn-brand-hover: @lavender !important;
+    --x-btn-brand-pressed: @sapphire !important;
+    --x-btn-primary: @accent !important;
+    --x-btn-primary-hover: @lavender !important;
+    --x-btn-primary-pressed: @sapphire !important;
+    --x-btn-inverted: @surface1 !important;
+    --x-btn-inverted-hover: @surface2 !important;
+    --x-btn-inverted-pressed: @surface2 !important;
+    --x-btn-secondary: @surface0 !important;
+    --x-btn-secondary-hover: @surface1 !important;
+    --x-btn-secondary-pressed: @surface2 !important;
+    --x-btn-tertiary: fade(@text, 10%) !important;
+    --x-btn-tertiary-hover: fade(@text, 16%) !important;
+    --x-btn-tertiary-pressed: fade(@text, 22%) !important;
+    --x-btn-tertiary-opaque: @surface0 !important;
+    --x-btn-tertiary-opaque-hover: @surface1 !important;
+    --x-btn-tertiary-opaque-pressed: @surface2 !important;
+    --x-btn-ghost-hover: fade(@text, 8%) !important;
+    --x-btn-ghost-pressed: fade(@text, 14%) !important;
+    --x-btn-destructive: @red !important;
+    --x-btn-destructive-hover: @maroon !important;
+    --x-btn-destructive-pressed: fade(@red, 80%) !important;
+    --x-border-normal: @surface1 !important;
+    --x-border-divider: @surface0 !important;
+    --x-border-hover: @surface2 !important;
+    --x-border-active: @accent !important;
+    --x-border-media: @surface1 !important;
+    --x-border-elevated: @surface1 !important;
+    --x-border-destructive: @red !important;
+    --x-border-destructive-light: fade(@red, 30%) !important;
+    --x-overlay-normal: fade(@crust, 50%) !important;
+    --x-overlay-strong: fade(@crust, 75%) !important;
+    --x-hover-faint: fade(@text, 4%) !important;
+    --x-hover-subtle: fade(@text, 8%) !important;
+    --x-tooltip-bg: @surface0 !important;
+    --x-tooltip-fg: @text !important;
+    --x-segmented-control-thumb: @surface1 !important;
+    --x-skeleton-shimmer: fade(@text, 6%) !important;
+    --x-ring: @base !important;
+    --x-shadow-focus: 0 0 0 2px @accent !important;
+    --x-shadow-sm: 0 0 2px fade(@crust, 55%), 0 2px 10px fade(@crust, 45%) !important;
+    --x-shadow-md: 0 0 2px fade(@crust, 55%), 0 2px 10px fade(@crust, 45%) !important;
+    --x-shadow-lg: 0 0 2px fade(@crust, 55%), 0 2px 10px fade(@crust, 45%) !important;
+    --x-shadow-popup: 0 0 2px fade(@crust, 55%), 0 2px 10px fade(@crust, 45%) !important;
+    --x-shadow-toast: 0 0 2px fade(@crust, 55%), 0 2px 10px fade(@crust, 45%) !important;
+    --x-bg-alpha-00: fade(@crust, 0%) !important;
+    --x-bg-alpha-01: fade(@crust, 1%) !important;
+    --x-bg-alpha-02: fade(@crust, 2%) !important;
+    --x-bg-alpha-03: fade(@crust, 3%) !important;
+    --x-bg-alpha-04: fade(@crust, 4%) !important;
+    --x-bg-alpha-05: fade(@crust, 5%) !important;
+    --x-bg-alpha-06: fade(@crust, 6%) !important;
+    --x-bg-alpha-07: fade(@crust, 7%) !important;
+    --x-bg-alpha-08: fade(@crust, 8%) !important;
+    --x-bg-alpha-09: fade(@crust, 9%) !important;
+    --x-bg-alpha-10: fade(@crust, 10%) !important;
+    --x-bg-alpha-100: @base !important;
+    --x-bg-alpha-15: fade(@crust, 15%) !important;
+    --x-bg-alpha-20: fade(@crust, 20%) !important;
+    --x-bg-alpha-30: fade(@crust, 30%) !important;
+    --x-bg-alpha-40: fade(@crust, 40%) !important;
+    --x-bg-alpha-50: fade(@crust, 50%) !important;
+    --x-bg-alpha-60: fade(@crust, 60%) !important;
+    --x-bg-alpha-70: fade(@crust, 70%) !important;
+    --x-bg-alpha-80: fade(@crust, 80%) !important;
+    --x-bg-alpha-85: fade(@crust, 85%) !important;
+    --x-bg-alpha-90: fade(@crust, 90%) !important;
+    --x-bg-alpha-95: fade(@crust, 95%) !important;
+    --x-black-00: fade(@crust, 0%) !important;
+    --x-black-01: fade(@crust, 1%) !important;
+    --x-black-02: fade(@crust, 2%) !important;
+    --x-black-03: fade(@crust, 3%) !important;
+    --x-black-04: fade(@crust, 4%) !important;
+    --x-black-05: fade(@crust, 5%) !important;
+    --x-black-06: fade(@crust, 6%) !important;
+    --x-black-07: fade(@crust, 7%) !important;
+    --x-black-08: fade(@crust, 8%) !important;
+    --x-black-09: fade(@crust, 9%) !important;
+    --x-black-10: fade(@crust, 10%) !important;
+    --x-black-15: fade(@crust, 15%) !important;
+    --x-black-20: fade(@crust, 20%) !important;
+    --x-black-30: fade(@crust, 30%) !important;
+    --x-black-40: fade(@crust, 40%) !important;
+    --x-black-50: fade(@crust, 50%) !important;
+    --x-black-60: fade(@crust, 60%) !important;
+    --x-black-70: fade(@crust, 70%) !important;
+    --x-black-80: fade(@crust, 80%) !important;
+    --x-black-85: fade(@crust, 85%) !important;
+    --x-black-90: fade(@crust, 90%) !important;
+    --x-black-95: fade(@crust, 95%) !important;
+    --x-fg-alpha-00: fade(@text, 0%) !important;
+    --x-fg-alpha-01: fade(@text, 1%) !important;
+    --x-fg-alpha-02: fade(@text, 2%) !important;
+    --x-fg-alpha-03: fade(@text, 3%) !important;
+    --x-fg-alpha-04: fade(@text, 4%) !important;
+    --x-fg-alpha-05: fade(@text, 5%) !important;
+    --x-fg-alpha-06: fade(@text, 6%) !important;
+    --x-fg-alpha-07: fade(@text, 7%) !important;
+    --x-fg-alpha-08: fade(@text, 8%) !important;
+    --x-fg-alpha-09: fade(@text, 9%) !important;
+    --x-fg-alpha-10: fade(@text, 10%) !important;
+    --x-fg-alpha-100: @text !important;
+    --x-fg-alpha-15: fade(@text, 15%) !important;
+    --x-fg-alpha-20: fade(@text, 20%) !important;
+    --x-fg-alpha-30: fade(@text, 30%) !important;
+    --x-fg-alpha-40: fade(@text, 40%) !important;
+    --x-fg-alpha-50: fade(@text, 50%) !important;
+    --x-fg-alpha-60: fade(@text, 60%) !important;
+    --x-fg-alpha-70: fade(@text, 70%) !important;
+    --x-fg-alpha-80: fade(@text, 80%) !important;
+    --x-fg-alpha-85: fade(@text, 85%) !important;
+    --x-fg-alpha-90: fade(@text, 90%) !important;
+    --x-fg-alpha-95: fade(@text, 95%) !important;
+    --x-white-00: fade(@text, 0%) !important;
+    --x-white-01: fade(@text, 1%) !important;
+    --x-white-02: fade(@text, 2%) !important;
+    --x-white-03: fade(@text, 3%) !important;
+    --x-white-04: fade(@text, 4%) !important;
+    --x-white-05: fade(@text, 5%) !important;
+    --x-white-06: fade(@text, 6%) !important;
+    --x-white-07: fade(@text, 7%) !important;
+    --x-white-08: fade(@text, 8%) !important;
+    --x-white-09: fade(@text, 9%) !important;
+    --x-white-10: fade(@text, 10%) !important;
+    --x-white-15: fade(@text, 15%) !important;
+    --x-white-20: fade(@text, 20%) !important;
+    --x-white-30: fade(@text, 30%) !important;
+    --x-white-40: fade(@text, 40%) !important;
+    --x-white-50: fade(@text, 50%) !important;
+    --x-white-60: fade(@text, 60%) !important;
+    --x-white-70: fade(@text, 70%) !important;
+    --x-white-80: fade(@text, 80%) !important;
+    --x-white-85: fade(@text, 85%) !important;
+    --x-white-90: fade(@text, 90%) !important;
+    --x-white-95: fade(@text, 95%) !important;
+    --x-neutral-000: @text !important;
+    --x-neutral-050: @subtext1 !important;
+    --x-neutral-100: @text !important;
+    --x-neutral-200: @subtext1 !important;
+    --x-neutral-300: @subtext0 !important;
+    --x-neutral-400: @overlay2 !important;
+    --x-neutral-500: @overlay1 !important;
+    --x-neutral-600: @overlay0 !important;
+    --x-neutral-700: @surface2 !important;
+    --x-neutral-800: @surface1 !important;
+    --x-neutral-900: @surface0 !important;
+    --x-neutral-1000: @base !important;
+    --x-neutral-1100: @base !important;
+    --x-black: @base !important;
+    --x-white: @text !important;
+    --x-red-000: fade(@red, 10%) !important;
+    --x-red-050: fade(@red, 14%) !important;
+    --x-red-100: fade(@red, 16%) !important;
+    --x-red-200: fade(@red, 20%) !important;
+    --x-red-300: fade(@red, 24%) !important;
+    --x-red-400: fade(@red, 30%) !important;
+    --x-red-500: @red !important;
+    --x-red-600: @red !important;
+    --x-red-700: @red !important;
+    --x-red-800: fade(@red, 85%) !important;
+    --x-red-900: fade(@red, 70%) !important;
+    --x-red-1000: fade(@red, 50%) !important;
+    --x-red-1100: fade(@red, 35%) !important;
+    --x-green-000: fade(@green, 10%) !important;
+    --x-green-050: fade(@green, 14%) !important;
+    --x-green-100: fade(@green, 16%) !important;
+    --x-green-200: fade(@green, 20%) !important;
+    --x-green-300: fade(@green, 24%) !important;
+    --x-green-400: fade(@green, 30%) !important;
+    --x-green-500: @green !important;
+    --x-green-600: @green !important;
+    --x-green-700: @green !important;
+    --x-green-800: fade(@green, 85%) !important;
+    --x-green-900: fade(@green, 70%) !important;
+    --x-green-1000: fade(@green, 50%) !important;
+    --x-green-1100: fade(@green, 35%) !important;
+    --x-blue-000: fade(@blue, 10%) !important;
+    --x-blue-050: fade(@blue, 14%) !important;
+    --x-blue-100: fade(@blue, 16%) !important;
+    --x-blue-200: fade(@blue, 20%) !important;
+    --x-blue-300: fade(@blue, 24%) !important;
+    --x-blue-400: fade(@blue, 30%) !important;
+    --x-blue-500: @blue !important;
+    --x-blue-600: @blue !important;
+    --x-blue-700: @blue !important;
+    --x-blue-800: fade(@blue, 85%) !important;
+    --x-blue-900: fade(@blue, 70%) !important;
+    --x-blue-1000: fade(@blue, 50%) !important;
+    --x-blue-1100: fade(@blue, 35%) !important;
+    --x-yellow-000: fade(@yellow, 10%) !important;
+    --x-yellow-050: fade(@yellow, 14%) !important;
+    --x-yellow-100: fade(@yellow, 16%) !important;
+    --x-yellow-200: fade(@yellow, 20%) !important;
+    --x-yellow-300: fade(@yellow, 24%) !important;
+    --x-yellow-400: fade(@yellow, 30%) !important;
+    --x-yellow-500: @yellow !important;
+    --x-yellow-600: @yellow !important;
+    --x-yellow-700: @yellow !important;
+    --x-yellow-800: fade(@yellow, 85%) !important;
+    --x-yellow-900: fade(@yellow, 70%) !important;
+    --x-yellow-1000: fade(@yellow, 50%) !important;
+    --x-yellow-1100: fade(@yellow, 35%) !important;
+    --x-orange-000: fade(@peach, 10%) !important;
+    --x-orange-050: fade(@peach, 14%) !important;
+    --x-orange-100: fade(@peach, 16%) !important;
+    --x-orange-200: fade(@peach, 20%) !important;
+    --x-orange-300: fade(@peach, 24%) !important;
+    --x-orange-400: fade(@peach, 30%) !important;
+    --x-orange-500: @peach !important;
+    --x-orange-600: @peach !important;
+    --x-orange-700: @peach !important;
+    --x-orange-800: fade(@peach, 85%) !important;
+    --x-orange-900: fade(@peach, 70%) !important;
+    --x-orange-1000: fade(@peach, 50%) !important;
+    --x-orange-1100: fade(@peach, 35%) !important;
+    --x-purple-000: fade(@mauve, 10%) !important;
+    --x-purple-050: fade(@mauve, 14%) !important;
+    --x-purple-100: fade(@mauve, 16%) !important;
+    --x-purple-200: fade(@mauve, 20%) !important;
+    --x-purple-300: fade(@mauve, 24%) !important;
+    --x-purple-400: fade(@mauve, 30%) !important;
+    --x-purple-500: @mauve !important;
+    --x-purple-600: @mauve !important;
+    --x-purple-700: @mauve !important;
+    --x-purple-800: fade(@mauve, 85%) !important;
+    --x-purple-900: fade(@mauve, 70%) !important;
+    --x-purple-1000: fade(@mauve, 50%) !important;
+    --x-purple-1100: fade(@mauve, 35%) !important;
+    --x-plum-000: fade(@mauve, 10%) !important;
+    --x-plum-050: fade(@mauve, 14%) !important;
+    --x-plum-100: fade(@mauve, 16%) !important;
+    --x-plum-200: fade(@mauve, 20%) !important;
+    --x-plum-300: fade(@mauve, 24%) !important;
+    --x-plum-400: fade(@mauve, 30%) !important;
+    --x-plum-500: @mauve !important;
+    --x-plum-600: @mauve !important;
+    --x-plum-700: @mauve !important;
+    --x-plum-800: fade(@mauve, 85%) !important;
+    --x-plum-900: fade(@mauve, 70%) !important;
+    --x-plum-1000: fade(@mauve, 50%) !important;
+    --x-plum-1100: fade(@mauve, 35%) !important;
+    --x-magenta-000: fade(@pink, 10%) !important;
+    --x-magenta-050: fade(@pink, 14%) !important;
+    --x-magenta-100: fade(@pink, 16%) !important;
+    --x-magenta-200: fade(@pink, 20%) !important;
+    --x-magenta-300: fade(@pink, 24%) !important;
+    --x-magenta-400: fade(@pink, 30%) !important;
+    --x-magenta-500: @pink !important;
+    --x-magenta-600: @pink !important;
+    --x-magenta-700: @pink !important;
+    --x-magenta-800: fade(@pink, 85%) !important;
+    --x-magenta-900: fade(@pink, 70%) !important;
+    --x-magenta-1000: fade(@pink, 50%) !important;
+    --x-magenta-1100: fade(@pink, 35%) !important;
+    --x-teal-000: fade(@teal, 10%) !important;
+    --x-teal-050: fade(@teal, 14%) !important;
+    --x-teal-100: fade(@teal, 16%) !important;
+    --x-teal-200: fade(@teal, 20%) !important;
+    --x-teal-300: fade(@teal, 24%) !important;
+    --x-teal-400: fade(@teal, 30%) !important;
+    --x-teal-500: @teal !important;
+    --x-teal-600: @teal !important;
+    --x-teal-700: @teal !important;
+    --x-teal-800: fade(@teal, 85%) !important;
+    --x-teal-900: fade(@teal, 70%) !important;
+    --x-teal-1000: fade(@teal, 50%) !important;
+    --x-teal-1100: fade(@teal, 35%) !important;
+    --x-bg-sheets: @surface0 !important;
+    --x-bg-transparent: transparent !important;
+    --x-bg-success: fade(@green, 15%) !important;
+    --x-bg-warning: fade(@yellow, 15%) !important;
+    --x-bg-subscribe: fade(@accent, 15%) !important;
+    --x-fg-on-color: @crust !important;
+    --x-fg-on-brand: @crust !important;
+    --x-fg-brand: @accent !important;
+    --x-fg-destructive: @red !important;
+    --x-fg-success: @green !important;
+    --x-fg-warning: @yellow !important;
+    --x-fg-subscribe: @accent !important;
+    --x-brand-wash: fade(@accent, 15%) !important;
+    --color-background: ~"@{h-base} @{s-base} @{l-base}" !important;
+    --color-text: ~"@{h-text} @{s-text} @{l-text}" !important;
+    --color-border: ~"@{h-surface1} @{s-surface1} @{l-surface1}" !important;
+    --color-brand: @accent !important;
+    --color-blue-500: ~"@{h-blue} @{s-blue} @{l-blue}" !important;
+    --color-blue-200: ~"@{h-sapphire} @{s-sapphire} @{l-sapphire}" !important;
+    --color-blue-100: ~"@{h-sky} @{s-sky} @{l-sky}" !important;
+    --color-red-500: ~"@{h-red} @{s-red} @{l-red}" !important;
+    --color-green-500: ~"@{h-green} @{s-green} @{l-green}" !important;
+    --color-magenta-500: ~"@{h-pink} @{s-pink} @{l-pink}" !important;
+    --color-gray-100: ~"@{h-subtext1} @{s-subtext1} @{l-subtext1}" !important;
+    --color-gray-200: ~"@{h-subtext0} @{s-subtext0} @{l-subtext0}" !important;
+    --color-gray-300: ~"@{h-overlay2} @{s-overlay2} @{l-overlay2}" !important;
+    --color-gray-400: ~"@{h-overlay1} @{s-overlay1} @{l-overlay1}" !important;
+    --color-gray-500: ~"@{h-overlay0} @{s-overlay0} @{l-overlay0}" !important;
+    --color-drop-shadow: ~"@{r-crust} @{g-crust} @{b-crust}" !important;
+    --x-shadow-focus-destructive: 0 0 0 2px @red !important;
+    --x-modal-bg: @base !important;
+    --x-toast-bg: @surface0 !important;
+    --tw-ring-offset-color: @base !important;
+    --tw-ring-color: @accent !important;
+    --tw-shadow: 0 2px 10px fade(@crust, 55%) !important;
+    --tw-shadow-color: fade(@crust, 55%) !important;
+    --tw-shadow-alpha: 100% !important;
+    --tw-drop-shadow: none !important;
+  }
+
+// The names the baseline's component rules use for the palette. Every value is a
+// shared token; `--xm-mauve` follows the accent, like the other brand surfaces.
+:root {
+  --xm-base: @base;
+  --xm-mantle: @mantle;
+  --xm-crust: @crust;
+  --xm-mid: @surface0;
+  --xm-surface0: @surface0;
+  --xm-surface1: @surface1;
+  --xm-surface2: @surface2;
+  --xm-overlay0: @overlay0;
+  --xm-overlay1: @overlay1;
+  --xm-overlay2: @overlay2;
+  --xm-subtext0: @subtext0;
+  --xm-subtext1: @subtext1;
+  --xm-text: @text;
+  --xm-mauve: @accent;
+  --xm-lavender: @lavender;
+  --xm-blue: @blue;
+  --xm-sapphire: @sapphire;
+  --xm-red: @red;
+  --xm-green: @green;
+  --xm-peach: @peach;
+  --xm-yellow: @yellow;
+}
+
+// ---------------------------------------------------------------------------
+// 02. Page-level overrides (ids 74 + 62): what the token layer cannot reach.
+// Every rule sets colour, border colour or scrollbar colour only — no width,
+// height, padding, margin, position, display or overflow, so the columns, the
+// virtualised timeline and the responsive breakpoints keep their geometry.
+// ---------------------------------------------------------------------------
+
+// 2.1 Page background and columns.
+body,
+#react-root {
+  background-color: var(--xm-mantle) !important;
+  color: var(--xm-text) !important;
+}
+html {
+  scrollbar-color: var(--xm-surface2) var(--xm-crust) !important;
+}
+main[role="main"],
+[data-testid="primaryColumn"],
+[data-testid="sidebarColumn"] {
+  background-color: var(--xm-base) !important;
+  border-color: var(--xm-surface0) !important;
+}
+header[role="banner"] {
+  background-color: var(--xm-mantle) !important;
+  border-color: var(--xm-surface0) !important;
+}
+
+// 2.2 Left navigation.
+header[role="banner"] nav a:hover,
+header[role="banner"] [role="navigation"] a:hover {
+  background-color: var(--xm-surface0) !important;
+}
+header[role="banner"] a,
+header[role="banner"] [role="navigation"] a {
+  color: var(--xm-text) !important;
+}
+
+// 2.3 Search box.
+form[role="search"] {
+  background-color: var(--xm-surface0) !important;
+  border-color: var(--xm-surface1) !important;
+}
+[data-testid="SearchBox_Search_Input"] {
+  color: var(--xm-text) !important;
+  caret-color: @accent !important;
+  background-color: transparent !important;
+}
+[data-testid="SearchBox_Search_Input"]::placeholder {
+  color: var(--xm-overlay2) !important;
+}
+form[role="search"] div {
+  background-color: transparent !important;
+}
+
+// 2.4 Composer (Draft.js).
+[data-testid="tweetTextarea_0"],
+[data-testid="tweetTextarea_0"] .public-DraftEditor-content {
+  color: var(--xm-text) !important;
+  caret-color: @accent !important;
+}
+.public-DraftEditorPlaceholder-root {
+  color: var(--xm-overlay2) !important;
+}
+
+// 2.5 Post content.
+[data-testid="tweetText"] {
+  color: var(--xm-text) !important;
+}
+[data-testid="tweetText"] a,
+[data-testid="tweetText"] a:visited {
+  color: var(--xm-blue) !important;
+}
+[data-testid="User-Name"],
+[data-testid="User-Name"] a {
+  color: var(--xm-text) !important;
+}
+article[data-testid="tweet"] time {
+  color: var(--xm-subtext0) !important;
+}
+[data-testid="cellInnerDiv"] {
+  border-color: var(--xm-surface0) !important;
+}
+[data-testid="cellInnerDiv"]:hover {
+  background-color: var(--xm-mid) !important;
+}
+
+// 2.6 Right column.
+[data-testid="sidebarColumn"] section,
+[data-testid="sidebarColumn"] [role="region"] {
+  background-color: var(--xm-mantle) !important;
+  border-color: var(--xm-surface0) !important;
+}
+[data-testid="trend"]:hover,
+[data-testid="sidebarColumn"] a[role="link"]:hover {
+  background-color: var(--xm-surface0) !important;
+}
+[data-testid="sidebarColumn"]
+  div:not([data-testid$="-follow"]):not([data-testid$="-unfollow"]) {
+  background-color: transparent !important;
+}
+[data-testid="sidebarColumn"] a[href*="premium"] {
+  background-color: var(--xm-mauve) !important;
+  color: var(--xm-crust) !important;
+}
+[data-testid="sidebarColumn"] a[href*="premium"]:hover {
+  background-color: var(--xm-lavender) !important;
+}
+
+// 2.7 Primary action buttons: Post, Follow, Subscribe. The accent with crust
+// ink (the baseline's own pairing; mauve-ink-on-mauve would be invisible).
+[data-testid="tweetButton"],
+[data-testid="tweetButtonInline"],
+[data-testid="SideNav_NewTweet_Button"] {
+  background-color: var(--xm-mauve) !important;
+  color: var(--xm-crust) !important;
+}
+[data-testid="tweetButton"]:hover,
+[data-testid="tweetButtonInline"]:hover,
+[data-testid="SideNav_NewTweet_Button"]:hover {
+  background-color: var(--xm-lavender) !important;
+  color: var(--xm-crust) !important;
+}
+[data-testid$="-follow"] {
+  background-color: var(--xm-mauve) !important;
+  color: var(--xm-crust) !important;
+  border-color: transparent !important;
+}
+[data-testid$="-follow"]:hover {
+  background-color: var(--xm-lavender) !important;
+}
+[data-testid$="-unfollow"] {
+  background-color: var(--xm-surface0) !important;
+  color: var(--xm-text) !important;
+  border-color: var(--xm-surface1) !important;
+}
+[data-testid$="-unfollow"]:hover {
+  background-color: var(--xm-mid) !important;
+  color: var(--xm-red) !important;
+  border-color: var(--xm-red) !important;
+}
+
+// 2.8 Menus, dialogs, popovers, tooltips, toasts, sheets.
+// `:root:root` (0,2,0) because X's XDS flow styles these with a literal #fff
+// through one utility class; one class with `!important` would beat a plain
+// `[role="dialog"]`, and the escalation does not depend on style order.
+:root:root [role="dialog"],
+:root:root [role="alertdialog"],
+:root:root [role="menu"],
+:root:root [role="listbox"],
+:root:root [data-testid="Dropdown"],
+:root:root [data-testid="sheetDialog"],
+:root:root [class*="xds-modal"],
+:root:root [class*="xds-sheet"] {
+  background-color: var(--xm-surface0) !important;
+  color: var(--xm-text) !important;
+  border-color: var(--xm-surface1) !important;
+  box-shadow: 0 4px 18px fade(@crust, 65%) !important;
+}
+:root:root [role="tooltip"] {
+  background-color: var(--xm-surface1) !important;
+  color: var(--xm-text) !important;
+}
+[role="menuitem"]:hover,
+[role="option"]:hover,
+[role="menuitem"][aria-selected="true"],
+[role="option"][aria-selected="true"] {
+  background-color: fade(@text, 8%) !important;
+  color: var(--xm-text) !important;
+}
+[data-testid="mask"] {
+  background-color: fade(@crust, 60%) !important;
+}
+
+// 2.9 Timeline tabs and composer area.
+[data-testid="primaryColumn"] div:has([role="tablist"]) {
+  background-color: var(--xm-base) !important;
+}
+[data-testid="primaryColumn"] [role="tablist"] {
+  background-color: transparent !important;
+}
+[data-testid="primaryColumn"] [role="tablist"] [role="tab"] {
+  color: var(--xm-subtext0) !important;
+}
+[data-testid="primaryColumn"] [role="tablist"] [role="tab"][aria-selected="true"] {
+  color: var(--xm-text) !important;
+}
+[data-testid="primaryColumn"] div:has([data-testid="tweetButtonInline"]),
+[data-testid="primaryColumn"] div:has([data-testid="tweetTextarea_0"]) {
+  background-color: var(--xm-base) !important;
+}
+
+// 2.10 Media viewer.
+[data-testid="swipeToDismiss"],
+div:has([data-testid="swipeToDismiss"]) {
+  background-color: var(--xm-crust) !important;
+}
+div:has(article[data-testid="tweet"]):has([data-testid="tweetTextarea_0"]) {
+  background-color: var(--xm-base) !important;
+  border-color: var(--xm-surface0) !important;
+}
+body:has([data-testid="swipeToDismiss"])
+  button:not([data-testid="tweetButton"]):not([data-testid="tweetButtonInline"]) {
+  background-color: var(--xm-surface0) !important;
+  color: var(--xm-text) !important;
+}
+
+// 2.11 Timeline progress track: neutralize the track, keep the fill (the fill
+// carries the brand colour and is the only thing that moves).
+[role="progressbar"] {
+  background-color: transparent !important;
+}
+
+// 2.12 Inline hardcoded colors. X paints many elements through the `style`
+// attribute with the raw rgb values of its own light/dim themes, so they are
+// matched by value instead of by hashed atomic classes. 62's variant painted a
+// mauve *background* on elements that only carry a blue text colour (a solid
+// block behind links); 74's fix — colour only, background only when the element
+// is the button itself — is what is kept here.
+[style*="background-color: rgb(0, 0, 0)"],
+[style*="background-color: rgb(21, 32, 43)"],
+[style*="background-color: rgb(25, 39, 52)"] {
+  background-color: @base !important;
+}
+[style*="border-color: rgb(47, 51, 54)"],
+[style*="border-color: rgb(56, 68, 88)"] {
+  border-color: @surface1 !important;
+}
+[style*="color: rgb(29, 155, 240)"],
+[style*="color: rgb(26, 140, 216)"] {
+  color: @accent !important;
+}
+[style*="background-color: rgb(29, 155, 240)"],
+[style*="background-color: rgb(26, 140, 216)"] {
+  background-color: @accent !important;
+  color: @crust !important;
+}
+[style*="color: rgb(239, 243, 244)"],
+[style*="color: rgb(247, 249, 249)"] {
+  color: @text !important;
+}
+[style*="color: rgb(113, 118, 123)"],
+[style*="color: rgb(139, 148, 158)"] {
+  color: @subtext0 !important;
+}
+[style*="color: rgb(249, 24, 128)"] {
+  color: @red !important;
+}
+[style*="color: rgb(0, 186, 124)"] {
+  color: @green !important;
+}
+
+// 2.13 Atomic classes still emitted by the app (verified in the baseline).
+// r-16y2uox is flex-grow and is intentionally not matched.
+.r-kemksi,
+.r-cl2sl0,
+.r-5zmot {
+  background-color: @base !important;
+}
+.r-1hdo0pc,
+.r-g2wdr4,
+.r-1bnu78o {
+  background-color: @surface0 !important;
+}
+.r-1roi411 {
+  border-color: @surface1 !important;
+}
+
+// ---------------------------------------------------------------------------
+// 03. Controls and states (id 81 §03: only the selectors it measured, or the
+// stable semantic groups — roles and the input tags). No rule here sets a size,
+// so the composer's auto-growth, the character counter and the virtualised
+// lists are untouched.
+// ---------------------------------------------------------------------------
+
+// 3.1 Text inputs: the login fields, the composer and the DM box. X uses
+// <input> in the login flow and <div contenteditable> inside the app.
+// The background stays transparent (the wrapper paints it, via
+// --x-bg-inputs): painting it here would nest a second frame inside the field.
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+textarea,
+[role="textbox"],
+[contenteditable]:not([contenteditable="false"]) {
+  background-color: transparent !important;
+  color: var(--xm-text) !important;
+  caret-color: @accent !important;
+}
+input::placeholder,
+textarea::placeholder,
+[contenteditable]::placeholder {
+  color: var(--xm-subtext0) !important;
+  opacity: 1 !important;
+}
+input:focus,
+textarea:focus,
+[role="textbox"]:focus,
+[contenteditable]:focus {
+  outline: 2px solid @accent !important;
+  outline-offset: -2px !important;
+}
+
+// 3.2 Button and control states. The colour of a toggle comes from the token
+// family it uses (like = red, repost = green, bookmark = blue), so only the
+// *disabled* state is set here — and it lowers the ink without touching
+// opacity, which would dim the whole control.
+[role="button"][aria-disabled="true"],
+[disabled] {
+  color: @overlay0 !important;
+}
+
+// 3.3 Keyboard focus and selection.
+:where(a, button, [role="button"], input, textarea, [contenteditable], [tabindex]):focus-visible {
+  outline: 2px solid @accent !important;
+  outline-offset: 1px !important;
+}
+:focus-visible {
+  outline-color: @accent !important;
+}
+::selection {
+  background-color: fade(@accent, 35%) !important;
+  color: @text !important;
+}
+
+// 3.4 Dividers and separators: colour only, never thickness or spacing.
+[role="separator"],
+hr {
+  border-color: var(--xm-surface0) !important;
+  background-color: var(--xm-surface0) !important;
+}
+
+// 3.5 Scrollbars. No width or height: setting a width on `::-webkit-scrollbar`
+// changes the content box of every scroll container and breaks X's virtualised
+// timeline. `html { scrollbar-color }` above covers Firefox.
+::-webkit-scrollbar {
+  background-color: var(--xm-crust) !important;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--xm-surface2) !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--xm-surface1) !important;
+}
+
+// 3.6 Native checkbox, radio and switch keep their own painting; only the
+// accent colour is set, so the checked state stays distinguishable.
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: @accent !important;
+}
+
+// 04. Square UI (shared engine, docs/design/square-ui.md).
+// Route 1 zeroes X's own `--x-radius-m` (the token its utility classes read),
+// route 3 repeats the reset on `:root:root`-escalated selectors because X's XDS
+// utilities carry `!important` radius declarations of their own. Both are inside
+// the `squareUI` switch; no clip-path, mask or SVG geometry is touched.
+#lib.square-tokens(0px; x-radius-m);
+#lib.square-hard();
+
+// 05. Font policy (additive; text surfaces only).
+#lib.typography();

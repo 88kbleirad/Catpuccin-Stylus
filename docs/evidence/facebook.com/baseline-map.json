@@ -1,0 +1,655 @@
+{
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "id": 30,
+    "name": "facebook.com",
+    "enabled": true
+  },
+  "generatedBy": "tools/port-baseline.mjs",
+  "bytesIn": 122629,
+  "bytesOut": 123371,
+  "paletteCopiesDropped": [],
+  "prefixCandidates": [],
+  "copiesKeptWithToken": [
+    {
+      "name": "--ct-crust",
+      "hex": "#11111b",
+      "token": "crust"
+    },
+    {
+      "name": "--ct-mantle",
+      "hex": "#181825",
+      "token": "mantle"
+    },
+    {
+      "name": "--ct-base",
+      "hex": "#1e1e2e",
+      "token": "base"
+    },
+    {
+      "name": "--ct-surface0",
+      "hex": "#313244",
+      "token": "surface0"
+    },
+    {
+      "name": "--ct-surface1",
+      "hex": "#45475a",
+      "token": "surface1"
+    },
+    {
+      "name": "--ct-surface2",
+      "hex": "#585b70",
+      "token": "surface2"
+    },
+    {
+      "name": "--ct-overlay0",
+      "hex": "#6c7086",
+      "token": "overlay0"
+    },
+    {
+      "name": "--ct-overlay1",
+      "hex": "#7f849c",
+      "token": "overlay1"
+    },
+    {
+      "name": "--ct-overlay2",
+      "hex": "#9399b2",
+      "token": "overlay2"
+    },
+    {
+      "name": "--ct-subtext0",
+      "hex": "#a6adc8",
+      "token": "subtext0"
+    },
+    {
+      "name": "--ct-subtext1",
+      "hex": "#bac2de",
+      "token": "subtext1"
+    },
+    {
+      "name": "--ct-text",
+      "hex": "#cdd6f4",
+      "token": "text"
+    },
+    {
+      "name": "--ct-lavender",
+      "hex": "#b4befe",
+      "token": "lavender"
+    },
+    {
+      "name": "--ct-blue",
+      "hex": "#89b4fa",
+      "token": "blue"
+    },
+    {
+      "name": "--ct-sapphire",
+      "hex": "#74c7ec",
+      "token": "sapphire"
+    },
+    {
+      "name": "--ct-sky",
+      "hex": "#89dceb",
+      "token": "sky"
+    },
+    {
+      "name": "--ct-teal",
+      "hex": "#94e2d5",
+      "token": "teal"
+    },
+    {
+      "name": "--ct-green",
+      "hex": "#a6e3a1",
+      "token": "green"
+    },
+    {
+      "name": "--ct-yellow",
+      "hex": "#f9e2af",
+      "token": "yellow"
+    },
+    {
+      "name": "--ct-peach",
+      "hex": "#fab387",
+      "token": "peach"
+    },
+    {
+      "name": "--ct-maroon",
+      "hex": "#eba0ac",
+      "token": "maroon"
+    },
+    {
+      "name": "--ct-red",
+      "hex": "#f38ba8",
+      "token": "red"
+    },
+    {
+      "name": "--ct-mauve",
+      "hex": "#cba6f7",
+      "token": "mauve"
+    },
+    {
+      "name": "--ct-pink",
+      "hex": "#f5c2e7",
+      "token": "pink"
+    },
+    {
+      "name": "--ct-flamingo",
+      "hex": "#f2cdcd",
+      "token": "flamingo"
+    },
+    {
+      "name": "--ct-rosewater",
+      "hex": "#f5e0dc",
+      "token": "rosewater"
+    }
+  ],
+  "literalsKept": [
+    {
+      "literal": "#ffffff",
+      "count": 34
+    },
+    {
+      "literal": "#d1d3d5",
+      "count": 9
+    },
+    {
+      "literal": "#242526",
+      "count": 9
+    },
+    {
+      "literal": "#111112",
+      "count": 9
+    },
+    {
+      "literal": "#3e4042",
+      "count": 8
+    },
+    {
+      "literal": "#0866ff",
+      "count": 7
+    },
+    {
+      "literal": "#18191a",
+      "count": 7
+    },
+    {
+      "literal": "#0082fb",
+      "count": 7
+    },
+    {
+      "literal": "#050505",
+      "count": 5
+    },
+    {
+      "literal": "#e4e6eb",
+      "count": 5
+    },
+    {
+      "literal": "#bec3c9",
+      "count": 5
+    },
+    {
+      "literal": "#606770",
+      "count": 5
+    },
+    {
+      "literal": "#4b4d4f",
+      "count": 5
+    },
+    {
+      "literal": "#686a6e",
+      "count": 5
+    },
+    {
+      "literal": "#f3f4f5",
+      "count": 5
+    },
+    {
+      "literal": "#1c1e21",
+      "count": 4
+    },
+    {
+      "literal": "#385898",
+      "count": 4
+    },
+    {
+      "literal": "#28292b",
+      "count": 4
+    },
+    {
+      "literal": "#1c2b33",
+      "count": 3
+    },
+    {
+      "literal": "#000000",
+      "count": 3
+    },
+    {
+      "literal": "#303030",
+      "count": 3
+    },
+    {
+      "literal": "#f0f2f5",
+      "count": 3
+    },
+    {
+      "literal": "#525456",
+      "count": 3
+    },
+    {
+      "literal": "#b0b3b8",
+      "count": 3
+    },
+    {
+      "literal": "#8a8d91",
+      "count": 3
+    },
+    {
+      "literal": "#fb7d87",
+      "count": 3
+    },
+    {
+      "literal": "#e41e3f",
+      "count": 2
+    },
+    {
+      "literal": "#1d85fc",
+      "count": 2
+    },
+    {
+      "literal": "#383b3d",
+      "count": 2
+    },
+    {
+      "literal": "#182849",
+      "count": 2
+    },
+    {
+      "literal": "#c4c6c9",
+      "count": 2
+    },
+    {
+      "literal": "#31a24c",
+      "count": 2
+    },
+    {
+      "literal": "#bcc0c4",
+      "count": 2
+    },
+    {
+      "literal": "#d66100",
+      "count": 2
+    },
+    {
+      "literal": "#fe9da6",
+      "count": 2
+    },
+    {
+      "literal": "#78beff",
+      "count": 2
+    },
+    {
+      "literal": "#0b991f",
+      "count": 2
+    },
+    {
+      "literal": "#856cff",
+      "count": 2
+    },
+    {
+      "literal": "#f63368",
+      "count": 2
+    },
+    {
+      "literal": "#0c9293",
+      "count": 2
+    },
+    {
+      "literal": "#b47700",
+      "count": 2
+    },
+    {
+      "literal": "#ebedf0",
+      "count": 2
+    },
+    {
+      "literal": "#dadde1",
+      "count": 2
+    },
+    {
+      "literal": "#ccd0d5",
+      "count": 2
+    },
+    {
+      "literal": "#f3425f",
+      "count": 2
+    },
+    {
+      "literal": "#65676b",
+      "count": 2
+    },
+    {
+      "literal": "#ffd8db",
+      "count": 2
+    },
+    {
+      "literal": "#3a3b3c",
+      "count": 1
+    },
+    {
+      "literal": "#1f1f20",
+      "count": 1
+    },
+    {
+      "literal": "#323436",
+      "count": 1
+    },
+    {
+      "literal": "#065f46",
+      "count": 1
+    },
+    {
+      "literal": "#1f3520",
+      "count": 1
+    },
+    {
+      "literal": "#6f7276",
+      "count": 1
+    },
+    {
+      "literal": "#77a7ff",
+      "count": 1
+    },
+    {
+      "literal": "#4b4c4f",
+      "count": 1
+    },
+    {
+      "literal": "#154321",
+      "count": 1
+    },
+    {
+      "literal": "#5b2f05",
+      "count": 1
+    },
+    {
+      "literal": "#73161a",
+      "count": 1
+    },
+    {
+      "literal": "#14367e",
+      "count": 1
+    },
+    {
+      "literal": "#3d2a82",
+      "count": 1
+    },
+    {
+      "literal": "#e7f3ff",
+      "count": 1
+    },
+    {
+      "literal": "#d31130",
+      "count": 1
+    },
+    {
+      "literal": "#b5b7bb",
+      "count": 1
+    },
+    {
+      "literal": "#471b1c",
+      "count": 1
+    },
+    {
+      "literal": "#10b981",
+      "count": 1
+    },
+    {
+      "literal": "#0143b5",
+      "count": 1
+    },
+    {
+      "literal": "#4e4f50",
+      "count": 1
+    },
+    {
+      "literal": "#e85d07",
+      "count": 1
+    },
+    {
+      "literal": "#3e93f8",
+      "count": 1
+    },
+    {
+      "literal": "#323435",
+      "count": 1
+    },
+    {
+      "literal": "#081123",
+      "count": 1
+    },
+    {
+      "literal": "#051509",
+      "count": 1
+    },
+    {
+      "literal": "#200c06",
+      "count": 1
+    },
+    {
+      "literal": "#120e25",
+      "count": 1
+    },
+    {
+      "literal": "#200b11",
+      "count": 1
+    },
+    {
+      "literal": "#021419",
+      "count": 1
+    },
+    {
+      "literal": "#1d0e05",
+      "count": 1
+    },
+    {
+      "literal": "#102f19",
+      "count": 1
+    },
+    {
+      "literal": "#461d0e",
+      "count": 1
+    },
+    {
+      "literal": "#292448",
+      "count": 1
+    },
+    {
+      "literal": "#471a23",
+      "count": 1
+    },
+    {
+      "literal": "#0a2d34",
+      "count": 1
+    },
+    {
+      "literal": "#422005",
+      "count": 1
+    },
+    {
+      "literal": "#e6f2ff",
+      "count": 1
+    },
+    {
+      "literal": "#292929",
+      "count": 1
+    },
+    {
+      "literal": "#5aa7ff",
+      "count": 1
+    },
+    {
+      "literal": "#75b6ff",
+      "count": 1
+    },
+    {
+      "literal": "#acafb2",
+      "count": 1
+    },
+    {
+      "literal": "#4599ff",
+      "count": 1
+    },
+    {
+      "literal": "#818487",
+      "count": 1
+    },
+    {
+      "literal": "#33363a",
+      "count": 1
+    },
+    {
+      "literal": "#4ba9fe",
+      "count": 1
+    },
+    {
+      "literal": "#cbd2d9",
+      "count": 1
+    },
+    {
+      "literal": "#1877f2",
+      "count": 1
+    },
+    {
+      "literal": "#9360f7",
+      "count": 1
+    },
+    {
+      "literal": "#f7b928",
+      "count": 1
+    },
+    {
+      "literal": "#45bd62",
+      "count": 1
+    },
+    {
+      "literal": "#fb724b",
+      "count": 1
+    },
+    {
+      "literal": "#2abba7",
+      "count": 1
+    },
+    {
+      "literal": "#ff66bf",
+      "count": 1
+    },
+    {
+      "literal": "#54c7ec",
+      "count": 1
+    },
+    {
+      "literal": "#7952ff",
+      "count": 1
+    },
+    {
+      "literal": "#31a73b",
+      "count": 1
+    },
+    {
+      "literal": "#96cbff",
+      "count": 1
+    },
+    {
+      "literal": "#0d8626",
+      "count": 1
+    },
+    {
+      "literal": "#ffa24f",
+      "count": 1
+    },
+    {
+      "literal": "#e638b3",
+      "count": 1
+    },
+    {
+      "literal": "#ff6877",
+      "count": 1
+    },
+    {
+      "literal": "#1dc3b9",
+      "count": 1
+    },
+    {
+      "literal": "#aa59ff",
+      "count": 1
+    },
+    {
+      "literal": "#ff9831",
+      "count": 1
+    },
+    {
+      "literal": "#f6cf4d",
+      "count": 1
+    },
+    {
+      "literal": "#ebf5ff",
+      "count": 1
+    },
+    {
+      "literal": "#434648",
+      "count": 1
+    },
+    {
+      "literal": "#cbe5ff",
+      "count": 1
+    },
+    {
+      "literal": "#f5f6f7",
+      "count": 1
+    },
+    {
+      "literal": "#ffba00",
+      "count": 1
+    },
+    {
+      "literal": "#4dbba6",
+      "count": 1
+    },
+    {
+      "literal": "#d2f0ea",
+      "count": 1
+    },
+    {
+      "literal": "#fef2d1",
+      "count": 1
+    },
+    {
+      "literal": "#ecf3ff",
+      "count": 1
+    },
+    {
+      "literal": "#65686c",
+      "count": 1
+    },
+    {
+      "literal": "#828282",
+      "count": 1
+    },
+    {
+      "literal": "#0a7cff",
+      "count": 1
+    },
+    {
+      "literal": "#0069ff",
+      "count": 1
+    }
+  ],
+  "review": {
+    "radiusDeclarations": 20,
+    "radiusZero": 0,
+    "fontFamilyDeclarations": 0,
+    "layoutDeclarations": 0,
+    "importantDeclarations": 607,
+    "customPropertiesKept": 519
+  }
+}

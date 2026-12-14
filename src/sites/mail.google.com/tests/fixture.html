@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- Synthetic page for src/sites/mail.google.com/style.less: the Gmail structures
+     the port names, reduced to what its selectors need — the app bar with the
+     search field, the Mail/Chat/Meet rail and its compose button, the nav ladder,
+     the inbox table (unread `.zE`, read `.yO`, selected `.x7`), a message view
+     whose body is a sender's `.a3s` subtree (a table, a code block, a link and an
+     avatar image), the reply strip, the edit-label dialog, the compose window's
+     `#input-styling` controls and rich-text editor, and the label/tab chips.
+     Not a copy of the live DOM (https://mail.google.com/ redirects to
+     accounts.google.com — docs/evidence/mail.google.com/access-mail.google.com.json),
+     it is the contract the adapter must keep. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>mail.google.com fixture</title>
+  </head>
+  <body>
+    <div role="banner">
+      <a href="/mail/u/0" aria-label="Gmail">Gmail</a>
+      <form role="search">
+        <div class="gb_hd">
+          <button type="button" aria-label="Search mail">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1" /></svg>
+          </button>
+          <input type="text" aria-label="Search mail" placeholder="Search mail" />
+          <button type="button" aria-label="Advanced search options">options</button>
+        </div>
+      </form>
+    </div>
+
+    <div role="navigation" class="aeN">
+      <div class="aBA">
+        <div class="z0"><button class="T-I T-I-KE L3" type="button">Compose</button></div>
+        <div class="TO NQ" role="treeitem" aria-selected="true"><div class="nU"><span class="n0">Inbox</span><span class="bsU">3</span></div></div>
+        <div class="TO nZ" role="treeitem"><div class="nU"><span class="n0">Starred</span></div></div>
+        <div class="TO ol" role="treeitem"><div class="nU"><span class="n0">Sent</span></div></div>
+        <div class="aYF" role="tab" aria-selected="true">Mail</div>
+        <div class="aYF" role="tab">Chat</div>
+      </div>
+    </div>
+
+    <div role="main" class="bkK">
+      <div role="toolbar"><button type="button" class="T-I aOd">Archive</button><span class="y2">1–50 of 50</span></div>
+      <table class="F cf zt">
+        <tbody>
+          <tr class="zA zE" aria-selected="false">
+            <td><input type="checkbox" aria-label="Select" /></td>
+            <td><span class="bA4">Alice</span> <span class="y2">9:41</span></td>
+            <td><span class="bog">Quarterly report</span><span class="y2"> — attached below</span><span class="xW">Q3</span></td>
+          </tr>
+          <tr class="zA yO">
+            <td><span class="bA4">Bob</span> <span class="y2">Yesterday</span></td>
+            <td><span class="bog">Re: lunch</span></td>
+          </tr>
+          <tr class="zA x7" aria-selected="true">
+            <td><span class="bA4">Carol</span></td>
+            <td><span class="bog">Selected row</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div role="contentinfo"><span class="aeG">Last account activity</span></div>
+    </div>
+
+    <div role="complementary" class="bAn">
+      <div class="aHU">
+        <div class="hx">
+          <span class="gD">Alice &lt;alice@example.com&gt;</span>
+          <span class="go">alice@example.com</span>
+          <span class="g3">9:41 AM</span>
+          <h2 class="hP">Quarterly report</h2>
+        </div>
+        <div class="ii">
+          <div class="a3s">
+            <p>Hello,</p>
+            <table>
+              <tbody>
+                <tr><td>Revenue</td><td>4,200</td></tr>
+              </tbody>
+            </table>
+            <pre><code>const total = 4200;</code></pre>
+            <p><a href="https://example.com/report">Full report</a></p>
+            <img alt="avatar" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
+          </div>
+        </div>
+        <div class="amr"><div class="amn"><button class="ams" type="button">Reply</button></div></div>
+        <div class="ac5 gB"><button class="ams bkG" type="button">Forward</button></div>
+      </div>
+    </div>
+
+    <div class="aAy" role="tablist">
+      <div class="aAy aYv" role="tab" aria-selected="true"><span class="aKz">Primary</span></div>
+      <div class="aAy" role="tab"><span class="aKz">Promotions</span></div>
+      <span class="agt">Label</span>
+    </div>
+
+    <div role="dialog" aria-modal="true" class="Kj-JD">
+      <span class="Kj-JD-K7-K0">Edit label</span>
+      <div class="Kj-JD-Jz">Label name</div>
+      <div class="Kj-JD-Jl">
+        <button type="button" class="J-at1-auR" data-mdc-dialog-action="cancel">Cancel</button>
+        <button type="button" class="J-at1-atl" data-mdc-dialog-action="ok">Save</button>
+      </div>
+    </div>
+
+    <div role="menu" class="J-M">
+      <div class="J-N" role="menuitem">Mark as read</div>
+      <div class="J-N" role="menuitem">Archive</div>
+    </div>
+
+    <div id="input-styling">
+      <input type="text" placeholder="Label name" />
+      <select aria-label="Move to"><option>Inbox</option></select>
+      <button type="button">Create</button>
+    </div>
+
+    <div class="compose">
+      <input type="text" class="aoT" aria-label="To" value="" />
+      <input type="text" class="aoT" aria-label="Subject" value="" />
+      <div class="Am Al editable" contenteditable="true" role="textbox" aria-label="Message Body">Draft text</div>
+      <textarea aria-label="Plain text">plain</textarea>
+      <button type="button" class="T-I T-I-atl">Send</button>
+    </div>
+  </body>
+</html>

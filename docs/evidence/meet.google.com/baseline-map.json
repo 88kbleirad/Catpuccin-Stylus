@@ -1,0 +1,226 @@
+{
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "ids": [
+      87
+    ],
+    "winner": 87
+  },
+  "generatedBy": "tools/port-baseline.mjs (transcription and palette mapping) + the product split documented in docs/design/decisions/0019-gmail.md",
+  "style": "src/sites/meet.google.com/style.less",
+  "method": "meet.google.com folds baseline id 87 (the only id of the export whose scope includes meet.google.com), split by product. It carries: the `:root`/`html`/`body` layer, the universal `*` GM3 token block, the \u201cCHAT & MEET\u201d safety net 13.9, the Chat component vocabulary Meet's in-call chat panel renders (13.5-13.8, an inference \u2014 see meta.json > statusNote), and the Meet sections 14.1-14.3. It drops every Gmail-only and Chat-shell declaration of the same style (mail.google.com and chat.google.com own them), including the MD3 / Angular-Material / Material-Web families id 87 declares in 13.0 under a comment scoped to Google Chat.",
+  "metric": "counted per source id against the adapter's own style.less: `selectorParts` are the comma-separated selectors of the style, `selectorPartsCarried` those the adapter also uses; a rule group counts as carried when at least one of its selectors is used, and `declarations` counts the declarations of the style with the engine-owned radius declarations excluded (every `border-radius` declaration of the baselines is removed from the port; the zeroing is #lib.square()/#lib.square-hard(), the circular exceptions are baseline.dropped)",
+  "port": {
+    "ruleGroups": 60,
+    "declarations": 182
+  },
+  "sources": {
+    "87": {
+      "name": "Gmail \u2013 Catppuccin Mocha (Unified Square)",
+      "enabled": false,
+      "bytes": 81418,
+      "paletteCopiesDropped": [],
+      "copiesKeptWithToken": [
+        {
+          "name": "--pkw-background",
+          "hex": "#181825",
+          "token": "mantle"
+        },
+        {
+          "name": "--pkw-outline",
+          "hex": "#313244",
+          "token": "surface0"
+        },
+        {
+          "name": "--pkw-outline-variant",
+          "hex": "#313244",
+          "token": "surface0"
+        },
+        {
+          "name": "--pkw-on-surface-variant",
+          "hex": "#cdd6f4",
+          "token": "text"
+        },
+        {
+          "name": "--gm3-dialog-refactored-container-color",
+          "hex": "#1e1e2e",
+          "token": "base"
+        },
+        {
+          "name": "--gm3-dialog-refactored-supporting-text-color",
+          "hex": "#cdd6f4",
+          "token": "text"
+        },
+        {
+          "name": "--gm3-dialog-refactored-headline-color",
+          "hex": "#cdd6f4",
+          "token": "text"
+        },
+        {
+          "name": "--gm3-button-text-label-text-color",
+          "hex": "#11111b",
+          "token": "crust"
+        },
+        {
+          "name": "--gm3-button-text-hover-label-text-color",
+          "hex": "#11111b",
+          "token": "crust"
+        },
+        {
+          "name": "--gm3-button-text-pressed-label-text-color",
+          "hex": "#11111b",
+          "token": "crust"
+        },
+        {
+          "name": "--gm3-button-text-label-text-color",
+          "hex": "#bac2de",
+          "token": "subtext1"
+        },
+        {
+          "name": "--gm3-button-text-hover-label-text-color",
+          "hex": "#cdd6f4",
+          "token": "text"
+        },
+        {
+          "name": "--gm3-button-text-focus-label-text-color",
+          "hex": "#cdd6f4",
+          "token": "text"
+        },
+        {
+          "name": "--gm3-button-text-pressed-label-text-color",
+          "hex": "#cdd6f4",
+          "token": "text"
+        }
+      ],
+      "literalsKept": [
+        {
+          "literal": "#202124",
+          "count": 4
+        },
+        {
+          "literal": "#1f1f1f",
+          "count": 4
+        },
+        {
+          "literal": "#262639",
+          "count": 3
+        },
+        {
+          "literal": "#000000",
+          "count": 2
+        },
+        {
+          "literal": "#1a1a1a",
+          "count": 2
+        },
+        {
+          "literal": "#3c4867",
+          "count": 2
+        },
+        {
+          "literal": "#ffffff",
+          "count": 2
+        },
+        {
+          "literal": "#5f6368",
+          "count": 2
+        },
+        {
+          "literal": "#bd8ff5",
+          "count": 1
+        },
+        {
+          "literal": "#111111",
+          "count": 1
+        },
+        {
+          "literal": "#222222",
+          "count": 1
+        },
+        {
+          "literal": "#333333",
+          "count": 1
+        },
+        {
+          "literal": "#252536",
+          "count": 1
+        },
+        {
+          "literal": "#9c81c0",
+          "count": 1
+        },
+        {
+          "literal": "#4e4466",
+          "count": 1
+        },
+        {
+          "literal": "#5a4c62",
+          "count": 1
+        },
+        {
+          "literal": "#5a3d50",
+          "count": 1
+        },
+        {
+          "literal": "#eaf0f6",
+          "count": 1
+        },
+        {
+          "literal": "#c2e7ff",
+          "count": 1
+        },
+        {
+          "literal": "#f8fafd",
+          "count": 1
+        },
+        {
+          "literal": "#eaeff8",
+          "count": 1
+        },
+        {
+          "literal": "#f0f4f9",
+          "count": 1
+        },
+        {
+          "literal": "#e3e9f4",
+          "count": 1
+        },
+        {
+          "literal": "#f1f3f4",
+          "count": 1
+        },
+        {
+          "literal": "#444746",
+          "count": 1
+        },
+        {
+          "literal": "#70757a",
+          "count": 1
+        },
+        {
+          "literal": "#80868b",
+          "count": 1
+        }
+      ],
+      "review": {
+        "radiusDeclarations": 28,
+        "radiusZero": 0,
+        "fontFamilyDeclarations": 0,
+        "layoutDeclarations": 16,
+        "importantDeclarations": 450,
+        "customPropertiesKept": 130
+      },
+      "split": {
+        "ruleGroups": 331,
+        "ruleGroupsCarried": 64,
+        "ruleGroupsDropped": 267,
+        "selectorParts": 1202,
+        "selectorPartsCarried": 190,
+        "selectorPartsDropped": 1012,
+        "declarations": 643,
+        "declarationsInCarriedRules": 233,
+        "declarationsDropped": 410
+      }
+    }
+  }
+}

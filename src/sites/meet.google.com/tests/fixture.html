@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Synthetic page for src/sites/meet.google.com/style.less: a reduction of the
+     Google Meet DOM this port targets — the call frame, the meeting-room control
+     bar and participant tile, the home-page join/new-meeting controls, the in-call
+     chat panel and the menu/dialog surfaces — plus the inline-light-background
+     shapes id 87's "CHAT & MEET" safety net overrides. Not a copy of the live DOM:
+     it is the contract the adapter must keep. The live app was not reachable from
+     this environment (docs/evidence/meet.google.com/access-meet.google.com.json). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>meet.google.com fixture</title>
+    <!-- Google's own Material declarations, as the app ships them: the radius
+         ladder (rounded avatars included) the square engine has to outrank, and
+         the light canvas plus dark text the baseline repainted. -->
+    <style>
+      * { border-radius: 12px; }
+      img { border-radius: 50%; }
+      body { background-color: #ffffff; color: #1f1f1f; }
+    </style>
+  </head>
+  <body>
+    <c-wiz>
+      <h1>Meet</h1>
+      <div id="home-actions">
+        <div>
+          <a href="https://meet.google.com/new">Start a new meeting</a>
+        </div>
+      </div>
+      <button aria-label="Join a meeting">Join a meeting</button>
+      <button aria-label="New meeting">New meeting</button>
+    </c-wiz>
+
+    <div data-meeting-code="abc-defg-hij">abc-defg-hij</div>
+    <div jsname="callRedirect" data-is-call-redirect="true"></div>
+
+    <div>
+      <iframe src="https://meet.google.com/fixture-frame" title="Meet call frame"></iframe>
+    </div>
+
+    <div role="region" aria-label="Call controls">
+      <div data-is-muted="true" aria-label="Microphone muted"></div>
+      <button aria-label="Leave call">
+        <span class="google-material-icons">call_end</span>
+      </button>
+      <button aria-label="Turn on captions"></button>
+    </div>
+
+    <div data-participant-id="p1">
+      <img alt="Ada Lovelace" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
+    </div>
+
+    <div role="complementary" aria-label="In-call messages">
+      <div role="log" aria-label="History">
+        <div data-message-id="m1">
+          <span role="heading">Ada Lovelace</span>
+          <div dir="ltr" style="background-color: #c2e7ff">my own reply</div>
+          <time>12:01</time>
+        </div>
+      </div>
+      <textarea placeholder="Send a message"></textarea>
+      <button aria-label="Send"><svg viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z" /></svg></button>
+    </div>
+
+    <div role="menu"><div role="menuitem">Report a problem</div></div>
+    <div role="dialog">a modal</div>
+
+    <div style="background-color: white; color: #1f1f1f">an inline light block</div>
+  </body>
+</html>

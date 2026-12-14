@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- Synthetic page for src/sites/facebook.com/style.less: the structures the port
+     names — the app shell (banner, navigation, main), a post card with a comment,
+     the search field, a conversation list, a message bubble and the composer, the
+     dialog/menu/tooltip family, an avatar image, and the `R, G, B` triplet hosts
+     (`--web-always-white` / `--web-always-black`) and an alpha token
+     (`--hover-overlay`). The `<style>` block carries Facebook's own light-theme
+     values so the port has to win the cascade against them; the radius
+     declarations are the site's own, which the square engine must zero.
+     Not a copy of the live DOM — the authenticated app is not reachable
+     (docs/evidence/facebook.com/), it is the contract the adapter must keep. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Facebook fixture</title>
+    <style>
+      /* Facebook's light theme, the shape its bundle declares: flat design tokens
+         at :root, consumed by the component classes. */
+      :root {
+        --card-background: #ffffff;
+        --primary-text: #050505;
+        --secondary-text: #65676b;
+        --accent: #0866ff;
+        --card-corner-radius: 8px;
+        --input-corner-radius: 9999px;
+        --web-always-white: 255, 255, 255;
+        --web-always-black: 0, 0, 0;
+        --hover-overlay: rgba(0, 0, 0, 0.05);
+      }
+      html,
+      body {
+        background-color: #f0f2f5;
+        color: #1c1e21;
+      }
+      input,
+      textarea,
+      button,
+      [role="dialog"] {
+        border-radius: 12px;
+      }
+      .x1lliihq {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div role="banner" class="x1n2onr6">
+      <span class="x1lliihq">facebook</span>
+      <input type="search" placeholder="Search Facebook" />
+    </div>
+
+    <div role="navigation" aria-label="Primary">
+      <div role="listitem" aria-current="page">Home</div>
+    </div>
+
+    <main role="main">
+      <div role="article" class="x1lliihq">
+        <div class="x1lliihq x1n2onr6">
+          <img class="x1lliihq" alt="avatar" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
+          <span class="x1lliihq">Post author</span>
+        </div>
+        <p class="x1lliihq">Post body with a <a href="https://example.com">link</a>.</p>
+        <div role="article">
+          <p style="color: #65676b">A comment under the post.</p>
+        </div>
+        <button type="button">Like</button>
+      </div>
+
+      <div role="article">
+        <div class="x59bu0s x1n2onr6">
+          <!-- FB consumes --web-always-white as rgb(var(--web-always-white)). -->
+          <span class="x1lliihq">white-panel triplet host</span>
+        </div>
+        <div class="x12moxeu x1lliihq">
+          <!-- FB consumes --web-always-black as rgb(var(--web-always-black)). -->
+          <span class="x1lliihq">black-overlay triplet host</span>
+        </div>
+      </div>
+
+      <pre><code>const messages = await load();</code></pre>
+    </main>
+
+    <div role="complementary">
+      <div role="list">
+        <div role="listitem" aria-current="page">Alice — see you at 6</div>
+        <div role="listitem">Bob — sent a photo</div>
+      </div>
+    </div>
+
+    <div role="log">
+      <div class="x1lliihq">Incoming message bubble</div>
+      <div class="x1lliihq">Outgoing message bubble</div>
+      <textarea placeholder="Write a message" aria-label="Message"></textarea>
+      <div class="x1lqnt5t">
+        <div contenteditable="plaintext-only" role="textbox" aria-label="Message"></div>
+      </div>
+    </div>
+
+    <div role="dialog" aria-label="Create post">
+      <button type="button">Post</button>
+    </div>
+    <div role="menu" aria-label="Post actions">
+      <div role="menuitem">Copy link</div>
+    </div>
+    <div role="tooltip">Tip</div>
+  </body>
+</html>

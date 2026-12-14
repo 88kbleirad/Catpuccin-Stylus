@@ -1,0 +1,36 @@
+{
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "id": 68,
+    "name": "GitHub – Catppuccin Mocha",
+    "enabled": true
+  },
+  "generatedBy": "tools/port-baseline.mjs",
+  "bytesIn": 9942,
+  "bytesOut": 10654,
+  "paletteCopiesDropped": [],
+  "prefixCandidates": [],
+  "copiesKeptWithToken": [],
+  "literalsKept": [
+    {
+      "literal": "#34413e",
+      "count": 1
+    },
+    {
+      "literal": "#516957",
+      "count": 1
+    },
+    {
+      "literal": "#6d926f",
+      "count": 1
+    }
+  ],
+  "review": {
+    "radiusDeclarations": 0,
+    "radiusZero": 0,
+    "fontFamilyDeclarations": 0,
+    "layoutDeclarations": 0,
+    "importantDeclarations": 138,
+    "customPropertiesKept": 121
+  }
+}

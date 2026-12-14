@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Typography fixture — page</title>
+<style id="site">
+  /* The site's own typography: prose is proportional, code is monospace, an icon
+     font serves the icon element. The engine must not disturb any of it except
+     the text surfaces it documents. */
+  body { font-family: Georgia, "Times New Roman", serif; font-size: 16px; }
+  .prose { line-height: 1.6; }
+  .code-surface, pre { font-family: "Site Mono", monospace; line-height: 1.4; }
+  kbd, samp { font-family: "Site Mono", monospace; line-height: 1.2; }
+  input, textarea, select { font-family: "Site UI", Arial, sans-serif; line-height: 1.2; }
+  .material-symbols { font-family: "Material Symbols Outlined"; font-size: 24px; }
+  .probe { margin: 4px; padding: 4px; border: 1px solid #888; display: inline-block; }
+  pre { overflow: auto; max-width: 220px; }
+  .box { width: 220px; border: 1px solid #888; }
+  .rich { border: 1px solid #888; min-height: 24px; display: block; }
+  .emoji { font-size: 24px; }
+  [data-probe="italic-em"] { font-style: italic; }
+  [data-probe="bold"] { font-weight: 700; }
+  .icon-fallback { color: #a6e3a1; }
+</style>
+</head>
+<body>
+  <p class="prose probe" data-probe="prose">Prose text keeps the site's proportional face — hamburgefonstiv 0123456789.</p>
+  <p class="probe" data-probe="code-inline">Inline <code class="code-surface" data-probe="code">const answer = 42;</code> code.</p>
+  <pre class="probe" data-probe="pre">fn main() {
+    println!("a line long enough to scroll horizontally inside a narrow pre block");
+}</pre>
+  <p class="probe" data-probe="kbd-pair"><kbd data-probe="kbd">Ctrl</kbd> + <samp data-probe="samp">1.2.3</samp></p>
+  <textarea class="probe" data-probe="textarea" rows="2">textarea value 0123456789</textarea>
+  <input class="probe" data-probe="input-text" type="text" value="text input 0123456789">
+  <input class="probe" data-probe="input-search" type="search" value="search 42">
+  <input class="probe" data-probe="input-number" type="number" value="42">
+  <select class="probe" data-probe="select"><option>Georgia option label</option></select>
+  <pre class="probe" data-probe="ce-plain"><span data-probe="ce-plain-inner" contenteditable="true">editable code line = 1;</span></pre>
+  <div class="probe rich" data-probe="ce-rich" contenteditable="true">rich editor prose stays proportional</div>
+  <div class="probe box" data-probe="cjk-wrap">CJK 漢字テキストの折り返し確認用に十分長い行をここに書きます。改行の挙動を測ります。</div>
+  <p class="probe" data-probe="viet">Tiếng Việt: Đặng Hữu Phúc — ế ộ ữ ợ ẩ ỹ đ</p>
+  <p class="probe emoji" data-probe="emoji">emoji 😀 🎉 🚀 text</p>
+  <span class="probe material-symbols icon-fallback" data-probe="icon-font">home</span>
+  <svg class="probe" data-probe="svg-icon" width="32" height="32" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/></svg>
+  <p class="probe" data-probe="code-semantics">code with <code class="code-surface" data-probe="bold">bold 123</code> and <code class="code-surface" data-probe="italic-em">italic 123</code></p>
+  <p class="probe" data-probe="long-word">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
+</body>
+</html>

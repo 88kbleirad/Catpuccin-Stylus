@@ -1,0 +1,261 @@
+# Roadmap
+
+One phase at a time; each phase ends with `npm run build && npm run check` plus
+evidence, and AGENTS.md requires a Vietnamese phase report.
+
+## Phase 0 — baseline audit (done)
+
+`docs/audit/baseline.md`, `style-inventory.json`, `risk-register.md`,
+`compatibility-matrix.md`, reproducible with `npm run audit:inventory` and gated
+by `npm run audit:gate`. The audit corrects several claims of the first
+inventory (font/`@font-face` counts, ids 79/80/81's scope, `@var` styles) and
+records the x.com/home coverage gap as R-10 — **closed** in phase 9 batch 3
+(decision 0012): the gap was id 34's scope, which was not a domain.
+
+## Phase 1 — core architecture (done)
+
+`docs/design/architecture.md` plus decisions 0004–0006: the distribution model
+(generated per-site artifacts), the adapter contract and isolation invariants,
+and the limits of centralized configuration. The library was split into
+`palette` / `semantics` / `square` / `typography` modules, `tools/new-site.mjs`
+scaffolds adapters, and `npm run verify:architecture` proves that one flavor and
+accent selection reaches every adapter while each artifact stays inside its own
+`@-moz-document` scope. The build is deterministic and
+`build/baseline.lock.json` freezes the migration reference.
+
+## Foundation (pre-phase 1, done)
+
+Shared palette library, build pipeline, verification harness, and one reference
+port (`x.com`, baseline id 74) that proves the pipeline end to end.
+See `docs/design/decisions/0001-foundation.md`.
+
+## Phase 2 — palette engine (done)
+
+`src/lib/palette.less` (26 official colours × 4 flavors) plus
+`src/lib/semantics.less` (33 roles, an `-rgb` companion per solid role,
+`#lib.scheme()`), documented in `docs/design/palette.md` and gated by
+`npm run verify:palette`: 4 flavors × 15 accents = 3600 role values, the
+color-scheme per flavor, the shipped adapters following the flavor without an
+edit, and no colour literal in a shared module other than the palette.
+See `docs/design/decisions/0007-palette-engine.md`.
+
+## Phase 3 — square UI engine (done)
+
+`src/lib/square.less` with three routes — zero the site's own radius tokens, reset
+`border-radius` (shorthand plus the four logical corners and the control pseudos),
+and an escalated variant for sites whose `!important` radius rules fight back —
+all behind the collection-wide `squareUI` switch (default on). Documented in
+`docs/design/square-ui.md` and gated by `npm run verify:square`: buttons, inputs,
+cards, dialogs, menus, message bubbles, scrollbars and pseudo-elements are square
+in headless Chromium with byte-identical geometry, hit-testing and click handlers
+between the switch states; the documented exception (identity imagery) and the
+pinned limitation (an id-selector `!important` radius) are asserted rather than
+hidden. See `docs/design/decisions/0008-square-ui.md`.
+
+## Phase 4 — typography engine (done)
+
+`src/lib/typography.less` behind the collection-wide `typography` switch (default
+on): code, `kbd`/`samp`, plaintext form controls and code-editing regions get
+`Maple Mono NF CN` (family names verified against the v7.9 release files with
+`fc-scan`), everyone else keeps the site's font. Documented in
+`docs/design/typography.md` — including the OFL-1.1 licensing, the local-install
+guide and the fallback stack — and gated by `npm run verify:typography`, which
+measures the same page with the font installed *and* with it hidden, so both halves
+of the acceptance gate are evidence rather than assumption. See
+`docs/design/decisions/0009-typography.md`.
+
+## Phase 6 — testing and validation (done)
+
+`tools/validate.mjs` drives the fixture matrix (four flavors, square/typography
+switches, font installed and hidden, desktop/mobile viewports, zoom, dynamic DOM
+and SPA navigation, cross-adapter isolation) with controlled baseline-versus-themed
+measurements, `tools/benchmark-injection.mjs` measures the stylesheet injection and
+recalculation cost, and `docs/testing/validation-report.md` records the results,
+the WCAG AA findings and the axes this environment cannot run (Firefox computed
+values, authenticated pages). The verification scope and its gaps are stated
+explicitly; no authenticated page is claimed.
+
+The migration work inside this phase's slot continues below.
+
+## Consolidation — duplicated ports (queued)
+
+One style per domain, replacing the duplicate sets listed in
+`docs/baseline-inventory.md`:
+
+| Order | Domain group | Baseline ids | Notes |
+| --- | --- | --- | --- |
+| 1 | reddit.com / old.reddit.com | 33, 75, 82 | **done** — `dist/reddit.com.user.less`, see `docs/design/decisions/0002-reddit.md` |
+| 2 | tiktok.com | 32, 72, 84 | **done** — `dist/tiktok.com.user.less`, see `docs/design/decisions/0003-tiktok-scoping.md`; the three styles merge, the square policy moves to `#lib.square-hard()` and the port is verified against the live DOM (66 → 0 radiused elements, `docs/evidence/tiktok.com/`) |
+| 3 | youtube.com | 70, 79, 80 | **done** — `dist/youtube.com.user.less`, see `docs/design/decisions/0011-youtube.md`; the port carries 80 (winner) + 79 and disposes the disabled 70 as superseded (its selectors are the pre-2026 vocabulary 80 measures as dead), and it is verified live on the home, results and watch pages (190/190 declared tokens taking over, 188/640/648 rounded elements → 0) |
+| 4 | mail.google.com / chat.google.com / meet.google.com | 63, 76, 87 | **done** — three adapters, one per product (76 wins in mail, 87 in chat and meet), all `experimental`: the hosts redirect this environment and declare none of the baselines' 192/192/123 token names, see `docs/design/decisions/0019-gmail.md` |
+| 5 | facebook.com / messenger.com | 30, 69 | **done** — one adapter, `experimental`: 30 is the winner (122 KiB, the heaviest style of the export), 69's contribution is folded or dropped with a reason per property, and the log-in pages declare none of the baselines' 548/538 names, see `docs/design/decisions/0018-facebook.md` |
+| 6 | gemini.google.com | 77 | **done** — one adapter, `partial`, token layer measured live on the logged-out shell (459/459 custom properties the page defines take over, 67/97 rounded elements → 0), see `docs/design/decisions/0016-gemini.md` |
+| 7 | chatgpt.com | 57 | **done** — one adapter, `experimental`: the public build replaced the token vocabulary the baseline speaks (0 of 213 names, 122 of 136 selector parts today), so it ships outside the release set; the adapter was recovered onto the live build in phase 10.1 (`docs/design/decisions/0020-chatgpt-recovery.md`, mechanism superseding `0014`) |
+
+Each port must declare `match` domains, keep a `baseline` pointer, and switch to
+`themeMode: "auto"` where the site has a light/dark toggle. A port that replaces
+several baseline styles for one domain declares `baseline.ids` plus the
+`baseline.winner` whose values win on conflict (see `src/sites/reddit.com/`).
+
+Reddit's port shows the two open items a later phase has to revisit: classic
+`old.reddit.com` has no verified selectors yet (id 82 left its candidate list
+commented out), and id 33's layout preferences ship as opt-in switches.
+
+## Phase 3 — remaining single-site ports (done)
+
+`dictionary.cambridge.org` (56), `vietnamlinuxfamily.net` (67), `github.com` (68)
+— batch 1; `senglish.net` (83, 85) — `docs/design/decisions/0010-senglish.md`;
+`x.com/home` (34) — batch 3, its scope was not a domain (it applied to nothing)
+and the page family is covered by the x.com adapter's `domain("x.com")` scope
+(`docs/design/decisions/0012-x-consolidation.md`); and phase 9.4's four:
+`chatgpt.com` (57) and `claude.ai` (61) as `experimental` ports, `web.telegram.org`
+(65) and `gemini.google.com` (77) as `partial` ones measured live where the site
+lets this environment in ([phase 9.4](#phase-94--ai-platforms-and-telegram-web-done)
+below).
+
+## Phase 9 — consolidation and the remaining ports
+
+The batches in `docs/audit/migration-coverage.md`:
+
+* **batch 1 (done)** — `dictionary.cambridge.org`, `vietnamlinuxfamily.net`,
+  `github.com`;
+* **batch 2 (done)** — `youtube.com` (80 + 79, 70 superseded), decisions 0011;
+* **batch 3 (done)** — `x.com` (74 + 81, 34 and 62 folded): the port follows
+  id 81's native token layers, every declaration of all four styles is accounted
+  for by `npm run check` and dispositioned in `docs/audit/x-consolidation.json`,
+  id 34's invalid `domains: ["x.com/home"]` scope is replaced by the adapter's
+  `domain("x.com")`, and the result is measured live on the landing page and the
+  login flow — which needed the gate's new `--user-agent` flag, because x.com
+  answers the headless Chromium agent with HTTP 403 while `curl` and a desktop
+  agent get 200. Decision 0012 also reviewed the three YouTube validation gaps the
+  previous batch left open (scroll-container metric, scope breadth, the generic
+  fallback's guard) in `docs/design/decisions/0011-youtube.md` § Follow-up;
+* **batch 4 (done)** — `chatgpt.com` (57) and `claude.ai` (61): both ship
+  `experimental`, built to `experimental/` and never into the release artifact
+  (decisions 0014, 0015, 0013);
+* **batch 5 (done)** — `web.telegram.org` (65) and `gemini.google.com` (77): both
+  ship `partial` with live evidence for the reachable token layer and the
+  account-only surfaces named as unmeasured (decisions 0017, 0016);
+* **batch 6 (queued)** — the Gmail (`76 + 63 + 87`) and Facebook
+  (`30 + 69`) sets: behind a sign-in wall and an HTTP 400.
+
+## Phase 9.4 — AI platforms and Telegram Web (done)
+
+Four more baseline styles become adapters, and the distribution learns to keep
+implementation coverage out of the release set:
+
+* `gemini.google.com` (77, `partial`) — token layer live-verified on the logged-out
+  app shell (459/459 custom properties the page itself defines take over; 67
+  (mocha) / 97 (latte) rounded elements → 0; the conversation surfaces need an
+  account), see `docs/design/decisions/0016-gemini.md`;
+* `web.telegram.org` (65, `partial`) — the A client's `--color-*` token remap
+  live-verified (`/a` 69/69, 4 rounded elements → 0); `/k` and `/z` use an
+  independent token family the baseline never named and are not themed, see
+  `docs/design/decisions/0017-telegram.md`;
+* `chatgpt.com` (57, `experimental`) and `claude.ai` (61, `experimental`) —
+  implementation coverage only (a replaced token vocabulary; an HTTP 403 with a
+  Cloudflare challenge), each with a fixture, a declaration-by-declaration
+  accounting and its own decision record (0014, 0015);
+* the experimental distribution (decision 0013): `experimental/` holds an
+  `experimental` adapter's artifact and its own unified style, backup and
+  `SHA256SUMS`, `npm run check` holds each directory to its set, and
+  `npm run release:check` refuses a style in the wrong one;
+* three fixes to `tools/verify-live-rendered.mjs` that the Gemini shell forced —
+  the token read falls back to `<body>`, a token declared for several selectors is
+  accepted if any declared value is the computed one, and the font-stack assertion
+  is skipped for a rich-text editor (which the typography policy leaves alone);
+* `docs/audit/risk-register.md` R-13 records the icon-font drop a port inherits
+  from the collection's font policy, and R-11 notes which of the blocked styles now
+  have ports and which states they carry.
+
+Remaining: nothing from the export — phase 9.5 below completes it.
+
+## Phase 9.5 — Meta and Google Workspace (done)
+
+The last five blocked styles become adapters (all `experimental`, all outside the
+release set), the consolidation of every group becomes machine-readable, and the
+experimental channel gets its own update path and its own acceptance run:
+
+* `facebook.com` (30 + 69, `experimental`) — the heaviest style of the export
+  consolidated with the small one: 1909 declarations dispositioned (1699 carried,
+  108 merge-resolved, 102 dropped with a reason), 82 radius tokens through
+  `#lib.square-tokens()`, the accent family on `@accent`
+  (`docs/design/decisions/0018-facebook.md`);
+* `mail.google.com` (76 + 63 + 87), `chat.google.com` (63 + 87) and
+  `meet.google.com` (87), all `experimental` — the Gmail lineage split by product
+  because the three design systems are not one, with every declaration of the three
+  ids either carried or dropped with a reason naming the sibling
+  (`docs/design/decisions/0019-gmail.md`);
+* `npm run audit:consolidation` — one machine-readable row per declaration of every
+  member of every consolidation group (11,123 declarations across x.com,
+  youtube.com, gmail.google.com and facebook.com), with the relation to the winner,
+  the declaration's class and the outcome; wired into `npm run audit:gate`, and it
+  fails when a migrated member's declaration has no outcome;
+* the per-channel update URLs and their verification: stable artifacts poll
+  `dist/`, experimental ones `experimental/`, `npm run check` validates both
+  unified artifacts, and `npm run verify:install --experimental` proves the
+  experimental channel end to end (decision 0013, amended);
+* `docs/audit/risk-register.md` R-11 now states that every style of the export has
+  an adapter and which states they carry; `docs/audit/migration-coverage.md`
+  reports 26 migrated, 0 blocked, 0 pending.
+
+Remaining after this phase: nothing from the export. The open work is the quality
+of what is there — authenticated evidence by an issue reporter (R-11), the icon-font
+drop (R-13), and the phase 4 hygiene list below.
+
+## Phase 10.1 — chatgpt.com recovery (done)
+
+The first adapter whose site was reworked under it becomes a measured theme again:
+
+* `chatgpt.com` (57) — the shell is reachable and was measured, so the port was
+  rewritten as a colour layer over the live build's stable hooks and verified in
+  mocha and latte (canvas and ink, 83–84 → 0 radiused elements, height unchanged); the
+  24 KB token block is gone with the measurement that nothing declares it (0 of 213
+  names) and every dropped declaration carries a reason, while the authenticated app
+  is named as unmeasured and keeps the adapter `experimental`
+  (`docs/design/decisions/0020-chatgpt-recovery.md`);
+* the fidelity accounting and the fixture follow the new contract (70 checks), and
+  the live gate's Cloudflare caveat (`--user-agent`) is recorded rather than hidden.
+
+Remaining: the authenticated surfaces (R-11) — promotion to `partial` waits for
+account-held evidence.
+
+## Phase 8 — maintenance and expansion (done)
+
+One website added end to end (the acceptance proof) plus the workflow that keeps
+the collection maintainable:
+
+* `docs/design/adding-a-website.md` — the adapter workflow: metadata contract,
+  tokens only, fixture and expectations, live evidence, compatibility state,
+  distribution, and what must *not* change;
+* **per-adapter tests**: `src/sites/<slug>/tests/{fixture.html,expect.json}` and
+  `npm run test:adapter -- <slug>` / `test:adapters`, which also enforce the static
+  rule that an adapter never restates a palette value and never sets `font-family`;
+* **compatibility states** (`supported` / `partial` / `experimental` /
+  `unsupported`) declared in `meta.json`, documented in
+  `docs/maintenance/compatibility.md`, and checked by `verify:compatibility`
+  against the tree;
+* **upstream change detection**: `upstream:snapshot` (live HTML, stylesheets,
+  selector/custom-property inventory, HTML markers), `upstream:audit` (obsolete
+  tokens hard, missing markers soft, client-rendered shells recorded as such) and
+  a weekly `upstream.yml` that opens one issue when the fingerprints move;
+* **scheduled regression** (`regression.yml`): adapter tests, fixture matrix, live
+  gates and the Stylus install acceptance weekly, one issue on failure;
+* **issue intake**: a broken-theme form and a website-request form, plus
+  `sanitize-dom` and `docs/maintenance/dom-evidence.md` for authenticated-page
+  reports;
+* **generic fallback evaluated** (`docs/design/generic-fallback.md`,
+  `build/generic.mjs`, `verify:generic`): experimental, outside `dist/`, and refused
+  for any domain a dedicated adapter covers, including subdomains;
+* **`news.ycombinator.com`** added as the acceptance proof: scaffold → port →
+  fixture and expectations → `check` → live gate → `supported` state, with no other
+  adapter, no shared module and no gate touched (measured: 5 of 246 visible
+  elements keep their own background, page height 1465 → 1468 px).
+
+## Phase 4 — hygiene
+
+* Re-check every `!important` against the "site injects styles after load" rule
+  and drop the ones that turn out to be unnecessary.
+* Review the square-corner policy per site: replace the universal `*` rule where
+  the site's own radius list is exhaustive.
+* Publish `dist/` (update URLs) and document installation in `README.md`.

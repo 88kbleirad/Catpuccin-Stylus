@@ -1,0 +1,82 @@
+// Palette engine fixture (docs/design/palette.md). It emits every shared
+// semantic token as a custom property so `npm run verify:palette` can compare the
+// compiled output of all four flavors against src/lib/palette.less, and so the
+// documentation table is generated from real output instead of transcribed.
+//
+// Not installed: the build only reads docs/design/poc/ from the gates.
+
+#lib.scheme();
+#lib.semantics();
+
+:root {
+  --semantic-canvas: @canvas;
+  --semantic-canvas-alt: @canvas-alt;
+  --semantic-canvas-deep: @canvas-deep;
+  --semantic-surface: @surface;
+  --semantic-surface-alt: @surface-alt;
+  --semantic-surface-hover: @surface-hover;
+  --semantic-surface-active: @surface-active;
+  --semantic-surface-selected: @surface-selected;
+  --semantic-surface-disabled: @surface-disabled;
+  --semantic-overlay: @overlay;
+  --semantic-ink: @ink;
+  --semantic-ink-muted: @ink-muted;
+  --semantic-ink-faint: @ink-faint;
+  --semantic-ink-disabled: @ink-disabled;
+  --semantic-ink-on-accent: @ink-on-accent;
+  --semantic-line: @line;
+  --semantic-line-strong: @line-strong;
+  --semantic-line-faint: @line-faint;
+  --semantic-line-disabled: @line-disabled;
+  --semantic-accent-ink: @accent-ink;
+  --semantic-accent-fill: @accent-fill;
+  --semantic-accent-hover: @accent-hover;
+  --semantic-focus-ring: @focus-ring;
+  --semantic-success: @success;
+  --semantic-warning: @warning;
+  --semantic-error: @error;
+  --semantic-info: @info;
+  --semantic-canvas-rgb: @canvas-rgb;
+  --semantic-canvas-alt-rgb: @canvas-alt-rgb;
+  --semantic-canvas-deep-rgb: @canvas-deep-rgb;
+  --semantic-surface-rgb: @surface-rgb;
+  --semantic-surface-alt-rgb: @surface-alt-rgb;
+  --semantic-surface-hover-rgb: @surface-hover-rgb;
+  --semantic-surface-active-rgb: @surface-active-rgb;
+  --semantic-surface-selected-rgb: @surface-selected-rgb;
+  --semantic-surface-disabled-rgb: @surface-disabled-rgb;
+  --semantic-overlay-rgb: @overlay-rgb;
+  --semantic-ink-rgb: @ink-rgb;
+  --semantic-ink-muted-rgb: @ink-muted-rgb;
+  --semantic-ink-faint-rgb: @ink-faint-rgb;
+  --semantic-ink-disabled-rgb: @ink-disabled-rgb;
+  --semantic-ink-on-accent-rgb: @ink-on-accent-rgb;
+  --semantic-line-rgb: @line-rgb;
+  --semantic-line-strong-rgb: @line-strong-rgb;
+  --semantic-line-faint-rgb: @line-faint-rgb;
+  --semantic-line-disabled-rgb: @line-disabled-rgb;
+  --semantic-accent-ink-rgb: @accent-ink-rgb;
+  --semantic-accent-fill-rgb: @accent-fill-rgb;
+  --semantic-accent-hover-rgb: @accent-hover-rgb;
+  --semantic-focus-ring-rgb: @focus-ring-rgb;
+  --semantic-success-rgb: @success-rgb;
+  --semantic-warning-rgb: @warning-rgb;
+  --semantic-error-rgb: @error-rgb;
+  --semantic-info-rgb: @info-rgb;
+  --semantic-accent-surface: @accent-surface;
+  --semantic-accent-surface-hover: @accent-surface-hover;
+  --semantic-success-surface: @success-surface;
+  --semantic-warning-surface: @warning-surface;
+  --semantic-error-surface: @error-surface;
+  --semantic-info-surface: @info-surface;
+}
+
+.semantic-sample {
+  background-color: @canvas;
+  color: @ink;
+  border: 1px solid @line;
+  outline-color: @focus-ring;
+}
+
+#lib.square();
+#lib.typography();

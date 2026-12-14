@@ -1,0 +1,62 @@
+// 04 — Typography engine: Maple Mono NF CN first, switchable.
+//
+// `@typography` is a standard `checkbox` variable every artifact ships (generated
+// by build/build.mjs, default 1). With it off, no `font-family` is set at all.
+//
+// Family names verified against the official v7.9 release files with `fc-scan`
+// (docs/design/typography.md): "Maple Mono NF CN" (Nerd Font icons + CJK),
+// "Maple Mono NF" (icons), "Maple Mono" (plain), "Maple Mono NL" (no ligatures).
+// "Maple Mono CN" follows the documented naming rule (`base + locale`), the same
+// rule the verified `NF-CN` file follows.
+//
+// Covered surfaces — code and machine text, plus plain form values:
+//   code, pre, kbd, samp, code/pre descendants that are editable, textarea, and
+//   the single-line input types.
+// Deliberately not covered, so nothing functional breaks:
+//   prose (body text keeps the site's font), rich-text editors
+//   (`[contenteditable]` outside `pre`/`code` — Gmail, ChatGPT and friends),
+//   `select` (its options are usually prose labels), icon-font elements
+//   (Material Symbols and friends), SVG, images, video and emoji.
+//
+// No `@font-face` and no URL: the font is installed by the user, because a
+// webfont would be a runtime network fetch, which the collection forbids (0006).
+// Weight, style, size, line-height and letter-spacing are never set, so a site
+// keeps its hierarchy, its italics and its `font-weight` tokens.
+//
+// The stack falls through per script: Maple families first, then system
+// monoscripts (Vietnamese-capable), then CJK monoscripts, then the generic
+// keyword. Hangul is not in the CN build and emoji are not in the font at all;
+// both are served by the operating system's own fallback, which is why no emoji
+// or Korean family is pinned here (measured, docs/design/typography.md).
+
+#lib {
+  .typography() when (@typography = 1) {
+    @font-stack: "Maple Mono NF CN", "Maple Mono NF", "Maple Mono CN",
+      "Maple Mono", "Maple Mono NL", ui-monospace, "SFMono-Regular", Menlo,
+      Consolas, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC",
+      "Sarasa Mono SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei",
+      "Malgun Gothic", monospace;
+
+    code,
+    pre,
+    kbd,
+    samp,
+    pre [contenteditable],
+    code [contenteditable],
+    textarea,
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    input[type="password"],
+    input[type="url"],
+    input[type="tel"],
+    input[type="number"] {
+      // `!important` for the same reason the square engine uses it: a site rule
+      // that names a font for its own code block is a class selector and would
+      // otherwise win (measured, docs/design/typography.md).
+      font-family: @font-stack !important;
+    }
+  }
+
+  .typography() when (@typography = 0) {}
+}

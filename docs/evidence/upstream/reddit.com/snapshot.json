@@ -1,0 +1,15 @@
+{
+  "slug": "reddit.com",
+  "url": "https://reddit.com/",
+  "status": "unreachable",
+  "httpStatus": 403,
+  "title": null,
+  "html": null,
+  "bundles": [],
+  "markers": {
+    "classes": [],
+    "ids": [],
+    "attributes": []
+  },
+  "error": "HTTP 403"
+}

@@ -1,0 +1,146 @@
+{
+  "name": "ChatGPT Catppuccin",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/chatgpt.com",
+  "description": "Soothing pastel theme for ChatGPT (chatgpt.com)",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Sylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "mauve",
+  "status": "experimental",
+  "statusNote": "recovery port over the build the site serves today (phase 10.1): the adapter paints the live build's stable hooks — element and role selectors — because none of baseline id 57's 213 custom-property names is declared by the 863 custom properties of the two bundles the browser loads (758 KB of CSS text scanned with postcss) nor by the 1,144 of the legacy bundles the server's HTML references, and 122 of the baseline's 136 selector parts match nothing on the page. Live-verified on the logged-out home in mocha and latte (npm run verify:live:rendered, docs/evidence/chatgpt.com/live-rendered.json): the flavor's canvas and ink paint html and body, the 83-84 elements with a radius go to 0 (the site's own count moves by one between loads), the textarea takes the Maple stack and the page height does not change. Unmeasured: the authenticated app (conversation history and content, markdown/code/tables, streaming, artifacts, settings) and the popovers' hover/focus states (their menus are closed while the gate looks at the page), and the token-takeover assertion is vacuous here (0/0 — the port declares no hex-valued custom property the page also defines). The gate needs --user-agent: without it the headless agent is served a Cloudflare interstitial (\"Just a moment...\", 24 elements) instead of the page. Still experimental: the reachable shell is measured, but the port's broad hooks (form, dialog, pre, a) were not measured against the signed-in app, so nothing unverified reaches the release set (docs/design/decisions/0020-chatgpt-recovery.md, docs/design/decisions/0013-experimental-distribution.md).",
+  "match": [
+    "domain(\"chatgpt.com\")"
+  ],
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "ids": [57],
+    "winner": 57,
+    "dropped": [
+      {
+        "pattern": "^--app-color-[a-z0-9-]+: ",
+        "reason": "the vocabulary of baseline id 57, measurably absent from the build: 0 of its 213 custom-property names is declared by the 863 custom properties of the two bundles the browser loads (docs/evidence/chatgpt.com/live-architecture.json, 758 KB of CSS text scanned with postcss rather than through document.styleSheets) nor by the 1,144 of the legacy bundles the server HTML references (docs/evidence/upstream/chatgpt.com/inventory.json). The port paints the live build's stable hooks instead; the measurement and the residual risk (the authenticated app is unmeasured) are recorded in docs/design/decisions/0020-chatgpt-recovery.md"
+      },
+      {
+        "pattern": "^--color-[a-z0-9-]+: ",
+        "reason": "same measurement as --app-color-*: this family is the second half of id 57's vocabulary and no served bundle declares one of its names"
+      },
+      {
+        "pattern": "^--ctp-[a-z0-9]+: ",
+        "reason": "the style's private palette copy (--ctp-base … --ctp-elevated): src/lib/palette.less is the single source of the 26 colours, and the served bundles declare none of these names either"
+      },
+      {
+        "pattern": "^--app-shell-[a-z0-9-]+: ",
+        "reason": "id 57's app-shell geometry tokens: the collection's square engine owns geometry (docs/design/square-ui.md) and the live build declares no app-shell token"
+      },
+      {
+        "pattern": "^--(bg|text|normal|border)-(primary|secondary|tertiary|default|bg|border|text|radius): ",
+        "reason": "shadcn-style surface tokens of the old build; none of them exists in the served bundles, and the port states the measured roles directly (canvas, surface, line, ink)"
+      },
+      {
+        "pattern": "^--(composer|codeblock|dialog|loading|oai|radius|corner|user-message|theme|tw)-[a-z0-9-]+: ",
+        "reason": "the remaining id 57 families (composer/codeblock/dialog/loading/oai/radius/corner/user-message/theme/tw): absent from the served bundles; geometry is delegated to the square engine (the live build's own radius tokens are zeroed by #lib.square-tokens()) and the surfaces are painted on their stable hooks"
+      },
+      {
+        "pattern": "^background: #252537 !important$",
+        "reason": "the shorthand elevation patch of id 57 for a token family the build no longer has; the port states colours as background-color on the hooks it measured"
+      },
+      {
+        "pattern": "^background-color: #252537 !important$",
+        "reason": "the non-palette elevation step of id 57's private copy; no measured surface of the live build uses it (the surfaces the build paints are the canvas, the sidebar, the composer form, the dialogs and the popovers, each themed from a palette token)"
+      },
+      {
+        "pattern": "^box-shadow: inset 0 0 0 1px #cba6f7 !important$",
+        "reason": "id 57's accent ring drawn as an inset shadow: the port states the ring as outline-color on :focus-visible (the same colour, on the element the browser reports as focused), so no geometry is drawn where the site draws none"
+      },
+      {
+        "pattern": "^border-radius: 50% !important$",
+        "reason": "id 57 kept circular avatars; the collection's square policy drops the identity-imagery exception here (R-09 in docs/audit/risk-register.md), the same choice reddit and x.com made"
+      },
+      {
+        "pattern": "^(display|filter|visibility): ",
+        "reason": "id 57's ADD-ON PATCH forced these on elements of a build that no longer exists; the port changes colours only (AGENTS.md: preserve layout and interaction states)"
+      },
+      {
+        "pattern": "^scrollbar-color: #585b70 #181825$",
+        "reason": "same scrollbar role, restated with the !important the port's declaration needs to win over the build's own scrollbar rules"
+      },
+      {
+        "pattern": "^color: #cdd6f4$",
+        "reason": "id 57 stated the ink role without `!important` on its six portal/renderer hooks (`.PortalBoundary-*`, `.PortalSurface-*`, `.Renderer-*` and their `[class*=]` forms), all measured dead (0 matched elements — docs/evidence/chatgpt.com/live-probe.json, where 122 of the baseline's 159 selector parts no longer match the served build); the port carries the same ink as `color: #cdd6f4 !important` on the canvas and the role hooks (the added side)"
+      },
+      {
+        "pattern": "^color: (#89b4fa|#cba6f7)$",
+        "reason": "id 57's answer-body link colours, stated without `!important` for `.prose a[href]`, `.markdown a[href]` and `[data-message-author-role=\"assistant\"] a[href]:not([role=\"button\"])` (dead parts); the port states the link role once on `a`/`a:visited` with the `!important` its rule needs"
+      },
+      {
+        "pattern": "^(background-color: #313244|border-color: #45475a)$",
+        "reason": "id 57's inline-code chip on `:not(pre) > code` and `kbd`, stated without `!important` (a spelling the build's atomic class selector outranks); the port states the same two roles with the `!important` that makes them win (the added side)"
+      },
+      {
+        "pattern": "^color: #bac2de !important$",
+        "reason": "the secondary-text role on the sonner toast description, the subtitle/choice-description/footer hooks and four hashed classes — dead selectors of the pre-recovery build (docs/evidence/chatgpt.com/live-probe.json); the port states `@ink-muted` on the live `[role=\"status\"]` hook"
+      },
+      {
+        "pattern": "^color: #89b4fa !important$",
+        "reason": "the `.learnMore-*` link colour (dead class vocabulary); the port's `a` rule states the same link role"
+      },
+      {
+        "pattern": "^(border-color: (#7f849c|#cba6f7) !important|background-color: #cba6f7 !important|color: #11111b !important)$",
+        "reason": "id 57's `.choice-*` selection card with its hover/selected ring and its accent-filled checkmark, plus the two hashed `:focus` rules — all measured dead; the port states the accent ring as `:focus-visible { outline-color: @accent }` and paints no accent-filled control, so no colour is invented for markup that is not served"
+      },
+      {
+        "pattern": "^border-color: #585b70 !important$",
+        "reason": "id 57's `[class*=\"inputSurface-\"]`/`[class*=\"controlSurface-\"]` hairline (dead class vocabulary); the port states `@line` on the live `input`/`textarea`/`select` hooks"
+      },
+      {
+        "pattern": "^background-color: transparent !important$",
+        "reason": "the pre-recovery composer's inline/reply/attachment class hooks (`[class*=\"ComposerLayout…\"]`, measured dead); the port sets no background there, so the site's own transparency stands"
+      },
+      {
+        "pattern": "^(background-color: #181825|border-color: #313244) !important$",
+        "reason": "id 57's code fence, which painted the block surface with mantle and its hairline with surface0; the port states the fence with the collection's well and hairline roles (`@canvas-deep`, `@line`, the same roles its scrollbar track and its other hairlines use) instead of carrying the pair step by step"
+      }
+    ],
+    "added": [
+      {
+        "pattern": "^--lightningcss-(light|dark): ",
+        "reason": "the live build's own theme switch (lightningcss's `light-dark()` polyfill): the adapter sets it to the flavor's mode, which is what makes every colour the port does not repaint the site's matching-mode colour instead of ink on ink (docs/design/decisions/0020-chatgpt-recovery.md)"
+      },
+      {
+        "pattern": "^border-(start-start|start-end|end-start|end-end)-radius: 0 !important$",
+        "reason": "logical corner longhands from #lib.square() and #lib.square-hard(): the shorthand already zeroes them at computed-value time, the longhands matter when a site rule sets one on an equal-specificity selector (docs/design/square-ui.md)"
+      },
+      {
+        "pattern": "^--(d-field-radius|d-segment-radius|d-segment-inner-radius|d-select-radius|popover-radius): 0px !important$",
+        "reason": "#lib.square-tokens(): the live build's five radius tokens, the only route that reaches geometry inside its own clip/mask shapes"
+      },
+      {
+        "pattern": "^background-color: (#[0-9a-f]{6}|rgba\\([0-9. ]+, [0-9. ]+, [0-9. ]+, [0-9.]+\\)) !important$",
+        "reason": "a measured surface of the live build painted from a palette token: canvas (#web-mobile-root, html, body), the sidebar panel, the composer form, the dialogs and popovers, the selection tint and the scrollbar parts"
+      },
+      {
+        "pattern": "^color: (#[0-9a-f]{6}|rgba\\([0-9. ]+, [0-9. ]+, [0-9. ]+, [0-9.]+\\)) !important$",
+        "reason": "an ink role of the live build from a palette token (canvas ink, form control text, placeholder, links, the selection foreground and the status/alert roles)"
+      },
+      {
+        "pattern": "^border-color: (#[0-9a-f]{6}|rgba\\([0-9. ]+, [0-9. ]+, [0-9. ]+, [0-9.]+\\)) !important$",
+        "reason": "a hairline of the live build (composer, form controls, dialogs, rules and table cells) from a palette token; no width or style is set, so no box is added"
+      },
+      {
+        "pattern": "^(caret-color|outline-color): #[0-9a-f]{6} !important$",
+        "reason": "the caret and the focus ring follow @accent (id 57 painted both with its own accent literal)"
+      },
+      {
+        "pattern": "^scrollbar-color: #[0-9a-f]{6} #[0-9a-f]{6} !important$",
+        "reason": "scrollbar thumb and track from the palette roles line-strong and canvas-deep, the same pair id 57 used, with the !important the build's own rule needs to lose to"
+      },
+      {
+        "pattern": "^opacity: 1 !important$",
+        "reason": "the placeholder rule states the full opacity so the palette's placeholder colour is what paints, independently of the build's own placeholder alpha"
+      }
+    ]
+  }
+}

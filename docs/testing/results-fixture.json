@@ -1,0 +1,671 @@
+{
+  "generatedFor": "phase 6",
+  "fixture": {
+    "build": "docs/testing/fixtures/validation.test",
+    "cases": [
+      {
+        "case": "flavor-latte",
+        "browser": "chromium",
+        "flavor": "latte",
+        "scheme": "default",
+        "square": true,
+        "typography": true,
+        "window": "1280x1000",
+        "zoom": 1,
+        "font": "installed",
+        "contrast": {
+          "ink/card": 5.17,
+          "muted/card": 3.2,
+          "accent/card": 3.18,
+          "error/card": 3.52,
+          "success/card": 2.17,
+          "faint/card": 2.56,
+          "ink/canvas": 7.06,
+          "muted/canvas": 4.37,
+          "accent/canvas": 4.34,
+          "error/canvas": 4.8,
+          "success/canvas": 2.96
+        },
+        "height": {
+          "baseline": 913,
+          "themed": 913
+        },
+        "screenshot": "docs/testing/screenshots/flavor-latte.png",
+        "checks": 31,
+        "failed": 0
+      },
+      {
+        "case": "flavor-frappe",
+        "browser": "chromium",
+        "flavor": "frappe",
+        "scheme": "default",
+        "square": true,
+        "typography": true,
+        "window": "1280x1000",
+        "zoom": 1,
+        "font": "installed",
+        "contrast": {
+          "ink/card": 6.19,
+          "muted/card": 4.26,
+          "accent/card": 4.1,
+          "error/card": 3.57,
+          "success/card": 5.45,
+          "faint/card": 3.48,
+          "ink/canvas": 8.06,
+          "muted/canvas": 5.55,
+          "accent/canvas": 5.34,
+          "error/canvas": 4.65,
+          "success/canvas": 7.1
+        },
+        "height": {
+          "baseline": 913,
+          "themed": 913
+        },
+        "screenshot": "docs/testing/screenshots/flavor-frappe.png",
+        "checks": 31,
+        "failed": 0
+      },
+      {
+        "case": "flavor-macchiato",
+        "browser": "chromium",
+        "flavor": "macchiato",
+        "scheme": "default",
+        "square": true,
+        "typography": true,
+        "window": "1280x1000",
+        "zoom": 1,
+        "font": "installed",
+        "contrast": {
+          "ink/card": 7.55,
+          "muted/card": 5.03,
+          "accent/card": 4.99,
+          "error/card": 4.54,
+          "success/card": 6.98,
+          "faint/card": 4.02,
+          "ink/canvas": 9.92,
+          "muted/canvas": 6.62,
+          "accent/canvas": 6.57,
+          "error/canvas": 5.96,
+          "success/canvas": 9.17
+        },
+        "height": {
+          "baseline": 913,
+          "themed": 913
+        },
+        "screenshot": "docs/testing/screenshots/flavor-macchiato.png",
+        "checks": 31,
+        "failed": 0
+      },
+      {
+        "case": "flavor-mocha",
+        "browser": "chromium",
+        "flavor": "mocha",
+        "scheme": "default",
+        "square": true,
+        "typography": true,
+        "window": "1280x1000",
+        "zoom": 1,
+        "font": "installed",
+        "contrast": {
+          "ink/card": 8.69,
+          "muted/card": 5.65,
+          "accent/card": 5.97,
+          "error/card": 5.43,
+          "success/card": 8.46,
+          "faint/card": 4.45,
+          "ink/canvas": 11.34,
+          "muted/canvas": 7.37,
+          "accent/canvas": 7.79,
+          "error/canvas": 7.08,
+          "success/canvas": 11.03
+        },
+        "height": {
+          "baseline": 913,
+          "themed": 913
+        },
+        "screenshot": "docs/testing/screenshots/flavor-mocha.png",
+        "checks": 31,
+        "failed": 0
+      },
+      {
+        "case": "scheme-dark",
+        "browser": "chromium",
+        "flavor": "mocha",
+        "scheme": "dark (forced)",
+        "square": true,
+        "typography": true,
+        "window": "1280x1000",
+        "zoom": 1,
+        "font": "installed",
+        "contrast": {
+          "ink/card": 8.69,
+          "muted/card": 5.65,
+          "accent/card": 5.97,
+          "error/card": 5.43,
+          "success/card": 8.46,
+          "faint/card": 4.45,
+          "ink/canvas": 11.34,
+          "muted/canvas": 7.37,
+          "accent/canvas": 7.79,
+          "error/canvas": 7.08,
+          "success/canvas": 11.03
+        },
+        "height": {
+          "baseline": 913,
+          "themed": 913
+        },
+        "screenshot": "docs/testing/screenshots/scheme-dark.png",
+        "checks": 31,
+        "failed": 0
+      },
+      {
+        "case": "square-off",
+        "browser": "chromium",
+        "flavor": "mocha",
+        "scheme": "default",
+        "square": false,
+        "typography": true,
+        "window": "1280x1000",
+        "zoom": 1,
+        "font": "installed",
+        "contrast": {
+          "ink/card": 8.69,
+          "muted/card": 5.65,
+          "accent/card": 5.97,
+          "error/card": 5.43,
+          "success/card": 8.46,
+          "faint/card": 4.45,
+          "ink/canvas": 11.34,
+          "muted/canvas": 7.37,
+          "accent/canvas": 7.79,
+          "error/canvas": 7.08,
+          "success/canvas": 11.03
+        },
+        "height": {
+          "baseline": 913,
+          "themed": 913
+        },
+        "screenshot": "docs/testing/screenshots/square-off.png",
+        "checks": 25,
+        "failed": 0
+      },
+      {
+        "case": "typography-off",
+        "browser": "chromium",
+        "flavor": "mocha",
+        "scheme": "default",
+        "square": true,
+        "typography": false,
+        "window": "1280x1000",
+        "zoom": 1,
+        "font": "unknown",
+        "contrast": {
+          "ink/card": 8.69,
+          "muted/card": 5.65,
+          "accent/card": 5.97,
+          "error/card": 5.43,
+          "success/card": 8.46,
+          "faint/card": 4.45,
+          "ink/canvas": 11.34,
+          "muted/canvas": 7.37,
+          "accent/canvas": 7.79,
+          "error/canvas": 7.08,
+          "success/canvas": 11.03
+        },
+        "height": {
+          "baseline": 913,
+          "themed": 913
+        },
+        "screenshot": "docs/testing/screenshots/typography-off.png",
+        "checks": 82,
+        "failed": 0
+      },
+      {
+        "case": "both-off",
+        "browser": "chromium",
+        "flavor": "mocha",
+        "scheme": "default",
+        "square": false,
+        "typography": false,
+        "window": "1280x1000",
+        "zoom": 1,
+        "font": "unknown",
+        "contrast": {
+          "ink/card": 8.69,
+          "muted/card": 5.65,
+          "accent/card": 5.97,
+          "error/card": 5.43,
+          "success/card": 8.46,
+          "faint/card": 4.45,
+          "ink/canvas": 11.34,
+          "muted/canvas": 7.37,
+          "accent/canvas": 7.79,
+          "error/canvas": 7.08,
+          "success/canvas": 11.03
+        },
+        "height": {
+          "baseline": 913,
+          "themed": 913
+        },
+        "screenshot": "docs/testing/screenshots/both-off.png",
+        "checks": 76,
+        "failed": 0
+      },
+      {
+        "case": "font-missing",
+        "browser": "chromium",
+        "flavor": "mocha",
+        "scheme": "default",
+        "square": true,
+        "typography": true,
+        "window": "1280x1000",
+        "zoom": 1,
+        "font": "missing",
+        "contrast": {
+          "ink/card": 8.69,
+          "muted/card": 5.65,
+          "accent/card": 5.97,
+          "error/card": 5.43,
+          "success/card": 8.46,
+          "faint/card": 4.45,
+          "ink/canvas": 11.34,
+          "muted/canvas": 7.37,
+          "accent/canvas": 7.79,
+          "error/canvas": 7.08,
+          "success/canvas": 11.03
+        },
+        "height": {
+          "baseline": 913,
+          "themed": 913
+        },
+        "screenshot": "docs/testing/screenshots/font-missing.png",
+        "checks": 33,
+        "failed": 0
+      },
+      {
+        "case": "mobile-390",
+        "browser": "chromium",
+        "flavor": "mocha",
+        "scheme": "default",
+        "square": true,
+        "typography": true,
+        "window": "390x844",
+        "zoom": 1,
+        "font": "installed",
+        "contrast": {
+          "ink/card": 8.69,
+          "muted/card": 5.65,
+          "accent/card": 5.97,
+          "error/card": 5.43,
+          "success/card": 8.46,
+          "faint/card": 4.45,
+          "ink/canvas": 11.34,
+          "muted/canvas": 7.37,
+          "accent/canvas": 7.79,
+          "error/canvas": 7.08,
+          "success/canvas": 11.03
+        },
+        "height": {
+          "baseline": 757,
+          "themed": 757
+        },
+        "screenshot": "docs/testing/screenshots/mobile-390.png",
+        "checks": 31,
+        "failed": 0
+      },
+      {
+        "case": "zoom-150",
+        "browser": "chromium",
+        "flavor": "mocha",
+        "scheme": "default",
+        "square": true,
+        "typography": true,
+        "window": "1280x1000",
+        "zoom": 1.5,
+        "font": "installed",
+        "contrast": {
+          "ink/card": 8.69,
+          "muted/card": 5.65,
+          "accent/card": 5.97,
+          "error/card": 5.43,
+          "success/card": 8.46,
+          "faint/card": 4.45,
+          "ink/canvas": 11.34,
+          "muted/canvas": 7.37,
+          "accent/canvas": 7.79,
+          "error/canvas": 7.08,
+          "success/canvas": 11.03
+        },
+        "height": {
+          "baseline": 913,
+          "themed": 913
+        },
+        "screenshot": "docs/testing/screenshots/zoom-150.png",
+        "checks": 31,
+        "failed": 0
+      },
+      {
+        "case": "dynamic-dom",
+        "browser": "chromium",
+        "flavor": "mocha",
+        "scheme": "default",
+        "square": true,
+        "typography": true,
+        "window": "1280x1000",
+        "zoom": 1,
+        "font": "installed",
+        "contrast": {
+          "ink/card": 8.69,
+          "muted/card": 5.65,
+          "accent/card": 5.97,
+          "error/card": 5.43,
+          "success/card": 8.46,
+          "faint/card": 4.45,
+          "ink/canvas": 11.34,
+          "muted/canvas": 7.37,
+          "accent/canvas": 7.79,
+          "error/canvas": 7.08,
+          "success/canvas": 11.03
+        },
+        "height": {
+          "baseline": 913,
+          "themed": 913
+        },
+        "screenshot": "docs/testing/screenshots/dynamic-dom.png",
+        "checks": 37,
+        "failed": 0
+      }
+    ]
+  },
+  "isolation": {
+    "adapter": "senglish.net",
+    "wrappedChangedElements": 0,
+    "unwrappedChangedElements": 27
+  },
+  "firefox": [
+    {
+      "browser": "firefox",
+      "version": "Mozilla Firefox 159.0",
+      "baselineSha": "5e01cd0fb0b15582",
+      "themedSha": "77a833b636f9f1bb",
+      "bytes": [
+        59608,
+        66744
+      ]
+    }
+  ],
+  "live": null,
+  "failures": [],
+  "findings": [
+    {
+      "case": "flavor-latte",
+      "category": "metrics",
+      "message": "input text box changes with the font (width 189->244, height 27->30)"
+    },
+    {
+      "case": "flavor-latte",
+      "category": "metrics",
+      "message": "textarea text box changes with the font (width 187->187, height 42->48)"
+    },
+    {
+      "case": "flavor-latte",
+      "category": "layout",
+      "message": "content below the text surfaces shifts vertically (299 -> 312px) because code/metrics line boxes are taller"
+    },
+    {
+      "case": "flavor-latte",
+      "category": "contrast",
+      "message": "muted/canvas is 4.37:1 (below AA 4.5; Latte palette property, same pairing as the baseline)"
+    },
+    {
+      "case": "flavor-latte",
+      "category": "contrast",
+      "message": "accent/canvas is 4.34:1 (below AA 4.5; Latte palette property, same pairing as the baseline)"
+    },
+    {
+      "case": "flavor-latte",
+      "category": "contrast",
+      "message": "muted/card is 3.2:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "flavor-latte",
+      "category": "contrast",
+      "message": "accent/card is 3.18:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "flavor-latte",
+      "category": "contrast",
+      "message": "error/card is 3.52:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "flavor-latte",
+      "category": "contrast",
+      "message": "success/card is 2.17:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "flavor-latte",
+      "category": "contrast",
+      "message": "success/canvas is 2.96:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "flavor-latte",
+      "category": "contrast",
+      "message": "faint/card is 2.56:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "flavor-frappe",
+      "category": "metrics",
+      "message": "input text box changes with the font (width 189->244, height 27->30)"
+    },
+    {
+      "case": "flavor-frappe",
+      "category": "metrics",
+      "message": "textarea text box changes with the font (width 187->187, height 42->48)"
+    },
+    {
+      "case": "flavor-frappe",
+      "category": "layout",
+      "message": "content below the text surfaces shifts vertically (299 -> 312px) because code/metrics line boxes are taller"
+    },
+    {
+      "case": "flavor-frappe",
+      "category": "contrast",
+      "message": "muted/card is 4.26:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "flavor-frappe",
+      "category": "contrast",
+      "message": "accent/card is 4.1:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "flavor-frappe",
+      "category": "contrast",
+      "message": "error/card is 3.57:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "flavor-frappe",
+      "category": "contrast",
+      "message": "faint/card is 3.48:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "flavor-macchiato",
+      "category": "metrics",
+      "message": "input text box changes with the font (width 189->244, height 27->30)"
+    },
+    {
+      "case": "flavor-macchiato",
+      "category": "metrics",
+      "message": "textarea text box changes with the font (width 187->187, height 42->48)"
+    },
+    {
+      "case": "flavor-macchiato",
+      "category": "layout",
+      "message": "content below the text surfaces shifts vertically (299 -> 312px) because code/metrics line boxes are taller"
+    },
+    {
+      "case": "flavor-macchiato",
+      "category": "contrast",
+      "message": "faint/card is 4.02:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "flavor-mocha",
+      "category": "metrics",
+      "message": "input text box changes with the font (width 189->244, height 27->30)"
+    },
+    {
+      "case": "flavor-mocha",
+      "category": "metrics",
+      "message": "textarea text box changes with the font (width 187->187, height 42->48)"
+    },
+    {
+      "case": "flavor-mocha",
+      "category": "layout",
+      "message": "content below the text surfaces shifts vertically (299 -> 312px) because code/metrics line boxes are taller"
+    },
+    {
+      "case": "flavor-mocha",
+      "category": "contrast",
+      "message": "faint/card is 4.45:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "scheme-dark",
+      "category": "metrics",
+      "message": "input text box changes with the font (width 189->244, height 27->30)"
+    },
+    {
+      "case": "scheme-dark",
+      "category": "metrics",
+      "message": "textarea text box changes with the font (width 187->187, height 42->48)"
+    },
+    {
+      "case": "scheme-dark",
+      "category": "layout",
+      "message": "content below the text surfaces shifts vertically (299 -> 312px) because code/metrics line boxes are taller"
+    },
+    {
+      "case": "scheme-dark",
+      "category": "contrast",
+      "message": "faint/card is 4.45:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "square-off",
+      "category": "metrics",
+      "message": "input text box changes with the font (width 189->244, height 27->30)"
+    },
+    {
+      "case": "square-off",
+      "category": "metrics",
+      "message": "textarea text box changes with the font (width 187->187, height 42->48)"
+    },
+    {
+      "case": "square-off",
+      "category": "layout",
+      "message": "content below the text surfaces shifts vertically (299 -> 312px) because code/metrics line boxes are taller"
+    },
+    {
+      "case": "square-off",
+      "category": "contrast",
+      "message": "faint/card is 4.45:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "typography-off",
+      "category": "contrast",
+      "message": "faint/card is 4.45:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "both-off",
+      "category": "contrast",
+      "message": "faint/card is 4.45:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "font-missing",
+      "category": "layout",
+      "message": "content below the text surfaces shifts vertically (299 -> 307px) because code/metrics line boxes are taller"
+    },
+    {
+      "case": "font-missing",
+      "category": "contrast",
+      "message": "faint/card is 4.45:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "mobile-390",
+      "category": "metrics",
+      "message": "input text box changes with the font (width 189->244, height 27->30)"
+    },
+    {
+      "case": "mobile-390",
+      "category": "metrics",
+      "message": "textarea text box changes with the font (width 187->187, height 42->48)"
+    },
+    {
+      "case": "mobile-390",
+      "category": "layout",
+      "message": "content below the text surfaces shifts vertically (332 -> 347px) because code/metrics line boxes are taller"
+    },
+    {
+      "case": "mobile-390",
+      "category": "contrast",
+      "message": "faint/card is 4.45:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "zoom-150",
+      "category": "metrics",
+      "message": "input text box changes with the font (width 189->245, height 27->29)"
+    },
+    {
+      "case": "zoom-150",
+      "category": "metrics",
+      "message": "textarea text box changes with the font (width 187->187, height 43->47)"
+    },
+    {
+      "case": "zoom-150",
+      "category": "layout",
+      "message": "content below the text surfaces shifts vertically (301 -> 308px) because code/metrics line boxes are taller"
+    },
+    {
+      "case": "zoom-150",
+      "category": "contrast",
+      "message": "faint/card is 4.45:1 (below AA for normal text; secondary/semantic role)"
+    },
+    {
+      "case": "dynamic-dom",
+      "category": "metrics",
+      "message": "input text box changes with the font (width 189->244, height 27->30)"
+    },
+    {
+      "case": "dynamic-dom",
+      "category": "metrics",
+      "message": "textarea text box changes with the font (width 187->187, height 42->48)"
+    },
+    {
+      "case": "dynamic-dom",
+      "category": "layout",
+      "message": "content below the text surfaces shifts vertically (299 -> 312px) because code/metrics line boxes are taller"
+    },
+    {
+      "case": "dynamic-dom",
+      "category": "contrast",
+      "message": "faint/card is 4.45:1 (below AA for normal text; secondary/semantic role)"
+    }
+  ],
+  "coverage": {
+    "verified": [
+      "flavors ×4 (chromium)",
+      "squareUI on/off",
+      "typography on/off",
+      "font installed/missing",
+      "viewport 1280×1000 / 390×844",
+      "zoom 1.0 / 1.5 (device scale factor)",
+      "dynamic DOM + SPA navigation",
+      "cross-adapter isolation",
+      "interaction, contrast, media, geometry, overflow, visual diff"
+    ],
+    "gaps": [
+      "Firefox: application/visual only — this build exposes no scriptable remote protocol here, so computed values, contrast and geometry are Chromium-only",
+      "native light/dark: Chromium is forced into dark via --force-dark-mode; the fixture's prefers-color-scheme block is the only native scheme input",
+      "authenticated pages: none tested — no session is available (phase 0 R-11)",
+      "live scope: public landing page of one site (senglish.net) at desktop size only",
+      "perceptual visual diff: screenshots are compared by hash, not by a pixel-distance metric"
+    ]
+  }
+}

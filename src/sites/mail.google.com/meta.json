@@ -1,0 +1,115 @@
+{
+  "name": "Gmail Catppuccin",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/mail.google.com",
+  "description": "Soothing pastel theme for Gmail",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Stylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "mauve",
+  "status": "experimental",
+  "statusNote": "implementation coverage only: https://mail.google.com/ redirects to accounts.google.com/v3/signin, and the reachable page (Gmail's sign-in shell, 602 elements, 33 of them rounded) declares ten custom properties, all `--mdc-linear-progress-*` — none of the baseline's 192 custom-property names is among them (docs/evidence/mail.google.com/access-mail.google.com.json); the mailbox itself needs an authenticated session this environment does not have. The Gmail family's three ids (76 the winner, 63 and 87 disabled) are accounted for declaration by declaration (`npm run check`) and the fixture proves the rules do what they declare, but no mailbox surface, no authenticated DOM and no computed style is measured (docs/design/decisions/0019-gmail.md)",
+  "match": [
+    "domain(\"mail.google.com\")",
+    "domain(\"gmail.google.com\")"
+  ],
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "ids": [
+      76,
+      63,
+      87
+    ],
+    "winner": 76,
+    "dropped": [
+      {
+        "pattern": "^--gm-[a-z0-9]+: #[0-9a-f]{6}$",
+        "reason": "id 63's private copy of the palette (`--gm-base` … `--gm-crust`, 26 names): the collection's palette library replaces it, and the port reads the shared tokens (`@base`, `@accent`, …) instead"
+      },
+      {
+        "pattern": "^(background|background-color|color|caret-color|border-color): var\\(--gm-[a-z0-9-]+\\)( !important)?$",
+        "reason": "63 reached its colours through that private palette copy; the port states the shared token (`@mantle`, `@text`, `@accent`, …) for every rule of 63 that survives the merge, so this entry accounts for the `var()` spelling — and where the two styles styled the same surface differently the port carries the winner's value instead: the selected nav row `.TO.NQ` (Surface1 over 63's Surface0), the nav counter `.bsU` (Text over 63's Subtext0), the caret (`Text` over 63's accent, except on the search field 87 themes), the placeholder ink (Subtext0 over Overlay2) and the row ink of the `color: inherit` entry below"
+      },
+      {
+        "pattern": "^color: inherit !important$",
+        "reason": "63's blanket row inheritance (`.zA > td, .zA span, .zA .xW { color: inherit !important }`, with `.zA { color: Text !important }` and `.zA .y2 { color: Subtext0 !important }`): the winner styles each row class itself — `:root .zE`/`:root .yO` for the row, `:root .y2` Subtext1 for the date, `.yO > .xW` Subtext0 and `.x7 .xW` Crust — so a merge keeps the winner's hierarchy instead of flattening it"
+      },
+      {
+        "pattern": "^scrollbar-color: var\\(--gm-[a-z0-9-]+\\) var\\(--gm-[a-z0-9-]+\\)$",
+        "reason": "the same private copy in the scrollbar pair; the port states `@surface2 @mantle` on the winner's `html` rule"
+      },
+      {
+        "pattern": "^--gm3-sys-color-[a-z0-9-]+-rgb: [0-9]+,[0-9]+,[0-9]+ !important$",
+        "reason": "63 spelled each `R, G, B` companion without a space after the comma; the port derives the triplet from the token it belongs to (`red()/green()/blue()`, rounded per channel) and emits the standard spelling id 76 used"
+      },
+      {
+        "pattern": "^background: var\\(--gm-surface2\\)$",
+        "reason": "63's selection fill, written from its private copy; the port states `background: @surface2`"
+      },
+      {
+        "pattern": "^color: #fff$",
+        "reason": "63 inked the selection `#fff`; under the winner's Latte tint (Mauve 30 %) that is white-on-light, so the port states the flavor's ink `@ink` (light on the three dark flavors, dark in Latte)"
+      },
+      {
+        "pattern": "^--(md-sys|mat-sys|google-neutral|mdc-theme)-[a-z0-9-]+: #[0-9a-f]{6} !important$",
+        "reason": "section 13.0 of 87 themes **Google Chat**'s design systems (MD3 `--md-sys-color-*`, Material Web `--mat-sys-*`, the Google neutral ramp and `--mdc-theme-*`) on `:root, html, body, c-wiz`. Google Chat is a separate product with its own design system and src/sites/chat.google.com owns those declarations; Gmail's own Material layer reads the `--gm3-sys-color-*` family, which this port carries in full"
+      },
+      {
+        "pattern": "^(height|min-height|max-height): (36|40|44)px !important$",
+        "reason": "87 normalized the search field's box (44 px, its input 40 px, its buttons 36 px) in section 13.2 and the Chat/Meet buttons the same way; the collection preserves the site's geometry (AGENTS.md), so the port keeps that block's colours, border and square policy but not its box metrics"
+      },
+      {
+        "pattern": "^(display|align-items|box-sizing|font-size|min-height|width|font-weight|text-decoration|transition): (flex|inline-block|center|border-box|15px|auto|calc\\(100% - 8px\\)|500|underline|background-color 0\\.15s ease, border-color 0\\.15s ease) !important$",
+        "reason": "the same layout and type normalization of 87's search field, Chat sidebar and Meet buttons (13.2–14.3): geometry and typography stay the site's (AGENTS.md)"
+      },
+      {
+        "pattern": "^(padding|margin): (4px 8px|6px 14px|8px 16px|6px|1px 4px) !important$",
+        "reason": "the box metrics of the same 87 blocks (the search field's buttons, the Chat nav rows and cards, the Meet action buttons): preserved as the site's geometry"
+      },
+      {
+        "pattern": "^border-radius: (50%|9999px) !important$",
+        "reason": "Google Chat's switch/toggle geometry (section 13.3, the Unread toggle and its handle): src/sites/chat.google.com owns the switch, and Gmail's own controls are squared by #lib.square-hard() instead"
+      },
+      {
+        "pattern": "^border(-(top|right|bottom|left))?: 1px solid #[0-9a-f]{6} !important$",
+        "reason": "the panel separators and card outlines of 87's Chat and Meet sections (13.2–14.3: `border-right` on the Chat sidebar, `border-bottom` on feed rows, the card outline, the Meet footer's `border-top`); Gmail's own dividers are the winner's `.J-M .J-Kh` / `.r4 .r7 td` borders"
+      },
+      {
+        "pattern": "^(background-color|color): (#cdd6f4|#11111b|#6c7086|rgba\\(49, 50, 68, 0\\.45\\)|rgba\\(203, 166, 247, 0\\.25\\)) !important$",
+        "reason": "the Chat switch's fills, the Chat message bubble and hover tints and the disabled Send button of section 13.3–13.6, plus the same values on Meet's action buttons: src/sites/chat.google.com and src/sites/meet.google.com own those surfaces"
+      },
+      {
+        "pattern": "^(fill|stroke): (none|currentColor|#[0-9a-f]{6}) !important$",
+        "reason": "the SVG ink rules of 87's Chat sections (13.4's empty-state illustration `path[fill=…]`, 13.8's icon `stroke`) and of Meet (14.3): Google Chat's and Google Meet's icon vocabulary, owned by the sibling adapters"
+      },
+      {
+        "pattern": "^box-shadow: 0 (1|2|4)px (3|8|16)px rgba\\(0, 0, 0, 0\\.(35|4|5)\\) !important$",
+        "reason": "the elevation shadows of 87's Chat and Meet blocks (13.2's New-chat button, 13.5's hover toolbar, 13.7's popovers, 14.x's action buttons): the sibling adapters' surfaces"
+      },
+      {
+        "pattern": "^filter: drop-shadow\\(0 0 1px #a6adc8\\) !important$",
+        "reason": "13.4's Chat empty-state illustration outline; src/sites/chat.google.com owns it"
+      },
+      {
+        "pattern": "^opacity: 0\\.6$",
+        "reason": "the disabled Send button of 87's Chat composer (13.6), whose other declarations the entry above accounts for"
+      }
+    ],
+    "added": [
+      {
+        "pattern": "^border-(start-start|start-end|end-start|end-end)-radius: 0 !important$",
+        "reason": "#lib.square()/#lib.square-hard(): the four logical corner longhands. The shorthand already zeroes them at computed-value time; the longhands matter when the site sets one on an equal-specificity selector (docs/design/square-ui.md)"
+      },
+      {
+        "pattern": "^--gm3-sys-color-[a-z0-9-]+-rgb: [0-9]+, [0-9]+, [0-9]+ !important$",
+        "reason": "the `R, G, B` companion of each GM3 token, derived with `red()/green()/blue()` of the token's palette step (rounded per channel where the step is a `mix()`) so the triplet follows the flavor instead of being a Mocha literal"
+      },
+      {
+        "pattern": "^background: #[0-9a-f]{6}$",
+        "reason": "63's selection fill as a palette token (`background: @surface2`)"
+      }
+    ]
+  }
+}

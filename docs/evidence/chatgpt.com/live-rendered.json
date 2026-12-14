@@ -1,0 +1,211 @@
+{
+  "slug": "chatgpt.com",
+  "url": "https://chatgpt.com/",
+  "fetchedAt": "2026-12-14",
+  "runs": [
+    {
+      "at": "2026-12-14",
+      "window": "1280x1000",
+      "waitSelector": "body *",
+      "dismiss": "",
+      "variants": [
+        "home-mocha-mauve-sw1",
+        "home-latte-mauve-sw1"
+      ],
+      "notes": [],
+      "before": {
+        "url": "https://chatgpt.com/",
+        "scheme": "light dark",
+        "canvas": {
+          "html": "rgb(252, 252, 252)",
+          "body": "rgb(252, 252, 252)",
+          "ink": "rgb(13, 13, 13)"
+        },
+        "counts": {
+          "elements": 694,
+          "round": 84,
+          "pillOrCircle": 47,
+          "collapsed": 418,
+          "visible": 170,
+          "roundSample": [
+            "BUTTON.xwz0xwf x17llx9k x1ku5rj1 x187nh 50%",
+            "BUTTON.x6s0dn4 xgwjoxm x1y0btm7 x9f619  999px",
+            "BUTTON.x1gnnqk1 x9f619 xc0rdgb x1q51uy1 999px",
+            "BUTTON.xjyslct x1ghz6dp xc342km x1y0btm 10px",
+            "A.xjyslct x1ghz6dp xc342km x1y0btm 10px",
+            "A.xjyslct x1ghz6dp xc342km x1y0btm 10px",
+            "A.xjyslct x1ghz6dp xc342km x1y0btm 10px",
+            "A.xjyslct x1ghz6dp xc342km x1y0btm 10px"
+          ]
+        },
+        "layout": {
+          "height": 1000,
+          "width": 1480,
+          "element": "html",
+          "bodyHeight": 1000,
+          "innerScroller": null
+        },
+        "samples": {
+          "input": {
+            "family": "-apple-system-body, ui-sans-serif, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, \"sans-serif\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+            "radius": "0px",
+            "tag": "textarea",
+            "monoSurface": true
+          },
+          "button": {
+            "radius": "50%",
+            "color": "rgb(13, 13, 13)",
+            "background": "rgb(255, 255, 255)"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-12-14",
+      "window": "1280x1000",
+      "waitSelector": "body *",
+      "dismiss": "",
+      "variants": [
+        "home-mocha-mauve-sw1",
+        "home-latte-mauve-sw1"
+      ],
+      "notes": [],
+      "before": {
+        "url": "https://chatgpt.com/",
+        "scheme": "light dark",
+        "canvas": {
+          "html": "rgb(252, 252, 252)",
+          "body": "rgb(252, 252, 252)",
+          "ink": "rgb(13, 13, 13)"
+        },
+        "counts": {
+          "elements": 694,
+          "round": 83,
+          "pillOrCircle": 46,
+          "collapsed": 418,
+          "visible": 170,
+          "roundSample": [
+            "BUTTON.xwz0xwf x17llx9k x1ku5rj1 x187nh 50%",
+            "BUTTON.x6s0dn4 xgwjoxm x1y0btm7 x9f619  999px",
+            "BUTTON.x1gnnqk1 x9f619 xc0rdgb x1q51uy1 999px",
+            "BUTTON.xjyslct x1ghz6dp xc342km x1y0btm 10px",
+            "A.xjyslct x1ghz6dp xc342km x1y0btm 10px",
+            "A.xjyslct x1ghz6dp xc342km x1y0btm 10px",
+            "A.xjyslct x1ghz6dp xc342km x1y0btm 10px",
+            "A.xjyslct x1ghz6dp xc342km x1y0btm 10px"
+          ]
+        },
+        "layout": {
+          "height": 1000,
+          "width": 1480,
+          "element": "html",
+          "bodyHeight": 1000,
+          "innerScroller": null
+        },
+        "samples": {
+          "input": {
+            "family": "-apple-system-body, ui-sans-serif, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, \"sans-serif\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+            "radius": "0px",
+            "tag": "textarea",
+            "monoSurface": true
+          },
+          "button": {
+            "radius": "50%",
+            "color": "rgb(13, 13, 13)",
+            "background": "rgb(255, 255, 255)"
+          }
+        }
+      }
+    }
+  ],
+  "variants": {
+    "home-mocha-mauve-sw1": {
+      "url": "https://chatgpt.com/",
+      "selections": {
+        "flavor": "mocha",
+        "accentColor": "mauve",
+        "squareUI": "1",
+        "typography": "1"
+      },
+      "scheme": "dark",
+      "canvas": {
+        "html": "rgb(30, 30, 46)",
+        "body": "rgb(30, 30, 46)",
+        "ink": "rgb(205, 214, 244)"
+      },
+      "counts": {
+        "elements": 694,
+        "roundBefore": 83,
+        "roundAfter": 0,
+        "collapsed": 418,
+        "visible": 170,
+        "roundSample": []
+      },
+      "layout": {
+        "heightBefore": 1000,
+        "heightAfter": 1000
+      },
+      "tokens": [],
+      "samples": {
+        "input": {
+          "family": "\"Maple Mono NF CN\", \"Maple Mono NF\", \"Maple Mono CN\", \"Maple Mono\", \"Maple Mono NL\", ui-monospace, SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", \"DejaVu Sans Mono\", \"Noto Sans Mono CJK SC\", \"Sarasa Mono SC\", \"PingFang SC\", \"Hiragino Sans\", \"Microsoft YaHei\", \"Malgun Gothic\", monospace",
+          "radius": "0px",
+          "tag": "textarea",
+          "monoSurface": true
+        },
+        "button": {
+          "radius": "0px",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(48, 48, 48)"
+        }
+      },
+      "squareDeclared": true,
+      "typographyDeclared": true,
+      "screenshot": "docs/evidence/chatgpt.com/live-rendered-home-mocha-mauve-sw1.png"
+    },
+    "home-latte-mauve-sw1": {
+      "url": "https://chatgpt.com/",
+      "selections": {
+        "flavor": "latte",
+        "accentColor": "mauve",
+        "squareUI": "1",
+        "typography": "1"
+      },
+      "scheme": "light",
+      "canvas": {
+        "html": "rgb(239, 241, 245)",
+        "body": "rgb(239, 241, 245)",
+        "ink": "rgb(76, 79, 105)"
+      },
+      "counts": {
+        "elements": 694,
+        "roundBefore": 83,
+        "roundAfter": 0,
+        "collapsed": 418,
+        "visible": 170,
+        "roundSample": []
+      },
+      "layout": {
+        "heightBefore": 1000,
+        "heightAfter": 1000
+      },
+      "tokens": [],
+      "samples": {
+        "input": {
+          "family": "\"Maple Mono NF CN\", \"Maple Mono NF\", \"Maple Mono CN\", \"Maple Mono\", \"Maple Mono NL\", ui-monospace, SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", \"DejaVu Sans Mono\", \"Noto Sans Mono CJK SC\", \"Sarasa Mono SC\", \"PingFang SC\", \"Hiragino Sans\", \"Microsoft YaHei\", \"Malgun Gothic\", monospace",
+          "radius": "0px",
+          "tag": "textarea",
+          "monoSurface": true
+        },
+        "button": {
+          "radius": "0px",
+          "color": "rgb(13, 13, 13)",
+          "background": "rgb(255, 255, 255)"
+        }
+      },
+      "squareDeclared": true,
+      "typographyDeclared": true,
+      "screenshot": "docs/evidence/chatgpt.com/live-rendered-home-latte-mauve-sw1.png"
+    }
+  }
+}

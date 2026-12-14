@@ -1,0 +1,15 @@
+{
+  "flavors": ["mocha", "latte"],
+  "checks": [
+    { "selector": "body", "property": "background-color", "equals": "@base" },
+    { "selector": "body", "property": "color", "equals": "@text" },
+    { "selector": "input[type='text']", "property": "background-color", "equals": "@surface" },
+    { "selector": "input[type='text']", "property": "border-top-color", "equals": "@line" },
+    { "selector": "input[type='text']", "property": "font-family", "contains": "Maple Mono" },
+    { "selector": "textarea", "property": "background-color", "equals": "@surface" },
+    { "selector": "select", "property": "background-color", "equals": "@surface" },
+    { "selector": "[role='dialog']", "property": "background-color", "equals": "@surface" },
+    { "selector": "[role='dialog']", "property": "border-top-color", "equals": "@line" },
+    { "selector": "pre", "property": "font-family", "contains": "Maple Mono" }
+  ]
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- Synthetic page for src/sites/claude.ai/style.less: the selectors and the
+     design-system vocabulary the port names — the `.cds-root` scope with its
+     `data-mode` variants, Claude's semantic tokens (the fixture sets the site's
+     own values first so the port has to win the cascade), the prose/Markdown
+     surfaces, the code block with its highlight classes, the dialog/menu family,
+     the form controls and the scrollbars. Not a copy of the live DOM (claude.ai
+     redirects to /login; see docs/evidence/claude.ai/), it is the contract the
+     adapter must keep. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Claude fixture</title>
+    <style>
+      /* Claude's own values, light mode, exactly the shape it declares: an `H S% L%`
+         triplet consumed by hsl(var(--token)). The port has to override these. */
+      .cds-root {
+        --bg-000: 40 30% 96%;
+        --text-000: 20 10% 10%;
+        --border-100: 30 10% 85%;
+        --accent-main-100: 18 90% 55%;
+        --radius-md: 0.5rem;
+      }
+    </style>
+  </head>
+  <body class="cds-root" data-mode="light">
+    <aside class="cds-sidebar">conversation history</aside>
+    <nav aria-label="Chat history"><a href="/chat/1">chat</a></nav>
+    <main class="prose">
+      <p>Answer text with a <a href="https://example.com">link</a>.</p>
+      <pre><code class="hljs"><span class="hljs-keyword">const</span> x = <span class="hljs-string">"1"</span>;</code></pre>
+      <p>Inline <code>code</code> and <kbd>Ctrl</kbd>.</p>
+      <blockquote>quote</blockquote>
+      <table>
+        <thead><tr><th>head</th></tr></thead>
+        <tbody><tr><td>cell</td></tr></tbody>
+      </table>
+    </main>
+    <div class="composer">
+      <div contenteditable="true" role="textbox" aria-label="Write a message"></div>
+      <button>Send</button>
+    </div>
+    <div data-radix-popper-content-wrapper><div class="popover">menu</div></div>
+    <div role="dialog"><button>Continue</button></div>
+    <div role="menu"><div role="menuitem">item</div><div role="option" aria-selected="true">option</div></div>
+    <div role="tooltip">tip</div>
+    <div role="listbox"><div role="option">opt</div></div>
+    <form>
+      <input type="text" placeholder="Type" />
+      <select><option>a</option></select>
+      <textarea placeholder="Text"></textarea>
+      <input type="radio" checked />
+      <div role="switch"><span></span></div>
+    </form>
+    <hr />
+    <img alt="avatar" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
+    <div class="artifact-editor" contenteditable="plaintext-only">artifact</div>
+  </body>
+</html>

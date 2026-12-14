@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- Synthetic page for src/sites/chat.google.com/style.less: a reduction of the
+     Google Chat DOM this port targets — the Google-bar search field, the
+     navigation rail, the conversation list (Home feed), the message transcript,
+     the composer, and the menu/dialog surfaces. Not a copy of the live DOM: it is
+     the contract the adapter must keep. The live app was not reachable from this
+     environment (docs/evidence/chat.google.com/access-chat.google.com.json). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>chat.google.com fixture</title>
+    <!-- Google's own Material declarations, as the app ships them: the radius
+         ladder the square engine has to outrank, and the light canvas plus the
+         dark text the baseline repainted. The port is injected after this block. -->
+    <style>
+      * { border-radius: 8px; }
+      [role="dialog"], [role="menu"] { border-radius: 28px; }
+      body { background-color: #ffffff; color: #1f1f1f; }
+      [role="feed"] span { color: #202124; }
+    </style>
+  </head>
+  <body>
+    <header role="banner" class="gb_Kc">
+      <form role="search">
+        <input aria-label="Search" placeholder="Search" />
+        <button aria-label="Search options">S</button>
+      </form>
+      <div class="gb_hd gb_id">
+        <input aria-label="Search in chat" value="" />
+      </div>
+    </header>
+
+    <nav aria-label="Chat">
+      <div role="heading" aria-label="Shortcuts">Shortcuts</div>
+      <button data-action-id="new-chat">
+        <span>New chat</span>
+        <svg viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z" /></svg>
+      </button>
+      <div role="treeitem"><div role="presentation">Home</div></div>
+      <div role="treeitem" aria-selected="true"><div role="presentation">Unread</div></div>
+    </nav>
+
+    <main role="main">
+      <h1 role="heading">Home</h1>
+      <div role="switch" aria-checked="true"></div>
+      <div role="feed">
+        <div data-thread-id="t1">
+          <span>a message preview</span>
+          <span role="heading">Ada Lovelace</span>
+          <time>12:00</time>
+          <span aria-label="App badge">Drive</span>
+        </div>
+        <div data-topic-id="p1" aria-selected="true">a topic</div>
+      </div>
+
+      <div role="log" aria-label="History">
+        <div data-message-id="m1">
+          <span role="heading">Ada Lovelace</span>
+          <div dir="ltr" style="background-color: rgb(240, 244, 249)">hello there</div>
+          <div dir="ltr" style="background-color: #c2e7ff">my own reply</div>
+          <a href="https://example.com/">a link</a>
+          <time>12:01</time>
+          <pre><code>const x = 1;</code></pre>
+          <div role="separator"><span>Today</span></div>
+        </div>
+        <div data-message-id="m2">
+          <div aria-label="Action bar"><button aria-label="Reply">R</button></div>
+          <div data-reaction-key="thumbsup">+1</div>
+          <button data-emoji="1f44d" aria-label="Add reaction">e</button>
+        </div>
+      </div>
+
+      <div role="region">
+        <p>No conversation selected</p>
+        <button aria-label="Close">x</button>
+      </div>
+    </main>
+
+    <aside role="complementary">space details</aside>
+
+    <footer>
+      <div contenteditable="true" data-placeholder="Message"></div>
+      <textarea placeholder="Message"></textarea>
+      <button aria-label="Send">
+        <svg viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z" /></svg>
+      </button>
+    </footer>
+
+    <div role="menu"><div role="menuitem">Rename</div></div>
+    <div role="dialog">a modal</div>
+    <div role="alertdialog">an alert</div>
+    <div role="toolbar">the toolbar strip</div>
+    <div role="contentinfo">the account footer</div>
+  </body>
+</html>

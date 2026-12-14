@@ -1,0 +1,33 @@
+{
+  "name": "Cambridge Dictionary Catppuccin",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/dictionary.cambridge.org",
+  "description": "Soothing pastel theme for the Cambridge Dictionary (dictionary.cambridge.org)",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Stylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "lavender",
+  "status": "supported",
+  "statusNote": "live-verified on the dictionary and home pages (mocha and latte): 51 -> 0 rounded elements, page height unchanged; the authenticated/learner-specific views were not inspected",
+  "match": [
+    "domain(\"dictionary.cambridge.org\")"
+  ],
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "id": 56,
+    "dropped": [
+      {
+        "pattern": "^border-radius: 0 !important$",
+        "reason": "the baseline squared its own radius; the shared engine (#lib.square()) reproduces it and is switchable (measured on the live page, docs/evidence/dictionary.cambridge.org)"
+      }
+    ],
+    "added": [
+      {
+        "pattern": "^border-(start-start|start-end|end-start|end-end)-radius: 0 !important$",
+        "reason": "logical corner longhands from #lib.square(): the shorthand already zeroes them at computed-value time, the longhands matter when a site sets one on an equal-specificity selector (docs/design/square-ui.md)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+.cache/
+# The generated experimental artifacts live in the repository root only: the
+# unanchored pattern also swallowed docs/evidence/install/experimental/, the
+# install gate's screenshots for that channel, which the docs and the evidence
+# upload reference.
+/experimental/

@@ -1,0 +1,40 @@
+{
+  "slug": "tiktok.com",
+  "url": "https://tiktok.com/",
+  "status": "ok",
+  "httpStatus": 200,
+  "title": "TikTok - Make Your Day",
+  "html": {
+    "sha256": "2d0150f26b3a15a0114632ce38dc9995c3a0fe45a24e3a4dcb9b89bc8387b168",
+    "bytes": 374162
+  },
+  "bundles": [],
+  "markers": {
+    "classes": [],
+    "ids": [
+      "__UNIVERSAL_DATA_FOR_REHYDRATION__",
+      "api-domains",
+      "app",
+      "chunk-manifest",
+      "explore-first-screen-batch",
+      "router-csr-document",
+      "script-manager",
+      "script_byted_acrawler",
+      "service-region",
+      "slardar-config",
+      "svg-sprite-container",
+      "tiktok-environment-webapp"
+    ],
+    "attributes": [
+      "data-business",
+      "data-chunk",
+      "data-csr",
+      "data-emotion",
+      "data-env",
+      "data-region",
+      "data-sw",
+      "data-sw_version"
+    ]
+  },
+  "error": null
+}

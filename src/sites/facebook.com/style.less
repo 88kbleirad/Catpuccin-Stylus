@@ -1,0 +1,1621 @@
+// facebook.com / messenger.com — consolidation of baseline ids 30 and 69.
+//
+// What the baseline is: id 30 (`facebook.com`, enabled, 122 KiB, the heaviest
+// style in the export) is a **token map**. Facebook serves its whole interface
+// from ~930 flat design tokens per theme (`--card-background`, `--primary-text`,
+// `--accent`, …), declared at `:root` and on its theme classes, plus a StyleX
+// atomic layer (~5,196 `var(--x…)` references) that consumes them. The style
+// therefore declares a 435-declaration token map on `:root, body, body *` with `!important`
+// — which beats Facebook's own theme declarations whatever their specificity —
+// and a small set of component rules for the surfaces the tokens do not reach.
+// It zeroes 82 radius tokens and escalates its `border-radius` reset to
+// `:root:root` because twelve of Facebook's own radius rules carry `!important`.
+//
+// Id 69 ("Facebook – Catppuccin Mocha", disabled, 5 KiB, the same domain) is the
+// earlier, smaller generation of the same theme: 32 of its 162 keys are identical
+// to the winner, 95 are the same property with another value and 35 are absent
+// from the winner. Per the merge rule (docs/design/decisions/0012-x-consolidation.md)
+// the winner wins every conflict — each of the 95 is recorded in meta.json >
+// baseline.dropped — and the 10 token names the winner never declared (plus its
+// radius rules, which the shared engine reproduces) are folded in below.
+//
+// Scope: `domain("facebook.com")` and `domain("messenger.com")`, the winner's own
+// two domains (the adapter adds the `www.` host). Facebook's authenticated DOM is
+// not reachable here, so the port is `experimental`: the log-in pages that were
+// fetched declare 3 (facebook.com) and 0 (messenger.com) custom properties, none of
+// them a name the two baselines set
+// (docs/evidence/facebook.com/access-facebook.com.json,
+// access-messenger.com.json), and no surface of the app is measured
+// (docs/design/decisions/0018-facebook.md).
+//
+// Accent policy (x.com's, decision 0012): Facebook's brand and primary-action
+// tokens — `--accent`, the primary button ladder, links, selection, focus, the
+// neutral action icons — follow the user's accent. Facebook's status, data
+// visualisation and per-hue tonal tokens keep their palette step. The baseline
+// resolved all of them through its private copy of the palette's Blue
+// (`var(--ct-blue)`); the brand declarations are re-pointed at `@accent` here
+// (the winner's `var(--ct-blue)` is in meta.json > baseline.dropped) and the
+// rest keep reading `--ct-blue: @blue`. The default accent is Blue — the palette
+// step the winner itself hardcoded, and the one whose hue matches Facebook's
+// brand blue (both sit at 217.2°) — so the default output equals the baseline.
+//
+// Engines at the bottom of the file: `#lib.square-tokens()` zeroes the site's own
+// radius vocabulary (the only route that reaches cards rounded inside `clip-path`),
+// `#lib.square()`/`#lib.square-hard()` reset every element and pseudo-element
+// switch-guarded, `#lib.scheme()` publishes the flavor's `color-scheme`, and
+// `#lib.typography()` owns fonts.
+//
+// The winner's own palette aliases (`--ct-crust` … `--ct-rosewater`) are kept —
+// 290 references in the token map read them (`var(--ct-mantle)`) — with their
+// values expressed as the shared palette tokens, so the layer follows the flavor
+// switch and the port keeps the winner's structure instead of inlining 290
+// resolved hexes.
+//
+// The metadata pointer (meta.json > baseline) makes `npm run check` prove that no
+// declaration of the two baselines was lost.
+
+// The shared semantic roles (bind variables only, emit nothing): the token shapes
+// Facebook consumes as `rgb(var(--token))` are the module's `-rgb` triplets.
+#lib.semantics();
+
+/* ============================================================
+     0. CĂN CỨ & CÁCH HOẠT ĐỘNG
+     Toàn bộ số liệu dưới đây đo trực tiếp trên bundle thật của
+     Facebook (28/10/2026):
+       static.xx.fbcdn.net/rsrc.php/v5/yG/l/0,cross/<hash>.css
+       1.869.769 byte · 35.005 block · 2.020 khai báo bo góc
+     Kết quả khảo sát:
+       • Màu: FB phát token tại :root + class theme
+         (.xHASH.xHASH, .xHASH.xHASH:root, 931 token/theme, có bản
+         dark nằm trong @media (prefers-color-scheme: dark)).
+         Ghi đè ở :root kèm !important ⇒ thắng mọi bản theme của FB
+         (!important luôn thắng khai báo thường, bất kể specificity).
+       • Ngoài token ngữ nghĩa, FB còn lớp utility atomic (stylex):
+         ~5.196 lượt var(--x<hash>) cho màu/spacing; trong đó 161
+         biến chỉ dùng cho thuộc tính màu ⇒ phải phủ thêm, nếu không
+         một số nền/viền vẫn theo theme sáng của FB.
+       • Bo góc: 4 cơ chế — shorthand, longhand logic, 12 rule
+         !important của FB (vd .x17cgf6t{border-end-start-radius:30px
+         !important}) và clip-path: inset(... round var(--x-radius)).
+         Rule `*` (specificity 0,0,0) THUA 12 rule !important kia nên
+         phải dùng :root:root * (0,2,0).
+       • Icon: KHÔNG có icon font (0 @font-face cho Material/Font
+         Awesome, 0 ligature; pseudo-element chỉ có content:""),
+         icon là <svg> + <img> sprite. Icon <img> được nhuộm màu
+         bằng chuỗi filter() trong token --filter-*: chuỗi này được
+         giải lại cho Mocha (đo lại bằng pixel trên Chromium, sai số
+         ≤ 1/255) — nếu giữ chuỗi cũ, icon sẽ nhoè/mất tương phản.
+     Khuyến nghị: bật theme Tối trong Cài đặt FB để media/ảnh khớp.
+
+     ĐÃ ĐO LẠI SAU KHI ÁP (Chromium, trang thật, desktop 1365px & mobile
+     390px, cả khi FB đang ở theme sáng lẫn khi prefers-color-scheme tối):
+       • www.facebook.com (trang đăng nhập): nền sáng 7→0, chữ sáng
+         289→0, bo góc 9→0, chữ tương phản < 3:1 = 0.
+       • www.facebook.com/Meta (có app shell, 1.356 phần tử): nền sáng
+         70→0, chữ sáng 1034→0, bo góc 84→0, tương phản < 3:1 = 0
+         (bản gốc có 2 chỗ dưới 3:1, theme này sửa luôn).
+       • Mobile 390×844 và bản dark-scheme cho cùng kết quả; icon
+         ::after giữ nguyên 50/50; không tràn ngang.
+       • Icon <img>: sprite của FB là ẢNH ĐEN; chuỗi filter() mới ra
+         đúng pixel màu Mocha (chụp ảnh đo được @subtext0, @text,
+         @blue khớp 100%) — giữ chuỗi cũ thì icon đen trên nền tối
+         sẽ vô hình.
+
+     BỔ SUNG (v2.0.1, 28/10/2026) — BẤT BIẾN HÌNH HỌC:
+       FB KHÔNG đặt box-sizing:border-box toàn cục (đo trên bundle:
+       getComputedStyle(div).boxSizing === "content-box"), nên mọi
+       `border` thêm vào làm hộp TO RA thật rồi đẩy lệch layout. Bản
+       2.0.0 thêm 4 chỗ như vậy; đo bằng fixture dựng theo cấu trúc FB
+       (so rect từng phần tử trước/sau khi nạp file):
+         div[role=banner]  border-bottom:1px → header 56→57px, đẩy mọi
+                                               thứ phía dưới 1px
+         div[role=article] border:1px        → card 500×19,59 → 502×21,59
+         div[role=dialog|menu|listbox] border:1px → hộp +2px mỗi chiều
+         code,kbd,samp,pre border:1px        → +2px chiều cao
+       Lưu ý: trang đăng nhập KHÔNG có [role=banner]/[role=article]/
+       [role=dialog] nên phép đo cũ trên trang đăng nhập không phát hiện
+       được nhóm lỗi này — phải test bằng fixture.
+       ⇒ Từ v2.0.1 viền của lớp thành phần vẽ bằng `outline` +
+         `outline-offset: -1px` (riêng header dùng
+         `box-shadow: inset 0 -1px 0 0`): cả hai KHÔNG tham gia layout và
+         không đè box-shadow sẵn có của FB. Sau khi sửa, fixture cho
+         0/323 phần tử đổi toạ độ, ảnh chụp vẫn thấy đúng đường 1px
+         (@surface0 ở header, @surface1 ở viền card — đo pixel @surface0).
+       QUY TẮC: KHÔNG thêm `border`/`width`/`padding` cho phần tử của FB
+       trong file này; muốn vẽ viền thì dùng box-shadow inset.
+
+     BỔ SUNG (v2.1.0, 28/10/2026) — CHẨN ĐOÁN KHUẤT/CẮT/CHỒNG/LỆCH + MESSENGER:
+       Phạm vi: thêm domain("messenger.com").
+       Bằng chứng: 211/212 token mà file này ghi đè đều có mặt trong
+       bundle messenger.com (đo trực tiếp 5 bundle facebook.com tải cho
+       messenger.com), và trang messenger.com dùng cùng hook
+       [role=banner]/[role=main] ⇒ lớp token + mục 6 dùng chung được.
+
+       1) THANH CUỘN — nguy cơ lệch/reflow trong mọi vùng cuộn:
+          rule `*::-webkit-scrollbar{width:10px;height:10px}` ép MỌI vùng
+          cuộn đổi bề rộng. Đo Chromium 156 với scrollbar cổ điển (Brave),
+          trang facebook.com thật, innerWidth 780:
+            trang sạch                          → html 765, hộp cuộn con 285
+            chỉ ::-webkit-scrollbar{width:10px} → 770 và 290 (+5px mỗi nơi)
+            file 2.1.0 (chỉ tô màu)             → 765 và 285 (đổi 0)
+          Cơ chế: từ Chromium 121, đặt `scrollbar-color` (khác auto) làm
+          ::-webkit-scrollbar bị bỏ qua — nên trên engine mới rule cũ vô
+          hại, nhưng trên engine cũ (chưa có scrollbar-color) nó vẫn thi
+          hành và làm lệch mọi danh sách cuộn/ảo hoá. v2.1.0 bỏ hẳn
+          width/height, chỉ giữ màu ⇒ an toàn cả hai đường.
+
+       2) VIỀN THÀNH PHẦN — `outline` tuy không đổi kích thước nhưng vẽ
+          ĐÈ lên nội dung sát mép (đo pixel: mép ra màu của con), còn
+          `box-shadow: inset` vẽ DƯỚI nội dung (mép ra màu nền/con) và
+          cũng không tham gia layout ⇒ toàn bộ viền ở mục 6/khối code
+          chuyển sang box-shadow inset.
+
+       3) --web-always-white SAI KIỂU — token này là BỘ BA RGB: FB tiêu
+          thụ bằng rgb(var(--…)) 40 chỗ + rgba(var(--…), α) 28 chỗ, chỉ 3
+          chỗ dùng trực tiếp. Bản 2.0.0 gán `var(--ct-surface0)` (hex) ⇒
+          rgb(@surface0) không hợp lệ ⇒ khai báo background hỏng ở thời
+          điểm tính giá trị ⇒ nền trong suốt, nội dung phía sau lộ ra
+          (chồng lên nhau). v2.1.0 gán bộ ba 49, 50, 68 (Surface0).
+          Đã xoá 6 class băm không còn tồn tại trong bundle.
+
+       4) CLIP-PATH — bỏ rule hash `.x120adgh{clip-path:none}`: chỉ có 3
+          token bán kính nằm trong clip-path của FB là --card-corner-radius,
+          --dialog-corner-radius, --player-radius, cả 3 đã = 0px ở mục 2
+          nên khung vốn đã vuông; class đó cắt TRÒN ẢNH nội dung nên đè
+          thành vuông làm avatar xếp chồng đè lên nhau.
+
+       5) opacity — bỏ `opacity:1` trên [disabled]/[aria-disabled]: FB
+          dùng opacity:0 cho lớp phủ/nút phụ còn trong DOM, ép hiện ra là
+          chồng lên nội dung. Hạ màu chữ bằng token là đủ.
+
+       6) KHÔNG có quy tắc nào trong file đặt font-family, font-size,
+          line-height, letter-spacing, font-weight, overflow, position,
+          z-index, transform, display/flex/grid, margin, padding hay
+          height (đã quét toàn file: thuộc tính layout duy nhất là
+          `width` ở rule thanh cuộn cũ, nay đã bỏ) ⇒ file không thể gây
+          cắt/khuất/chồng qua các thuộc tính đó, và không đè mask-image,
+          fill, stroke hay content của pseudo-element.
+
+       CHƯA KIỂM CHỨNG ĐƯỢC (cần DOM sau đăng nhập — chưa có quyền truy
+       cập): danh sách hội thoại/khung tin nhắn của Messenger, cửa sổ chat
+       nổi, bong bóng + reaction + trạng thái đã xem, ô soạn tin nhiều
+       dòng. File CỐ Ý không thêm selector cho các phần này vì không có
+       DOM để xác minh; ứng viên cần đo khi có DOM:
+         messenger.com  : [role="log"], [role="grid"], [role="row"],
+                          [role="textbox"][contenteditable],
+                          [aria-label] thanh cuộn danh sách hội thoại
+         facebook.com   : [role="log"] (khung chat), cửa sổ chat nổi
+                          ([role="dialog"] có nút thu nhỏ/đóng)
+
+     BỔ SUNG (v2.2.0, 28/10/2026) — Ô TÌM KIẾM, VÙNG SOẠN TIN, ĐỒNG BỘ MÀU:
+       Bối cảnh: hai ảnh lỗi KHÔNG tới được phiên làm việc này (không có
+       tệp đính kèm nào trong workspace hay thư mục tạm), và ô tìm kiếm /
+       vùng soạn tin chỉ tồn tại sau khi đăng nhập nên không có DOM để đo.
+       Vòng này chỉ sửa những gì đo được trên bundle + trang thật, KHÔNG
+       thêm selector đoán theo ảnh.
+       1) MẢNG NỀN LỒNG NHAU Ở Ô NHẬP — đo trên facebook.com/login:
+          <input> của FB có background rgba(0,0,0,0) và border trong suốt;
+          khung ô nhập do phần tử CHA vẽ bằng token. Bản 2.0.x sơn
+          --ct-mantle lên chính <input> ⇒ sinh thêm mảng nền đậm lồng
+          trong khung sáng hơn của cha (thứ làm ô nhập/tìm kiếm trông
+          lệch, chữ như bị chìm). v2.2.0: <input>/<textarea>/<select> để
+          trong suốt, bỏ cả border-color áp lên input.
+       2) NỀN Ô NHẬP ĐỒNG BỘ — --input-background và
+          --search-input-background = Surface0 @surface0 (đúng "nền ô nhập
+          và thành phần nổi" trong bảng màu yêu cầu).
+       3) PLACEHOLDER — --placeholder-text, --placeholder-text-on-media,
+          --placeholder-icon và rule ::placeholder = Subtext0 @subtext0
+          (trước là Overlay1 @overlay1).
+       4) FOCUS = LAVENDER @lavender — --border-focused,
+          --text-input-focus-accent, --focus-ring-shadow-default,
+          --focus-ring-shadow-inset, :focus trên ô nhập/vùng soạn tin và
+          :focus-visible.
+       5) VÙNG SOẠN TIN — phủ thêm [contenteditable="plaintext-only"] và
+          [role="textbox"] (Messenger có thể dùng contenteditable hoặc
+          role=textbox, không chỉ input/textarea). Với hai dạng này KHÔNG
+          đặt nền (FB vẽ nền bằng class tiêu thụ token) — chỉ màu chữ và
+          con trỏ. Không đặt height/max-height/overflow nên cơ chế tự
+          giãn rồi cuộn bên trong của FB giữ nguyên.
+       6) Vẫn KHÔNG có font-family/font-size/line-height/width/max-width/
+          height/padding/margin/overflow/position/z-index/transform trong
+          toàn file (đã quét lại), nên theme không thể làm hẹp, cắt hay
+          đè ô tìm kiếm/ô soạn tin.
+       7) MÀU GỐC CÒN SÓT (quét bằng cách đọc giá trị token HIỆU LỰC trong
+          subtree theme của FB rồi lọc theo luminance và theo ngữ cảnh sử
+          dụng trong 6 bundle, chỉ nhận token dùng cho nền/viền/chữ cùng
+          loại):
+            --secondary-button-stroke   #D1D3D5 · 32 viền → Surface1
+              (đây chính là viền sáng của khung ô nhập: .x1s9qjmn)
+            --fds-gray-10/20/25/30      8/8/8/4 viền → Surface1
+            --radio-border-color        #050505 (vô hình trên nền tối) → Surface2
+            --radio-border-color-selected  #1C2B33 → Blue
+            --radio-border-color-disabled  #E4E6EB → Overlay0
+            --progress-ring-neutral-foreground #000000 → Text (spinner đen
+              trên nền tối = vô hình), --progress-ring-neutral-background
+              rgba(0,0,0,.2) → Text 20%, --progress-ring-disabled-foreground
+              #BEC3C9 → Overlay0
+            --mwp-message-row-background #FFFFFF → transparent (đúng giá
+              trị dark theme của FB) cho hàng tin nhắn Messenger/Workplace
+          Còn 8 token băm (#xiv1y0m, #x1i50v3k, #xqu9v5, #xe31vrr, #xd9u4s4,
+          #x1s39hm7, #x1drzc3, #x1fvvt15) và --fds-white được GIỮ NGUYÊN:
+          xem lý do ở mục 3 (lớp nguyên tử) và vì --fds-white còn được dùng
+          làm màu chữ (2 chỗ) nên đổi sẽ làm chữ trên nền màu mất tương phản.
+
+     BỔ SUNG (v2.3.0, 28/10/2026) — Ô TÌM KIẾM, Ô SOẠN TIN, BIẾN THỂ TOKEN,
+     MÀU LITERAL CÒN SÓT:
+       HAI ẢNH LỖI LẦN NỮA KHÔNG TỚI ĐƯỢC PHIÊN NÀY (không có tệp đính kèm
+       trong workspace, /tmp hay ~/.zcode; model của phiên không nhận ảnh).
+       Vì vậy KHÔNG có selector nào được suy từ ảnh. Toàn bộ thay đổi dưới
+       đây bắt nguồn từ (a) DOM THẬT đo được và (b) bundle thật:
+         (a) Chromium ẩn của omp, 5 cấu hình × 2 trang:
+             1365×900 (100%), 1050×692 (= zoom 130%), 900×800, 500×800,
+             colorScheme light + dark:
+               • facebook.com/Meta  (app shell, 906–1259 phần tử)
+               • facebook.com/login (322 phần tử, 2 ô nhập thật)
+               • messenger.com      (260–433 phần tử, 11 ô nhập thật)
+         (b) bundle tải trực tiếp từ trang thật (fb.css 1,87 MB;
+             hqhvuuGYdH0.css + 4 sheet phụ của messenger.com 1,67 MB;
+             sheet token INLINE của cả hai domain, 476 token light + 476 dark).
+       KẾT QUẢ ĐO SAU KHI ÁP (mọi cấu hình ở trên):
+         • Toạ độ: 0 phần tử đổi rect ⇒ file KHÔNG thể làm hẹp, cắt, khuất
+           hay đè ô tìm kiếm / ô soạn tin / thanh điều hướng.
+         • Bo góc còn lại: 0. Ô nhập: clientHeight == scrollHeight (không cắt
+           chữ theo chiều dọc); caret = Blue, focus = Lavender 2px.
+         • facebook.com/login: 0 nền sáng, 0 chữ dưới 4,5:1.
+         • facebook.com/Meta : 0 nền sáng (ngoài nút nhấn của chính theme),
+           0 chữ dưới 4,5:1, 0 màu gốc còn sót sau khi trang hydrate xong.
+         • messenger.com     : TRƯỚC khi sửa có 47 chữ đen (#000) trên nền
+           Mocha (tương phản 1,28:1) + 7 mảng nền sáng (rgba(255,255,255,.98),
+           rgb(244,249,254)) do các RULE LITERAL của lớp legacy; xem mục 10.
+       1) BIẾN THỂ TOKEN CẤP CLASS BỊ LỚP PHỦ TOÀN CỤC ĐÈ — mục 9. File này
+          phủ token bằng `:root, body, body *` + !important, nên mọi khai
+          báo lại token của FB trên một class (96 khai báo var(), 6 khai báo
+          transparent) đều bị vô hiệu: ô nhập "trong suốt", viền cảnh báo
+          (--input-border-color: var(--warning)), thanh tìm kiếm
+          (--text-input-bar-background: var(--search-input-background)),
+          bubble Messenger… đều mất ý nghĩa. v2.3.0 chép lại 31 khai báo
+          biến thể đó ở mục 9 (kèm !important) — chỉ những cái mà giá trị
+          đích vẫn đúng trên nền tối; 23 cái còn lại CỐ Ý bỏ (xem mục 9).
+       2) MÀU LITERAL CỦA LỚP LEGACY — mục 10. 20 rule literal (không var)
+          đo được trên messenger.com, trong đó 2 nền trắng #fffffffa và 47
+          chữ #000/#1c1e21/#606770/#385898. Đã vá theo đúng selector của FB,
+          cộng thêm vá theo khối (10.7), nền bảng ngôn ngữ (10.8) và nút
+          chính của form (10.9). ĐO LẠI SAU KHI VÁ (settled, 4 cấu hình):
+          42→6 chỗ tương phản thấp (6 chỗ đó = Subtext0 @subtext0 mà chính
+          bảng màu yêu cầu cho chữ phụ, trên nền Surface1 của panel legacy
+          ⇒ 4,1:1) và 7→0 mảng nền sáng.
+       3) TOKEN CÒN SÓT khác (mục 2, khối "BỔ SUNG v2.3.0"): viền ô nhập khi
+          hover, chỉ báo tab/segment đang chọn, track + cung spinner, và
+          --fds-white (light #FFFFFF · dark BLACK trong theme messenger ⇒
+          ánh xạ đúng về Crust, KHÔNG giữ trắng như v2.2.0).
+       4) Ô SOẠN TIN: bắt thêm mọi giá trị contenteditable (kể cả
+          contenteditable rỗng / "plaintext-only"), không đặt nền cho
+          contenteditable & [role="textbox"] (nền do FB vẽ ⇒ không lồng
+          khung), giữ nguyên cơ chế tự giãn rồi cuộn của FB.
+
+       CÒN LẠI SAU KHI ÁP (số đo cuối, trang đã hydrate xong):
+         • facebook.com/Meta : chế độ TỐI 0 chỗ dưới 4,5:1; chế độ SÁNG còn
+           4 phần tử (huy hiệu "Verified account"/"Shared with Public") giữ
+           xanh gốc #0866FF ⇒ 2,2–3,6:1. Nguyên nhân đã truy ra: chúng lấy
+           màu từ `color: var(--x-color)` (class .x14rh7hd) — `--x-color` là
+           hook do JS của FB đặt lúc chạy, KHÔNG nằm trong 1281 token theme
+           nào mà file phủ. CỐ Ý KHÔNG cưỡng chế: `--x-color` là hook màu
+           dùng chung cho nhiều component, ép một giá trị sẽ làm mọi icon
+           dùng nó cùng một màu (trái yêu cầu "không biến mọi thành phần
+           thành cùng một màu"). Muốn khớp hoàn toàn: đặt theme Tối trong
+           Cài đặt FB (khi đó đo được 0 chỗ lệch).
+         • facebook.com/login : 1 chỗ 4,33:1 (link "Create new account" =
+           Blue @blue trên Surface1) — dưới ngưỡng 4,5 một chút, vẫn đọc
+           được; giữ đúng Accent của bảng màu.
+         • Nền rgb(116,164,242) còn lại trên /Meta là của một phần tử 0×0
+           (không vẽ ra), không phải mảng nền nhìn thấy được.
+       CHƯA KIỂM CHỨNG ĐƯỢC (thiếu DOM sau đăng nhập): ô tìm kiếm trên header
+       Facebook, ô tìm kiếm Messenger, ô tìm kiếm trong hội thoại, và vùng
+       soạn tin (một dòng/nhiều dòng, tiếng Việt có dấu, dán đoạn dài, emoji,
+       đính kèm ảnh). Ở các phần này KHÔNG có selector nào được thêm; chúng
+       chỉ được phủ qua token (mục 2 + 9). Dải "3 nút gọi/gọi video/thông tin"
+       trong hội thoại, nút thích/gửi tin và emoji picker cũng chưa xác minh
+       được (chỉ có --button-icon-filter-* / --buttonSendBackgroundColor đã
+       phủ ở mục 2 + 9).
+
+     BỔ SUNG (v2.4.0, 28/10/2026) — BONG BÓNG / HÀNG TIN NHẮN, MỐC THỜI GIAN,
+     ICON HÀNH ĐỘNG, Ô TÌM KIẾM, Ô SOẠN TIN:
+       Vẫn KHÔNG có ảnh và vẫn KHÔNG có DOM sau đăng nhập (Chromium của phiên
+       chỉ mở được facebook.com/Meta, facebook.com/login, messenger.com ở
+       trạng thái chưa đăng nhập). Vì vậy phần dưới đây là PHÂN TÍCH CSS +
+       giá trị theme light/dark THẬT của FB, không suy đoán class nào.
+
+       A. NỀN PHỦ HẾT CHIỀU RỘNG HÀNG + ĐƯỜNG PHÂN CÁCH GIỮA CÁC TIN
+          Hai thủ phạm trong file, đã XOÁ/SỬA:
+          1. `div[role="article"] { background-color: Surface0; box-shadow:
+             inset 0 0 0 1px Surface1 }` — áp cho MỌI [role=article]. Nếu FB
+             dùng hook này cho phần tử cao bằng cả hàng (hàng tin nhắn, khối
+             mốc thời gian) thì mỗi hàng nhận một dải nền Surface0 phủ ngang
+             + một đường 1px Surface1 quanh nó ⇒ đúng "dải nền ngang rộng
+             toàn khung" và "đường phân cách giữa các tin". ĐÃ XOÁ rule;
+             nền thẻ bài viết vẫn do token vẽ (--card-background = Surface0,
+             đã kiểm lại trên /Meta: không phát sinh nền sáng nào).
+          2. `div[role="listbox"]` nằm trong nhóm được tô nền + bóng. Listbox
+             là hook của danh sách ẢO HOÁ (kết quả tìm kiếm, danh sách hội
+             thoại, ô gợi ý) và thường chỉ là container bố cục ⇒ tô nền là
+             tạo dải phủ ngang. ĐÃ BỎ khỏi nhóm tô nền.
+          3. Toàn bộ viền `inset 0 0 0 1px` trên dialog/menu/listbox/tooltip
+             đã bỏ (xem lý do ở mục 6): khi hộp cao bằng vùng nội dung, nó
+             thành đường kẻ chạy suốt hai cạnh = "viền trang trí xanh/tím".
+          Quy tắc mới ghi ở đầu mục 6: chỉ tô VÙNG (banner/nav/main/
+          complementary) và bề mặt NỔI thật (dialog/menu/tooltip); không tô
+          nền/viền cho container bố cục, hàng, mục danh sách.
+
+       B. MỐC THỜI GIAN + VIỀN SAI MÀU
+          • `--text-highlight` bị gán màu Accent ĐẶC. FB dùng BÁN TRONG SUỐT
+            ở cả hai nhánh: light #0866FF33, dark #1D85FC72 (đo trong sheet
+            token inline của facebook.com + messenger.com). Bất kỳ chỗ nào
+            lấy token này làm nền đều thành dải xanh đặc phủ ngang.
+            ⇒ nay: rgba(137, 180, 250, 0.35).
+          • `--secondary-button-stroke` bị gán Surface1, nhưng FB đặt
+            `transparent` ở CẢ light lẫn dark (32 chỗ dùng). Gán màu ⇒ theme
+            TỰ THÊM một viền xanh-xám (@surface1) cho 32 thành phần, kể cả
+            khi FB không vẽ viền ⇒ "viền xanh/tím ngoài ý muốn". ⇒ nay:
+            transparent (khung ô nhập vẫn còn nhờ nền Surface0).
+          • HỌ `-tertiary` (sắc độ TỐI trong theme tối của FB) bị ánh xạ
+            lẫn lộn: blue/cyan = Base (đúng) nhưng purple/green/orange/
+            yellow lại = Mauve/Green/Peach/Yellow (PASTEL SÁNG), trong khi
+            chúng được tiêu thụ cho `background` / `background-color` /
+            `background-image` (--purple-tertiary còn nằm trong
+            background-image ⇒ gradient tím). ⇒ nay: giữ đúng hue nhưng ở
+            dạng bóng mờ 16% trên nền tối (xem mục 2).
+          • Chỉ báo "đang chọn": `[aria-selected="true"]` trần trước đây áp
+            cho MỌI phần tử mang thuộc tính này ⇒ nay chỉ còn
+            option/tab/menuitem/row/gridcell + [aria-current="page"].
+
+       C. BONG BÓNG TIN NHẮN (đúng bảng màu yêu cầu)
+          • Bong bóng NHẬN: trước = Base @base = TRÙNG nền hội thoại ⇒
+            vô hình. Nay = Surface0 @surface0 (fb dark tương ứng #303030 ≠ nền
+            hội thoại #18191A ⇒ đúng vai trò).
+          • Bong bóng GỬI: `--chat-outgoing-message-bubble-background-color`
+            CHƯA TỪNG được phủ; fb để var(--accent) cho cả 2 nhánh ⇒ nó lấy
+            Accent @blue (xanh sáng) làm nền. Nay = Surface1 @surface1.
+            (--bubbleContentUserBackgroundColor của chat cổ điển vốn đã =
+            Surface1, giữ nguyên.)
+          • Bỏ khôi phục `.xh262g3` (biến thể đặt bong bóng nhận = --web-wash
+            = Base ⇒ chìm vào nền) — xem mục 9.
+
+       D. ICON HÀNH ĐỘNG — nguồn màu tím rực / xanh đậm / tối
+          Các token `--button-icon-*`, `--icon-*`, `--new-icon-*`,
+          `--ig-*-icon`, `--ig-input-text-and-icon-*`, `--toast-icon-*`,
+          `--communication-liked`, `--barcelona-liked-text` ĐƯỢC TIÊU THỤ cho
+          color/stroke/fill nhưng KHÔNG được định nghĩa trong bất kỳ sheet
+          nào đã tải (fb.css 1,87 MB; 4 sheet messenger 1,67 MB; 2 sheet
+          token inline) ⇒ giá trị đang hiển thị là giá trị theme SÁNG của FB
+          (tím/xanh đậm/tối tuỳ bundle). Mục 2 (khối v2.4.0) định nghĩa lại:
+            • icon hành động trung tính (info, emoji, gửi/thích, đính kèm,
+              gọi điện, gọi video) = Blue @blue
+            • icon trên nút chính pastel = Crust (tương phản, như
+              --primary-button-icon); icon nguy hiểm = Red; trạng thái =
+              Green/Yellow/Red; icon trung tính còn lại = Text/Subtext0.
+          hover/focus: giữ nguyên cơ chế của file — vòng focus Lavender 2px
+          (bàn phím), --hover-overlay/--press-overlay cho chuột, và chuỗi
+          --interactive-filter-hover/-active (icon ảnh sáng lên khi hover).
+          KHÔNG đụng fill/stroke/ảnh/sticker/emoji/avatar: chỉ đổi giá trị
+          token màu, không ghi đè thuộc tính fill/stroke/mask/content.
+
+       E. Ô TÌM KIẾM
+          File KHÔNG có width / min-width / max-width / flex / flex-basis /
+          padding / overflow / display cho bất kỳ phần tử nào (đã quét lại:
+          61 khai báo không phải biến, chỉ gồm color-scheme, accent-color,
+          background-color, color, box-shadow, border-radius, border-color,
+          caret-color, outline, outline-offset, scrollbar-color) ⇒ file
+          KHÔNG thể làm co/cắt/khuất ô nhập, và cơ chế thu gọn của FB giữ
+          nguyên. Phần ĐÃ SỬA (màu): thanh tìm kiếm dùng
+          `--text-input-bar-background` = Surface0, cùng màu với
+          --search-input-background và --input-background ⇒ cha/con một
+          khung liền mạch, không còn lớp nền thứ hai lệch màu cạnh kính lúp.
+          CẦN ĐO trên DOM thật (chưa có): rect + computed của wrapper, vùng
+          chứa icon, input (width, max-width, min-width, flex-basis,
+          flex-shrink, padding-inline-start, overflow) và
+          getComputedStyle(input,'::placeholder') ở cả 2 trạng thái
+          (aria-expanded của nút kính lúp = true/false), zoom 100% và 130%.
+
+       F. Ô SOẠN TIN
+          Không có thuộc tính layout nào trong file (xem E) ⇒ chiều rộng
+          vùng nhập/nút là do FB. Phần ĐÃ SỬA (màu): thêm token
+          `--composer-background` = Surface0 (token này được tiêu thụ cho
+          background-color của vùng soạn, trước đây không hề được phủ ⇒ lấy
+          giá trị theme sáng của FB); placeholder Subtext0, caret Blue, vùng
+          chọn là ::selection xanh mờ, focus Lavender — đã đồng bộ từ v2.2.0
+          và giữ nguyên. CƠ CHẾ: vẫn để FB tự giãn rồi cuộn bên trong (file
+          không đặt height/max-height/overflow).
+          CẦN ĐO trên DOM thật: computed của wrapper vùng soạn
+          (display, flex-direction, flex-wrap, gap), của
+          [role="textbox"]/contenteditable (width, min-width, flex, padding,
+          max-height, overflow-y, scrollHeight vs clientHeight khi nhập 1
+          dòng / 5 dòng / dán 2000 ký tự), và của cụm nút công cụ (flex-shrink,
+          width) — đó là các giá trị quyết định "vùng nhập chật khi hiện đủ
+          nút".
+
+     BỔ SUNG (v2.5.0, 28/10/2026) — DẢI NỀN LỆCH Ở MÉP VÙNG NỘI DUNG:
+       Hiện tượng: một dải trống dọc sát mép trái vùng bảng tin, nằm giữa
+       mép khung và các khối nội dung, khác màu nền trang; phải hòa vào nền
+       tối đồng nhất Mantle @mantle mà KHÔNG đổi bố cục.
+       PHÂN TÍCH (đọc CSS hiện tại, đo lại trên trang thật):
+         • Nền trang do `html, body` vẽ = Base @base. Đo trên trang thật:
+           body FB light có background-color #F0F2F5 = đúng giá trị LIGHT của
+           token `--web-wash` ⇒ đây chính là token nền trang; file cũng đang
+           gán --web-wash = Base.
+         • Mục 6 sơn `div[role="navigation"]` = Mantle, `div[role="complementary"]`
+           và `main[role="main"]` = Base. Kết quả: khối bố cục bên trái (mép
+           "khung") là một tông, vùng nội dung bên trong là tông khác ⇒ phần
+           trống giữa hai vùng hiện thành một dải dọc lệch màu. Đo trên
+           trang thật: hook của FB là DIV[role=main]/DIV[role=navigation],
+           nền của chúng vốn trong suốt; riêng selector cũ `main[role="main"]`
+           (thẻ <main>) KHÔNG hề khớp ⇒ đó là rule chết.
+       ĐÃ SỬA (chỉ đổi MÀU NỀN, không đụng bố cục):
+         1. Nền trang: html, body → Mantle @mantle; và `--web-wash` → Mantle
+            (nền trang FB vẽ bằng token này).
+         2. Mọi lớp bố cục → trong suốt: `div[role="navigation"]`,
+            `div[role="complementary"]`, `[role="main"]`. Selector sửa từ
+            `main[role=main]` (chết) thành `[role="main"]` để đúng cả DIV.
+            Nhờ vậy chỉ còn ĐÚNG MỘT nền phía sau nội dung.
+         3. Bề mặt THÀNH PHẦN phải nhích lên một bậc nếu không sẽ chìm vào
+            nền mới: --card-background-flat, --card-background-filled,
+            --messenger-card-background, --button-filled-secondary-background,
+            --tile-tonal-container-background-elevated, --button-tonal-primary/
+            -destructive-background, 7 × --tile-tonal-icon-container-background-*,
+            --toast-background, --ui-background, th → Base @base (đúng tương
+            quan theme tối FB: nền #18191A < card #242526 < hover #3E4042).
+            --background-deemphasized → rgba(205,214,244,.08) (bản FB là nền
+            mờ rgba(255,255,255,.1) trên nền trang, không phải màu đặc).
+         4. GIỮ NGUYÊN màu riêng của: card & bài viết (--card-background =
+            Surface0), ô nhập/ô soạn tin (Surface0), menu/popover/tooltip
+            (Surface0/Surface1), bong bóng nhận (Surface0), bong bóng gửi
+            (Surface1), header/footer (Mantle, có đường phân cách 1px inset ở
+            header), badge/trạng thái, nền ảnh-video (không bị chạm).
+         5. KHÔNG dùng overflow-x: hidden, lớp phủ lên khoảng trống, margin
+            âm hay transform; không đổi width/max-width/padding/margin/
+            position/display/z-index (đã quét lại toàn file sau khi sửa: 0
+            thuộc tính layout).
+       CẦN KIỂM LẠI TRÊN TRÌNH DUYỆT (không có DOM sau đăng nhập):
+         • Nếu vùng hội thoại của Messenger cần nền Base @base (bảng màu
+           trước đây) mà sau bản này thành Mantle: FB đang vẽ nền đó trên
+           chính phần tử [role="main"]; khi đó bỏ selector `[role="main"]`
+           khỏi khối "lớp bố cục trong suốt" ở mục 6 là xong.
+         • Cần xác nhận dải đã mất: đo `getComputedStyle` của html, body,
+           [role=navigation], [role=main], [role=complementary] và của phần
+           tử nằm ngay mép trái vùng bảng tin (lấy theo toạ độ từ
+           getBoundingClientRect: phần tử đầu tiên có x lớn hơn mép phải của
+           [role=navigation]) — cả 3 phải ra cùng một giá trị rgb (181825).
+     ============================================================ */
+
+  /* ---------- 1. BẢNG MÀU DÙNG CHUNG ---------- */
+  :root {
+    --ct-crust: @crust;      --ct-mantle: @mantle;    --ct-base: @base;
+    --ct-surface0: @surface0;   --ct-surface1: @surface1;  --ct-surface2: @surface2;
+    --ct-overlay0: @overlay0;   --ct-overlay1: @overlay1;  --ct-overlay2: @overlay2;
+    --ct-subtext0: @subtext0;   --ct-subtext1: @subtext1;  --ct-text: @text;
+    --ct-lavender: @lavender;   --ct-blue: @blue;      --ct-sapphire: @sapphire;
+    --ct-sky: @sky;        --ct-teal: @teal;      --ct-green: @green;
+    --ct-yellow: @yellow;     --ct-peach: @peach;     --ct-maroon: @maroon;
+    --ct-red: @red;        --ct-mauve: @mauve;     --ct-pink: @pink;
+    --ct-flamingo: @flamingo;   --ct-rosewater: @rosewater;
+  }
+
+  :root {
+    /* `color-scheme` is published by #lib.scheme() (bottom of the file); the
+       native control colour takes the accent. */
+    accent-color: @accent !important;  /* checkbox / radio / range gốc */
+  }
+
+  html, body {
+    /* v2.5.0 — NỀN TRANG = MANTLE @mantle (yêu cầu: khoảng trống ở mép vùng
+       nội dung phải hòa vào nền tối đồng nhất, không hiện thành dải riêng).
+       Trước đây nền trang = Base @base, còn khối "khung" bên trái được
+       mục 6 sơn Mantle ⇒ hai tông chồng nhau tạo dải dọc lệch màu sát mép
+       vùng bảng tin. Nay: nền trang Mantle, MỌI lớp bố cục (navigation /
+       complementary / main) để trong suốt, chỉ bề mặt thành phần mới có nền
+       riêng (card/ô nhập Surface0, bong bóng gửi Surface1, menu Surface0…).
+       Không đổi bố cục: chỉ đổi màu nền, không đụng width/margin/padding. */
+    background-color: var(--ct-mantle) !important;
+    color: var(--ct-text) !important;
+  }
+
+  /* ---------- 2. TOKEN NGỮ NGHĨA CỦA FACEBOOK (sinh tự động từ bundle) ---------- */
+  :root, body, body * {
+    /* ---------- NỀN / BỀ MẶT (103) ---------- */
+    --card-background: var(--ct-surface0) !important;                           /* fb:#242526 · 78× */
+    --always-dark-overlay: fade(@crust, 40%) !important;                    /* fb:rgba(0, 0, 0, 0.4) · 46× */
+    --hover-overlay: fade(@text, 8%) !important;                      /* fb:rgba(255, 255, 255, 0.1) · 44× */
+    --wash: var(--ct-surface1) !important;                                      /* fb:#3E4042 · 44× */
+    --surface-background: var(--ct-base) !important;                            /* fb:#242526 · 42× */
+    --primary-button-background: @accent !important;                     /* fb:#0866FF · 38× */
+    /* v2.5.0 — --web-wash LÀ nền trang của FB (đo trên trang thật: body có
+       background-color = #F0F2F5 = đúng giá trị light của token này) ⇒ đổi
+       sang Mantle cho khớp nền trang mới; giữ Base ở --surface-background
+       để bề mặt nội dung (panel/hội thoại) vẫn nhỉnh hơn nền một bậc. */
+    --web-wash: var(--ct-mantle) !important;                                    /* fb:#18191A · 33× */
+    --comment-background: fade(@text, 8%) !important;                 /* fb:#3A3B3C · 32× */
+    --secondary-button-background: var(--ct-surface1) !important;               /* fb:rgba(255,255,255,.1) · 20× */
+    --primary-deemphasized-button-background: fade(@accent, 20%) !important;/* fb:#1D85FC33 · 19× */
+    /* v2.5.0 — NỀN TRANG đã thành Mantle ⇒ mọi bề mặt THÀNH PHẦN trước đây
+       gán Mantle sẽ chìm hẳn vào nền (mất mặt phẳng). Theo đúng tương quan
+       của theme tối FB (nền #18191A < card #242526 < hover #3E4042), nay
+       các bề mặt này nhích lên một bậc = Base @base. Card/ô nhập/menu/
+       bong bóng vẫn giữ Surface0-Surface1 như cũ (không đổi). */
+    --background-deemphasized: fade(@text, 8%) !important;            /* fb:rgba(255,255,255,0.1) · 16× nền mờ trên nền trang */
+    /* v2.4.0 — BONG BÓNG TIN NHẮN theo đúng bảng màu yêu cầu:
+       nền hội thoại @base (Base), bong bóng nhận + ô nhập @surface0
+       (Surface0), bong bóng gửi @surface1 (Surface1).
+       fb dark: --chat-incoming… = #303030 (xám tối KHÁC nền hội thoại
+       #18191A) ⇒ ánh xạ đúng là Surface0, KHÔNG phải Base: bản 2.3.0 dùng
+       Base nên bong bóng nhận TRÙNG màu nền hội thoại (vô hình).
+       --chat-outgoing-message-bubble-background-color bị bỏ sót ở mọi bản
+       trước: fb để var(--accent) cho CẢ light lẫn dark ⇒ trong theme này
+       nó lấy Accent xanh sáng @blue làm nền bong bóng gửi (lệch bảng
+       màu, và là "dải nền sáng" khi token bị dùng cho cả hàng tin nhắn). */
+    --chat-incoming-message-bubble-background-color: var(--ct-surface0) !important; /* fb dark:#303030 · 16× */
+    --chat-outgoing-message-bubble-background-color: var(--ct-surface1) !important; /* fb:var(--accent) · trước đây KHÔNG hề phủ */
+    --overlay-alpha-80: fade(@crust, 80%) !important;                       /* fb:rgba(11, 11, 11, 0.8) · 16× */
+    --disabled-button-background: fade(@text, 20%) !important;          /* fb:rgba(255, 255, 255, 0.2) · 15× */
+    --messenger-card-background: var(--ct-base) !important;                     /* fb:#242526 · 14× (v2.5.0: Base, nền trang đã là Mantle) */
+    --nav-bar-background: var(--ct-mantle) !important;                          /* fb:#242526 · 14× (theme tối FB để token này TRANSPARENT ⇒ trùng nền trang) */
+    --notification-badge: var(--ct-red) !important;                             /* fb:#e41e3f · 13× */
+    --always-light-overlay: fade(@text, 40%) !important;                /* fb:rgba(255, 255, 255, 0.4) · 11× */
+    --overlay-on-media: fade(@crust, 60%) !important;                       /* fb:rgba(0, 0, 0, 0.6) · 11× */
+    --popover-background: var(--ct-surface0) !important;                        /* fb:#3E4042 · 11× */
+    --secondary-button-background-on-color: var(--ct-surface1) !important;      /* fb:#1F1F20 · 11× */
+    --card-background-flat: var(--ct-base) !important;                          /* fb:#323436 · 10× (v2.5.0: Base vì nền trang = Mantle) */
+    --press-overlay: fade(@text, 12%) !important;                      /* fb:rgba(255, 255, 255, 0.2) · 10× */
+    --card-background-filled: var(--ct-base) !important;                        /* fb:#28292B · 9× (v2.5.0: Base vì nền trang = Mantle) */
+    --card-border-color: var(--ct-surface0) !important;                         /* fb:#4B4D4F · 8× */
+    --secondary-button-pressed: fade(@crust, 5%) !important;              /* fb:rgba(0, 0, 0, 0.05) · 8× */
+    --tooltip-background: var(--ct-surface0) !important;                        /* fb:rgba(11, 11, 11, 0.8) · 8× */
+    --bubbleContentUserBackgroundColor: var(--ct-surface1) !important;          /* fb:#065F46 · 7× */
+    --chat-replied-message-background-color: fade(@text, 12%) !important;/* fb:rgba(255, 255, 255, 0.12) · 7× */
+    --media-hover: fade(@crust, 15%) !important;                           /* fb:rgba(68, 73, 80, 0.15) · 7× */
+    --non-media-pressed-on-dark: fade(@text, 30%) !important;           /* fb:rgba(255, 255, 255, 0.3) · 7× */
+    --positive-background: var(--ct-base) !important;                           /* fb:#1F3520 · 7× */
+    --switch-unchecked-background-color: var(--ct-surface2) !important;         /* fb:#6F7276 · 7× */
+    --non-media-pressed: fade(@crust, 15%) !important;                     /* fb:rgba(68, 73, 80, 0.15) · 6× */
+    --primary-button-pressed: @accent !important;                        /* fb:#77A7FF · 6× */
+    --secondary-button-background-floating: var(--ct-surface0) !important;      /* fb:#4B4C4F · 6× */
+    /* v2.4.0 — fb dùng BÁN TRONG SUỐT cho cả light (#0866FF33) và dark
+       (#1D85FC72); bản 2.2.0–2.3.0 gán màu Accent ĐẶC ⇒ mọi chỗ tiêu thụ
+       token này làm nền (highlight ô kết quả, dải mốc thời gian) thành
+       một dải xanh đặc phủ ngang. */
+    --text-highlight: fade(@accent, 35%) !important;                     /* fb:#1D85FC72 · 6× */
+    --attachment-footer-background: fade(@text, 8%) !important;       /* fb:rgba(255,255,255,0.1) · 5× */
+    --chip-background-selected: var(--ct-subtext0) !important;                  /* fb:#D1D3D5 · 5× */
+    --media-pressed: fade(@crust, 35%) !important;                         /* fb:rgba(68, 73, 80, 0.35) · 5× */
+    --text-badge-critical-background: var(--ct-red) !important;                 /* fb:#e41e3f · 5× */
+    --toggle-active-background: @accent !important;                      /* fb:#1D85FC · 5× */
+    --badge-success-background-color: fade(@green, 25%) !important;     /* fb:#154321 · 4× */
+    --highlight-bg: fade(@accent, 31%) !important;                       /* fb:rgba(24, 119, 242, .31) · 4× */
+    --primary-deemphasized-button-pressed-overlay: fade(@text, 12%) !important;/* fb:rgba(25, 110, 255, 0.15) · 4× */
+    --badge-attention-background-color: fade(@yellow, 25%) !important;   /* fb:#5B2F05 · 3× */
+    --badge-cancelled-background-color: var(--ct-surface1) !important;          /* fb:#525456 · 3× */
+    --badge-critical-background-color: fade(@red, 25%) !important;    /* fb:#73161A · 3× */
+    --badge-neutral-background-color: var(--ct-surface0) !important;            /* fb:#383B3D · 3× */
+    --input-background: var(--ct-surface0) !important;                          /* fb:#242526 · 3× */
+    --input-background-disabled: var(--ct-crust) !important;                    /* fb:#18191A · 3× */
+    /* --mwp-message-row-background: đo hiệu lực trong subtree theme của FB cho
+       giá trị #FFFFFF (nền hàng tin nhắn Messenger/Workplace); FB's dark theme
+       dùng transparent ⇒ lấy đúng giá trị dark đó để hàng thừa hưởng nền thẻ. */
+    --mwp-message-row-background: transparent !important;                       /* fb dark:transparent · 14 viền + 4 nền */
+    --overlay-on-surface: fade(@crust, 60%) !important;                     /* fb:rgba(26, 26, 26, .8) · 3× */
+    --progress-ring-on-media-background: fade(@text, 20%) !important;   /* fb:rgba(255, 255, 255, 0.2) · 3× */
+    --badge-informational-background-color: fade(@accent, 25%) !important;/* fb:#14367E · 2× */
+    --badge-pending-background-color: fade(@mauve, 25%) !important;     /* fb:#3D2A82 · 2× */
+    --button-filled-secondary-background: var(--ct-base) !important;            /* fb:#28292B · 2× (v2.5.0: Base) */
+    --new-notification-background: var(--ct-text) !important;                   /* fb:#E7F3FF · 2× */
+    --primary-button-background-on-media: var(--ct-text) !important;            /* fb:#FFFFFF · 2× */
+    --primary-deemphasized-button-pressed: fade(@accent, 20%) !important; /* fb:rgba(24, 119, 242, 0.2) · 2× */
+    --primary-destructive-button-background: var(--ct-red) !important;          /* fb:#D31130 · 2× */
+    --search-input-background: var(--ct-surface0) !important;                   /* fb:#28292B · 2× */
+    --secondary-button-background-on-dark: var(--ct-surface1) !important;       /* fb:rgba(255, 255, 255, 0.4) · 2× */
+    --secondary-button-background-on-media: var(--ct-crust) !important;         /* fb:#111112 · 2× */
+    --secondary-destructive-button-background: fade(@crust, 20%) !important;/* fb:rgba(31, 31, 32, .2) · 2× */
+    --slider-track-filled: @accent !important;                           /* fb:#0082FB · 2× */
+    --slider-track-unfilled-disabled: var(--ct-surface0) !important;            /* fb:#4B4D4F · 2× */
+    /* v2.4.0 — fb light:#FFFFFF (thanh trắng trên nền xám) · dark:
+       rgba(255,255,255,0.1). Bản 2.2.0–2.3.0 dùng bản dark ⇒ thanh tìm
+       kiếm có MỘT lớp nền mờ khác màu với nền Surface0 của chính ô nhập
+       bên trong ⇒ nhìn ra "mảng nền ngắn" lơ lửng cạnh kính lúp. Nay đặt
+       cùng Surface0 với --search-input-background và --input-background:
+       cha và con cùng một màu ⇒ một khung nền liền mạch, không lớp lồng.
+       (Biến thể .x1fo71eq vẫn được khôi phục ở mục 9 nên khi tìm kiếm mở
+       rộng, thanh vẫn bám --search-input-background = Surface0.)
+       Nếu muốn dải thu gọn (chỉ còn kính lúp) mờ hẳn đi, đổi dòng dưới
+       thành `transparent` — khi đó chỉ còn Ô NHẬP tự vẽ nền Surface0 (theme
+       tối của FB cũng để thanh này gần trong suốt: rgba(255,255,255,.1)). */
+    --text-input-bar-background: var(--ct-surface0) !important;                 /* fb:rgba(255, 255, 255, 0.1) · 2× */
+    --tile-tonal-container-background-elevated: var(--ct-base) !important;      /* fb:#28292B · 2× (v2.5.0: Base) */
+    --background-surface-container-on-media: fade(@crust, 70%) !important;  /* fb:rgba(31, 31, 32, .7) · 1× */
+    --banner-background-color: fade(@text, 0%) !important;               /* fb:rgba(255, 255, 255, 0) · 1× */
+    --button-filled-secondary-text: var(--ct-subtext0) !important;              /* fb:#B5B7BB · 1× */
+    --button-tonal-destructive-background: var(--ct-base) !important;           /* fb:#471B1C · 1× (v2.5.0: Base) */
+    --button-tonal-primary-background: var(--ct-base) !important;               /* fb:#182849 · 1× (v2.5.0: Base) */
+    --buttonSendBackgroundColor: var(--ct-teal) !important;                     /* fb:#10B981 · 1× */
+    --card-background-emphasized-blue: fade(@accent, 20%) !important;     /* fb:#0143B5 · 1× */
+    --chip-background: fade(@text, 0%) !important;                       /* fb:rgba(255, 255, 255, 0) · 1× */
+    --comment-footer-background: fade(@text, 8%) !important;          /* fb:#4E4F50 · 1× */
+    --glimmer-on-white-background: var(--ct-overlay2) !important;               /* fb:#C4C6C9 · 1× */
+    --hero-banner-background: var(--ct-peach) !important;                       /* fb:#E85D07 · 1× */
+    --input-label-color-highlighted: @accent !important;                 /* fb:#3E93F8 · 1× */
+    --messenger-reply-background: var(--ct-crust) !important;                   /* fb:#18191A · 1× */
+    --primary-button-background-on-color: var(--ct-text) !important;            /* fb:#323435 · 1× */
+    --primary-disabled-button-background: fade(@text, 30%) !important;  /* fb:rgba(243, 244, 245, .3) · 1× */
+    --slider-track-filled-disabled: var(--ct-surface2) !important;              /* fb:#686A6E · 1× */
+    --slider-track-unfilled: var(--ct-surface2) !important;                     /* fb:#686A6E · 1× */
+    --text-badge-success-background: var(--ct-green) !important;                /* fb:#31A24C · 1× */
+    --tile-tonal-container-background-blue: var(--ct-crust) !important;         /* fb:#081123 · 1× */
+    --tile-tonal-container-background-green: var(--ct-crust) !important;        /* fb:#051509 · 1× */
+    --tile-tonal-container-background-orange: var(--ct-crust) !important;       /* fb:#200C06 · 1× */
+    --tile-tonal-container-background-purple: var(--ct-crust) !important;       /* fb:#120E25 · 1× */
+    --tile-tonal-container-background-rose: var(--ct-crust) !important;         /* fb:#200B11 · 1× */
+    --tile-tonal-container-background-teal: var(--ct-crust) !important;         /* fb:#021419 · 1× */
+    --tile-tonal-container-background-yellow: var(--ct-crust) !important;       /* fb:#1D0E05 · 1× */
+    --tile-tonal-icon-container-background-blue: var(--ct-base) !important;     /* fb:#182849 · 1× (v2.5.0: Base) */
+    --tile-tonal-icon-container-background-green: var(--ct-base) !important;    /* fb:#102F19 · 1× (v2.5.0: Base) */
+    --tile-tonal-icon-container-background-orange: var(--ct-base) !important;   /* fb:#461D0E · 1× (v2.5.0: Base) */
+    --tile-tonal-icon-container-background-purple: var(--ct-base) !important;   /* fb:#292448 · 1× (v2.5.0: Base) */
+    --tile-tonal-icon-container-background-rose: var(--ct-base) !important;     /* fb:#471A23 · 1× (v2.5.0: Base) */
+    --tile-tonal-icon-container-background-teal: var(--ct-base) !important;     /* fb:#0A2D34 · 1× (v2.5.0: Base) */
+    --tile-tonal-icon-container-background-yellow: var(--ct-base) !important;   /* fb:#422005 · 1× (v2.5.0: Base) */
+    --toast-background: var(--ct-base) !important;                              /* fb:#242526 · 1× (v2.5.0: Base) */
+    --toggle-button-active-background: var(--ct-text) !important;               /* fb:#E6F2FF · 1× */
+    --ui-background: var(--ct-base) !important;                                 /* fb:#292929 · 1× (v2.5.0: Base) */
+
+    /* ---------- CHỮ + ICON (70) ---------- */
+    --accent: @accent !important;                                        /* fb:#0866FF · 88× */
+    --primary-text: var(--ct-text) !important;                                  /* fb:#E4E6EB · 88× */
+    --secondary-text: var(--ct-subtext0) !important;                            /* fb:#B0B3B8 · 68× */
+    --blue-link: @accent !important;                                     /* fb:#5AA7FF · 30× */
+    --placeholder-text: var(--ct-subtext0) !important;                          /* fb:#8A8D91 · 25× */
+    --primary-icon: var(--ct-text) !important;                                  /* fb:#E4E6EB · 21× */
+    --secondary-icon: var(--ct-subtext0) !important;                            /* fb:#B0B3B8 · 20× */
+    --disabled-text: var(--ct-overlay0) !important;                             /* fb:rgba(255, 255, 255, 0.3) · 17× */
+    --placeholder-icon: var(--ct-subtext0) !important;                          /* fb:#8A8D91 · 16× */
+    --disabled-icon: var(--ct-overlay0) !important;                             /* fb:rgba(255, 255, 255, 0.3) · 13× */
+    --primary-text-on-media: var(--ct-text) !important;                         /* fb:white · 11× */
+    --placeholder-text-on-media: var(--ct-subtext0) !important;                 /* fb:rgba(255, 255, 255, 0.5) · 9× */
+    --primary-deemphasized-button-text: @accent !important;              /* fb:#75B6FF · 8× */
+    --disabled-button-text: fade(@text, 30%) !important;                /* fb:rgba(255, 255, 255, 0.3) · 7× */
+    --secondary-text-on-media: var(--ct-subtext0) !important;                   /* fb:rgba(255, 255, 255, 0.9) · 7× */
+    --section-header-text: var(--ct-subtext0) !important;                       /* fb:#BCC0C4 · 7× */
+    --secondary-button-text: var(--ct-subtext1) !important;                     /* fb:#E4E6EB · 6× */
+    --primary-button-text: var(--ct-crust) !important;                          /* fb:#FFFFFF · 4× */
+    --text-input-focus-accent: var(--ct-lavender) !important;                   /* fb:#ACAFB2 · 4× */
+    --chat-text-blockquote-color-text-primary-media: fade(@text, 70%) !important;/* fb:rgba(255, 255, 255, 0.7) · 3× */
+    --primary-button-text-on-media: var(--ct-text) !important;                  /* fb:#111112 · 3× */
+    --accent-deemphasized: fade(@accent, 40%) !important;                 /* fb:rgba(243, 244, 245, .4) · 2× */
+    --primary-deemphasized-button-icon: var(--ct-crust) !important;             /* fb:#111112 · 2× */
+    --primary-icon-on-light-media: var(--ct-crust) !important;                  /* fb:#111112 · 2× */
+    --primary-icon-on-media: var(--ct-text) !important;                         /* fb:#FFFFFF · 2× */
+    --primary-text-on-light-media: var(--ct-crust) !important;                  /* fb:#111112 · 2× */
+    --secondary-button-text-on-media: var(--ct-text) !important;                /* fb:#F3F4F5 · 2× */
+    --tile-tonal-icon-orange: var(--ct-peach) !important;                       /* fb:#D66100 · 2× */
+    --toast-text: var(--ct-text) !important;                                    /* fb:#FFFFFF · 2× */
+    --toast-text-link: @accent !important;                               /* fb:#4599FF · 2× */
+    --button-tonal-destructive-icon: var(--ct-red) !important;                  /* fb:#FE9DA6 · 1× */
+    --button-tonal-destructive-text: var(--ct-red) !important;                  /* fb:#FE9DA6 · 1× */
+    --button-tonal-primary-icon: @accent !important;                     /* fb:#78BEFF · 1× */
+    --button-tonal-primary-text: @accent !important;                     /* fb:#78BEFF · 1× */
+    --nav-list-selected-accent: fade(@accent, 20%) !important;            /* fb:#383B3D · 1× */
+    --nav-list-selected-accent-text: var(--ct-text) !important;                 /* fb:#FFFFFF · 1× */
+    --placeholder-image: var(--ct-subtext0) !important;                         /* fb:rgb(164, 167, 171) · 1× */
+    --primary-button-icon: var(--ct-crust) !important;                          /* fb:#FFFFFF · 1× */
+    --primary-button-icon-on-color: var(--ct-crust) !important;                 /* fb:#FFFFFF · 1× */
+    --primary-button-icon-on-media: var(--ct-text) !important;                  /* fb:#111112 · 1× */
+    --primary-button-text-on-color: var(--ct-crust) !important;                 /* fb:#FFFFFF · 1× */
+    --primary-destructive-button-icon: var(--ct-crust) !important;              /* fb:#FFFFFF · 1× */
+    --progress-ring-on-media-foreground: var(--ct-text) !important;             /* fb:#FFFFFF · 1× */
+    --radio-checked-icon-color: var(--ct-crust) !important;                     /* fb:var(--accent) · 1× */
+    --radio-checked-icon-color-disabled: var(--ct-crust) !important;            /* fb:var(--disabled-button-background) · 1× */
+    --secondary-button-icon-on-color: var(--ct-crust) !important;               /* fb:#FFFFFF · 1× */
+    --secondary-button-icon-on-media: var(--ct-text) !important;                /* fb:#F3F4F5 · 1× */
+    --secondary-button-text-on-color: var(--ct-crust) !important;               /* fb:#FFFFFF · 1× */
+    --secondary-destructive-button-icon: var(--ct-red) !important;              /* fb:#FB7D87 · 1× */
+    --secondary-destructive-button-text: var(--ct-red) !important;              /* fb:#FB7D87 · 1× */
+    --slider-handle-disabled: var(--ct-surface2) !important;                    /* fb:#686A6E · 1× */
+    --text-input-outside-label: var(--ct-text) !important;                      /* fb:#FFFFFF · 1× */
+    --tile-tonal-icon-blue: var(--ct-blue) !important;                          /* fb:#0082FB · 1× */
+    --tile-tonal-icon-green: var(--ct-green) !important;                        /* fb:#0B991F · 1× */
+    --tile-tonal-icon-purple: var(--ct-mauve) !important;                       /* fb:#856CFF · 1× */
+    --tile-tonal-icon-rose: var(--ct-red) !important;                           /* fb:#F63368 · 1× */
+    --tile-tonal-icon-teal: var(--ct-sky) !important;                           /* fb:#0C9293 · 1× */
+    --tile-tonal-icon-yellow: var(--ct-yellow) !important;                      /* fb:#B47700 · 1× */
+    --tile-tonal-text-blue: var(--ct-blue) !important;                          /* fb:#0082FB · 1× */
+    --tile-tonal-text-green: var(--ct-green) !important;                        /* fb:#0B991F · 1× */
+    --tile-tonal-text-orange: var(--ct-peach) !important;                       /* fb:#D66100 · 1× */
+    --tile-tonal-text-purple: var(--ct-mauve) !important;                       /* fb:#856CFF · 1× */
+    --tile-tonal-text-rose: var(--ct-red) !important;                           /* fb:#F63368 · 1× */
+    --tile-tonal-text-teal: var(--ct-sky) !important;                           /* fb:#0C9293 · 1× */
+    --tile-tonal-text-yellow: var(--ct-yellow) !important;                      /* fb:#B47700 · 1× */
+    --toast-text-web: var(--ct-text) !important;                                /* fb:#FFFFFF · 1× */
+    --toggle-active-icon: var(--ct-text) !important;                            /* fb:#FFFFFF · 1× */
+    --toggle-active-text: var(--ct-text) !important;                            /* fb:#FFFFFF · 1× */
+    --toggle-off-icon: var(--ct-surface2) !important;                           /* fb:#818487 · 1× */
+    --toggle-on-icon: @accent !important;                                /* fb:#0082FB · 1× */
+
+    /* ---------- VIỀN / ĐƯỜNG PHÂN CÁCH / BÓNG (15) ---------- */
+    --media-inner-border: fade(@text, 10%) !important;                  /* fb:rgba(255, 255, 255, 0.05) · 84× */
+    --divider: var(--ct-surface1) !important;                                   /* fb:#3E4042 · 83× */
+    --border-focused: var(--ct-lavender) !important;                            /* fb:#8A8D91 · 13× */
+    --media-outer-border: var(--ct-base) !important;                            /* fb:#33363A · 10× */
+    --border-selected: @accent !important;                               /* fb:#0082FB · 9× */
+    --input-border-color: var(--ct-surface0) !important;                        /* fb:#3E4042 · 9× */
+    --border-unfocused: var(--ct-surface0) !important;                          /* fb:#4B4D4F · 8× */
+    --list-border-color: var(--ct-surface0) !important;                         /* fb:#4B4D4F · 8× */
+    --secondary-destructive-button-stroke: var(--ct-red) !important;            /* fb:#FB7D87 · 8× */
+    --secondary-emphasized-button-stroke: @accent !important;            /* fb:#4BA9FE · 8× */
+    --focus-ring-shadow-default: 0 0 0 2px var(--ct-base), 0 0 0 4px var(--ct-lavender) !important;/* fb:0 0 0 2px var(--always-white), 0 0 · 7× */
+    --button-secondary-border-color: var(--ct-surface1) !important;             /* fb:#525456 · 4× */
+    --container-border: var(--ct-surface0) !important;                          /* fb:#4B4D4F · 4× */
+    --focus-ring-shadow-inset: 0 0 0 2px var(--ct-lavender) inset, 0 0 0 4px var(--ct-base) inset !important;/* fb:0 0 0 2px var(--focus-ring-blue) i · 2× */
+    --divider-on-color: var(--ct-surface1) !important;                          /* fb:#3E4042 · 1× */
+    /* Các token VIỀN còn sót màu gốc (đo hiệu lực trong subtree theme FB,
+       đếm số lần dùng trong bundle facebook+messenger). Tất cả chỉ được
+       dùng cho viền/nền, không dùng cho chữ nên đổi sang Mocha là an toàn:
+         --secondary-button-stroke  #D1D3D5 (32 viền, 2 nền)
+         --fds-gray-10/20/25/30     #EBEDF0/#DADDE1/#CCD0D5/#BEC3C9
+         --radio-border-color       #050505 (đen trên nền tối = vô hình)
+         --radio-border-color-selected #1C2B33
+     */
+    --secondary-button-stroke: transparent !important;                          /* fb light+dark ĐỀU transparent · 32 viền + 2 nền */
+    /* v2.4.0 — ĐÍNH CHÍNH: bản 2.2.0–2.3.0 gán token này = Surface1 vì tưởng
+       nó là viền sáng của khung ô nhập (.x1s9qjmn). Đo lại bảng theme thật
+       của cả facebook.com lẫn messenger.com: --secondary-button-stroke là
+       `transparent` ở CẢ nhánh light lẫn dark (bản #CBD2D9 chỉ nằm trong
+       vài class biến thể). Gán Surface1 ⇒ theme TỰ THÊM 1 viền xanh-xám
+       (@surface1) cho mọi thành phần tiêu thụ token này, kể cả khi FB không
+       vẽ viền — đúng hiện tượng "viền xanh/tím ngoài ý muốn" ở hai cạnh
+       vùng tin nhắn. Khung ô nhập không mất khung: nó vẫn có nền Surface0
+       (--input-background) như theme tối của chính FB. */
+    --fds-gray-10: var(--ct-surface1) !important;                               /* fb:#EBEDF0 · 8 viền + 4 nền */
+    --fds-gray-20: var(--ct-surface1) !important;                               /* fb:#DADDE1 · 8 viền + 4 nền */
+    --fds-gray-25: var(--ct-surface1) !important;                               /* fb:#CCD0D5 · 8 viền + 2 nền */
+    --fds-gray-30: var(--ct-surface1) !important;                               /* fb:#BEC3C9 · 4 viền */
+    --radio-border-color: var(--ct-surface2) !important;                        /* fb:#050505 · 8 viền */
+    --radio-border-color-selected: @accent !important;                   /* fb:#1C2B33 · 8 viền */
+    --radio-border-color-disabled: var(--ct-overlay0) !important;               /* fb:#E4E6EB · 8 viền */
+
+    /* ---------- TRẠNG THÁI (4) ---------- */
+    --negative: var(--ct-red) !important;                                       /* fb:hsl(350, 87%, 55%) · 47× */
+    --warning: var(--ct-yellow) !important;                                     /* fb:hsl(40, 89%, 52%) · 26× */
+    --positive: var(--ct-green) !important;                                     /* fb:#31A24C · 25× */
+    --negative-deemphasized: fade(@red, 40%) !important;               /* fb:rgba(251, 125, 135, .4) · 1× */
+    /* Vòng xoay trung tính (spinner): bản gốc đen #000000 và track
+       rgba(0,0,0,.2) — trên nền Mocha là VÔ HÌNH (khuất). Đổi sang màu chữ
+       và Track sáng mờ, đúng tinh thần --progress-ring-on-media-* ở trên.
+       --progress-ring-disabled-foreground #BEC3C9 quá sáng ⇒ hạ về Overlay0. */
+    --progress-ring-neutral-foreground: var(--ct-text) !important;              /* fb:#000000 · 8 viền + 2 nền + 2 chữ */
+    --progress-ring-neutral-background: fade(@text, 20%) !important;    /* fb:rgba(0,0,0,.2) · 2 nền */
+    --progress-ring-disabled-foreground: var(--ct-overlay0) !important;         /* fb:#BEC3C9 · 8 viền */
+
+    /* ---------- KHÁC (104) ---------- */
+    --always-white: var(--ct-text) !important;                                  /* fb:white · 88× */
+    --always-black: var(--ct-crust) !important;                                 /* fb:black · 51× */
+    /* Facebook consumes this one as `rgb(var(--web-always-black))` (its own
+       bundle), like --web-always-white below: it must be an `R, G, B` triplet,
+       not a colour. Crust's triplet keeps it consistent with --always-black. */
+    --web-always-black: @canvas-deep-rgb !important;
+    --base-blue: @accent !important;                                     /* fb:#1877F2 · 37× */
+    --shadow-inset: fade(@text, 6%) !important;                       /* fb:rgba(255, 255, 255, 0.05) · 20× */
+    --base-grape: var(--ct-mauve) !important;                                   /* fb:#9360F7 · 19× */
+    --base-lemon: var(--ct-yellow) !important;                                  /* fb:#F7B928 · 16× */
+    --base-cherry: var(--ct-red) !important;                                    /* fb:#F3425F · 15× */
+    --blue-primary: @accent !important;                                  /* fb:rgb(0,136,244) · 14× */
+    --switch-active: @accent !important;                                 /* fb:hsl(214, 100%, 59%) · 13× */
+    --always-gray-75: var(--ct-overlay2) !important;                            /* fb:#BCC0C4 · 12× */
+    --hosted-view-selected-state: fade(@accent, 20%) !important;          /* fb:#1D85FC19 · 12× */
+    --purple-primary: var(--ct-mauve) !important;                               /* fb:rgb(125,116,255) · 12× */
+    --base-lime: var(--ct-green) !important;                                    /* fb:#45BD62 · 11× */
+    --always-gray-95: var(--ct-text) !important;                                /* fb:#F0F2F5 · 10× */
+    --base-tomato: var(--ct-peach) !important;                                  /* fb:#FB724B · 9× */
+    --always-gray-40: var(--ct-surface1) !important;                            /* fb:#65676B · 8× */
+    --base-teal: var(--ct-teal) !important;                                     /* fb:#2ABBA7 · 7× */
+    --fb-logo: @accent !important;                                       /* fb:#0866FF · 7× */
+    --fuschia-primary: var(--ct-red) !important;                                /* fb:rgb(250,45,138) · 6× */
+    --scroll-thumb: var(--ct-surface2) !important;                              /* fb:rgba(255, 255, 255, 0.3) · 6× */
+    --base-pink: var(--ct-pink) !important;                                     /* fb:#FF66BF · 5× */
+    --comment-threading-lines: var(--ct-surface1) !important;                   /* fb:#525456 · 5× */
+    --green-primary: var(--ct-green) !important;                                /* fb:rgb(43,154,53) · 5× */
+    --base-seafoam: var(--ct-sky) !important;                                   /* fb:#54C7EC · 4× */
+    --blue-secondary: var(--ct-text) !important;                                /* fb:rgb(235,245,255) · 4× */
+    --button-blur-border-color: fade(@text, 10%) !important;            /* fb:rgba(255, 255, 255, .06) · 4× */
+    --data-viz-purple: var(--ct-mauve) !important;                              /* fb:#7952FF · 4× */
+    --dataviz-supplementary-1: var(--ct-peach) !important;                      /* fb:rgb(253,91,67) · 4× */
+    --fds-black-alpha-30: fade(@crust, 30%) !important;                     /* fb:rgba(0, 0, 0, 0.3) · 4× */
+    --fds-black-alpha-50: fade(@crust, 50%) !important;                     /* fb:rgba(0, 0, 0, 0.5) · 4× */
+    --fds-black-alpha-60: fade(@crust, 60%) !important;                     /* fb:rgba(0, 0, 0, 0.6) · 4× */
+    --fds-green-60: var(--ct-green) !important;                                 /* fb:#31A73B · 4× */
+    --dataviz-primary-2: var(--ct-sky) !important;                              /* fb:rgb(156,219,255) · 3× */
+    --dataviz-primary-3: var(--ct-blue) !important;                             /* fb:rgb(73,156,255) · 3× */
+    --event-date: var(--ct-red) !important;                                     /* fb:#F3425F · 3× */
+    --fds-black-alpha-05: fade(@crust, 5%) !important;                    /* fb:rgba(0, 0, 0, 0.05) · 3× */
+    --fds-black-alpha-10: fade(@crust, 10%) !important;                     /* fb:rgba(0, 0, 0, 0.1) · 3× */
+    --glimmer-high-contrast-base-opaque: var(--ct-text) !important;             /* fb:#FFFFFF · 3× */
+    --orange-primary: var(--ct-peach) !important;                               /* fb:rgb(208,108,20) · 3× */
+    --blue-tertiary: var(--ct-base) !important;                                 /* fb:rgb(4,59,114) · 2× */
+    --bubbleContentUserColor: var(--ct-text) !important;                        /* fb:#FFFFFF · 2× */
+    --button-blur-background-dark-blurred: fade(@text, 12%) !important;/* fb:rgba(31, 31, 32, .4) · 2× */
+    --button-blur-background-light: fade(@text, 12%) !important;       /* fb:rgba(243, 244, 245, .7) · 2× */
+    --cyan-tertiary: var(--ct-base) !important;                                 /* fb:rgb(15,63,93) · 2× */
+    --data-viz-blue: var(--ct-blue) !important;                                 /* fb:#96CBFF · 2× */
+    --data-viz-dark-blue: var(--ct-blue) !important;                            /* fb:#0082FB · 2× */
+    --data-viz-green: var(--ct-green) !important;                               /* fb:#0D8626 · 2× */
+    --data-viz-orange: var(--ct-peach) !important;                              /* fb:#FFA24F · 2× */
+    --data-viz-pink: var(--ct-pink) !important;                                 /* fb:#E638B3 · 2× */
+    --data-viz-red: var(--ct-red) !important;                                   /* fb:#FF6877 · 2× */
+    --data-viz-teal: var(--ct-teal) !important;                                 /* fb:#1DC3B9 · 2× */
+    --data-viz-violet: var(--ct-mauve) !important;                              /* fb:#AA59FF · 2× */
+    --dataviz-primary-1: var(--ct-teal) !important;                             /* fb:rgb(0,174,143) · 2× */
+    --dataviz-secondary-2: var(--ct-mauve) !important;                          /* fb:rgb(142,129,255) · 2× */
+    --dataviz-supplementary-2: var(--ct-yellow) !important;                     /* fb:rgb(161,132,0) · 2× */
+    --dot-inactive: var(--ct-surface2) !important;                              /* fb:#686A6E · 2× */
+    --fds-white-alpha-05: fade(@text, 5%) !important;                 /* fb:rgba(255, 255, 255, 0.05) · 2× */
+    --purple-secondary: var(--ct-text) !important;                              /* fb dark:rgb(245,241,255) · 2× */
+    --rating-star-active: var(--ct-peach) !important;                           /* fb:#FF9831 · 2× */
+    --switch-inactive: var(--ct-surface0) !important;                           /* fb:#3E4042 · 2× */
+    /* v2.4.0 — HỌ `-tertiary` (sắc độ TỐI trong theme tối của FB):
+       fb dark: blue-tertiary rgb(4,59,114) · cyan rgb(15,63,93) ·
+       purple rgb(55,50,121) · green rgb(26,68,27) · orange rgb(94,49,14) ·
+       yellow rgb(72,59,12) — TẤT CẢ đều là sắc độ tối, và chúng được tiêu
+       thụ cho background / background-color / background-image (riêng
+       --blue-tertiary thêm 1 chỗ `fill`).
+       Bản 2.3.0 chỉ ánh xạ đúng cho blue/cyan (= Base) còn purple/green/
+       orange/yellow lại gán PASTEL SÁNG của Mocha (Mauve/Green/Peach/
+       Yellow) ⇒ chúng thành mảng nền/dải sáng và gradient tím (đúng các
+       lỗi "dải nền tím, gradient sáng", "nút thông tin tím rực").
+       Nay: giữ ĐÚNG sắc độ (hue) nhưng ở dạng bóng mờ trên nền tối — không
+       còn dải sáng, vẫn phân biệt được màu chức năng. */
+    --purple-tertiary: fade(@mauve, 16%) !important;                    /* fb:rgb(55,50,121) · 2× */
+    --yellow-tertiary: fade(@yellow, 16%) !important;                    /* fb:rgb(72,59,12) · 2× */
+    --button-blur-background-adaptive: fade(@text, 12%) !important;    /* fb:rgba(31, 31, 32, .7) · 1× */
+    --button-blur-background-adaptive-blurred: fade(@text, 12%) !important;/* fb:rgba(31, 31, 32, .4) · 1× */
+    --button-blur-background-dark: fade(@text, 12%) !important;        /* fb:rgba(31, 31, 32, .7) · 1× */
+    --button-blur-icon-adaptive: var(--ct-text) !important;                     /* fb:#FFFFFF · 1× */
+    --button-blur-icon-dark: var(--ct-text) !important;                         /* fb:#FFFFFF · 1× */
+    --button-blur-icon-light: var(--ct-text) !important;                        /* fb:#111112 · 1× */
+    --button-blur-spinner-progress-adaptive: var(--ct-text) !important;         /* fb:#FFFFFF · 1× */
+    --button-blur-spinner-progress-dark: var(--ct-text) !important;             /* fb:#FFFFFF · 1× */
+    --button-blur-spinner-progress-light: var(--ct-text) !important;            /* fb:#111112 · 1× */
+    --button-blur-spinner-track-adaptive: fade(@text, 20%) !important;  /* fb:rgba(243, 244, 245, .15) · 1× */
+    --button-blur-spinner-track-dark: fade(@text, 20%) !important;      /* fb:rgba(243, 244, 245, .15) · 1× */
+    --button-blur-spinner-track-light: fade(@text, 20%) !important;     /* fb:rgba(17, 17, 18, .15) · 1× */
+    --button-blur-text-adaptive: var(--ct-text) !important;                     /* fb:#FFFFFF · 1× */
+    --button-blur-text-dark: var(--ct-text) !important;                         /* fb:#FFFFFF · 1× */
+    --button-blur-text-light: var(--ct-text) !important;                        /* fb:#111112 · 1× */
+    --data-viz-yellow: var(--ct-yellow) !important;                             /* fb:#F6CF4D · 1× */
+    --dataviz-blue-primary: var(--ct-blue) !important;                          /* fb:#1D85FC · 1× */
+    --dataviz-blue-secondary: var(--ct-text) !important;                        /* fb:#EBF5FF · 1× */
+    --dataviz-secondary-1: var(--ct-mauve) !important;                          /* fb:rgb(92,87,210) · 1× */
+    --dataviz-supplementary-3: var(--ct-green) !important;                      /* fb:rgb(36,131,44) · 1× */
+    --dataviz-supplementary-4: var(--ct-subtext1) !important;                   /* fb:rgb(232,234,238) · 1× */
+    --dot-active: var(--ct-text) !important;                                    /* fb:#F3F4F5 · 1× */
+    --dot-active-on-media: var(--ct-text) !important;                           /* fb:#FFFFFF · 1× */
+    --dot-inactive-on-media: fade(@text, 60%) !important;               /* fb:rgba(255, 255, 255, .6) · 1× */
+    --fb-wordmark: var(--ct-text) !important;                                   /* fb:#FFFFFF · 1× */
+    --fds-black-alpha-15: fade(@crust, 15%) !important;                    /* fb:rgba(0, 0, 0, 0.15) · 1× */
+    --fds-black-alpha-20: fade(@crust, 20%) !important;                     /* fb:rgba(0, 0, 0, 0.2) · 1× */
+    --fds-black-alpha-40: fade(@crust, 40%) !important;                     /* fb:rgba(0, 0, 0, 0.4) · 1× */
+    --fds-white-alpha-10: fade(@text, 10%) !important;                  /* fb:rgba(255, 255, 255, 0.1) · 1× */
+    --fds-white-alpha-50: fade(@text, 50%) !important;                  /* fb:rgba(255, 255, 255, 0.5) · 1× */
+    --fds-white-alpha-60: fade(@text, 60%) !important;                  /* fb:rgba(255, 255, 255, 0.6) · 1× */
+    --fuschia-secondary: var(--ct-text) !important;                             /* fb:rgb(255,241,246) · 1× */
+    --glimmer: var(--ct-overlay2) !important;                                   /* fb:#C4C6C9 · 1× */
+    --glimmer-base-opaque: var(--ct-text) !important;                           /* fb:#FFFFFF · 1× */
+    --green-tertiary: fade(@green, 16%) !important;                     /* fb:rgb(26,68,27) · 1× bg */
+    --list-cell-chevron: var(--ct-overlay1) !important;                         /* fb:#B0B3B8 · 1× */
+    --orange-tertiary: fade(@peach, 16%) !important;                    /* fb:rgb(94,49,14) · 1× bg */
+    --red-primary: var(--ct-red) !important;                                    /* fb:rgb(251,60,68) · 1× */
+    --slider-handle: @accent !important;                                 /* fb:#0082FB · 1× */
+    --stepper-inactive: var(--ct-overlay0) !important;                          /* fb:#686A6E · 1× */
+    --teal-secondary: var(--ct-text) !important;                                /* fb:rgb(227,247,241) · 1× */
+    --yellow-primary: var(--ct-yellow) !important;                              /* fb:rgb(161,132,0) · 1× */
+
+    /* Radius vocabulary: the 82 `--*radius*` tokens are zeroed by
+       #lib.square-tokens() at the bottom of the file (switch-guarded), not here.
+       Facebook rounds cards inside `clip-path` reading these, which no
+       `border-radius` reset can reach. */
+
+    /* ---------- CHUỖI filter() CHO ICON ẢNH (đã giải + đo lại trên Chromium) ---------- */
+    --badge-blue-filter: invert(53.82%) sepia(50.00%) saturate(200.00%) hue-rotate(178.50deg) brightness(1.000) contrast(1.970) !important;/* → blue · 2× */
+    --badge-gray-filter: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --badge-green-filter: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --badge-orange-filter: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --badge-purple-filter: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --badge-red-filter: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --badge-yellow-filter: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --button-icon-filter-destructive: invert(55.58%) sepia(30.00%) saturate(400.00%) hue-rotate(292.19deg) brightness(1.000) contrast(1.520) !important;/* → red · 2× */
+    --button-icon-filter-primary: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --button-icon-filter-secondary: invert(66.19%) sepia(30.00%) saturate(200.00%) hue-rotate(190.47deg) brightness(1.000) contrast(0.880) !important;/* → subtext0 · 2× */
+    --button-icon-filter-secondary-calling: invert(57.58%) sepia(75.00%) saturate(100.00%) hue-rotate(67.81deg) brightness(1.000) contrast(1.900) !important;/* → green · 2× */
+    --button-icon-filter-secondary-calling-toggled: invert(57.58%) sepia(75.00%) saturate(100.00%) hue-rotate(67.81deg) brightness(1.000) contrast(1.900) !important;/* → green · 2× */
+    --button-icon-filter-secondary-on-media: invert(66.19%) sepia(30.00%) saturate(200.00%) hue-rotate(190.47deg) brightness(1.000) contrast(0.880) !important;/* → subtext0 · 2× */
+    --button-icon-filter-secondary-on-media-toggled: invert(66.19%) sepia(30.00%) saturate(200.00%) hue-rotate(190.47deg) brightness(1.000) contrast(0.880) !important;/* → subtext0 · 1× */
+    --button-icon-filter-secondary-toggled: invert(66.19%) sepia(30.00%) saturate(200.00%) hue-rotate(190.47deg) brightness(1.000) contrast(0.880) !important;/* → subtext0 · 2× */
+    --button-icon-filter-tertiary: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --button-icon-filter-tertiary-toggled: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --dialog-backdrop-filter: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 4× */
+    --feed-card-backdrop-filter: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --filter-accent: invert(53.82%) sepia(50.00%) saturate(200.00%) hue-rotate(178.50deg) brightness(1.000) contrast(1.970) !important;/* → blue · 2× */
+    --filter-always-white: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --filter-blue-link-icon: invert(53.82%) sepia(50.00%) saturate(200.00%) hue-rotate(178.50deg) brightness(1.000) contrast(1.970) !important;/* → blue · 2× */
+    --filter-disabled-icon: invert(66.19%) sepia(30.00%) saturate(200.00%) hue-rotate(190.47deg) brightness(1.000) contrast(0.880) !important;/* → subtext0 · 6× */
+    --filter-negative: invert(55.58%) sepia(30.00%) saturate(400.00%) hue-rotate(292.19deg) brightness(1.000) contrast(1.520) !important;/* → red · 2× */
+    --filter-placeholder-icon: invert(66.19%) sepia(30.00%) saturate(200.00%) hue-rotate(190.47deg) brightness(1.000) contrast(0.880) !important;/* → subtext0 · 2× */
+    --filter-positive: invert(57.58%) sepia(75.00%) saturate(100.00%) hue-rotate(67.81deg) brightness(1.000) contrast(1.900) !important;/* → green · 3× */
+    --filter-primary-accent: invert(53.82%) sepia(50.00%) saturate(200.00%) hue-rotate(178.50deg) brightness(1.000) contrast(1.970) !important;/* → blue · 2× */
+    --filter-primary-deemphasized-button-icon: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --filter-primary-icon: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 14× */
+    --filter-secondary-button-icon-on-media: invert(66.19%) sepia(30.00%) saturate(200.00%) hue-rotate(190.47deg) brightness(1.000) contrast(0.880) !important;/* → subtext0 · 2× */
+    --filter-secondary-icon: invert(66.19%) sepia(30.00%) saturate(200.00%) hue-rotate(190.47deg) brightness(1.000) contrast(0.880) !important;/* → subtext0 · 8× */
+    --filter-warning-icon: invert(70.96%) sepia(15.00%) saturate(400.00%) hue-rotate(2.99deg) brightness(1.000) contrast(1.680) !important;/* → yellow · 2× */
+    --icon-filter-accent: invert(53.82%) sepia(50.00%) saturate(200.00%) hue-rotate(178.50deg) brightness(1.000) contrast(1.970) !important;/* → blue · 2× */
+    --icon-filter-negative: invert(55.58%) sepia(30.00%) saturate(400.00%) hue-rotate(292.19deg) brightness(1.000) contrast(1.520) !important;/* → red · 2× */
+    --icon-filter-positive: invert(57.58%) sepia(75.00%) saturate(100.00%) hue-rotate(67.81deg) brightness(1.000) contrast(1.900) !important;/* → green · 2× */
+    --icon-filter-primary: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --icon-filter-secondary: invert(66.19%) sepia(30.00%) saturate(200.00%) hue-rotate(190.47deg) brightness(1.000) contrast(0.880) !important;/* → subtext0 · 2× */
+    --icon-filter-warning: invert(70.96%) sepia(15.00%) saturate(400.00%) hue-rotate(2.99deg) brightness(1.000) contrast(1.680) !important;/* → yellow · 2× */
+    --imagine-filter-transition: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 1× */
+    --interactive-filter-active: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 4× */
+    --interactive-filter-hover: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 6× */
+    --new-button-filter-elevated-active: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --new-button-filter-elevated-hover: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --new-button-filter-flat-active: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --new-button-filter-flat-hover: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --new-button-filter-primary-active: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --new-button-filter-primary-hover: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --new-elevation-01-backdrop-filter: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --new-elevation-03-backdrop-filter: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --profile-photo-badge-icon-filter: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --tab-icon-filter-secondary-toggle: invert(66.19%) sepia(30.00%) saturate(200.00%) hue-rotate(190.47deg) brightness(1.000) contrast(0.880) !important;/* → subtext0 · 2× */
+    --toast-icon-error-filter: invert(55.58%) sepia(30.00%) saturate(400.00%) hue-rotate(292.19deg) brightness(1.000) contrast(1.520) !important;/* → red · 2× */
+    --toast-icon-info-filter: invert(53.82%) sepia(50.00%) saturate(200.00%) hue-rotate(178.50deg) brightness(1.000) contrast(1.970) !important;/* → blue · 2× */
+    --toast-icon-none-filter: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 2× */
+    --toast-icon-success-filter: invert(57.58%) sepia(75.00%) saturate(100.00%) hue-rotate(67.81deg) brightness(1.000) contrast(1.900) !important;/* → green · 2× */
+    --toast-icon-warning-filter: invert(70.96%) sepia(15.00%) saturate(400.00%) hue-rotate(2.99deg) brightness(1.000) contrast(1.680) !important;/* → yellow · 2× */
+    --x-filter: invert(59.70%) sepia(75.00%) saturate(50.00%) hue-rotate(188.48deg) brightness(1.000) contrast(1.760) !important;/* → text · 4× */
+
+    /* ---------- BỔ SUNG v2.3.0 — TOKEN CÒN SÓT MÀU GỐC (15) ----------
+       Nguồn: bảng theme light/dark của chính FB (sheet token inline của
+       facebook.com VÀ messenger.com, mỗi bên 476 token) + 6 sheet bundle
+       thật; đối chiếu số lần tiêu thụ trong bundle. Chỉ lấy token được
+       TIÊU THỤ cho thuộc tính màu và có giá trị light-theme sáng; token
+       không nơi nào dùng (--nav-list-selected, --blue-badge,
+       --text-badge-attention-background, --text-badge-info-background,
+       --placeholder-text-do-not-use, --text-input-border-focus: 0 lượt
+       trong 6 sheet) CỐ Ý KHÔNG thêm để khỏi rác.
+
+       Ô NHẬP / Ô TÌM KIẾM */
+    --input-border-color-hover: var(--ct-surface1) !important;                  /* fb Comet light #65676B · 27 viền/box-shadow */
+
+    /* TRẠNG THÁI ĐANG CHỌN (tab/segment) */
+    --segmented-control-indicator-background: fade(@text, 20%) !important;/* fb light #FFFFFF · dark rgba(255,255,255,.2) · 3 */
+    --segmented-control-pressed: fade(@text, 12%) !important;          /* fb light rgba(0,0,0,.08) · dark rgba(255,255,255,.15) · 3 */
+
+    /* BONG BÓNG TIN NHẮN MESSENGER */
+    --chat-bubble-emphasis-ring-before: @accent !important;             /* fb light white · dark black · 12 viền ::before */
+
+    /* VÒNG XOAY (spinner) — track sáng #D1D3D5 trên nền Mocha là lệch màu;
+       riêng nút CHÍNH của theme này là pastel sáng nên cung + track trên nó
+       phải TỐI, đúng như file đã làm với --primary-button-icon = Crust. */
+    --progress-ring-disabled-background: fade(@text, 20%) !important;   /* fb rgba(190,195,201,.2) · 5 */
+    --progress-ring-default-track: var(--ct-surface2) !important;              /* fb light #D1D3D5 · dark #434648 · 1 stroke */
+    --progress-ring-on-neutral-background-track: fade(@text, 20%) !important;      /* fb #D1D3D5 */
+    --progress-ring-on-color-button-track: fade(@text, 20%) !important;            /* fb #D1D3D5 */
+    --progress-ring-on-outline-primary-button-track: fade(@text, 20%) !important;  /* fb #D1D3D5 */
+    --progress-ring-on-outline-secondary-button-track: fade(@text, 20%) !important;/* fb #D1D3D5 */
+    --progress-ring-on-outline-destructive-button-track: fade(@text, 20%) !important;/* fb #FFD8DB */
+    --progress-ring-on-tonal-primary-button-track: fade(@text, 20%) !important;    /* fb #CBE5FF */
+    --progress-ring-on-tonal-destructive-button-track: fade(@text, 20%) !important;/* fb #FFD8DB */
+    --progress-ring-on-primary-button-track: fade(@crust, 20%) !important;             /* fb rgba(243,244,245,.15) */
+    --progress-ring-on-primary-button-progress: var(--ct-crust) !important;                /* fb #F3F4F5 */
+    --progress-ring-on-primary-destructive-button-progress: var(--ct-crust) !important;    /* fb #F3F4F5 */
+
+    /* SẮC ĐỘ CŨ CỦA FDS (spectrum) — v2.2.0 giữ --fds-white = #FFFFFF là SAI:
+       theme tối của chính messenger.com định nghĩa --fds-white: black, nên
+       ánh xạ đúng là Crust (nền/viền trắng ⇒ tối; chữ "trắng" ⇒ tối trên
+       nền sáng, đúng như FB làm). Các tint giữ ĐÚNG sắc độ (trạng thái có
+       nghĩa) nhưng ở dạng trong suốt để chữ sáng còn đọc được. */
+    --fds-white: var(--ct-crust) !important;                                   /* light #FFFFFF · dark black · 33 chỗ */
+    --fds-gray-00: var(--ct-surface1) !important;                              /* #F5F6F7 · cùng họ với --fds-gray-10/20/25/30 */
+    --fds-yellow-20: fade(@yellow, 25%) !important;                     /* #FFBA00 nền chip cảnh báo */
+    --fds-spectrum-teal-dark-1: var(--ct-teal) !important;                     /* #4DBBA6 */
+    --fds-spectrum-teal-tint-70: fade(@teal, 20%) !important;          /* #D2F0EA */
+    --fds-spectrum-lemon-tint-70: fade(@yellow, 20%) !important;         /* #FEF2D1 */
+
+    /* ---------- BỔ SUNG v2.4.0 — LỚP ICON HÀNH ĐỘNG + Ô SOẠN TIN ----------
+       Các token dưới đây ĐƯỢC TIÊU THỤ cho thuộc tính màu (color / stroke /
+       fill / background-color) nhưng KHÔNG được định nghĩa trong BẤT KỲ
+       sheet nào đã tải (fb.css 1,87MB, 4 sheet messenger 1,67MB, sheet
+       token inline của cả 2 domain): chúng do bundle/JS khác đặt. Nghĩa là
+       giá trị đang hiển thị là giá trị theme SÁNG của FB — nguồn của các
+       lỗi "nút thông tin tím rực / emoji-thích xanh đậm / gọi điện-video
+       khá tối". Vì token không có định nghĩa nào để đối chiếu, đây là chỗ
+       DUY NHẤT kiểm soát được chúng; nếu muốn đổi tông, chỉ cần sửa các
+       dòng dưới (mục tiêu theo yêu cầu: icon hành động = Blue @blue). */
+    --button-icon-secondary: @accent !important;                         /* icon hành động trung tính (info, emoji, gửi/thích, đính kèm) */
+    --button-icon-secondary-toggled: @accent !important;                 /* trạng thái bật (đang gọi / đang thích) */
+    --button-icon-secondary-on-media: @accent !important;
+    --button-icon-secondary-on-media-toggled: @accent !important;
+    --button-icon-secondary-calling: @accent !important;                 /* nút gọi điện / gọi video */
+    --button-icon-secondary-calling-toggled: @accent !important;         /* đang trong cuộc gọi (đổi --ct-green nếu muốn giữ nghĩa "đang gọi") */
+    --button-icon-tertiary: @accent !important;                          /* icon trên nút nền trong suốt */
+    --button-icon-tertiary-toggled: @accent !important;
+    --button-icon-primary: var(--ct-crust) !important;                          /* icon TRÊN nút chính pastel ⇒ phải tối, như --primary-button-icon */
+    --button-icon-destructive: var(--ct-red) !important;                        /* giữ nghĩa "nguy hiểm" */
+
+    --icon-primary: var(--ct-text) !important;                                  /* lớp icon trung tính còn lại */
+    --icon-secondary: var(--ct-subtext0) !important;
+    --icon-accent: @accent !important;
+    --icon-positive: var(--ct-green) !important;
+    --icon-negative: var(--ct-red) !important;
+    --icon-warning: var(--ct-yellow) !important;
+    --text-and-icon-primary: var(--ct-text) !important;
+    --text-and-icon-link: @accent !important;
+    --ig-primary-icon: var(--ct-text) !important;
+    --ig-secondary-icon: var(--ct-subtext0) !important;
+    --ig-tertiary-icon: var(--ct-overlay1) !important;
+    --ig-input-text-and-icon-primary: var(--ct-text) !important;
+    --ig-input-text-and-icon-secondary: var(--ct-subtext0) !important;
+    --new-icon-primary: var(--ct-text) !important;
+    --new-icon-secondary: var(--ct-subtext0) !important;
+    --new-icon-tertiary: var(--ct-subtext0) !important;
+    --new-icon-white: var(--ct-text) !important;
+    --new-icon-destructive: var(--ct-red) !important;
+    --communication-liked: @accent !important;                           /* trạng thái "đã thích" */
+    --barcelona-liked-text: @accent !important;
+    --toast-icon-info: var(--ct-blue) !important;
+    --toast-icon-success: var(--ct-green) !important;
+    --toast-icon-warning: var(--ct-yellow) !important;
+    --toast-icon-error: var(--ct-red) !important;
+    --toast-icon-none: var(--ct-text) !important;
+
+    /* Ô SOẠN TIN của Messenger: token nền của vùng soạn (tiêu thụ cho
+       background-color, không định nghĩa ở sheet nào) ⇒ đặt đúng bảng màu
+       "ô nhập @surface0". Chỉ đặt NỀN; không đặt width/padding/height nên cơ
+       chế tự giãn rồi cuộn bên trong của FB giữ nguyên. */
+    --composer-background: var(--ct-surface0) !important;
+
+    /* Nền/nền ô còn sáng mà bảng theme light/dark của FB đều cho giá trị
+       sáng ở nhánh light (fb dark tương ứng đã ghi kèm): */
+    --hidden-comment-overlay: fade(@crust, 45%) !important;                /* light rgba(255,255,255,.45) · dark rgba(17,17,18,.45) */
+    --fds-highlight-cell-background: var(--ct-surface1) !important;             /* light #ECF3FF · dark black */
+    /* ---------- 11. id 69 FOLD (the disabled sibling, decision 0012) ----------
+       The ten token names the winner never declared. Values the two styles agree
+       on are the winner's own declarations above; these are id 69's, mapped to
+       the shared tokens. Its five radius rules need no rule here: #lib.square()
+       and #lib.square-hard() emit the same `border-radius: 0 !important`. */
+    --page-background: @base !important;
+    --card-background-over-page: @base !important;
+    --accent-text: @accent !important;
+    --links: @accent !important;
+    --button-background: @accent !important;
+    --positive-deemphasized: fade(@green, 15%) !important;
+    --warning-deemphasized: fade(@yellow, 15%) !important;
+    --card-background-emphasized-green: fade(@green, 20%) !important;
+    --card-background-emphasized-purple: fade(@mauve, 20%) !important;
+    --card-background-emphasized-teal: fade(@teal, 20%) !important;
+  }
+
+  /* ---------- 3. LỚP BIẾN NGUYÊN TỬ (atomic stylex) — CỐ Ý BỎ QUA ----------
+     Bundle còn 161 biến hash (dạng --x1a2b3c) chỉ dùng cho thuộc tính
+     màu. Đã thử phủ toàn bộ rồi đo trên trang thật: trên trang đăng nhập
+     không đổi thêm style nào, còn trên /Meta đổi 473 style theo hướng
+     xung đột với lớp token (có chỗ làm chữ tối đi). Tên hash lại đổi mỗi
+     lần FB deploy ⇒ giữ đúng MỘT lớp phủ màu là lớp token ở mục 2. */
+  /* Không phủ lớp biến nguyên tử — xem lý do ở mục 3 phía trên.
+     Cần thử lại: chạy lại bộ sinh với --atoms để nhận khối 161 biến. */
+
+  /* Square UI: #lib.square() and #lib.square-hard() at the bottom of the file
+     reset every element, pseudo-element and control pseudo switch-guarded. The
+     `:root:root` escalation is the engine's hard route: twelve of Facebook's own
+     radius rules carry `!important`, and a plain `*` (specificity 0,0,0) loses
+     to them. `input[type=checkbox]` needs no rule of its own — `:root:root *`
+     reaches it. */
+
+  /* Bo góc vẽ bằng clip-path: KHÔNG can thiệp bằng selector hash.
+     Đo trên bundle hiện tại (28/10/2026): chỉ 3 token bán kính được dùng
+     bên trong clip-path là --card-corner-radius, --dialog-corner-radius,
+     --player-radius, và cả 3 đã = 0px ở mục 2 ⇒ mọi khung bo bằng
+     clip-path đã vuông sẵn bằng token, không cần đè clip-path.
+     (Trước đây có rule `.x120adgh{clip-path:none}` — đã bỏ: đó là class
+     băm dùng để CẮT TRÒN ẢNH nội dung (circle theo --container-dimension
+     và --top-to-bottom-ratio), không phải khung thành phần; đè thành
+     vuông làm các avatar xếp chồng đè lên nhau và cắt lại ảnh.
+     FB còn rule dùng clip-path: circle(1px at 0% 0%) như thủ thuật GIẤU
+     element — đè clip-path toàn cục sẽ làm chúng hiện ra và vỡ layout.) */
+
+  /* ---------- 5. THANH CUỘN ----------
+     KHÔNG đặt width/height cho ::-webkit-scrollbar.
+     Đo trên Chromium 156 với scrollbar cổ điển (Brave, headless), trang
+     facebook.com thật (innerWidth 780):
+       • trang sạch                          : root clientWidth 765, hộp cuộn con 285
+       • chỉ *::-webkit-scrollbar{width:10px} : 770 và 290   (+5px)
+       • file này (2.1.0, chỉ tô màu)         : 765 và 285   (đổi 0)
+     Lưu ý cơ chế: từ Chromium 121, khi `scrollbar-color` được đặt (khác
+     auto) thì ::-webkit-scrollbar bị bỏ qua; nhưng engine cũ không có
+     scrollbar-color nên rule cũ vẫn thi hành và ép MỌI vùng cuộn đổi bề
+     rộng nội dung 5px ⇒ vỡ danh sách ảo hoá / khoảng trắng bất thường.
+     Bỏ width/height là an toàn cho cả hai đường: engine mới tô màu bằng
+     scrollbar-color, engine cũ tô bằng ::-webkit-scrollbar nhưng giữ
+     nguyên bề rộng của FB. */
+  :root:root {
+    scrollbar-color: var(--ct-surface2) var(--ct-crust) !important;
+  }
+  :root:root *::-webkit-scrollbar {
+    background-color: var(--ct-crust) !important;
+  }
+  :root:root *::-webkit-scrollbar-thumb {
+    background-color: var(--ct-surface2) !important;
+  }
+  :root:root *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ct-surface1) !important;
+  }
+
+  /* ============================================================
+     6. TẦNG THÀNH PHẦN (chỉ những chỗ token không diễn tả được)
+     Dùng hook ngữ nghĩa ARIA của FB: banner / navigation / main /
+     complementary / dialog / menu / tooltip. Các hook này có mặt ở cả
+     facebook.com và messenger.com.
+     NGUYÊN TẮC (siết từ v2.4.0, sau các lỗi "nền phủ hết hàng" /
+     "đường phân cách giữa các tin" / "viền xanh-tím ngoài ý muốn"):
+       • CHỈ tô nền cho VÙNG (banner/nav/main/complementary) và bề mặt NỔI
+         thật sự (dialog/menu/tooltip). KHÔNG tô nền hay vẽ viền cho
+         container bố cục / hàng / mục danh sách ảo hoá ([role=article],
+         [role=listbox], [role=row] đã bị loại).
+       • KHÔNG dùng `border` (đổi kích thước hộp — xem "BẤT BIẾN HÌNH HỌC")
+         và KHÔNG dùng `inset 0 0 0 1px` làm viền trang trí: khi phần tử
+         cao bằng cả vùng nội dung, nó thành đường kẻ chạy suốt hai cạnh.
+         Chỉ banner còn giữ 1 đường phân cách dưới header (inset box-shadow,
+         không tham gia layout).
+       • KHÔNG đặt width/max-width/padding/overflow cho bất kỳ phần tử nào.
+     ============================================================ */
+
+  /* Header trên cùng.
+     Đường phân cách vẽ bằng box-shadow inset, KHÔNG dùng border-bottom:
+     FB không đặt box-sizing:border-box toàn cục (đo trên bundle thật:
+     getComputedStyle(div).boxSizing === "content-box") nên border làm
+     header cao thêm 1px và đẩy lệch mọi thứ phía dưới (đo: 56px → 57px).
+     box-shadow không tham gia layout ⇒ hình giống hệt, toạ độ không đổi. */
+  div[role="banner"] {
+    background-color: var(--ct-mantle) !important;
+    box-shadow: inset 0 -1px 0 0 var(--ct-surface0) !important;
+  }
+
+  /* Cột điều hướng trái + cột phải + vùng nội dung (v2.5.0).
+     ĐÂY LÀ CHỖ GÂY RA "DẢI NỀN LỆCH Ở MÉP VÙNG BẢNG TIN": nền trang (html/
+     body) là một tông, còn khối bố cục được sơn tông khác ⇒ phần khoảng
+     trống bên trong khối đó hiện thành một dải dọc khác màu (mép khung —
+     dải trống — khối nội dung). Nay MỌI lớp bố cục để trong suốt để nhìn
+     xuyên xuống nền trang Mantle: không còn ranh giới màu nào giữa mép
+     khung và vùng nội dung.
+     Chỉ đổi MÀU NỀN — không đụng width/max-width/padding/margin/overflow
+     nên chiều rộng cột, vị trí nội dung, khoảng cách và cơ chế cuộn giữ
+     nguyên; cũng không cần phần tử phủ, margin âm hay overflow: hidden.
+     Lưu ý: selector cũ `main[role="main"]` chỉ khớp thẻ <main>; đo trên
+     trang thật, hook của FB là DIV[role=main] ⇒ rule đó vốn KHÔNG chạy.
+     Bản này dùng selector theo thuộc tính để đúng mọi loại thẻ. */
+  div[role="navigation"],
+  div[role="complementary"],
+  [role="main"] {
+    background-color: transparent !important;
+  }
+
+  /* ============================================================
+     v2.4.0 — ĐÃ XOÁ rule `div[role="article"] { background + inset border }`.
+     Đo trên /Meta: nền thẻ bài viết đã do token vẽ (--card-background =
+     Surface0) nên không cần rule này; nhưng nó áp cho MỌI [role=article],
+     kể cả khi FB dùng hook đó cho một phần tử CAO BẰNG CẢ HÀNG (hàng tin
+     nhắn / khối mốc thời gian) ⇒ đúng các lỗi đang báo: "nền tin nhắn phủ
+     hết chiều rộng hàng" + "giữa các tin có đường phân cách" (viền 1px
+     inset của chính rule này). Nguyên tắc từ đây: KHÔNG tô nền và KHÔNG
+     vẽ viền cho container bố cục; chỉ token tô bề mặt, chỉ bong bóng có
+     nền riêng. */
+
+  /* Menu, hộp thoại, tooltip (bề mặt NỔI thật sự).
+     v2.4.0: bỏ toàn bộ `inset 0 0 0 1px ...` (viền trang trí) — nó vẽ một
+     đường 1px màu Surface1 (@surface1, xanh-xám) quanh MỌI cạnh của hộp,
+     đúng hiện tượng "viền xanh/tím ngoài ý muốn" và cũng là "đường phân
+     cách" khi hộp cao bằng cả vùng nội dung. Độ nổi giờ do bóng đổ + chênh
+     màu bề mặt đảm nhiệm. Không dùng border (đổi kích thước hộp — xem
+     "BẤT BIẾN HÌNH HỌC" ở đầu file) và không dùng outline (vẽ đè nội dung).
+     v2.4.0: `div[role="listbox"]` bị BỎ khỏi danh sách này — listbox là
+     hook của danh sách ảo hoá (kết quả tìm kiếm, danh sách hội thoại, ô
+     gợi ý) và thường là container bố cục: tô nền + bóng lên nó tạo dải nền
+     phủ ngang. Nền của các danh sách đó do token lo (--card-background /
+     --surface-background / --messenger-card-background = Mocha).
+     Hộp thoại dùng Mantle (bề mặt "card/window" của theme, khớp
+     --messenger-card-background) thay vì Surface0 để cửa sổ chat nổi và
+     bong bóng bên trong vẫn tách được khỏi nhau. */
+  div[role="dialog"] {
+    background-color: var(--ct-mantle) !important;
+    box-shadow: 0 4px 18px fade(@crust, 65%) !important;
+  }
+  div[role="menu"] {
+    background-color: var(--ct-surface0) !important;
+    box-shadow: 0 4px 18px fade(@crust, 65%) !important;
+  }
+  div[role="tooltip"] {
+    background-color: var(--ct-surface1) !important;
+    color: var(--ct-text) !important;
+    box-shadow: 0 2px 10px fade(@crust, 60%) !important;
+  }
+
+  /* Thông báo / banner cảnh báo */
+  div[role="alert"], div[role="status"] {
+    color: var(--ct-text) !important;
+  }
+
+  /* ---------- Ô TÌM KIẾM (Facebook, Messenger, tìm trong hội thoại) ----------
+     ĐO LẠI 28/10/2026 (v2.3.0) — lượt này đã đọc được đúng các rule vẽ ô
+     tìm kiếm trong bundle facebook.com + messenger.com:
+       .x1bmedo{background-color:var(--search-input-background)}
+       .x1fo71eq{--text-input-bar-background:var(--search-input-background)}
+       .xwoeoq {background-color:var(--text-input-bar-background)}
+       .xjhjgkd{background-color:var(--input-background)}
+       .x1s9qjmn{border-top-color:var(--secondary-button-stroke)}
+       .x1vg29uy{border-inline-start-color:var(--placeholder-icon)}
+       .x1hcrkkg::-webkit-search-cancel-button{display:none}   ← FB tự ẩn nút xoá
+     ⇒ KHUNG ô tìm kiếm do phần tử CHA vẽ bằng --search-input-background /
+     --input-background; file gán CẢ HAI = Surface0 nên khung cha và ô nhập
+     cùng một màu: một khung liền mạch, không mảng lồng. Kính lúp dùng
+     --placeholder-icon (đã = Subtext0) hoặc sprite <img> nhuộm bằng
+     --filter-* (đã giải lại ở mục 2), nên không cần rule riêng cho icon.
+     Bảng gợi ý/kết quả dùng [role="listbox"] + [aria-selected="true"] (đã
+     có rule bên dưới) và --hover-overlay/--press-overlay/--text-highlight.
+
+     BIẾN THỂ "thanh tìm kiếm": .x1fo71eq đổi --text-input-bar-background
+     thành var(--search-input-background) — nhưng lớp phủ token v2.2.0
+     (mục 2, `body *` + !important) đè mất khai báo đó, khiến thanh tìm kiếm
+     lấy giá trị nền chung (rgba(205,214,244,.1)) thay vì Surface0. Mục 9
+     chép lại khai báo này nên thanh tìm kiếm quay về đúng Surface0.
+
+     KHÔNG đặt width / max-width / min-width / flex-basis / flex-shrink /
+     padding / overflow cho bất kỳ phần tử nào trong file (đã quét lại toàn
+     bộ 50 khai báo không phải biến: chỉ có background-color, color,
+     box-shadow, border-radius, border-color, caret-color, outline,
+     outline-offset, scrollbar-color, accent-color, color-scheme). Vì vậy
+     file KHÔNG thể làm ô tìm kiếm hẹp đi, bị che hay đè lên logo, và cơ chế
+     thu gọn tìm kiếm khi cửa sổ hẹp vẫn do FB điều khiển nguyên vẹn.
+     Bằng chứng: đo rect của 906–1259 phần tử trên facebook.com/Meta ở
+     1365×900, 1050×692 (≈ zoom 130%), 900×800, 500×800 và cả 2 colorScheme
+     → 0 phần tử đổi toạ độ sau khi áp theme.
+
+     CHƯA XÁC MINH ĐƯỢC (không có DOM sau đăng nhập, xem đầu file): bề rộng
+     thực của wrapper/input, vùng chứa icon và placeholder của ba biến thể
+     (header Facebook, Messenger, tìm trong hội thoại). Không selector nào
+     được thêm cho các phần này ngoài lớp token. */
+
+  /* ---------- Ô NHẬP LIỆU & VÙNG SOẠN TIN ----------
+     Đo trên trang thật (chromium, hỏi getComputedStyle):
+       • facebook.com/login : <input> có background rgba(0,0,0,0) và border
+         trong suốt; KHUNG do phần tử cha vẽ — .xjhjgkd{background-color:
+         var(--input-background)} + .x1s9qjmn{border-top-color:
+         var(--secondary-button-stroke)}.
+       • messenger.com      : <input> tự có background rgba(0,0,0,.04)
+         (nền sáng của theme Light) — trên nền Mocha là VÔ HÌNH, nên ô nhập
+         mất hẳn khung.
+     Vì cả hai đường đều dẫn về cùng một token (--input-background, đã gán
+     Surface0) nên ở đây gán thẳng var(--input-background) cho ô nhập: cha
+     và con cùng một màu ⇒ một khung liền mạch, không lồng mảng, mà vẫn có
+     khung ở những nơi FB chỉ vẽ nền bằng nền sáng 4% như messenger.com.
+     Bản 2.0.x gán --ct-mantle (đậm hơn cha) nên tạo mảng nền lồng nhau.
+     Viền: KHÔNG gán border-color cho input nữa (bản 2.0.x gán → khung lồng
+     khung); FB vẽ viền bằng --secondary-button-stroke, đã đổi ở mục 2.
+     KHÔNG đặt line-height/padding/height ⇒ FB tự canh chữ, không cắt chữ
+     hay placeholder theo chiều dọc.
+     ĐO LẠI v2.3.0 (Chromium, DOM thật): <input> của facebook.com/login cao
+     38px với clientHeight == scrollHeight == 38 (không cắt chữ), caret =
+     Blue @blue, focus = viền Lavender @lavender + outline 2px, placeholder
+     không đè lên chữ đang gõ (FB vẽ nhãn nổi riêng). Ô nhập của
+     messenger.com cùng kết quả. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  textarea,
+  select {
+    background-color: var(--input-background) !important;  /* = Surface0 */
+    color: var(--ct-text) !important;
+    caret-color: @accent !important;
+  }
+  /* Vùng soạn tin của Messenger có thể là contenteditable hoặc
+     role="textbox" (không chỉ input/textarea). v2.3.0 bắt MỌI giá trị của
+     contenteditable: trước đây chỉ có [contenteditable="true"] và
+     [contenteditable="plaintext-only"] nên contenteditable="" (rỗng, hợp lệ
+     theo HTML) bị bỏ sót ⇒ con trỏ nhập vẫn là màu gốc #050505 (rule
+     .x7swo9i{caret-color:#050505} có trong cả bundle facebook và messenger)
+     và trên nền Mocha là gần như vô hình.
+     [contenteditable="false"] bị loại vì đó là phần tử KHÔNG sửa được.
+     Với dạng này KHÔNG đặt nền: FB vẽ nền bằng class tiêu thụ token (ô soạn
+     tin .x1lqnt5t còn cố ý đặt --input-background: transparent — mục 9 giữ
+     đúng điều đó), đặt thêm nền là lồng khung; chỉ đồng bộ màu chữ, con trỏ
+     và vùng chọn. Không đặt height/max-height/overflow nên cơ chế tự giãn
+     rồi cuộn bên trong của FB giữ nguyên. */
+  [contenteditable]:not([contenteditable="false"]),
+  [role="textbox"] {
+    color: var(--ct-text) !important;
+    caret-color: @accent !important;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--ct-subtext0) !important;
+  }
+  input:focus, textarea:focus, select:focus,
+  [contenteditable]:not([contenteditable="false"]):focus, [role="textbox"]:focus {
+    border-color: var(--ct-lavender) !important;
+  }
+
+  /* Trạng thái: hover / active / selected / disabled.
+     v2.4.0 — THU HẸP selector: trước đây là `[aria-selected="true"]` trần,
+     áp cho MỌI phần tử mang thuộc tính đó (hàng tin nhắn/kết quả chọn tạm,
+     ô trong bảng, ...) ⇒ tô nền xanh phủ ngang. Nay chỉ áp cho các role mà
+     "đang chọn" thực sự có nghĩa: option/tab/menuitem/row/gridcell của
+     danh sách, và [aria-current="page"] cho mục điều hướng đang mở. */
+  [role="option"][aria-selected="true"],
+  [role="tab"][aria-selected="true"],
+  [role="menuitem"][aria-selected="true"],
+  [role="row"][aria-selected="true"],
+  [role="gridcell"][aria-selected="true"],
+  [aria-current="page"] {
+    background-color: fade(@accent, 18%) !important;
+    color: var(--ct-text) !important;
+  }
+  [aria-disabled="true"],
+  :disabled,
+  [disabled] {
+    /* Chỉ hạ màu chữ bằng token. KHÔNG ép opacity: 1: FB dùng opacity: 0
+       cho phần tử cần ẩn nhưng vẫn nằm trong DOM (lớp phủ điều khiển,
+       nút phụ) — ép hiện ra là chồng lên nội dung thật. */
+    color: var(--ct-overlay0) !important;
+  }
+
+  /* Bảng + code block (Facebook ít dùng, nhưng vẫn phải đúng theme) */
+  table, thead, tbody, tr, th, td {
+    border-color: var(--ct-surface1) !important;
+  }
+  th {
+    background-color: var(--ct-base) !important;   /* v2.5.0: Base, vì nền trang = Mantle */
+    color: var(--ct-text) !important;
+  }
+  td {
+    color: var(--ct-subtext1) !important;
+  }
+  code, kbd, samp, pre {
+    background-color: var(--ct-crust) !important;
+    box-shadow: inset 0 0 0 1px var(--ct-surface0) !important;
+    color: var(--ct-teal) !important;
+  }
+
+  /* Màu mặc định của FB cho thẻ thuần không qua token:
+     a{color:#385898} và label{color:#606770} / dt{color:#606770}
+     (hằng số trong bundle). Thay bằng màu Mocha nhưng CỐ Ý để
+     specificity (0,0,1) và không !important — mọi class màu của FB
+     (nút, menu item, badge…) vẫn thắng theo specificity, nên không
+     phá các thành phần đã có màu riêng. */
+  a:where(*) { color: @accent; }
+  label:where(*), dt:where(*) { color: var(--ct-subtext0); }
+
+  /* ---------- VÁ NỀN "ALWAYS WHITE" CỦA THEME SÁNG ----------
+     Light theme của FB sơn cả panel bằng --always-white / --web-always-white
+     trong khi chữ bên trong dùng --primary-text; ép palette tối thì panel
+     phải tối theo, nếu không chữ sẽ trùng màu nền (đo được 1:1 trên trang
+     đăng nhập). Chỉ siết lại đúng những class dùng token này làm NỀN.
+
+     ĐÃ KIỂM LẠI 28/10/2026 — --web-always-white là bộ ba RGB, không phải
+     màu: FB tiêu thụ nó bằng rgb(var(--web-always-white)) (40 chỗ) và
+     rgba(var(--web-always-white), α) (28 chỗ), chỉ 3 chỗ dùng trực tiếp.
+     Gán hex/var vào đó ⇒ `rgb(@surface0)` không hợp lệ ⇒ khai báo hỏng ở
+     thời điểm tính giá trị, background-color về transparent (nền mất,
+     nội dung phía sau lộ ra = chồng lên nhau). Vì vậy phải gán bộ ba RGB
+     của Surface0 = 49, 50, 68. (--always-white thì ngược lại: FB dùng
+     trực tiếp nên gán màu là đúng.)
+
+     Đối chiếu bundle hôm nay: --always-white (var(--card-background),
+     dùng trực tiếp) và --web-always-white (bộ ba RGB). 6 class cũ đã
+     biến mất khỏi bundle nên bị xoá để đỡ rác: x1jca0im, x1morckq,
+     x1t0kc4k, x1x45ugm, xf2oksu, xvai40j.
+     Tên class theo bản bundle hiện tại — nếu FB đổi hash, rule thành vô
+     hại (panel trở lại sáng) chứ không vỡ layout. */
+  .x14hiurz, .xppy7ju { --always-white: var(--ct-surface0) !important; }
+  .x12moxeu, .x15vn0b9, .x1o5k2q5, .x1p6vide, .x1qekj61, .x1s5qjxb,
+  .x59bu0s.x59bu0s, .xjdb4w2, .xvh1q2i, .xwafii1, .xz3rzyy {
+    --web-always-white: @surface-rgb !important;   /* Surface0 triplet, 49, 50, 68 */
+  }
+
+  /* ---------- 7. TIÊU ĐIỂM BÀN PHÍM ---------- */
+  :focus-visible {
+    outline: 2px solid var(--ct-lavender) !important;
+    outline-offset: 1px !important;
+  }
+
+  /* ---------- 8. AN TOÀN CHO ICON (ràng buộc kỹ thuật) ----------
+     File này KHÔNG đặt font-family, font-weight, font-style, ligature
+     hay content của ::before/::after ở bất kỳ đâu ⇒ icon font nếu FB
+     thêm sau này (Material Icons/Symbols, Font Awesome) vẫn hiển thị
+     đúng, tên icon không bị lộ thành chữ.
+     Icon SVG của FB vẽ bằng currentColor ⇒ đổi màu qua token
+     --primary-icon/--secondary-icon/--disabled-icon; KHÔNG ghi đè
+     fill/stroke/viewBox.
+     Icon <img> (sprite) được nhuộm bằng --filter-* đã giải lại ở mục 2
+     nên không bị chìm vào nền tối.
+     File KHÔNG ghi đè fill, stroke, background-image, mask-image,
+     clip-path hay content của bất kỳ phần tử nào (xem mục 4: khung bo
+     bằng clip-path đã vuông sẵn nhờ token bán kính = 0).
+     Ảnh/logo/biểu đồ không bị đổi hình: mục 4 chỉ tác động khung
+     (border-radius) của phần tử và pseudo-element, KHÔNG tác động
+     clip-path/mask của ảnh nội dung nên avatar tròn, vòng story và ảnh
+     cắt tròn vẫn cắt đúng như FB vẽ. */
+
+  ::selection {
+    background-color: fade(@accent, 35%) !important;
+    color: var(--ct-text) !important;
+  }
+
+  /* ============================================================
+     9. KHÔI PHỤC BIẾN THỂ TOKEN CẤP CLASS CỦA FB (v2.3.0)
+     Lớp token ở mục 2 dùng selector `:root, body, body *` kèm !important
+     nên nó thắng MỌI khai báo token mà FB đặt trên một class — kể cả những
+     khai báo KHÔNG nhằm đổi theme mà để tạo biến thể của component. Đo
+     trên bundle facebook.com + 6 sheet messenger.com: có 96 khai báo dạng
+     `--token: var(--token-khác)` và 6 khai báo dạng `transparent/none` cho
+     54 token mà file này phủ. Bị đè như vậy, những thứ sau mất tác dụng:
+       • ô nhập "không nền"  .x1lqnt5t{--input-background:transparent}
+       • viền lỗi/cảnh báo   .x1n4fwzk{--input-border-color:var(--warning)}
+       • thanh tìm kiếm      .x1fo71eq{--text-input-bar-background:
+                                        var(--search-input-background)}
+       • bong bóng Messenger, --card-background theo ngữ cảnh,
+         vòng focus tự tắt (--focus-ring-shadow-default: none)…
+     Khối dưới đây chép LẠI đúng selector + đúng khai báo của FB, thêm
+     !important: nhờ vậy rule này thắng lớp phủ `body *` (do specificity
+     của class > `body *`) mà vẫn giữ nguyên ý nghĩa biến thể của FB.
+     ĐÃ BỎ CÓ CHỦ ĐÍCH 23 khai báo còn lại, vì chép lại chúng sẽ TẠO LỖI
+     trong theme tối này:
+       • nền trắng/ánh sáng: --secondary-button-background:var(--always-white)
+         /var(--secondary-text-on-color), --text-input-bar-background:
+         var(--always-white), --always-white:var(--always-light-overlay)
+       • chữ sáng trên nút pastel: --primary-button-text:var(--always-white),
+         --bubbleContentUserBackgroundColor:var(--accent) (bong bóng xanh
+         accent + chữ sáng = 1,5:1)
+       • trỏ vào token không đọc được trong bundle (--x---*: do JS đặt lúc
+         chạy) và --abra-composer-focused-border: giữ Lavender của file.
+     Nếu FB đổi hash class, các rule này thành vô hại (biến thể trở về giá
+     trị của theme Mocha). */
+
+  .x14668ty { --bubbleContentUserColor: var(--always-white) !important; }
+  .x17gu5dy { --secondary-button-background: var(--wash) !important; }
+  .x17j4wck { --secondary-button-text: var(--always-white) !important; }
+  .x19rk3ds { --primary-icon: var(--primary-icon-on-light-media) !important; }
+  .x1damudc { --radio-border-color: var(--secondary-text) !important; }
+  .x1fo71eq { --text-input-bar-background: var(--search-input-background) !important; }
+  .x1h88juw { --primary-text: var(--primary-text-on-light-media) !important; }
+  .x1i7ygy9 { --text-input-bar-background: transparent !important; }
+  .x1k1wmaz { --primary-icon: var(--primary-icon-on-media) !important; }
+  .x1loiatw { --chat-incoming-message-bubble-background-color: var(--secondary-button-background) !important; }
+  .x1lqnt5t { --input-background: transparent !important; }
+  .x1mu9gm3 { --card-background: var(--surface-background) !important; }
+  .x1n4fwzk { --input-border-color: var(--warning) !important; }
+  .x1nc3jlw { --primary-text: var(--primary-text-on-media) !important; }
+  .x1ped5as { --input-border-color: transparent !important; }
+  .x1v1gs1t { --card-background: var(--card-background-filled) !important; }
+  .x1y1u2ir { --button-filled-secondary-background: var(--comment-background) !important; }
+  .x20o2tx { --secondary-button-text: var(--primary-button-background) !important; }
+  .x3cxofr.x3cxofr, .x3cxofr.x3cxofr:root { --primary-icon: var(--always-white) !important; }
+  .x4l71cc { --secondary-icon: var(--primary-icon-on-light-media) !important; }
+  .x6h9ys9 { --secondary-text: var(--primary-text-on-light-media) !important; }
+  .x6lxgku { --buttonSendBackgroundColor: var(--accent) !important; }
+  .xciv0hz { --mwp-message-row-background: transparent !important; }
+  /* v2.4.0 — BỎ `.xh262g3 { --chat-incoming-message-bubble-background-color:
+     var(--web-wash) }`: --web-wash của theme này = Base (@base) = ĐÚNG
+     màu nền hội thoại, nên biến thể đó làm bong bóng NHẬN chìm vào nền.
+     Bỏ khôi phục ⇒ biến thể rơi về token chúng của file = Surface0 @surface0
+     (đúng bảng màu "bong bóng nhận"). Giữ .x1loiatw (Surface1) vì đó là
+     biến thể có chủ đích của FB và vẫn đủ tương phản trên nền tối. */
+  .xk5egol { --secondary-button-background: var(--popover-background) !important; }
+  .xowkyjc { --focus-ring-shadow-default: none !important; }
+  .xr3umbz { --secondary-text: var(--secondary-text-on-media) !important; }
+  .xwehpba { --primary-text: var(--always-white) !important; }
+  .xx7hl7i { --secondary-button-stroke: transparent !important; }
+  .xzs2b60 { --secondary-icon: var(--primary-icon-on-media) !important; }
+
+  /* ============================================================
+     10. VÁ MÀU LITERAL CỦA LỚP LEGACY (v2.3.0) — đo trên messenger.com
+     Lớp CSS cũ của Messenger (class dạng `_xxxx`, KHÔNG theo token) còn
+     dùng màu viết thẳng. Đo trên messenger.com thật sau khi áp theme:
+       47 phần tử chữ đen (#000 / #1c1e21 / #606770 / #385898) trên nền
+       Mocha ⇒ tương phản 1,28:1 (vô hình) và 7 mảng nền sáng
+       (rgba(255,255,255,.98) và rgb(244,249,254)).
+     Danh sách dưới đây là ĐÚNG 20 rule literal đo được (không rule nào
+     được đoán thêm); mỗi rule giữ nguyên selector của FB và thêm
+     !important nên thắng được cả rule literal lẫn rule có specificity cao
+     hơn. Màu đặt theo VAI TRÒ của phần tử (chữ thường → Subtext0, nhãn
+     tab → Text, link → Blue, tiêu đề thương hiệu → Blue, panel → Mantle,
+     mục đang chọn → Surface1) — không dồn tất cả về một màu.
+     KHÔNG đặt display/visibility/opacity ở đây: chỉ đổi màu. */
+
+  /* 10.1 Nền trắng của dải/panel legacy (rgba(255,255,255,.98) ≈ trắng) */
+  ._1-l6, ._as7q {
+    background-color: var(--ct-mantle) !important;
+  }
+  /* 10.2 Mục menu/tab đang chọn trong danh sách legacy (rgb(244,249,254)) */
+  ._as7- {
+    background-color: var(--ct-surface1) !important;
+  }
+  /* 10.2b Ô đánh dấu legacy: input{background:#fff} trong sheet cũ (đo được
+     trên messenger.com: <input type="checkbox" class="_2qcs"> nằm trong
+     .uiInputLabelInput vẫn trắng #fff vì file cố ý loại checkbox/radio khỏi
+     rule nền ô nhập ở mục 6). Đặt về --input-background cho khớp theme tối
+     của chính FB (#242526 ở messenger dark). Thuộc tính chỉ có tác dụng khi
+     trình duyệt không vẽ widget gốc — nếu vẽ gốc thì `color-scheme: dark`
+     ở mục 1 đã lo phần đó, và khai báo này vô hại. */
+  .uiInputLabelInput, ._2qcs {
+    background-color: var(--input-background) !important;
+  }
+  /* 10.3 Nhãn tab trong danh sách legacy (FB #000) */
+  ._as87 {
+    color: var(--ct-text) !important;
+  }
+  /* 10.4 Mô tả / nhãn / chân trang legacy (#000, #0000008c, #65686c,
+     #606770, #828282) — gồm nhãn nổi của ô nhập (.uiInputLabelLabel) */
+  ._as89, ._askg ._as89, ._aska, ._asca, ._aski, ._8vbl, ._8vbk,
+  ._askg ._8vbj ._8vbk ._8vbl, ._94-l, ._askg ._8nne ._94-l,
+  .uiInputLabelLabel, ._2qcr .uiInputLabelLabel,
+  ._9gip ._9h75 ._2qcr .uiInputLabelLabel,
+  ._askg ._6aup ._2qcr .uiInputLabelLabel {
+    color: var(--ct-subtext0) !important;
+  }
+  /* 10.5 Link nội dung legacy (#385898, #0a7cff, #0866ff, #0069ff, #000) */
+  ._8nni, ._4vo5, ._9gip ._8nni, ._askg._9gip ._8nni,
+  ._askg ._asc8 ._ascc ._8nni, ._asjj ._asc8 ._ascc ._8nni,
+  ._4sze ._6ajd a, ._4sze ._6ajd ._8v9m a {
+    color: @accent !important;
+  }
+  /* 10.6 Tiêu đề thương hiệu của trang legacy (#1c1e21 / #0866ff) */
+  ._6b6b, ._askg ._6b6b {
+    color: @accent !important;
+  }
+  /* 10.7 Khối marketing / danh sách tab / chân trang cũ của messenger.com:
+     chữ trong các khối này dùng màu viết thẳng (#000, #1c1e21) nên vẫn đen
+     trên nền Mocha sau khi vá 20 rule ở trên. Quét THEO KHỐI (chỉ những
+     khối legacy đo được, KHÔNG dùng selector toàn trang) rồi trả lại vai trò
+     bằng các rule 10.4–10.6 ở trên — chúng có specificity cao hơn nên thắng.
+     Đo lại sau khi vá: mọi chữ trong các khối này ≥ 4,5:1. */
+  ._askg, ._askg *, ._askr, ._askr *, ._2fux, ._2fux *,
+  ._8v9m, ._8v9m *, ._8on8, ._8on8 *, ._asc8, ._asc8 *, ._asjj, ._asjj *,
+  ._asca, ._aski, ._as89, ._8vbl, ._8vbk, ._94-l, ._asc9 {
+    color: var(--ct-subtext0) !important;
+  }
+  /* 10.8 Mảng nền trắng còn lại của khối legacy (đo: rgb(255,255,255)) */
+  ._8v9q {
+    background-color: var(--ct-mantle) !important;
+  }
+  /* 10.9 Nút chính của form legacy: FB đặt nền viết thẳng
+     `._askg ._6aup ._3_t3{background:#0866ff}` (đo trên messenger.com) nên
+     nút "Log In" vẫn là màu xanh gốc của FB trong khi khối 10.7 đã đổi chữ
+     thành Subtext0 ⇒ 2,17:1 (kém tương phản). Trả nút về ĐÚNG vai trò "nút
+     chính" của theme (nền Blue, chữ Crust — như --primary-button-background
+     /--primary-button-text) ⇒ 7,9:1. Selector giữ nguyên của FB, thêm
+     !important nên thắng cả rule literal lẫn rule 3 class của FB. */
+  ._3_t3, ._askg ._6aup ._3_t3 {
+    background-color: @accent !important;
+    color: var(--ct-crust) !important;
+  }
+
+// --- engines ------------------------------------------------------------------
+
+// The flavor's `color-scheme`, so the browser paints the canvas, the scrollbars
+// and the native controls to match Latte (light) or the three dark flavors.
+#lib.scheme();
+
+// Facebook's own radius vocabulary (82 tokens, from the bundle survey recorded in
+// docs/design/square-ui.md §2): zeroed switch-guarded, the only route that
+// reaches geometry a selector cannot — Facebook rounds cards inside `clip-path`
+// reading `--card-corner-radius`, `--dialog-corner-radius`, `--player-radius`.
+#lib.square-tokens(0px; about-ig-galaxy-image-border-radius, abra-composer-corner-radius, alert-banner-corner-radius, badge-border-radius, button-border-radius, button-corner-radius, button-corner-radius-medium, button-large-corner-radius, button-medium-corner-radius, button-small-corner-radius, card-container-radius, card-corner-radius, card-media-inset-radius, chat-bubble-border-radius, chip-corner-radius, composer-border-radius, Corner-radii-Large-button, default-corner-radius, dialog-border-radius, dialog-corner-radius, glimmer-corner-radius, hds-border-radius-30, ig-input-border-radius, igds-dialog-border-radius, igds-menu-border-radius, image-border-radius, image-corner-radius, infochip-medium-radius, input-border-radius, input-corner-radius, input-dense-corner-radius, list-cell-border-radius-12, list-cell-border-radius-large, list-cell-border-radius-rounded, list-cell-corner-radius, list-item-overlay-corner-radius-navigation, live-video-border-radius, media-card-corner-radius, media-corner-radius, media-large-corner-radius, media-small-corner-radius, media-tile-border-radius, menu-item-base-overlay-radius, menu-list-cell-corner-radius, messenger-card-corner-radius, modal-border-radius, nav-list-cell-corner-radius, nav-list-cell-corner-radius-dense, player-radius, radius-10, radius-12, radius-large, radius-medium, radius-round, radius-small, radius-tiny, radius12, radius16, radius20, radius32, radius4, radius6, radius8, radius9999, reshare-radius, segmented-control-corner-radius, text-badge-corner-radius, text-badge-corner-radius-dense, text-input-text-input-field-corner-radius, toast-corner-radius, toggletip-border-radius, tooltip-corner-radius, workds-text-input-border-radius, x---about-ig-galaxy-image-border-radius, xmds-card-v2-row-border-end-radius, x-borderRadius, x-borderStartEndRadius, Components-Button-Size-Large-Corner-Radius, x-borderBottomLeftRadius, x-borderBottomRightRadius, x-borderEndEndRadius, x-borderStartStartRadius);
+
+// The general reset, and its `:root:root`-escalated twin for a site whose own
+// `!important` radius rules outrank a plain `*`.
+#lib.square();
+#lib.square-hard();
+
+// Text surfaces and machine text only; Facebook's prose keeps its own metrics.
+#lib.typography();

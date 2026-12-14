@@ -1,0 +1,15 @@
+{
+  "name": "Typography Fixture",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/typography.test",
+  "description": "Fixture: typography engine over code, editors and form controls",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Stylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "mauve",
+  "match": [
+    "domain(\"typography.test\")"
+  ]
+}

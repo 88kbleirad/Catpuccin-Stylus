@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Synthetic page for src/sites/reddit.com/style.less: the structures the
+     adapter's selectors name (shreddit-app, the header, the search field, a post,
+     a comment tree, a textarea). Not a copy of the live DOM; the live
+     measurement of reddit.com is impossible from this environment (HTTP 403,
+     docs/audit/risk-register.md R-10), so this fixture plus `npm run check` is
+     what the adapter is held to. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>reddit.com fixture</title>
+  </head>
+  <body>
+    <shreddit-app>
+      <header>
+        <reddit-search-bar>
+          <input placeholder="Search Reddit" />
+        </reddit-search-bar>
+        <nav aria-label="Primary"><a href="/">Home</a></nav>
+      </header>
+      <div id="main-content" class="main-container subgrid-container">
+        <shreddit-post>
+          <h1><a href="/r/test/comments/1">A post</a></h1>
+          <div class="md"><p>Body</p></div>
+          <button>Vote</button>
+          <textarea placeholder="Add a comment"></textarea>
+        </shreddit-post>
+        <shreddit-comment-tree>
+          <shreddit-comment depth="0"><p>First</p></shreddit-comment>
+        </shreddit-comment-tree>
+      </div>
+      <div id="right-sidebar-container"><div class="right-sidebar">sidebar</div></div>
+    </shreddit-app>
+  </body>
+</html>

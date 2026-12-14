@@ -1,0 +1,25 @@
+{
+  "slug": "news.ycombinator.com",
+  "url": "https://news.ycombinator.com/",
+  "fetchedAt": "2026-12-11",
+  "cssBundles": [
+    "news.css?nWNYcQ7X3845HJabfmRR"
+  ],
+  "window": "1280x1000",
+  "flavours": {
+    "mocha": {
+      "roundbefore": 0,
+      "roundAfter": 0,
+      "heightBefore": 1465,
+      "heightAfter": 1468,
+      "screenshot": "docs/evidence/news.ycombinator.com/news.ycombinator.com-after-mocha.png"
+    },
+    "latte": {
+      "roundbefore": 0,
+      "roundAfter": 0,
+      "heightBefore": 1465,
+      "heightAfter": 1468,
+      "screenshot": "docs/evidence/news.ycombinator.com/news.ycombinator.com-after-latte.png"
+    }
+  }
+}

@@ -1,0 +1,2107 @@
+{
+ "collectedBy": "/tmp/live-probe.mjs (throwaway) — phase 9.4",
+ "requested": "https://chatgpt.com/",
+ "css": "/tmp/base/57.css",
+ "loadedAt": "https://chatgpt.com/",
+ "elements": 722,
+ "sampledElements": 724,
+ "declaredBy": {},
+ "tokenStats": {
+  "declared": 213,
+  "read": 0,
+  "live": 0,
+  "dead": [
+   "--app-color-accent-blue",
+   "--app-color-accent-purple",
+   "--app-color-background-accent",
+   "--app-color-background-accent-active",
+   "--app-color-background-accent-hover",
+   "--app-color-background-application-menu",
+   "--app-color-background-button-primary",
+   "--app-color-background-button-primary-active",
+   "--app-color-background-button-primary-hover",
+   "--app-color-background-button-primary-inactive",
+   "--app-color-background-button-secondary",
+   "--app-color-background-button-secondary-active",
+   "--app-color-background-button-secondary-hover",
+   "--app-color-background-button-secondary-inactive",
+   "--app-color-background-button-tertiary",
+   "--app-color-background-button-tertiary-active",
+   "--app-color-background-button-tertiary-hover",
+   "--app-color-background-control",
+   "--app-color-background-editor-opaque",
+   "--app-color-background-elevated-primary",
+   "--app-color-background-elevated-primary-opaque",
+   "--app-color-background-elevated-secondary",
+   "--app-color-background-elevated-secondary-opaque",
+   "--app-color-background-elevated-tertiary-opaque",
+   "--app-color-background-panel",
+   "--app-color-background-surface",
+   "--app-color-background-surface-under",
+   "--app-color-background-tip-badge",
+   "--app-color-border",
+   "--app-color-border-application-menu-separator",
+   "--app-color-border-focus",
+   "--app-color-border-heavy",
+   "--app-color-border-light",
+   "--app-color-decoration-added",
+   "--app-color-decoration-deleted",
+   "--app-color-editor-added",
+   "--app-color-editor-deleted",
+   "--app-color-foreground-application-menu",
+   "--app-color-icon-accent",
+   "--app-color-icon-primary",
+   "--app-color-icon-secondary",
+   "--app-color-icon-tertiary",
+   "--app-color-simple-scrim",
+   "--app-color-text-accent",
+   "--app-color-text-button-primary",
+   "--app-color-text-button-secondary",
+   "--app-color-text-button-tertiary",
+   "--app-color-text-foreground",
+   "--app-color-text-foreground-secondary",
+   "--app-color-text-foreground-tertiary",
+   "--app-color-text-on-accent",
+   "--app-shell-main-surface-top-end-radius",
+   "--app-shell-main-surface-top-start-radius",
+   "--bg-primary",
+   "--bg-secondary",
+   "--bg-tertiary",
+   "--border-default",
+   "--border-radius",
+   "--codeblock-background-color",
+   "--color-background-accent-action",
+   "--color-background-attribution-highlight",
+   "--color-background-callout-surface",
+   "--color-background-composer-action-bar",
+   "--color-background-composer-primary",
+   "--color-background-composer-surface",
+   "--color-background-control-opaque",
+   "--color-background-info-soft-alpha",
+   "--color-background-panel",
+   "--color-background-primary",
+   "--color-background-primary-ghost-hover",
+   "--color-background-primary-soft",
+   "--color-background-primary-soft-active",
+   "--color-background-primary-soft-hover",
+   "--color-background-primary-solid",
+   "--color-background-primary-solid-hover",
+   "--color-background-secondary-ghost-hover",
+   "--color-background-secondary-soft",
+   "--color-background-secondary-soft-alpha",
+   "--color-background-secondary-solid",
+   "--color-background-segmented-selected",
+   "--color-background-segmented-selected-hover",
+   "--color-background-text-selection",
+   "--color-background-user-message",
+   "--color-background-user-message-compact",
+   "--color-border",
+   "--color-border-info-outline",
+   "--color-border-primary-outline",
+   "--color-border-secondary-outline",
+   "--color-border-strong",
+   "--color-border-subtle",
+   "--color-chart-blue",
+   "--color-chart-purple",
+   "--color-codex-description",
+   "--color-dialog-overlay",
+   "--color-ring",
+   "--color-surface",
+   "--color-surface-canvas",
+   "--color-surface-card",
+   "--color-surface-elevated",
+   "--color-surface-elevated-secondary",
+   "--color-surface-elevated-tertiary",
+   "--color-surface-secondary",
+   "--color-surface-tertiary",
+   "--color-text",
+   "--color-text-accent-action",
+   "--color-text-composer-primary",
+   "--color-text-danger",
+   "--color-text-disabled",
+   "--color-text-emphasis",
+   "--color-text-info",
+   "--color-text-info-soft",
+   "--color-text-primary-ghost",
+   "--color-text-primary-solid",
+   "--color-text-prose",
+   "--color-text-secondary",
+   "--color-text-secondary-ghost",
+   "--color-text-secondary-solid",
+   "--color-text-success",
+   "--color-text-tertiary",
+   "--color-text-toolbar-action",
+   "--color-text-user-message",
+   "--color-text-warning",
+   "--color-token-bg-elevated",
+   "--color-token-bg-inverted",
+   "--color-token-bg-primary",
+   "--color-token-bg-secondary",
+   "--color-token-bg-tertiary",
+   "--color-token-border",
+   "--color-token-border-default",
+   "--color-token-border-heavy",
+   "--color-token-border-light",
+   "--color-token-description-foreground",
+   "--color-token-dropdown-background",
+   "--color-token-dropdown-foreground",
+   "--color-token-focus-border",
+   "--color-token-foreground",
+   "--color-token-input-border",
+   "--color-token-list-hover-background",
+   "--color-token-main-surface-primary",
+   "--color-token-scrollbar-slider-background",
+   "--color-token-scrollbar-slider-hover-background",
+   "--color-token-side-bar-background",
+   "--color-token-text-code-block-background",
+   "--color-token-text-disabled",
+   "--color-token-text-inverted",
+   "--color-token-text-link-foreground",
+   "--color-token-text-primary",
+   "--color-token-text-secondary",
+   "--color-token-text-tertiary",
+   "--composer-background-color",
+   "--composer-border-radius",
+   "--composer-corner-shape",
+   "--composer-layout-surface-background",
+   "--composer-layout-surface-shadow",
+   "--composer-radius",
+   "--composer-surface-border-radius",
+   "--corner-radius-scale",
+   "--ctp-base",
+   "--ctp-blue",
+   "--ctp-crust",
+   "--ctp-elevated",
+   "--ctp-flamingo",
+   "--ctp-green",
+   "--ctp-lavender",
+   "--ctp-mantle",
+   "--ctp-maroon",
+   "--ctp-mauve",
+   "--ctp-overlay0",
+   "--ctp-overlay1",
+   "--ctp-overlay2",
+   "--ctp-peach",
+   "--ctp-pink",
+   "--ctp-red",
+   "--ctp-rosewater",
+   "--ctp-sapphire",
+   "--ctp-sky",
+   "--ctp-subtext0",
+   "--ctp-subtext1",
+   "--ctp-surface0",
+   "--ctp-surface1",
+   "--ctp-surface2",
+   "--ctp-teal",
+   "--ctp-text",
+   "--ctp-yellow",
+   "--dialog-backdrop-fade-background",
+   "--loading-placeholder-base",
+   "--loading-placeholder-peak",
+   "--normal-bg",
+   "--normal-border",
+   "--normal-text",
+   "--oai-wb-border-color",
+   "--oai-wb-surface-primary",
+   "--oai-wb-surface-secondary",
+   "--oai-wb-text-primary",
+   "--oai-wb-text-secondary",
+   "--radius-2xl",
+   "--radius-3xl",
+   "--radius-4xl",
+   "--radius-button-action",
+   "--radius-button-toolbar",
+   "--radius-lg",
+   "--radius-md",
+   "--radius-sm",
+   "--radius-token-composer-single-line",
+   "--radius-token-row",
+   "--radius-xl",
+   "--radius-xs",
+   "--text-primary",
+   "--text-secondary",
+   "--theme-accent-text",
+   "--tw-ring-color",
+   "--user-message-background-color",
+   "--user-message-text-color"
+  ]
+ },
+ "selectorStats": {
+  "parts": 159,
+  "live": 14,
+  "dead": [
+   ":root[data-theme]",
+   "html[data-theme]",
+   ".chatgpt-theme",
+   ".chatgpt-theme[data-theme]",
+   ".chatgpt-theme [data-theme]",
+   ":root [data-theme]",
+   "#__next",
+   "#root",
+   "#app-shell",
+   "#main",
+   "#stage-sidebar-tiny-bar",
+   "#stage-sidebar-content",
+   "#history",
+   "[data-testid=\"chat-history-sidebar\"]",
+   "[data-testid=\"history-and-training-sidebar\"]",
+   "[data-testid=\"sidebar\"]",
+   "nav[aria-label*=\"Lịch sử\" i]",
+   "#prompt-textarea",
+   "#prompt-textarea[contenteditable]",
+   "[data-testid=\"composer-input\"]",
+   "[class*=\"ComposerLayoutRoot-\"]:not([data-composer-surface-variant=\"inline\"])",
+   "[class*=\"ComposerLayoutRoot-\"] [data-composer-surface-variant=\"default\"]",
+   "#composer-background",
+   "#composer-surface",
+   "[role=\"searchbox\"]",
+   "[role=\"button\"]",
+   "[role=\"menu\"]",
+   "[role=\"menuitem\"]",
+   "[role=\"listbox\"]",
+   "[role=\"option\"]",
+   "[role=\"tooltip\"]",
+   "[role=\"tab\"]",
+   "[role=\"combobox\"]",
+   "[role=\"textbox\"]",
+   "[class*=\"PortalSurface-\"]",
+   "[class*=\"ChartTooltip-\"]",
+   "[class*=\"catalogSurface-\"]",
+   "[class*=\"catalogCompact-\"]",
+   "[class*=\"banner-\"]",
+   ".PortalBoundary-TFj9W2",
+   ".PortalSurface-LW3Uz2",
+   ".Renderer-ojZscX",
+   "[class*=\"PortalBoundary-\"]",
+   "[class*=\"Renderer-\"]",
+   "[data-radix-popper-content-wrapper] > :not([hidden])",
+   "[role=\"menuitem\"]:hover",
+   "[role=\"option\"]:hover",
+   "[role=\"option\"][data-highlighted]",
+   "[role=\"menuitem\"][data-highlighted]",
+   "[role=\"tab\"]:hover",
+   ".prose a[href]",
+   ".markdown a[href]",
+   "[data-message-author-role=\"assistant\"] a[href]:not([role=\"button\"])",
+   ".prose a[href]:hover",
+   ".markdown a[href]:hover",
+   "[data-message-author-role=\"assistant\"] a[href]:not([role=\"button\"]):hover",
+   "pre",
+   "pre:has(code)",
+   "[data-testid=\"code-block\"]",
+   ":not(pre) > code",
+   "kbd",
+   "[data-sonner-toaster]",
+   "[data-sonner-toast][data-styled=\"true\"]",
+   "[data-sonner-toast] [data-description]",
+   "img[alt*=\"avatar\" i]",
+   "img[alt*=\"profile\" i]",
+   "[data-testid=\"profile-button\"] img",
+   "[class*=\"avatar\" i] > img",
+   "[class*=\"Avatar\" i] > img",
+   ".body-C_71Hg",
+   ".title-c4wO0P",
+   ".choiceTitle-rAhcJq",
+   ".subtitle-w4atLU",
+   ".choiceDescription-pvTg3T",
+   ".footer-kcWGg9",
+   ".choice-hZtWbi",
+   ".choice-hZtWbi:hover",
+   ".choice-hZtWbi[data-selected=\"true\"]",
+   ".choice-hZtWbi .check-dNuJtw",
+   ".learnMore-GdGp0e",
+   ".learnMore-GdGp0e:hover",
+   "._jNHUWTbu9G",
+   "._jNHUWTbu9G:focus",
+   "._wkYtrwHcl5:focus",
+   "._a-Zdm9v7vL",
+   "._gMHTW0MqCH",
+   "._jaRdKQa2Ue",
+   "._Lv6nwNGsqa",
+   "._7OSsI7GFUf",
+   "._Dz3TqmwVke",
+   "[class*=\"ComposerLayoutRoot-\"]",
+   "[class*=\"ComposerLayoutRoot-\"][data-composer-surface-variant=\"inline\"]",
+   "[class*=\"ComposerLayoutRoot-\"] :is([contenteditable=\"true\"],textarea)",
+   "[class*=\"ComposerTopMenuPanel-\"]",
+   "[class*=\"ComposerModeSurface-\"]",
+   "[class*=\"ComposerFooterDropdown-\"]",
+   "[class*=\"ComposerLayoutReplyContext-\"]",
+   "[class*=\"ComposerLayoutAttachments-\"]",
+   "[class*=\"composer-attachment-surface\"]",
+   "[class*=\"composerContext-\"]",
+   ":where([class*=\"ComposerLayoutAttachments-\"], [class*=\"composer-attachment-surface\"]) img",
+   "[class*=\"frame-aD2tvA\"]",
+   "[class*=\"editorRegion-y_pd0L\"][data-writing-block-expanded]",
+   ":is(.frame-aD2tvA,.editorRegion-y_pd0L) .ProseMirror",
+   ":is(.frame-aD2tvA,.editorRegion-y_pd0L) .ProseMirror :is(th,td)",
+   "[class*=\"FloatingActionBar-\"]",
+   "[class*=\"FloatingControls-\"]",
+   "[class*=\"Toolbar-TcAqyt\"]",
+   "[class*=\"toolbar-HMtViS\"]",
+   ":is([class*=\"Menu-U5SlDq\"], [class*=\"Menu-FcZccz\"], [class*=\"command-menu-dialog\"], [class*=\"ModalContainerInner-\"], [class*=\"imageSheetSurface-\"], [class*=\"voicePickerSurface-\"])",
+   ":is([class*=\"MenuItem-\"],[class*=\"SubMenuItem-\"]):is(:hover,[data-highlighted],[data-state=\"open\"])",
+   ":is([class*=\"Modal-zcU0VB\"],[class*=\"chatgptConfirmationSurface-\"], [class*=\"catalogSurface-\"],[class*=\"catalogCompact-\"], [class*=\"expressiveBeaconSurface-\"],[class*=\"imageSheetSurface-\"])",
+   ":is([class*=\"ModalBackdrop-\"],[class*=\"beaconModalOverlay-\"])",
+   ":is([class*=\"inputSurface-\"],[class*=\"controlSurface-\"])",
+   ":is([class*=\"ApplicationMenuPageSurfaceLayout-\"], [class*=\"LeftPanel-\"], [class*=\"ResponsiveLeftPanel-\"])",
+   ":is([class*=\"MainContentSurface-\"], [class*=\"FullHeightPageSurface-\"] )",
+   ":is([class*=\"SelectedSurface-\"]):not(img):not(video)",
+   ":is([class*=\"card-Zug7_a\"],[class*=\"frontCard-\"],[class*=\"middleCard-\"], [class*=\"backCard-\"],[class*=\"surface-uxuH4m\"], [class*=\"creditCheckoutSurface-\"])",
+   ":is([class*=\"Badge-fn_WvR\"],[class*=\"Badge-G_joSy\"])",
+   ":is([class*=\"ChartTooltip-\"],[class*=\"tooltip-BWNZME\"], [class*=\"Tooltip-sHCRhN\"])",
+   ":is([class*=\"Placeholder-M5Cmfu\"],[class*=\"Placeholder-GJXpwo\"])",
+   ":where([class*=\"ComposerLayoutAttachments-\"], [class*=\"composer-attachment-surface\"], [class*=\"ComposerLayoutReplyContext-\"]) :is(img, picture, video, canvas, [style*=\"background-image\"])"
+  ],
+  "unsupported": []
+ },
+ "tokens": {
+  "--app-color-accent-blue": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-accent-purple": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-accent": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-accent-active": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-accent-hover": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-application-menu": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-button-primary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-button-primary-active": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-button-primary-hover": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-button-primary-inactive": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-button-secondary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-button-secondary-active": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-button-secondary-hover": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-button-secondary-inactive": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-button-tertiary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-button-tertiary-active": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-button-tertiary-hover": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-control": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-editor-opaque": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-elevated-primary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-elevated-primary-opaque": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-elevated-secondary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-elevated-secondary-opaque": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-elevated-tertiary-opaque": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-panel": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-surface": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-surface-under": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-background-tip-badge": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-border": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-border-application-menu-separator": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-border-focus": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-border-heavy": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-border-light": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-decoration-added": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-decoration-deleted": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-editor-added": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-editor-deleted": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-foreground-application-menu": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-icon-accent": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-icon-primary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-icon-secondary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-icon-tertiary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-simple-scrim": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-text-accent": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-text-button-primary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-text-button-secondary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-text-button-tertiary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-text-foreground": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-text-foreground-secondary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-text-foreground-tertiary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-color-text-on-accent": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-shell-main-surface-top-end-radius": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--app-shell-main-surface-top-start-radius": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--bg-primary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--bg-secondary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--bg-tertiary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--border-default": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--border-radius": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--codeblock-background-color": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-accent-action": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-attribution-highlight": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-callout-surface": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-composer-action-bar": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-composer-primary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-composer-surface": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-control-opaque": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-info-soft-alpha": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-panel": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-primary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-primary-ghost-hover": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-primary-soft": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-primary-soft-active": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-primary-soft-hover": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-primary-solid": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-primary-solid-hover": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-secondary-ghost-hover": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-secondary-soft": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-secondary-soft-alpha": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-secondary-solid": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-segmented-selected": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-segmented-selected-hover": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-text-selection": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-user-message": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-background-user-message-compact": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-border": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-border-info-outline": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-border-primary-outline": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-border-secondary-outline": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-border-strong": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-border-subtle": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-chart-blue": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-chart-purple": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-codex-description": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-dialog-overlay": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-ring": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-surface": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-surface-canvas": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-surface-card": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-surface-elevated": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-surface-elevated-secondary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-surface-elevated-tertiary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-surface-secondary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-surface-tertiary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-accent-action": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-composer-primary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-danger": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-disabled": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-emphasis": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-info": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-info-soft": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-primary-ghost": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-primary-solid": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-prose": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-secondary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-secondary-ghost": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-secondary-solid": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-success": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-tertiary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-toolbar-action": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-user-message": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-text-warning": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-bg-elevated": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-bg-inverted": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-bg-primary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-bg-secondary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-bg-tertiary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-border": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-border-default": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-border-heavy": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-border-light": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-description-foreground": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-dropdown-background": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-dropdown-foreground": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-focus-border": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-foreground": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-input-border": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-list-hover-background": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-main-surface-primary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-scrollbar-slider-background": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-scrollbar-slider-hover-background": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-side-bar-background": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-text-code-block-background": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-text-disabled": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-text-inverted": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-text-link-foreground": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-text-primary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-text-secondary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--color-token-text-tertiary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--composer-background-color": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--composer-border-radius": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--composer-corner-shape": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--composer-layout-surface-background": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--composer-layout-surface-shadow": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--composer-radius": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--composer-surface-border-radius": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--corner-radius-scale": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-base": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-blue": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-crust": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-elevated": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-flamingo": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-green": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-lavender": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-mantle": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-maroon": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-mauve": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-overlay0": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-overlay1": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-overlay2": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-peach": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-pink": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-red": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-rosewater": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-sapphire": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-sky": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-subtext0": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-subtext1": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-surface0": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-surface1": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-surface2": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-teal": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-text": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--ctp-yellow": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--dialog-backdrop-fade-background": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--loading-placeholder-base": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--loading-placeholder-peak": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--normal-bg": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--normal-border": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--normal-text": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--oai-wb-border-color": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--oai-wb-surface-primary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--oai-wb-surface-secondary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--oai-wb-text-primary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--oai-wb-text-secondary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--radius-2xl": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--radius-3xl": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--radius-4xl": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--radius-button-action": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--radius-button-toolbar": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--radius-lg": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--radius-md": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--radius-sm": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--radius-token-composer-single-line": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--radius-token-row": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--radius-xl": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--radius-xs": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--text-primary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--text-secondary": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--theme-accent-text": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--tw-ring-color": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--user-message-background-color": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  },
+  "--user-message-text-color": {
+   "matched": 0,
+   "of": 724,
+   "values": []
+  }
+ },
+ "selectors": {
+  ":root": {
+   "matched": 1,
+   "error": null,
+   "whole": ":root, html[data-theme], .chatgpt-theme, .chatgpt-theme[data-theme], .chatgpt-theme [data-theme], :root [data-theme]"
+  },
+  ":root[data-theme]": {
+   "matched": 0,
+   "error": null,
+   "whole": ":root, :root[data-theme], html[data-theme], body, .chatgpt-theme, .chatgpt-theme[data-theme], .chatgpt-theme [data-theme], :root [data-theme]"
+  },
+  "html[data-theme]": {
+   "matched": 0,
+   "error": null,
+   "whole": ":root, html[data-theme], .chatgpt-theme, .chatgpt-theme[data-theme], .chatgpt-theme [data-theme], :root [data-theme]"
+  },
+  "body": {
+   "matched": 1,
+   "error": null,
+   "whole": ":root, body, #stage-sidebar-content, main"
+  },
+  ".chatgpt-theme": {
+   "matched": 0,
+   "error": null,
+   "whole": ":root, html[data-theme], .chatgpt-theme, .chatgpt-theme[data-theme], .chatgpt-theme [data-theme], :root [data-theme]"
+  },
+  ".chatgpt-theme[data-theme]": {
+   "matched": 0,
+   "error": null,
+   "whole": ":root, html[data-theme], .chatgpt-theme, .chatgpt-theme[data-theme], .chatgpt-theme [data-theme], :root [data-theme]"
+  },
+  ".chatgpt-theme [data-theme]": {
+   "matched": 0,
+   "error": null,
+   "whole": ":root, html[data-theme], .chatgpt-theme, .chatgpt-theme[data-theme], .chatgpt-theme [data-theme], :root [data-theme]"
+  },
+  ":root [data-theme]": {
+   "matched": 0,
+   "error": null,
+   "whole": ":root, html[data-theme], .chatgpt-theme, .chatgpt-theme[data-theme], .chatgpt-theme [data-theme], :root [data-theme]"
+  },
+  "html": {
+   "matched": 1,
+   "error": null,
+   "whole": "html, body, #__next, #root, #app-shell, main, #main"
+  },
+  "#__next": {
+   "matched": 0,
+   "error": null,
+   "whole": "html, body, #__next, #root, #app-shell, main, #main"
+  },
+  "#root": {
+   "matched": 0,
+   "error": null,
+   "whole": "html, body, #__next, #root, #app-shell, main, #main"
+  },
+  "#app-shell": {
+   "matched": 0,
+   "error": null,
+   "whole": "html, body, #__next, #root, #app-shell, main, #main"
+  },
+  "main": {
+   "matched": 1,
+   "error": null,
+   "whole": ":root, body, #stage-sidebar-content, main"
+  },
+  "#main": {
+   "matched": 0,
+   "error": null,
+   "whole": "html, body, #__next, #root, #app-shell, main, #main"
+  },
+  "#stage-sidebar-tiny-bar": {
+   "matched": 0,
+   "error": null,
+   "whole": "#stage-sidebar-tiny-bar, #stage-sidebar-content, #history, [data-testid=\"chat-history-sidebar\"], [data-testid=\"history-and-training-sidebar\"], [data-testid=\"sidebar\"], nav[aria-label*=\"Chat history\" i], nav[aria-label*=\"Lịch sử\" i]"
+  },
+  "#stage-sidebar-content": {
+   "matched": 0,
+   "error": null,
+   "whole": ":root, body, #stage-sidebar-content, main"
+  },
+  "#history": {
+   "matched": 0,
+   "error": null,
+   "whole": "#stage-sidebar-tiny-bar, #stage-sidebar-content, #history, [data-testid=\"chat-history-sidebar\"], [data-testid=\"history-and-training-sidebar\"], [data-testid=\"sidebar\"], nav[aria-label*=\"Chat history\" i], nav[aria-label*=\"Lịch sử\" i]"
+  },
+  "[data-testid=\"chat-history-sidebar\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "#stage-sidebar-tiny-bar, #stage-sidebar-content, #history, [data-testid=\"chat-history-sidebar\"], [data-testid=\"history-and-training-sidebar\"], [data-testid=\"sidebar\"], nav[aria-label*=\"Chat history\" i], nav[aria-label*=\"Lịch sử\" i]"
+  },
+  "[data-testid=\"history-and-training-sidebar\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "#stage-sidebar-tiny-bar, #stage-sidebar-content, #history, [data-testid=\"chat-history-sidebar\"], [data-testid=\"history-and-training-sidebar\"], [data-testid=\"sidebar\"], nav[aria-label*=\"Chat history\" i], nav[aria-label*=\"Lịch sử\" i]"
+  },
+  "[data-testid=\"sidebar\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "#stage-sidebar-tiny-bar, #stage-sidebar-content, #history, [data-testid=\"chat-history-sidebar\"], [data-testid=\"history-and-training-sidebar\"], [data-testid=\"sidebar\"], nav[aria-label*=\"Chat history\" i], nav[aria-label*=\"Lịch sử\" i]"
+  },
+  "nav[aria-label*=\"Chat history\" i]": {
+   "matched": 1,
+   "error": null,
+   "whole": "#stage-sidebar-tiny-bar, #stage-sidebar-content, #history, [data-testid=\"chat-history-sidebar\"], [data-testid=\"history-and-training-sidebar\"], [data-testid=\"sidebar\"], nav[aria-label*=\"Chat history\" i], nav[aria-label*=\"Lịch sử\" i]"
+  },
+  "nav[aria-label*=\"Lịch sử\" i]": {
+   "matched": 0,
+   "error": null,
+   "whole": "#stage-sidebar-tiny-bar, #stage-sidebar-content, #history, [data-testid=\"chat-history-sidebar\"], [data-testid=\"history-and-training-sidebar\"], [data-testid=\"sidebar\"], nav[aria-label*=\"Chat history\" i], nav[aria-label*=\"Lịch sử\" i]"
+  },
+  "#prompt-textarea": {
+   "matched": 0,
+   "error": null,
+   "whole": "#prompt-textarea, #prompt-textarea[contenteditable], textarea:not([data-no-theme]), input:not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"range\"]), [role=\"searchbox\"]"
+  },
+  "#prompt-textarea[contenteditable]": {
+   "matched": 0,
+   "error": null,
+   "whole": "#prompt-textarea, #prompt-textarea[contenteditable], textarea:not([data-no-theme]), input:not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"range\"]), [role=\"searchbox\"]"
+  },
+  "[data-testid=\"composer-input\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "#prompt-textarea, #prompt-textarea[contenteditable], [data-testid=\"composer-input\"], [class*=\"ComposerLayoutRoot-\"]:not([data-composer-surface-variant=\"inline\"]), [class*=\"ComposerLayoutRoot-\"] [data-composer-surface-variant=\"default\"], #composer-background, #composer-surface"
+  },
+  "[class*=\"ComposerLayoutRoot-\"]:not([data-composer-surface-variant=\"inline\"])": {
+   "matched": 0,
+   "error": null,
+   "whole": "[class*=\"ComposerLayoutRoot-\"]:not([data-composer-surface-variant=\"inline\"])"
+  },
+  "[class*=\"ComposerLayoutRoot-\"] [data-composer-surface-variant=\"default\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "#prompt-textarea, #prompt-textarea[contenteditable], [data-testid=\"composer-input\"], [class*=\"ComposerLayoutRoot-\"]:not([data-composer-surface-variant=\"inline\"]), [class*=\"ComposerLayoutRoot-\"] [data-composer-surface-variant=\"default\"], #composer-background, #composer-surface"
+  },
+  "#composer-background": {
+   "matched": 0,
+   "error": null,
+   "whole": "#prompt-textarea, #prompt-textarea[contenteditable], [data-testid=\"composer-input\"], [class*=\"ComposerLayoutRoot-\"]:not([data-composer-surface-variant=\"inline\"]), [class*=\"ComposerLayoutRoot-\"] [data-composer-surface-variant=\"default\"], #composer-background, #composer-surface"
+  },
+  "#composer-surface": {
+   "matched": 0,
+   "error": null,
+   "whole": "#prompt-textarea, #prompt-textarea[contenteditable], [data-testid=\"composer-input\"], [class*=\"ComposerLayoutRoot-\"]:not([data-composer-surface-variant=\"inline\"]), [class*=\"ComposerLayoutRoot-\"] [data-composer-surface-variant=\"default\"], #composer-background, #composer-surface"
+  },
+  "textarea:not([data-no-theme])": {
+   "matched": 1,
+   "error": null,
+   "whole": "#prompt-textarea, #prompt-textarea[contenteditable], textarea:not([data-no-theme]), input:not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"range\"]), [role=\"searchbox\"]"
+  },
+  "input:not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"range\"])": {
+   "matched": 20,
+   "error": null,
+   "whole": "#prompt-textarea, #prompt-textarea[contenteditable], textarea:not([data-no-theme]), input:not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"range\"]), [role=\"searchbox\"]"
+  },
+  "[role=\"searchbox\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "#prompt-textarea, #prompt-textarea[contenteditable], textarea:not([data-no-theme]), input:not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"range\"]), [role=\"searchbox\"]"
+  },
+  ":where(input, textarea, [contenteditable=\"true\"])::placeholder": {
+   "matched": 21,
+   "error": null,
+   "whole": ":where(input, textarea, [contenteditable=\"true\"])::placeholder"
+  },
+  "button": {
+   "matched": 52,
+   "error": null,
+   "whole": "button, [role=\"button\"], [role=\"dialog\"], [role=\"menu\"], [role=\"menuitem\"], [role=\"listbox\"], [role=\"option\"], [role=\"tooltip\"], [role=\"tab\"], [role=\"combobox\"], [role=\"textbox\"], select, textarea, input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"range\"]), [class*=\"PortalSurface-\"], [class*=\"ChartTooltip-\"], [class*=\"catalogSurface-\"], [class*=\"catalogCompact-\"], [class*=\"banner-\"]"
+  },
+  "[role=\"button\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "button, [role=\"button\"], [role=\"dialog\"], [role=\"menu\"], [role=\"menuitem\"], [role=\"listbox\"], [role=\"option\"], [role=\"tooltip\"], [role=\"tab\"], [role=\"combobox\"], [role=\"textbox\"], select, textarea, input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"range\"]), [class*=\"PortalSurface-\"], [class*=\"ChartTooltip-\"], [class*=\"catalogSurface-\"], [class*=\"catalogCompact-\"], [class*=\"banner-\"]"
+  },
+  "[role=\"dialog\"]": {
+   "matched": 3,
+   "error": null,
+   "whole": "[role=\"dialog\"], [role=\"menu\"], [role=\"listbox\"], [data-radix-popper-content-wrapper] > :not([hidden]), [class*=\"PortalSurface-\"]"
+  },
+  "[role=\"menu\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[role=\"dialog\"], [role=\"menu\"], [role=\"listbox\"], [data-radix-popper-content-wrapper] > :not([hidden]), [class*=\"PortalSurface-\"]"
+  },
+  "[role=\"menuitem\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "button, [role=\"button\"], [role=\"dialog\"], [role=\"menu\"], [role=\"menuitem\"], [role=\"listbox\"], [role=\"option\"], [role=\"tooltip\"], [role=\"tab\"], [role=\"combobox\"], [role=\"textbox\"], select, textarea, input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"range\"]), [class*=\"PortalSurface-\"], [class*=\"ChartTooltip-\"], [class*=\"catalogSurface-\"], [class*=\"catalogCompact-\"], [class*=\"banner-\"]"
+  },
+  "[role=\"listbox\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[role=\"dialog\"], [role=\"menu\"], [role=\"listbox\"], [data-radix-popper-content-wrapper] > :not([hidden]), [class*=\"PortalSurface-\"]"
+  },
+  "[role=\"option\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "button, [role=\"button\"], [role=\"dialog\"], [role=\"menu\"], [role=\"menuitem\"], [role=\"listbox\"], [role=\"option\"], [role=\"tooltip\"], [role=\"tab\"], [role=\"combobox\"], [role=\"textbox\"], select, textarea, input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"range\"]), [class*=\"PortalSurface-\"], [class*=\"ChartTooltip-\"], [class*=\"catalogSurface-\"], [class*=\"catalogCompact-\"], [class*=\"banner-\"]"
+  },
+  "[role=\"tooltip\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "button, [role=\"button\"], [role=\"dialog\"], [role=\"menu\"], [role=\"menuitem\"], [role=\"listbox\"], [role=\"option\"], [role=\"tooltip\"], [role=\"tab\"], [role=\"combobox\"], [role=\"textbox\"], select, textarea, input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"range\"]), [class*=\"PortalSurface-\"], [class*=\"ChartTooltip-\"], [class*=\"catalogSurface-\"], [class*=\"catalogCompact-\"], [class*=\"banner-\"]"
+  },
+  "[role=\"tab\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "button, [role=\"button\"], [role=\"dialog\"], [role=\"menu\"], [role=\"menuitem\"], [role=\"listbox\"], [role=\"option\"], [role=\"tooltip\"], [role=\"tab\"], [role=\"combobox\"], [role=\"textbox\"], select, textarea, input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"range\"]), [class*=\"PortalSurface-\"], [class*=\"ChartTooltip-\"], [class*=\"catalogSurface-\"], [class*=\"catalogCompact-\"], [class*=\"banner-\"]"
+  },
+  "[role=\"combobox\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "button, [role=\"button\"], [role=\"dialog\"], [role=\"menu\"], [role=\"menuitem\"], [role=\"listbox\"], [role=\"option\"], [role=\"tooltip\"], [role=\"tab\"], [role=\"combobox\"], [role=\"textbox\"], select, textarea, input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"range\"]), [class*=\"PortalSurface-\"], [class*=\"ChartTooltip-\"], [class*=\"catalogSurface-\"], [class*=\"catalogCompact-\"], [class*=\"banner-\"]"
+  },
+  "[role=\"textbox\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "button, [role=\"button\"], [role=\"dialog\"], [role=\"menu\"], [role=\"menuitem\"], [role=\"listbox\"], [role=\"option\"], [role=\"tooltip\"], [role=\"tab\"], [role=\"combobox\"], [role=\"textbox\"], select, textarea, input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"range\"]), [class*=\"PortalSurface-\"], [class*=\"ChartTooltip-\"], [class*=\"catalogSurface-\"], [class*=\"catalogCompact-\"], [class*=\"banner-\"]"
+  },
+  "select": {
+   "matched": 1,
+   "error": null,
+   "whole": "button, [role=\"button\"], [role=\"dialog\"], [role=\"menu\"], [role=\"menuitem\"], [role=\"listbox\"], [role=\"option\"], [role=\"tooltip\"], [role=\"tab\"], [role=\"combobox\"], [role=\"textbox\"], select, textarea, input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"range\"]), [class*=\"PortalSurface-\"], [class*=\"ChartTooltip-\"], [class*=\"catalogSurface-\"], [class*=\"catalogCompact-\"], [class*=\"banner-\"]"
+  },
+  "textarea": {
+   "matched": 1,
+   "error": null,
+   "whole": "button, [role=\"button\"], [role=\"dialog\"], [role=\"menu\"], [role=\"menuitem\"], [role=\"listbox\"], [role=\"option\"], [role=\"tooltip\"], [role=\"tab\"], [role=\"combobox\"], [role=\"textbox\"], select, textarea, input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"range\"]), [class*=\"PortalSurface-\"], [class*=\"ChartTooltip-\"], [class*=\"catalogSurface-\"], [class*=\"catalogCompact-\"], [class*=\"banner-\"]"
+  },
+  "input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"range\"])": {
+   "matched": 20,
+   "error": null,
+   "whole": "button, [role=\"button\"], [role=\"dialog\"], [role=\"menu\"], [role=\"menuitem\"], [role=\"listbox\"], [role=\"option\"], [role=\"tooltip\"], [role=\"tab\"], [role=\"combobox\"], [role=\"textbox\"], select, textarea, input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"range\"]), [class*=\"PortalSurface-\"], [class*=\"ChartTooltip-\"], [class*=\"catalogSurface-\"], [class*=\"catalogCompact-\"], [class*=\"banner-\"]"
+  },
+  "[class*=\"PortalSurface-\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[role=\"dialog\"], [role=\"menu\"], [role=\"listbox\"], [data-radix-popper-content-wrapper] > :not([hidden]), [class*=\"PortalSurface-\"]"
+  },
+  "[class*=\"ChartTooltip-\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "button, [role=\"button\"], [role=\"dialog\"], [role=\"menu\"], [role=\"menuitem\"], [role=\"listbox\"], [role=\"option\"], [role=\"tooltip\"], [role=\"tab\"], [role=\"combobox\"], [role=\"textbox\"], select, textarea, input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"range\"]), [class*=\"PortalSurface-\"], [class*=\"ChartTooltip-\"], [class*=\"catalogSurface-\"], [class*=\"catalogCompact-\"], [class*=\"banner-\"]"
+  },
+  "[class*=\"catalogSurface-\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "button, [role=\"button\"], [role=\"dialog\"], [role=\"menu\"], [role=\"menuitem\"], [role=\"listbox\"], [role=\"option\"], [role=\"tooltip\"], [role=\"tab\"], [role=\"combobox\"], [role=\"textbox\"], select, textarea, input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"range\"]), [class*=\"PortalSurface-\"], [class*=\"ChartTooltip-\"], [class*=\"catalogSurface-\"], [class*=\"catalogCompact-\"], [class*=\"banner-\"]"
+  },
+  "[class*=\"catalogCompact-\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "button, [role=\"button\"], [role=\"dialog\"], [role=\"menu\"], [role=\"menuitem\"], [role=\"listbox\"], [role=\"option\"], [role=\"tooltip\"], [role=\"tab\"], [role=\"combobox\"], [role=\"textbox\"], select, textarea, input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"range\"]), [class*=\"PortalSurface-\"], [class*=\"ChartTooltip-\"], [class*=\"catalogSurface-\"], [class*=\"catalogCompact-\"], [class*=\"banner-\"]"
+  },
+  "[class*=\"banner-\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "button, [role=\"button\"], [role=\"dialog\"], [role=\"menu\"], [role=\"menuitem\"], [role=\"listbox\"], [role=\"option\"], [role=\"tooltip\"], [role=\"tab\"], [role=\"combobox\"], [role=\"textbox\"], select, textarea, input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"range\"]), [class*=\"PortalSurface-\"], [class*=\"ChartTooltip-\"], [class*=\"catalogSurface-\"], [class*=\"catalogCompact-\"], [class*=\"banner-\"]"
+  },
+  ".PortalBoundary-TFj9W2": {
+   "matched": 0,
+   "error": null,
+   "whole": ".PortalBoundary-TFj9W2, .PortalSurface-LW3Uz2, .Renderer-ojZscX, [class*=\"PortalBoundary-\"], [class*=\"PortalSurface-\"], [class*=\"Renderer-\"]"
+  },
+  ".PortalSurface-LW3Uz2": {
+   "matched": 0,
+   "error": null,
+   "whole": ".PortalBoundary-TFj9W2, .PortalSurface-LW3Uz2, .Renderer-ojZscX, [class*=\"PortalBoundary-\"], [class*=\"PortalSurface-\"], [class*=\"Renderer-\"]"
+  },
+  ".Renderer-ojZscX": {
+   "matched": 0,
+   "error": null,
+   "whole": ".PortalBoundary-TFj9W2, .PortalSurface-LW3Uz2, .Renderer-ojZscX, [class*=\"PortalBoundary-\"], [class*=\"PortalSurface-\"], [class*=\"Renderer-\"]"
+  },
+  "[class*=\"PortalBoundary-\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": ".PortalBoundary-TFj9W2, .PortalSurface-LW3Uz2, .Renderer-ojZscX, [class*=\"PortalBoundary-\"], [class*=\"PortalSurface-\"], [class*=\"Renderer-\"]"
+  },
+  "[class*=\"Renderer-\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": ".PortalBoundary-TFj9W2, .PortalSurface-LW3Uz2, .Renderer-ojZscX, [class*=\"PortalBoundary-\"], [class*=\"PortalSurface-\"], [class*=\"Renderer-\"]"
+  },
+  "[data-radix-popper-content-wrapper] > :not([hidden])": {
+   "matched": 0,
+   "error": null,
+   "whole": "[role=\"dialog\"], [role=\"menu\"], [role=\"listbox\"], [data-radix-popper-content-wrapper] > :not([hidden]), [class*=\"PortalSurface-\"]"
+  },
+  "[role=\"menuitem\"]:hover": {
+   "matched": 0,
+   "error": null,
+   "whole": "[role=\"menuitem\"]:hover, [role=\"option\"]:hover, [role=\"option\"][data-highlighted], [role=\"menuitem\"][data-highlighted], [role=\"tab\"]:hover"
+  },
+  "[role=\"option\"]:hover": {
+   "matched": 0,
+   "error": null,
+   "whole": "[role=\"menuitem\"]:hover, [role=\"option\"]:hover, [role=\"option\"][data-highlighted], [role=\"menuitem\"][data-highlighted], [role=\"tab\"]:hover"
+  },
+  "[role=\"option\"][data-highlighted]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[role=\"menuitem\"]:hover, [role=\"option\"]:hover, [role=\"option\"][data-highlighted], [role=\"menuitem\"][data-highlighted], [role=\"tab\"]:hover"
+  },
+  "[role=\"menuitem\"][data-highlighted]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[role=\"menuitem\"]:hover, [role=\"option\"]:hover, [role=\"option\"][data-highlighted], [role=\"menuitem\"][data-highlighted], [role=\"tab\"]:hover"
+  },
+  "[role=\"tab\"]:hover": {
+   "matched": 0,
+   "error": null,
+   "whole": "[role=\"menuitem\"]:hover, [role=\"option\"]:hover, [role=\"option\"][data-highlighted], [role=\"menuitem\"][data-highlighted], [role=\"tab\"]:hover"
+  },
+  ".prose a[href]": {
+   "matched": 0,
+   "error": null,
+   "whole": ".prose a[href], .markdown a[href], [data-message-author-role=\"assistant\"] a[href]:not([role=\"button\"])"
+  },
+  ".markdown a[href]": {
+   "matched": 0,
+   "error": null,
+   "whole": ".prose a[href], .markdown a[href], [data-message-author-role=\"assistant\"] a[href]:not([role=\"button\"])"
+  },
+  "[data-message-author-role=\"assistant\"] a[href]:not([role=\"button\"])": {
+   "matched": 0,
+   "error": null,
+   "whole": ".prose a[href], .markdown a[href], [data-message-author-role=\"assistant\"] a[href]:not([role=\"button\"])"
+  },
+  ".prose a[href]:hover": {
+   "matched": 0,
+   "error": null,
+   "whole": ".prose a[href]:hover, .markdown a[href]:hover, [data-message-author-role=\"assistant\"] a[href]:not([role=\"button\"]):hover"
+  },
+  ".markdown a[href]:hover": {
+   "matched": 0,
+   "error": null,
+   "whole": ".prose a[href]:hover, .markdown a[href]:hover, [data-message-author-role=\"assistant\"] a[href]:not([role=\"button\"]):hover"
+  },
+  "[data-message-author-role=\"assistant\"] a[href]:not([role=\"button\"]):hover": {
+   "matched": 0,
+   "error": null,
+   "whole": ".prose a[href]:hover, .markdown a[href]:hover, [data-message-author-role=\"assistant\"] a[href]:not([role=\"button\"]):hover"
+  },
+  "pre": {
+   "matched": 0,
+   "error": null,
+   "whole": "pre, pre:has(code), [data-testid=\"code-block\"]"
+  },
+  "pre:has(code)": {
+   "matched": 0,
+   "error": null,
+   "whole": "pre, pre:has(code), [data-testid=\"code-block\"]"
+  },
+  "[data-testid=\"code-block\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "pre, pre:has(code), [data-testid=\"code-block\"]"
+  },
+  ":not(pre) > code": {
+   "matched": 0,
+   "error": null,
+   "whole": ":not(pre) > code, kbd"
+  },
+  "kbd": {
+   "matched": 0,
+   "error": null,
+   "whole": ":not(pre) > code, kbd"
+  },
+  "[data-sonner-toaster]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[data-sonner-toaster]"
+  },
+  "[data-sonner-toast][data-styled=\"true\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[data-sonner-toast][data-styled=\"true\"]"
+  },
+  "[data-sonner-toast] [data-description]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[data-sonner-toast] [data-description]"
+  },
+  ":where(button, input, textarea, select, [role=\"menuitem\"], [role=\"option\"]):focus-visible": {
+   "matched": 1,
+   "error": null,
+   "whole": ":where(button, input, textarea, select, [role=\"menuitem\"], [role=\"option\"]):focus-visible"
+  },
+  "img[alt*=\"avatar\" i]": {
+   "matched": 0,
+   "error": null,
+   "whole": "img[alt*=\"avatar\" i], img[alt*=\"profile\" i], [data-testid=\"profile-button\"] img, [class*=\"avatar\" i] > img, [class*=\"Avatar\" i] > img"
+  },
+  "img[alt*=\"profile\" i]": {
+   "matched": 0,
+   "error": null,
+   "whole": "img[alt*=\"avatar\" i], img[alt*=\"profile\" i], [data-testid=\"profile-button\"] img, [class*=\"avatar\" i] > img, [class*=\"Avatar\" i] > img"
+  },
+  "[data-testid=\"profile-button\"] img": {
+   "matched": 0,
+   "error": null,
+   "whole": "img[alt*=\"avatar\" i], img[alt*=\"profile\" i], [data-testid=\"profile-button\"] img, [class*=\"avatar\" i] > img, [class*=\"Avatar\" i] > img"
+  },
+  "[class*=\"avatar\" i] > img": {
+   "matched": 0,
+   "error": null,
+   "whole": "img[alt*=\"avatar\" i], img[alt*=\"profile\" i], [data-testid=\"profile-button\"] img, [class*=\"avatar\" i] > img, [class*=\"Avatar\" i] > img"
+  },
+  "[class*=\"Avatar\" i] > img": {
+   "matched": 0,
+   "error": null,
+   "whole": "img[alt*=\"avatar\" i], img[alt*=\"profile\" i], [data-testid=\"profile-button\"] img, [class*=\"avatar\" i] > img, [class*=\"Avatar\" i] > img"
+  },
+  ".body-C_71Hg": {
+   "matched": 0,
+   "error": null,
+   "whole": ".body-C_71Hg"
+  },
+  ".title-c4wO0P": {
+   "matched": 0,
+   "error": null,
+   "whole": ".title-c4wO0P, .choiceTitle-rAhcJq"
+  },
+  ".choiceTitle-rAhcJq": {
+   "matched": 0,
+   "error": null,
+   "whole": ".title-c4wO0P, .choiceTitle-rAhcJq"
+  },
+  ".subtitle-w4atLU": {
+   "matched": 0,
+   "error": null,
+   "whole": ".subtitle-w4atLU, .choiceDescription-pvTg3T, .footer-kcWGg9"
+  },
+  ".choiceDescription-pvTg3T": {
+   "matched": 0,
+   "error": null,
+   "whole": ".subtitle-w4atLU, .choiceDescription-pvTg3T, .footer-kcWGg9"
+  },
+  ".footer-kcWGg9": {
+   "matched": 0,
+   "error": null,
+   "whole": ".subtitle-w4atLU, .choiceDescription-pvTg3T, .footer-kcWGg9"
+  },
+  ".choice-hZtWbi": {
+   "matched": 0,
+   "error": null,
+   "whole": ".choice-hZtWbi"
+  },
+  ".choice-hZtWbi:hover": {
+   "matched": 0,
+   "error": null,
+   "whole": ".choice-hZtWbi:hover"
+  },
+  ".choice-hZtWbi[data-selected=\"true\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": ".choice-hZtWbi[data-selected=\"true\"]"
+  },
+  ".choice-hZtWbi .check-dNuJtw": {
+   "matched": 0,
+   "error": null,
+   "whole": ".choice-hZtWbi .check-dNuJtw"
+  },
+  ".learnMore-GdGp0e": {
+   "matched": 0,
+   "error": null,
+   "whole": ".learnMore-GdGp0e, .learnMore-GdGp0e:hover"
+  },
+  ".learnMore-GdGp0e:hover": {
+   "matched": 0,
+   "error": null,
+   "whole": ".learnMore-GdGp0e, .learnMore-GdGp0e:hover"
+  },
+  "._jNHUWTbu9G": {
+   "matched": 0,
+   "error": null,
+   "whole": "._jNHUWTbu9G"
+  },
+  "._jNHUWTbu9G:focus": {
+   "matched": 0,
+   "error": null,
+   "whole": "._jNHUWTbu9G:focus, ._wkYtrwHcl5:focus"
+  },
+  "._wkYtrwHcl5:focus": {
+   "matched": 0,
+   "error": null,
+   "whole": "._jNHUWTbu9G:focus, ._wkYtrwHcl5:focus"
+  },
+  "._a-Zdm9v7vL": {
+   "matched": 0,
+   "error": null,
+   "whole": "._a-Zdm9v7vL"
+  },
+  "._gMHTW0MqCH": {
+   "matched": 0,
+   "error": null,
+   "whole": "._gMHTW0MqCH, ._jaRdKQa2Ue"
+  },
+  "._jaRdKQa2Ue": {
+   "matched": 0,
+   "error": null,
+   "whole": "._gMHTW0MqCH, ._jaRdKQa2Ue"
+  },
+  "._Lv6nwNGsqa": {
+   "matched": 0,
+   "error": null,
+   "whole": "._Lv6nwNGsqa, ._7OSsI7GFUf"
+  },
+  "._7OSsI7GFUf": {
+   "matched": 0,
+   "error": null,
+   "whole": "._Lv6nwNGsqa, ._7OSsI7GFUf"
+  },
+  "._Dz3TqmwVke": {
+   "matched": 0,
+   "error": null,
+   "whole": "._Dz3TqmwVke"
+  },
+  "[class*=\"ComposerLayoutRoot-\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[class*=\"ComposerLayoutRoot-\"]"
+  },
+  "[class*=\"ComposerLayoutRoot-\"][data-composer-surface-variant=\"inline\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[class*=\"ComposerLayoutRoot-\"][data-composer-surface-variant=\"inline\"]"
+  },
+  "[class*=\"ComposerLayoutRoot-\"] :is([contenteditable=\"true\"],textarea)": {
+   "matched": 0,
+   "error": null,
+   "whole": "[class*=\"ComposerLayoutRoot-\"] :is([contenteditable=\"true\"],textarea)"
+  },
+  "[class*=\"ComposerTopMenuPanel-\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[class*=\"ComposerTopMenuPanel-\"], [class*=\"ComposerModeSurface-\"], [class*=\"ComposerFooterDropdown-\"]"
+  },
+  "[class*=\"ComposerModeSurface-\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[class*=\"ComposerTopMenuPanel-\"], [class*=\"ComposerModeSurface-\"], [class*=\"ComposerFooterDropdown-\"]"
+  },
+  "[class*=\"ComposerFooterDropdown-\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[class*=\"ComposerTopMenuPanel-\"], [class*=\"ComposerModeSurface-\"], [class*=\"ComposerFooterDropdown-\"]"
+  },
+  "[class*=\"ComposerLayoutReplyContext-\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[class*=\"ComposerLayoutAttachments-\"], [class*=\"composer-attachment-surface\"], [class*=\"ComposerLayoutReplyContext-\"]"
+  },
+  "[class*=\"ComposerLayoutAttachments-\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[class*=\"ComposerLayoutAttachments-\"], [class*=\"composer-attachment-surface\"], [class*=\"ComposerLayoutReplyContext-\"]"
+  },
+  "[class*=\"composer-attachment-surface\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[class*=\"ComposerLayoutAttachments-\"], [class*=\"composer-attachment-surface\"], [class*=\"ComposerLayoutReplyContext-\"]"
+  },
+  "[class*=\"composerContext-\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[class*=\"ComposerLayoutReplyContext-\"], [class*=\"ComposerLayoutAttachments-\"], [class*=\"composer-attachment-surface\"], [class*=\"composerContext-\"]"
+  },
+  ":where([class*=\"ComposerLayoutAttachments-\"], [class*=\"composer-attachment-surface\"]) img": {
+   "matched": 0,
+   "error": null,
+   "whole": ":where([class*=\"ComposerLayoutAttachments-\"], [class*=\"composer-attachment-surface\"]) img"
+  },
+  "[class*=\"frame-aD2tvA\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[class*=\"frame-aD2tvA\"], [class*=\"editorRegion-y_pd0L\"][data-writing-block-expanded]"
+  },
+  "[class*=\"editorRegion-y_pd0L\"][data-writing-block-expanded]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[class*=\"frame-aD2tvA\"], [class*=\"editorRegion-y_pd0L\"][data-writing-block-expanded]"
+  },
+  ":is(.frame-aD2tvA,.editorRegion-y_pd0L) .ProseMirror": {
+   "matched": 0,
+   "error": null,
+   "whole": ":is(.frame-aD2tvA,.editorRegion-y_pd0L) .ProseMirror"
+  },
+  ":is(.frame-aD2tvA,.editorRegion-y_pd0L) .ProseMirror :is(th,td)": {
+   "matched": 0,
+   "error": null,
+   "whole": ":is(.frame-aD2tvA,.editorRegion-y_pd0L) .ProseMirror :is(th,td)"
+  },
+  "[class*=\"FloatingActionBar-\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[class*=\"FloatingActionBar-\"], [class*=\"FloatingControls-\"], [class*=\"Toolbar-TcAqyt\"], [class*=\"toolbar-HMtViS\"]"
+  },
+  "[class*=\"FloatingControls-\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[class*=\"FloatingActionBar-\"], [class*=\"FloatingControls-\"], [class*=\"Toolbar-TcAqyt\"], [class*=\"toolbar-HMtViS\"]"
+  },
+  "[class*=\"Toolbar-TcAqyt\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[class*=\"FloatingActionBar-\"], [class*=\"FloatingControls-\"], [class*=\"Toolbar-TcAqyt\"], [class*=\"toolbar-HMtViS\"]"
+  },
+  "[class*=\"toolbar-HMtViS\"]": {
+   "matched": 0,
+   "error": null,
+   "whole": "[class*=\"FloatingActionBar-\"], [class*=\"FloatingControls-\"], [class*=\"Toolbar-TcAqyt\"], [class*=\"toolbar-HMtViS\"]"
+  },
+  ":is([class*=\"Menu-U5SlDq\"], [class*=\"Menu-FcZccz\"], [class*=\"command-menu-dialog\"], [class*=\"ModalContainerInner-\"], [class*=\"imageSheetSurface-\"], [class*=\"voicePickerSurface-\"])": {
+   "matched": 0,
+   "error": null,
+   "whole": ":is([class*=\"Menu-U5SlDq\"], [class*=\"Menu-FcZccz\"], [class*=\"command-menu-dialog\"], [class*=\"ModalContainerInner-\"], [class*=\"imageSheetSurface-\"], [class*=\"voicePickerSurface-\"])"
+  },
+  ":is([class*=\"MenuItem-\"],[class*=\"SubMenuItem-\"]):is(:hover,[data-highlighted],[data-state=\"open\"])": {
+   "matched": 0,
+   "error": null,
+   "whole": ":is([class*=\"MenuItem-\"],[class*=\"SubMenuItem-\"]):is(:hover,[data-highlighted],[data-state=\"open\"])"
+  },
+  ":is([class*=\"Modal-zcU0VB\"],[class*=\"chatgptConfirmationSurface-\"], [class*=\"catalogSurface-\"],[class*=\"catalogCompact-\"], [class*=\"expressiveBeaconSurface-\"],[class*=\"imageSheetSurface-\"])": {
+   "matched": 0,
+   "error": null,
+   "whole": ":is([class*=\"Modal-zcU0VB\"],[class*=\"chatgptConfirmationSurface-\"], [class*=\"catalogSurface-\"],[class*=\"catalogCompact-\"], [class*=\"expressiveBeaconSurface-\"],[class*=\"imageSheetSurface-\"])"
+  },
+  ":is([class*=\"ModalBackdrop-\"],[class*=\"beaconModalOverlay-\"])": {
+   "matched": 0,
+   "error": null,
+   "whole": ":is([class*=\"ModalBackdrop-\"],[class*=\"beaconModalOverlay-\"])"
+  },
+  ":is([class*=\"inputSurface-\"],[class*=\"controlSurface-\"])": {
+   "matched": 0,
+   "error": null,
+   "whole": ":is([class*=\"inputSurface-\"],[class*=\"controlSurface-\"])"
+  },
+  ":is([class*=\"ApplicationMenuPageSurfaceLayout-\"], [class*=\"LeftPanel-\"], [class*=\"ResponsiveLeftPanel-\"])": {
+   "matched": 0,
+   "error": null,
+   "whole": ":is([class*=\"ApplicationMenuPageSurfaceLayout-\"], [class*=\"LeftPanel-\"], [class*=\"ResponsiveLeftPanel-\"])"
+  },
+  ":is([class*=\"MainContentSurface-\"], [class*=\"FullHeightPageSurface-\"] )": {
+   "matched": 0,
+   "error": null,
+   "whole": ":is([class*=\"MainContentSurface-\"], [class*=\"FullHeightPageSurface-\"] )"
+  },
+  ":is([class*=\"SelectedSurface-\"]):not(img):not(video)": {
+   "matched": 0,
+   "error": null,
+   "whole": ":is([class*=\"SelectedSurface-\"]):not(img):not(video)"
+  },
+  ":is([class*=\"card-Zug7_a\"],[class*=\"frontCard-\"],[class*=\"middleCard-\"], [class*=\"backCard-\"],[class*=\"surface-uxuH4m\"], [class*=\"creditCheckoutSurface-\"])": {
+   "matched": 0,
+   "error": null,
+   "whole": ":is([class*=\"card-Zug7_a\"],[class*=\"frontCard-\"],[class*=\"middleCard-\"], [class*=\"backCard-\"],[class*=\"surface-uxuH4m\"], [class*=\"creditCheckoutSurface-\"])"
+  },
+  ":is([class*=\"Badge-fn_WvR\"],[class*=\"Badge-G_joSy\"])": {
+   "matched": 0,
+   "error": null,
+   "whole": ":is([class*=\"Badge-fn_WvR\"],[class*=\"Badge-G_joSy\"])"
+  },
+  ":is([class*=\"ChartTooltip-\"],[class*=\"tooltip-BWNZME\"], [class*=\"Tooltip-sHCRhN\"])": {
+   "matched": 0,
+   "error": null,
+   "whole": ":is([class*=\"ChartTooltip-\"],[class*=\"tooltip-BWNZME\"], [class*=\"Tooltip-sHCRhN\"])"
+  },
+  ":is([class*=\"Placeholder-M5Cmfu\"],[class*=\"Placeholder-GJXpwo\"])": {
+   "matched": 0,
+   "error": null,
+   "whole": ":is([class*=\"Placeholder-M5Cmfu\"],[class*=\"Placeholder-GJXpwo\"])"
+  },
+  ":where([class*=\"ComposerLayoutAttachments-\"], [class*=\"composer-attachment-surface\"], [class*=\"ComposerLayoutReplyContext-\"]) :is(img, picture, video, canvas, [style*=\"background-image\"])": {
+   "matched": 0,
+   "error": null,
+   "whole": ":where([class*=\"ComposerLayoutAttachments-\"], [class*=\"composer-attachment-surface\"], [class*=\"ComposerLayoutReplyContext-\"]) :is(img, picture, video, canvas, [style*=\"background-image\"])"
+  }
+ }
+}

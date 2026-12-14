@@ -1,0 +1,560 @@
+{
+  "mode": "backup",
+  "ranAt": "2026-12-13",
+  "stylus": {
+    "version": "2.4.19",
+    "sha256": "5fa0e9ea2e499f8afb5da279d4be4c4bf0d6c4d484d8b3be3c7b4ff3341c534b",
+    "source": "https://github.com/openstyles/stylus/releases/download/v2.4.19/stylus-chrome-mv3-v2.4.19-id.zip"
+  },
+  "channel": "stable",
+  "artifact": {
+    "file": "dist/stylus-backup.json",
+    "version": "1.4.0",
+    "repo": "https://github.com/88kbleirad/Catppuccin-Stylus",
+    "updateVersion": "1.4.1"
+  },
+  "sites": [
+    "https://www.tiktok.com/",
+    "https://senglish.net/"
+  ],
+  "install": {
+    "mode": "backup",
+    "channel": "stable",
+    "installUrl": null,
+    "artifact": "dist/stylus-backup.json",
+    "source": {
+      "blocks": 11,
+      "updateUrl": "https://raw.githubusercontent.com/88kbleirad/Catppuccin-Stylus/main/dist/catppuccin.user.css",
+      "channelRoot": "https://raw.githubusercontent.com/88kbleirad/Catppuccin-Stylus/main/dist/"
+    },
+    "importDialog": "Finished importing styles12 added#1Catppuccin for the Web#2Cambridge Dictionary Catppuccin#3Gemini Catppuccin#4GitHub Catppuccin#5Hacker News Catppuccin#6Reddit Catppuccin#7Senglish Catppuccin#8TikTok Catppuccin#9Vietnam Linux Family Catppuccin#10Telegram Web Catppuccin#11X (x.com) Catppuccin#12YouTube CatppuccinCloseUndo"
+  },
+  "steps": [
+    {
+      "step": "extension",
+      "detail": "Stylus 2.4.19 loaded from /data/home/Catpuccin-Stylus/.cache/stylus/2.4.19, extension id clngdbkpkpeebahjckkjfobafhncgmne"
+    },
+    {
+      "step": "installed",
+      "detail": [
+        {
+          "name": "Cambridge Dictionary Catppuccin",
+          "version": "1.4.0",
+          "enabled": false,
+          "updateOffered": true,
+          "updateNote": "",
+          "id": 2
+        },
+        {
+          "name": "Catppuccin for the Web",
+          "version": "1.4.0",
+          "enabled": true,
+          "updateOffered": true,
+          "updateNote": "",
+          "id": 1
+        },
+        {
+          "name": "Gemini Catppuccin",
+          "version": "1.4.0",
+          "enabled": false,
+          "updateOffered": true,
+          "updateNote": "",
+          "id": 3
+        },
+        {
+          "name": "GitHub Catppuccin",
+          "version": "1.4.0",
+          "enabled": false,
+          "updateOffered": true,
+          "updateNote": "",
+          "id": 4
+        },
+        {
+          "name": "Hacker News Catppuccin",
+          "version": "1.4.0",
+          "enabled": false,
+          "updateOffered": true,
+          "updateNote": "",
+          "id": 5
+        },
+        {
+          "name": "Reddit Catppuccin",
+          "version": "1.4.0",
+          "enabled": false,
+          "updateOffered": true,
+          "updateNote": "",
+          "id": 6
+        },
+        {
+          "name": "Senglish Catppuccin",
+          "version": "1.4.0",
+          "enabled": false,
+          "updateOffered": true,
+          "updateNote": "",
+          "id": 7
+        },
+        {
+          "name": "Telegram Web Catppuccin",
+          "version": "1.4.0",
+          "enabled": false,
+          "updateOffered": true,
+          "updateNote": "",
+          "id": 10
+        },
+        {
+          "name": "TikTok Catppuccin",
+          "version": "1.4.0",
+          "enabled": false,
+          "updateOffered": true,
+          "updateNote": "",
+          "id": 8
+        },
+        {
+          "name": "Vietnam Linux Family Catppuccin",
+          "version": "1.4.0",
+          "enabled": false,
+          "updateOffered": true,
+          "updateNote": "",
+          "id": 9
+        },
+        {
+          "name": "X (x.com) Catppuccin",
+          "version": "1.4.0",
+          "enabled": false,
+          "updateOffered": true,
+          "updateNote": "",
+          "id": 11
+        },
+        {
+          "name": "YouTube Catppuccin",
+          "version": "1.4.0",
+          "enabled": false,
+          "updateOffered": true,
+          "updateNote": "",
+          "id": 12
+        }
+      ]
+    },
+    {
+      "step": "apply",
+      "detail": {
+        "tiktok.com": {
+          "before": {
+            "url": "https://www.tiktok.com/explore",
+            "stylesheets": 0,
+            "scheme": "normal",
+            "updateProbe": "",
+            "canvas": {
+              "html": "rgba(0, 0, 0, 0)",
+              "body": "rgb(255, 255, 255)",
+              "ink": "rgb(22, 24, 35)"
+            },
+            "tokens": {
+              "tuxPrimary": "#fe2c55",
+              "semiPrimary": "",
+              "background": ""
+            },
+            "elements": 2026,
+            "round": 134,
+            "inputFont": "TikTokFont, Arial, Tahoma, PingFangSC, s"
+          },
+          "after": {
+            "url": "https://www.tiktok.com/explore",
+            "stylesheets": 0,
+            "scheme": "dark",
+            "updateProbe": "",
+            "canvas": {
+              "html": "rgb(30, 30, 46)",
+              "body": "rgb(30, 30, 46)",
+              "ink": "rgb(205, 214, 244)"
+            },
+            "tokens": {
+              "tuxPrimary": "#89b4fa",
+              "semiPrimary": "#89b4fa",
+              "background": ""
+            },
+            "elements": 2341,
+            "round": 0,
+            "inputFont": "\"Maple Mono NF CN\", \"Maple Mono NF\", \"Ma"
+          }
+        },
+        "senglish.net": {
+          "before": {
+            "url": "https://senglish.net/en",
+            "stylesheets": 0,
+            "scheme": "normal",
+            "updateProbe": "",
+            "canvas": {
+              "html": "rgba(0, 0, 0, 0)",
+              "body": "rgb(255, 255, 255)",
+              "ink": "rgb(10, 10, 10)"
+            },
+            "tokens": {
+              "tuxPrimary": "",
+              "semiPrimary": "",
+              "background": "0 0% 100%"
+            },
+            "elements": 855,
+            "round": 99,
+            "inputFont": ""
+          },
+          "after": {
+            "url": "https://senglish.net/en",
+            "stylesheets": 0,
+            "scheme": "dark",
+            "updateProbe": "",
+            "canvas": {
+              "html": "rgb(30, 30, 46)",
+              "body": "rgb(30, 30, 46)",
+              "ink": "rgb(205, 214, 244)"
+            },
+            "tokens": {
+              "tuxPrimary": "",
+              "semiPrimary": "",
+              "background": "240 21.1% 14.9%"
+            },
+            "elements": 951,
+            "round": 0,
+            "inputFont": ""
+          }
+        }
+      }
+    },
+    {
+      "step": "configure",
+      "detail": {
+        "control": {
+          "found": true,
+          "id": "",
+          "value": "latte",
+          "options": [
+            "latte",
+            "frappe",
+            "macchiato",
+            "mocha"
+          ]
+        },
+        "persistedValue": "latte"
+      }
+    },
+    {
+      "step": "reconfigure",
+      "detail": {
+        "tiktok.com": {
+          "url": "https://www.tiktok.com/explore",
+          "stylesheets": 0,
+          "scheme": "light",
+          "updateProbe": "",
+          "canvas": {
+            "html": "rgb(239, 241, 245)",
+            "body": "rgb(239, 241, 245)",
+            "ink": "rgb(76, 79, 105)"
+          },
+          "tokens": {
+            "tuxPrimary": "#1e66f5",
+            "semiPrimary": "#1e66f5",
+            "background": ""
+          },
+          "elements": 2173,
+          "round": 0,
+          "inputFont": "\"Maple Mono NF CN\", \"Maple Mono NF\", \"Ma"
+        },
+        "senglish.net": {
+          "url": "https://senglish.net/en",
+          "stylesheets": 0,
+          "scheme": "light",
+          "updateProbe": "",
+          "canvas": {
+            "html": "rgb(239, 241, 245)",
+            "body": "rgb(239, 241, 245)",
+            "ink": "rgb(76, 79, 105)"
+          },
+          "tokens": {
+            "tuxPrimary": "",
+            "semiPrimary": "",
+            "background": "220 23.1% 94.9%"
+          },
+          "elements": 951,
+          "round": 0,
+          "inputFont": ""
+        }
+      }
+    },
+    {
+      "step": "persistence",
+      "detail": {
+        "tiktok.com": {
+          "url": "https://www.tiktok.com/explore",
+          "stylesheets": 0,
+          "scheme": "light",
+          "updateProbe": "",
+          "canvas": {
+            "html": "rgb(239, 241, 245)",
+            "body": "rgb(239, 241, 245)",
+            "ink": "rgb(76, 79, 105)"
+          },
+          "tokens": {
+            "tuxPrimary": "#1e66f5",
+            "semiPrimary": "#1e66f5",
+            "background": ""
+          },
+          "elements": 2146,
+          "round": 0,
+          "inputFont": "\"Maple Mono NF CN\", \"Maple Mono NF\", \"Ma"
+        },
+        "senglish.net": {
+          "url": "https://senglish.net/en",
+          "stylesheets": 0,
+          "scheme": "light",
+          "updateProbe": "",
+          "canvas": {
+            "html": "rgb(239, 241, 245)",
+            "body": "rgb(239, 241, 245)",
+            "ink": "rgb(76, 79, 105)"
+          },
+          "tokens": {
+            "tuxPrimary": "",
+            "semiPrimary": "",
+            "background": "220 23.1% 94.9%"
+          },
+          "elements": 951,
+          "round": 0,
+          "inputFont": ""
+        }
+      }
+    },
+    {
+      "step": "update-url",
+      "detail": {
+        "value": "http://127.0.0.1:45775/updates/catppuccin.user.css",
+        "updatable": true
+      }
+    },
+    {
+      "step": "update-check",
+      "detail": {
+        "offered": true,
+        "styles": [
+          {
+            "name": "Cambridge Dictionary Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "Checking...",
+            "id": 2
+          },
+          {
+            "name": "Catppuccin for the Web",
+            "version": "1.4.0",
+            "enabled": true,
+            "updateOffered": true,
+            "updateNote": "",
+            "id": 1
+          },
+          {
+            "name": "Gemini Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "Checking...",
+            "id": 3
+          },
+          {
+            "name": "GitHub Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "Checking...",
+            "id": 4
+          },
+          {
+            "name": "Hacker News Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "Checking...",
+            "id": 5
+          },
+          {
+            "name": "Reddit Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "Checking...",
+            "id": 6
+          },
+          {
+            "name": "Senglish Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "Checking...",
+            "id": 7
+          },
+          {
+            "name": "Telegram Web Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "Checking...",
+            "id": 10
+          },
+          {
+            "name": "TikTok Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "Checking...",
+            "id": 8
+          },
+          {
+            "name": "Vietnam Linux Family Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "Checking...",
+            "id": 9
+          },
+          {
+            "name": "X (x.com) Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "Checking...",
+            "id": 11
+          },
+          {
+            "name": "YouTube Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "Checking...",
+            "id": 12
+          }
+        ]
+      }
+    },
+    {
+      "step": "update-apply",
+      "detail": {
+        "styles": [
+          {
+            "name": "Cambridge Dictionary Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "",
+            "id": 2
+          },
+          {
+            "name": "Catppuccin for the Web",
+            "version": "1.4.0",
+            "enabled": true,
+            "updateOffered": true,
+            "updateNote": "",
+            "id": 1
+          },
+          {
+            "name": "Gemini Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "",
+            "id": 3
+          },
+          {
+            "name": "GitHub Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "",
+            "id": 4
+          },
+          {
+            "name": "Hacker News Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "",
+            "id": 5
+          },
+          {
+            "name": "Reddit Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "",
+            "id": 6
+          },
+          {
+            "name": "Senglish Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "",
+            "id": 7
+          },
+          {
+            "name": "Telegram Web Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "",
+            "id": 10
+          },
+          {
+            "name": "TikTok Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "",
+            "id": 8
+          },
+          {
+            "name": "Vietnam Linux Family Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "",
+            "id": 9
+          },
+          {
+            "name": "X (x.com) Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "",
+            "id": 11
+          },
+          {
+            "name": "YouTube Catppuccin",
+            "version": "1.4.0",
+            "enabled": false,
+            "updateOffered": true,
+            "updateNote": "",
+            "id": 12
+          }
+        ]
+      }
+    },
+    {
+      "step": "update-verified",
+      "detail": {
+        "servedVersion": "1.4.1",
+        "probe": "1",
+        "managerVersion": "1.4.0"
+      }
+    }
+  ],
+  "notes": [
+    "tiktok.com: before measured without the site's own selector ({\"url\":\"https://www.tiktok.com/explore\",\"elements\":1884})",
+    "the import created 12 styles: Cambridge Dictionary Catppuccin, Catppuccin for the Web (enabled), Gemini Catppuccin, GitHub Catppuccin, Hacker News Catppuccin, Reddit Catppuccin, Senglish Catppuccin, Telegram Web Catppuccin, TikTok Catppuccin, Vietnam Linux Family Catppuccin, X (x.com) Catppuccin, YouTube Catppuccin",
+    "tiktok.com: after measured without the site's own selector ({\"url\":\"https://www.tiktok.com/explore\",\"elements\":2199})",
+    "senglish.net: no form control on the page, the shared font stack is unverified there",
+    "tiktok.com: latte measured without the site's own selector ({\"url\":\"https://www.tiktok.com/explore\",\"elements\":2031})",
+    "tiktok.com: persisted-latte measured without the site's own selector ({\"url\":\"https://www.tiktok.com/explore\",\"elements\":2004})",
+    "tiktok.com: updated measured without the site's own selector ({\"url\":\"https://www.tiktok.com/explore\",\"elements\":1873})",
+    "after the update the manager still shows Catppuccin for the Web at version 1.4.0 while the served page carries the 1.4.1 code (--catppuccin-update-probe = 1)"
+  ],
+  "failures": []
+}

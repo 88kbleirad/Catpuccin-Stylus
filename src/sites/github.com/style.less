@@ -1,0 +1,220 @@
+// github.com — port of baseline id 68 ("GitHub – Catppuccin Mocha", enabled in the export).
+//
+// Written by tools/port-baseline.mjs, then reviewed: every palette value is a token
+// from src/lib/palette.less and everything the palette cannot express is kept
+// byte-identical (mapping report: docs/evidence/github.com/baseline-map.json).
+//
+// Reviewed changes against the baseline (build/check.mjs asserts each one):
+//   * the accent family (--fgColor-link, --fgColor-accent,
+//     --bgColor-accent-emphasis, --borderColor-accent-emphasis,
+//     --button-primary-bgColor-rest, --control-borderColor-selected and the
+//     accent tint fades) follows @accent; defaultAccent is blue, the baseline's own
+//     value, so the default output is byte-identical
+//   * the hardcoded `color-scheme: dark !important` is dropped: #lib.scheme() sets
+//     the scheme per flavor and the later declaration would win in Latte
+//   * the neutral tints the baseline wrote as `rgba(205, 214, 244, a)` are
+//     `fade(@text, a)` (byte-identical in Mocha, and they follow the flavor)
+//   * the collection's square policy comes from #lib.square() (the baseline
+//     declared no radius of its own)
+//
+// The metadata pointer (meta.json > baseline) makes `npm run check` prove that no
+// declaration of the baseline was lost, and the live gate is the evidence that the
+// port still fits the page: docs/evidence/github.com/.
+
+// mocha/macchiato/frappe -> dark, latte -> light.
+#lib.scheme();
+#lib.semantics();
+
+
+
+  html {
+    /* ---------- 1. NỀN ---------- */
+    --bgColor-default: @base !important; /* Base    – nền trang chính */
+    --bgColor-muted: @mantle !important;   /* Mantle  – nền khối phụ, sidebar */
+    --bgColor-inset: @crust !important;   /* Crust   – nền ô input, khối code */
+    --bgColor-emphasis: @surface2 !important;/* Surface2 – nền nhấn mạnh */
+    --bgColor-inverse: @text !important; /* nền ngược (chữ sáng/đền tối) */
+    --bgColor-black: @crust !important;
+    --bgColor-disabled: @surface0 !important;
+    --bgColor-transparent: transparent !important;
+
+    /* ---------- 2. CHỮ ---------- */
+    --fgColor-default: @text !important; /* Text      */
+    --fgColor-muted: @subtext0 !important;   /* Subtext 0 */
+    --fgColor-neutral: @subtext0 !important;
+    --fgColor-white: @text !important;
+    --fgColor-black: @crust !important;
+    --fgColor-disabled: @overlay0 !important; /* Overlay 0 */
+    --fgColor-link: @accent !important;     /* link – Blue */
+    --fgColor-onEmphasis: @base !important; /* chữ đè lên nền pastel */
+    --fgColor-onInverse: @base !important;
+
+    /* ---------- 3. VIỀN ---------- */
+    --borderColor-default: @surface1 !important; /* Surface 1 */
+    --borderColor-muted: @surface0 !important;   /* Surface 0 */
+    --borderColor-emphasis: @surface2 !important;
+    --borderColor-disabled: @surface0 !important;
+    --borderColor-neutral-emphasis: @surface2 !important;
+    --borderColor-neutral-muted: fade(@text, 20%) !important;
+
+    /* ---------- 4. XÁM NEUTRAL (che phủ, hover mờ) ---------- */
+    --bgColor-neutral-emphasis: @surface2 !important;
+    --bgColor-neutral-muted: fade(@text, 20%) !important;
+
+    /* ---------- 5. ACCENT – Blue (link, nút chính) ---------- */
+    --fgColor-accent: @accent !important;
+    --bgColor-accent-emphasis: @accent !important;
+    --bgColor-accent-muted: fade(@accent, 40%) !important;
+    --borderColor-accent-emphasis: @accent !important;
+    --borderColor-accent-muted: @sapphire !important; /* Sapphire */
+
+    /* ---------- 6. SUCCESS – Green (merge, diff thêm) ---------- */
+    --fgColor-success: @green !important;
+    --bgColor-success-emphasis: @green !important;
+    --bgColor-success-muted: rgba(166, 227, 161, 0.4) !important;
+    --borderColor-success-emphasis: @green !important;
+    --borderColor-success-muted: rgba(166, 227, 161, 0.4) !important;
+    --control-borderColor-success: @green !important;
+    /* trạng thái "Open" cũng dùng xanh lá */
+    --fgColor-open: @green !important;
+    --bgColor-open-emphasis: @green !important;
+    --bgColor-open-muted: rgba(166, 227, 161, 0.4) !important;
+    --borderColor-open-emphasis: @green !important;
+    --borderColor-open-muted: rgba(166, 227, 161, 0.4) !important;
+
+    /* ---------- 7. ATTENTION – Yellow (cảnh báo) ---------- */
+    --fgColor-attention: @yellow !important;
+    --bgColor-attention-emphasis: @yellow !important;
+    --bgColor-attention-muted: rgba(249, 226, 175, 0.4) !important;
+    --borderColor-attention-emphasis: @yellow !important;
+    --borderColor-attention-muted: rgba(249, 226, 175, 0.4) !important;
+    --control-borderColor-warning: @yellow !important;
+
+    /* ---------- 8. SEVERE – Peach (lỗi nghiêm trọng) ---------- */
+    --fgColor-severe: @peach !important;
+    --bgColor-severe-emphasis: @peach !important;
+    --bgColor-severe-muted: rgba(250, 179, 135, 0.4) !important;
+    --borderColor-severe-emphasis: @peach !important;
+    --borderColor-severe-muted: rgba(250, 179, 135, 0.4) !important;
+
+    /* ---------- 9. DANGER – Red (lỗi, xóa, conflict) ---------- */
+    --fgColor-danger: @red !important;
+    --bgColor-danger-emphasis: @red !important;
+    --bgColor-danger-muted: rgba(243, 139, 168, 0.4) !important;
+    --borderColor-danger-emphasis: @red !important;
+    --borderColor-danger-muted: rgba(243, 139, 168, 0.4) !important;
+    --control-borderColor-danger: @red !important;
+    /* trạng thái "Closed" cũng dùng đỏ */
+    --fgColor-closed: @red !important;
+    --bgColor-closed-emphasis: @red !important;
+    --bgColor-closed-muted: rgba(243, 139, 168, 0.4) !important;
+    --borderColor-closed-emphasis: @red !important;
+    --borderColor-closed-muted: rgba(243, 139, 168, 0.4) !important;
+
+    /* ---------- 10. DONE – Mauve (PR đã merge) ---------- */
+    --fgColor-done: @mauve !important;
+    --bgColor-done-emphasis: @mauve !important;
+    --bgColor-done-muted: rgba(203, 166, 247, 0.4) !important;
+    --borderColor-done-emphasis: @mauve !important;
+    --borderColor-done-muted: rgba(203, 166, 247, 0.4) !important;
+
+    /* ---------- 11. DRAFT – xám (PR nháp) ---------- */
+    --fgColor-draft: @subtext0 !important;
+    --bgColor-draft-emphasis: @surface2 !important;
+    --bgColor-draft-muted: rgba(88, 91, 112, 0.4) !important;
+    --borderColor-draft-emphasis: @surface2 !important;
+    --borderColor-draft-muted: rgba(88, 91, 112, 0.4) !important;
+
+    /* ---------- 12. SPONSORS + UPSELL – Pink ---------- */
+    --fgColor-sponsors: @pink !important;
+    --bgColor-sponsors-emphasis: @pink !important;
+    --bgColor-sponsors-muted: rgba(245, 194, 231, 0.4) !important;
+    --fgColor-upsell: @pink !important;
+    --bgColor-upsell-emphasis: @pink !important;
+    --bgColor-upsell-muted: rgba(245, 194, 231, 0.4) !important;
+
+    /* ---------- 13. NÚT THƯỜNG ---------- */
+    --button-default-bgColor-rest: @mantle !important;
+    --button-default-bgColor-hover: @surface0 !important;
+    --button-default-bgColor-active: @surface1 !important;
+    --button-default-bgColor-selected: @surface0 !important;
+    --button-default-bgColor-disabled: @mantle !important;
+    --button-default-borderColor-rest: @surface1 !important;
+    --button-default-borderColor-hover: @surface2 !important;
+    --button-default-borderColor-active: @surface2 !important;
+    --button-default-borderColor-disabled: @surface0 !important;
+    --button-default-fgColor-disabled: @surface2 !important;
+
+    /* ---------- 14. NÚT CHÍNH (xanh "Merge", "Sign in"...) ---------- */
+    --button-primary-bgColor-rest: @accent !important;   /* Blue */
+    --button-primary-bgColor-hover: @lavender !important;  /* Lavender */
+    --button-primary-bgColor-active: @sapphire !important; /* Sapphire */
+    --button-primary-bgColor-disabled: fade(@accent, 35%) !important;
+    --button-primary-fgColor-rest: @base !important;
+    --button-primary-fgColor-hover: @base !important;
+    --button-primary-fgColor-active: @base !important;
+    --button-primary-fgColor-disabled: @base !important;
+
+    /* ---------- 15. Ô NHẬP / dropdown (control) ---------- */
+    --control-bgColor-rest: @mantle !important;
+    --control-bgColor-hover: @surface0 !important;
+    --control-bgColor-active: @surface1 !important;
+    --control-bgColor-selected: @surface0 !important;
+    --control-bgColor-disabled: @mantle !important;
+    --control-fgColor-rest: @text !important;
+    --control-fgColor-placeholder: @overlay0 !important;
+    --control-fgColor-disabled: @surface2 !important;
+    --control-borderColor-rest: @surface1 !important;
+    --control-borderColor-emphasis: @surface2 !important;
+    --control-borderColor-selected: @accent !important;
+    --control-borderColor-disabled: @surface0 !important;
+    /* hàng menu / list-item trong suốt khi hover */
+    --control-transparent-bgColor-rest: transparent !important;
+    --control-transparent-bgColor-hover: fade(@text, 6%) !important;
+    --control-transparent-bgColor-active: fade(@text, 10%) !important;
+    --control-transparent-bgColor-selected: fade(@accent, 15%) !important;
+    --control-transparent-bgColor-disabled: transparent !important;
+
+    /* ---------- 16. THANH HEADER TRÊN CÙNG ---------- */
+    --header-bgColor: @crust !important; /* Crust */
+    --header-fgColor-default: @text !important;
+    --header-fgColor-logo: @text !important;
+    --header-borderColor-divider: @surface0 !important;
+
+    /* ---------- 17. MENU POPUP / MODAL ---------- */
+    --overlay-bgColor: @crust !important;
+    --overlay-borderColor: fade(@text, 12%) !important;
+    --overlay-backdrop-bgColor: rgba(17, 17, 27, 0.6) !important;
+  }
+
+  /* ---------- 18. TÔ MÀU CÚ PHÁP TRONG KHỐI CODE ---------- */
+  .highlight .pl-c { color: @overlay0 !important; }    /* chú thích – Overlay 0 */
+  .highlight .pl-c1 { color: @peach !important; }   /* hằng số, số – Peach */
+  .highlight .pl-k { color: @mauve !important; }    /* từ khóa – Mauve */
+  .highlight .pl-ent { color: @mauve !important; }  /* tên thẻ HTML – Mauve */
+  .highlight .pl-en { color: @blue !important; }   /* tên hàm – Blue */
+  .highlight .pl-e { color: @yellow !important; }    /* thuộc tính – Yellow */
+  .highlight .pl-v { color: @yellow !important; }    /* biến – Yellow */
+  .highlight .pl-smi { color: @subtext1 !important; }  /* biến instance – Subtext 1 */
+  .highlight .pl-s,                                  /* chuỗi – Green */
+  .highlight .pl-s1,
+  .highlight .pl-pds,
+  .highlight .pl-sr,
+  .highlight .pl-sr .pl-cce,
+  .highlight .pl-sr .pl-sre,
+  .highlight .pl-sr .pl-sra { color: @green !important; }
+
+  /* ---------- 19. BIỂU ĐỒ ĐÓNG GÓP (contribution graph) ----------
+     Ô cũ có màu inline, phải dùng !important theo data-level mới thắng.
+     Mức màu = xanh lá pha dần lên nền Mantle. */
+  .ContributionCalendar-day[data-level='0'] { background-color: @mantle !important; }
+  .ContributionCalendar-day[data-level='1'] { background-color: #34413e !important; }
+  .ContributionCalendar-day[data-level='2'] { background-color: #516957 !important; }
+  .ContributionCalendar-day[data-level='3'] { background-color: #6d926f !important; }
+  .ContributionCalendar-day[data-level='4'] { background-color: @green !important; }
+
+  /* ---------- 20. TRANG TRÍ PHỤ ---------- */
+  ::selection { background-color: fade(@accent, 35%) !important; }
+
+#lib.square();
+#lib.typography();

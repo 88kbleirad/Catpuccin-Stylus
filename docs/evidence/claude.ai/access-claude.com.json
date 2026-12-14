@@ -1,0 +1,410 @@
+{
+  "collectedBy": "node /tmp/collect.mjs claude.com https://claude.com/ (throwaway) — phase 10.1; run 2026-12-13T18:10:34 UTC",
+  "requested": "https://claude.com/",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "blockingClass": "rendered",
+  "responses": [
+    {
+      "type": "Document",
+      "status": 200,
+      "url": "https://claude.com/",
+      "mime": "text/html"
+    },
+    {
+      "type": "Stylesheet",
+      "status": 200,
+      "url": "https://claude.com/_next/static/chunks/b6072dadcd887fca.css",
+      "mime": "text/css"
+    },
+    {
+      "type": "Stylesheet",
+      "status": 200,
+      "url": "https://claude.com/_next/static/chunks/440a08772fc6c86c.css",
+      "mime": "text/css"
+    },
+    {
+      "type": "Stylesheet",
+      "status": 200,
+      "url": "https://claude.com/_next/static/chunks/c590fe5af80309ea.css",
+      "mime": "text/css"
+    },
+    {
+      "type": "Stylesheet",
+      "status": 200,
+      "url": "https://claude.com/_next/static/chunks/00b1439b4d6761c6.css",
+      "mime": "text/css"
+    },
+    {
+      "type": "Stylesheet",
+      "status": 200,
+      "url": "https://claude.com/_next/static/chunks/0173b9d47d063589.css",
+      "mime": "text/css"
+    },
+    {
+      "type": "Stylesheet",
+      "status": 200,
+      "url": "https://claude.com/_next/static/chunks/195c2e474ca3e6f7.css",
+      "mime": "text/css"
+    },
+    {
+      "type": "Stylesheet",
+      "status": 200,
+      "url": "https://claude.com/_next/static/chunks/9acb2c442e715a5f.css",
+      "mime": "text/css"
+    },
+    {
+      "type": "Stylesheet",
+      "status": 200,
+      "url": "https://claude.com/_next/static/chunks/609beac6e6889d42.css",
+      "mime": "text/css"
+    }
+  ],
+  "failures": [
+    {
+      "url": "2809953.105",
+      "error": "net::ERR_FAILED",
+      "blocked": null
+    }
+  ],
+  "url": "https://claude.com/",
+  "title": "Claude by Anthropic | The AI for problem solvers",
+  "ready": "complete",
+  "theme": {
+    "htmlClass": "anthropicsans_719af1d7-module__lhEOyW__variable anthropicserif_f333750b-module__L8NIwG__variable anthropicmono_9ef76b8f-",
+    "bodyClass": "",
+    "dataTheme": null,
+    "dataColorMode": null,
+    "colorScheme": "normal"
+  },
+  "canvas": {
+    "html": "rgba(0, 0, 0, 0)",
+    "body": "rgb(250, 249, 245)",
+    "ink": "rgb(20, 20, 19)"
+  },
+  "counts": {
+    "elements": 1306,
+    "round": 121,
+    "visible": 1011,
+    "inputs": 1,
+    "rounded": 121
+  },
+  "heights": {
+    "scrollingElement": 4590,
+    "body": 4590,
+    "documentElement": 4590,
+    "viewport": 913
+  },
+  "declaredCustomProperties": 12,
+  "adoptedStyleSheets": 0,
+  "adoptedRules": 0,
+  "inlineCustomPropertySamples": [
+    "html.anthropicsans_719af1d7-module__lhEOyW__variable[style] { --consent-banner-room: 345px }",
+    "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-y: 20px }",
+    "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-duration: 1s }",
+    "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-delay: 0.4s }",
+    "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-stagger: 0.1s }",
+    "main[style] { --reveal-index: 0 }",
+    "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-y: 10px }",
+    "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-duration: 0.75s }",
+    "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-delay: 0.2s }",
+    "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-stagger: 0.1s }",
+    "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-y: 20px }",
+    "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-duration: 0.8s }",
+    "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-delay: 0s }",
+    "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-stagger: 0.1s }",
+    "video.HeroAsset-module-scss-module__gKjIfG__media[style] { --reveal-index: 0 }",
+    "h2.Heading-module-scss-module__AyGdUq__heading[style] { --word-stagger: 0.2s }",
+    "span.AnimatedHeading-module-scss-module__KoWePa__word[style] { --word-index: 0 }",
+    "span.AnimatedHeading-module-scss-module__KoWePa__word[style] { --word-index: 1 }",
+    "div.Tabs-module-scss-module__LGZaLG__tabNav[style] { --indicator-x: 4px }",
+    "div.Tabs-module-scss-module__LGZaLG__tabNav[style] { --indicator-w: 88px }",
+    "h2.Heading-module-scss-module__AyGdUq__heading[style] { --word-stagger: 0s }",
+    "span.AnimatedHeading-module-scss-module__KoWePa__word[style] { --word-index: 0 }",
+    "div.Footer-module-scss-module__fZonEa__desktopLinks[style] { --footer-column-count: 4 }"
+  ],
+  "declared": {
+    "--consent-banner-room": [
+      "html.anthropicsans_719af1d7-module__lhEOyW__variable[style] { --consent-banner-room: 345px }"
+    ],
+    "--reveal-y": [
+      "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-y: 20px }",
+      "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-y: 10px }"
+    ],
+    "--reveal-duration": [
+      "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-duration: 1s }",
+      "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-duration: 0.75s }",
+      "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-duration: 0.8s }"
+    ],
+    "--reveal-delay": [
+      "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-delay: 0.4s }",
+      "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-delay: 0.2s }",
+      "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-delay: 0s }"
+    ],
+    "--reveal-stagger": [
+      "div.AnimatedReveal-module-scss-module__8zH9eW__container[style] { --reveal-stagger: 0.1s }"
+    ],
+    "--reveal-index": [
+      "main[style] { --reveal-index: 0 }",
+      "video.HeroAsset-module-scss-module__gKjIfG__media[style] { --reveal-index: 0 }"
+    ],
+    "--word-stagger": [
+      "h2.Heading-module-scss-module__AyGdUq__heading[style] { --word-stagger: 0.2s }",
+      "h2.Heading-module-scss-module__AyGdUq__heading[style] { --word-stagger: 0s }"
+    ],
+    "--word-index": [
+      "span.AnimatedHeading-module-scss-module__KoWePa__word[style] { --word-index: 0 }",
+      "span.AnimatedHeading-module-scss-module__KoWePa__word[style] { --word-index: 1 }"
+    ],
+    "--indicator-x": [
+      "div.Tabs-module-scss-module__LGZaLG__tabNav[style] { --indicator-x: 4px }"
+    ],
+    "--indicator-w": [
+      "div.Tabs-module-scss-module__LGZaLG__tabNav[style] { --indicator-w: 88px }"
+    ],
+    "--footer-column-count": [
+      "div.Footer-module-scss-module__fZonEa__desktopLinks[style] { --footer-column-count: 4 }"
+    ],
+    "--edge": [
+      "@rule { --edge: 100% }"
+    ]
+  },
+  "computedOnRoot": {
+    "--consent-banner-room": "345px"
+  },
+  "stylesheets": [
+    {
+      "href": "https://claude.com/_next/static/chunks/440a08772fc6c86c.css",
+      "rules": 176,
+      "error": null
+    },
+    {
+      "href": "https://claude.com/_next/static/chunks/b6072dadcd887fca.css",
+      "rules": 601,
+      "error": null
+    },
+    {
+      "href": "https://claude.com/_next/static/chunks/c590fe5af80309ea.css",
+      "rules": 563,
+      "error": null
+    },
+    {
+      "href": "https://claude.com/_next/static/chunks/00b1439b4d6761c6.css",
+      "rules": 611,
+      "error": null
+    },
+    {
+      "href": "https://claude.com/_next/static/chunks/609beac6e6889d42.css",
+      "rules": 697,
+      "error": null
+    },
+    {
+      "href": "https://claude.com/_next/static/chunks/0173b9d47d063589.css",
+      "rules": 717,
+      "error": null
+    },
+    {
+      "href": "https://claude.com/_next/static/chunks/9acb2c442e715a5f.css",
+      "rules": 192,
+      "error": null
+    }
+  ],
+  "dom": {
+    "ids": [
+      "consent-container",
+      "consent-banner-title",
+      "main-content",
+      "homeHero",
+      "pricing",
+      "home-plans-tab-0",
+      "home-plans-tab-1",
+      "home-plans-panel-0",
+      "faq",
+      "_R_6jr5fivalb_",
+      "_R_ajr5fivalb_",
+      "_R_ejr5fivalb_",
+      "_R_"
+    ],
+    "testids": [
+      "consent-banner",
+      "consent-customize",
+      "consent-reject",
+      "consent-accept",
+      "login-with-google"
+    ],
+    "attributes": [
+      "id",
+      "data-testid",
+      "class",
+      "aria-labelledby",
+      "tabindex",
+      "open",
+      "href",
+      "type",
+      "aria-hidden",
+      "data-state",
+      "aria-label",
+      "style",
+      "width",
+      "height",
+      "viewBox",
+      "fill",
+      "xmlns",
+      "d",
+      "data-cta-position",
+      "data-cta-url",
+      "src",
+      "alt",
+      "loading",
+      "referrerpolicy",
+      "data-cta-section",
+      "role",
+      "aria-expanded",
+      "aria-haspopup",
+      "data-cta-ignore",
+      "inert",
+      "target",
+      "rel",
+      "lang",
+      "data-export-skip",
+      "data-section",
+      "fill-rule",
+      "clip-rule",
+      "data-cta-platform",
+      "poster",
+      "autoplay",
+      "loop",
+      "muted",
+      "playsinline",
+      "aria-selected",
+      "aria-controls",
+      "data-plan",
+      "data-plan-field",
+      "data-disclaimer-tax-exclusive",
+      "data-disclaimer-tax-inclusive",
+      "data-adaptive-pricing-callout",
+      "data-tax-included-note",
+      "placeholder",
+      "rows",
+      "aria-current",
+      "nonce",
+      "async",
+      "data-nscript"
+    ],
+    "tagNames": [
+      "noscript",
+      "dialog",
+      "div",
+      "h3",
+      "p",
+      "a",
+      "button",
+      "span",
+      "aside",
+      "svg",
+      "path",
+      "img",
+      "header",
+      "nav",
+      "ul",
+      "li",
+      "main",
+      "section",
+      "h1",
+      "video",
+      "h2",
+      "strong",
+      "sup",
+      "footer",
+      "form",
+      "textarea",
+      "hr",
+      "script",
+      "next-route-announcer"
+    ],
+    "classSamples": [
+      "ConsentBanner-module-scss-module__0BVbIa__container",
+      "theme-dark",
+      "ConsentBanner-module-scss-module__0BVbIa__consentBanner",
+      "ConsentBanner-module-scss-module__0BVbIa__title",
+      "text-headline-5-serif",
+      "ConsentBanner-module-scss-module__0BVbIa__description",
+      "text-body-3",
+      "ConsentBanner-module-scss-module__0BVbIa__link",
+      "ConsentBanner-module-scss-module__0BVbIa__buttonContainer",
+      "ConsentBanner-module-scss-module__0BVbIa__customizeButton",
+      "ConsentBanner-module-scss-module__0BVbIa__secondary",
+      "ConsentBanner-module-scss-module__0BVbIa__mobileHidden",
+      "ConsentBanner-module-scss-module__0BVbIa__primary",
+      "transition-overlay",
+      "PageTransition-module-scss-module__7K-q-q__overlay",
+      "PageTransition-module-scss-module__7K-q-q__exiting",
+      "locale-fonts",
+      "skip-link",
+      "NewsToast-module-scss-module__3I9tfW__toast",
+      "NewsToast-module-scss-module__3I9tfW__head",
+      "text-caption",
+      "NewsToast-module-scss-module__3I9tfW__kicker",
+      "_base-module-scss-module__SsgDWW__wrapper",
+      "_base-module-scss-module__SsgDWW__vector",
+      "Button-module-scss-module__1SItCG__button",
+      "Button-module-scss-module__1SItCG__variant-tertiary",
+      "Button-module-scss-module__1SItCG__size-small",
+      "Button-module-scss-module__1SItCG__iconOnly",
+      "NewsToast-module-scss-module__3I9tfW__close",
+      "Button-module-scss-module__1SItCG__icon",
+      "NewsToast-module-scss-module__3I9tfW__layout",
+      "NewsToast-module-scss-module__3I9tfW__content",
+      "text-headline-6-serif",
+      "NewsToast-module-scss-module__3I9tfW__title",
+      "NewsToast-module-scss-module__3I9tfW__body",
+      "Button-module-scss-module__1SItCG__variant-primary",
+      "NewsToast-module-scss-module__3I9tfW__cta",
+      "NewsToast-module-scss-module__3I9tfW__visual",
+      "NewsToast-module-scss-module__3I9tfW__visualCover",
+      "NavBar-module-scss-module__s3E3Dq__header",
+      "theme-main",
+      "container",
+      "NavBar-module-scss-module__s3E3Dq__inner",
+      "NavBar-module-scss-module__s3E3Dq__logo",
+      "ClaudeWordmark-module-scss-module__u-w1aa__claudeWordmark",
+      "NavBar-module-scss-module__s3E3Dq__right",
+      "NavBar-module-scss-module__s3E3Dq__desktopNav",
+      "Dropdown-module-scss-module__3qB1IG__dropdown",
+      "NavDropdown-module-scss-module__rHJG4q__trigger",
+      "NavDropdown-module-scss-module__rHJG4q__caret",
+      "Dropdown-module-scss-module__3qB1IG__content",
+      "NavDropdown-module-scss-module__rHJG4q__panel",
+      "Dropdown-module-scss-module__3qB1IG__body",
+      "Dropdown-module-scss-module__3qB1IG__bodyHorizontal",
+      "Dropdown-module-scss-module__3qB1IG__horizontalGroup",
+      "Dropdown-module-scss-module__3qB1IG__horizontalGroupTitle",
+      "Dropdown-module-scss-module__3qB1IG__columns",
+      "Dropdown-module-scss-module__3qB1IG__column",
+      "Dropdown-module-scss-module__3qB1IG__list",
+      "Dropdown-module-scss-module__3qB1IG__link",
+      "Dropdown-module-scss-module__3qB1IG__horizontalSubgroup",
+      "Dropdown-module-scss-module__3qB1IG__verticalSeparator",
+      "Dropdown-module-scss-module__3qB1IG__footer",
+      "NavSectionFooter-module-scss-module__osszma__bar",
+      "NavSectionFooter-module-scss-module__osszma__item",
+      "NavSectionFooter-module-scss-module__osszma__textLink",
+      "NavSectionFooter-module-scss-module__osszma__buttons",
+      "Button-module-scss-module__1SItCG__hasTrailingIcon",
+      "NavSectionFooter-module-scss-module__osszma__button",
+      "sr-only",
+      "Dropdown-module-scss-module__3qB1IG__group",
+      "NavBar-module-scss-module__s3E3Dq__navLink",
+      "NavBar-module-scss-module__s3E3Dq__ctaButtons",
+      "Button-module-scss-module__1SItCG__size-medium",
+      "NavBar-module-scss-module__s3E3Dq__ctaButton",
+      "MenuToggle-module-scss-module__Kj6-VG__toggle",
+      "MenuToggle-module-scss-module__Kj6-VG__line",
+      "MenuToggle-module-scss-module__Kj6-VG__lineTop",
+      "MenuToggle-module-scss-module__Kj6-VG__lineMiddle",
+      "MenuToggle-module-scss-module__Kj6-VG__lineBottom"
+    ],
+    "text": "Cookie settings We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here. Customize cookie settings Reject all cookies Accept all cookies Skip to main content Product Developers Enterprise Resources Pricing Login Contact sales Try Claude Question what’s next Your thinking partner for big ambitions Continue with Google OR Continue with email Continue wit"
+  },
+  "notes": [],
+  "collectedAt": "2026-12-13T18:10:34Z"
+}

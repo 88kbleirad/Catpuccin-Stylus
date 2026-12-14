@@ -1,0 +1,124 @@
+name: Broken theme
+description: Something on a supported website is not themed, wrongly themed, or the page layout broke.
+title: "[broken] <website>: <what looks wrong>"
+labels: ["theme-bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please include a **sanitized DOM snippet** of the broken component: run
+        `npm run sanitize-dom <file.html>` first and attach the `.sanitized.html`
+        it writes. The procedure and what it removes are in
+        [docs/maintenance/dom-evidence.md](../blob/main/docs/maintenance/dom-evidence.md).
+        Never paste credentials, cookies or localStorage contents.
+  - type: dropdown
+    id: website
+    attributes:
+      label: Website
+      options:
+        - x.com / twitter.com
+        - reddit.com (or old.reddit.com)
+        - senglish.net
+        - tiktok.com
+        - news.ycombinator.com
+        - other (name it below)
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page URL or page type
+      description: The exact URL if it is public, otherwise the page type (feed, profile, settings, a comment thread, …).
+      placeholder: https://news.ycombinator.com/item?id=123 — or "a comment thread"
+    validations:
+      required: true
+  - type: dropdown
+    id: artifact
+    attributes:
+      label: Installed artifact
+      options:
+        - dist/catppuccin.user.css (unified, all websites)
+        - dist/x.com.user.less
+        - dist/reddit.com.user.less
+        - dist/senglish.net.user.less
+        - dist/tiktok.com.user.less
+        - dist/news.ycombinator.com.user.less
+        - imported from dist/stylus-backup.json
+    validations:
+      required: true
+  - type: input
+    id: stylus
+    attributes:
+      label: Stylus version
+      placeholder: 2.4.19
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Firefox 141, Chrome 154, Safari 18.2, …
+    validations:
+      required: true
+  - type: dropdown
+    id: flavor
+    attributes:
+      label: Flavor
+      options: [mocha, macchiato, frappe, latte]
+    validations:
+      required: true
+  - type: input
+    id: accent
+    attributes:
+      label: Accent
+      description: The value of the Accent setting in the style's Configure dialog.
+      placeholder: blue
+  - type: checkboxes
+    id: switches
+    attributes:
+      label: Switches
+      options:
+        - label: Square UI on
+        - label: Maple Mono typography on
+        - label: Reddit minimal layout on
+        - label: Reddit hide overlays on
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Scroll to …
+        3. The … is still light grey
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      description: What should happen, ideally with the palette colour you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+      description: What happens instead. Screenshots help; the sanitized DOM snippet is what makes the report actionable.
+    validations:
+      required: true
+  - type: textarea
+    id: dom
+    attributes:
+      label: Sanitized DOM snippet
+      description: Paste the contents of the `.sanitized.html` file, or attach it and say so here.
+      render: html
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        The compatibility state of each website (`supported`, `partial`,
+        `experimental`) is documented in
+        [docs/maintenance/compatibility.md](../blob/main/docs/maintenance/compatibility.md):
+        a `partial` website is known not to be live-verified, and a report against
+        it is still useful.

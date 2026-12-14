@@ -1,0 +1,100 @@
+{
+  "name": "Telegram Web Catppuccin",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/web.telegram.org",
+  "description": "Soothing pastel theme for Telegram Web",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Stylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "mauve",
+  "status": "partial",
+  "statusNote": "the token layer is measured live on the logged-out shells of web.telegram.org/a and /k (npm run verify:live:rendered, docs/evidence/web.telegram.org/live-rendered.json): on /a all 69 custom properties the page itself defines and the artifact also declares take the port's value after injection, in mocha and latte, the 4 elements with a radius go to 0 and the page does not resize; /k (and /z) define an independent token family the baseline never named, so 0 of the artifact's custom properties meet a page value there and only the engine rules apply (12 radiused elements → 0) — the K and Z clients are NOT themed. Unmeasured: everything behind an account (chat list, message bubbles, composer, reply/forwarded messages, reactions, emoji/stickers, media viewers, dialogs and the scroll containers) and the --color-peer-* family (21 name colours × 3 forms, its 14 gradients and the 4 Apple/reaction variants), which Telegram only defines once a chat list exists (docs/design/decisions/0017-telegram.md)",
+  "match": [
+    "domain(\"web.telegram.org\")"
+  ],
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "ids": [
+      65
+    ],
+    "winner": 65,
+    "dropped": [
+      {
+        "pattern": "^--color-(background|background-secondary|background-secondary-accent|background-sidebar|background-compact-menu|background-compact-menu-reactions|background-compact-menu-hover|background-menu-separator|background-selected|chat-hover|item-hover|item-active|reply-hover|reply-active|toast-background|webpage-initial-background|forum-unread-topic-hover|forum-hover-unread-topic-hover|text|text-rgb|text-secondary|text-secondary-rgb|text-secondary-apple|icon-secondary|text-meta|text-meta-rgb|text-meta-colored|text-green|text-green-rgb|gray|list-icon|placeholders|chat-username|composer-button|borders|borders-input|borders-alternate|dividers|dividers-android|default-shadow|light-shadow|primary|primary-shade|primary-shade-darker|primary-shade-rgb|links|active|active-darker|success|green|green-darker|green-rgb|error|error-shade|error-rgb|warning|yellow|marked|orange|light-coral|code|code-bg|background-own|background-own-apple|background-own-selected|chat-active|chat-active-greyed|reply-own-hover|reply-own-hover-apple|reply-own-active|reply-own-active-apple|accent-own|accent-own-rgb|message-meta-own|own-links|code-own|code-own-bg|message-reaction|message-reaction-hover|message-reaction-own|message-reaction-hover-own|message-reaction-chosen-hover|message-reaction-chosen-hover-own|message-non-contact|voice-transcribe-button|voice-transcribe-button-own|topic-blue|topic-yellow|topic-violet|topic-green|topic-rose|topic-red|topic-grey|peer-[0-9]+|peer-bg-[0-9]+|peer-bg-active-[0-9]+|peer-gradient-[0-9]+): #[0-9a-f]{6,8} !important$",
+        "reason": "the port carries the same token with a palette-derived value (a step, `fade()` of one, or one of the `@tg-*` mixes in style.less that reproduce the baseline's own mixer colours within 2/255 per channel); the pair is documented in docs/design/decisions/0017-telegram.md"
+      },
+      {
+        "pattern": "^--color-[a-z-]+: #[0-9a-f]{6,8} !important$",
+        "reason": "same mapping, second pattern (a name this list does not enumerate: the port never drops a token, only its literal value)"
+      },
+      {
+        "pattern": "^--color-(text|text-secondary|text-meta|text-green|primary-shade|accent-own)-rgb: [0-9]+, [0-9]+, [0-9]+ !important$",
+        "reason": "the `R, G, B` companion of the token above it, derived from the same palette step (`@ink-rgb`, `@ink-muted-rgb`, `red()/green()/blue()` of the mix)"
+      },
+      {
+        "pattern": "^--color-peer-[0-9]+-rgb: [0-9]+, [0-9]+, [0-9]+ !important$",
+        "reason": "an RGB companion of a peer colour, derived with red()/green()/blue() of the same step"
+      }
+    ],
+    "added": [
+      {
+        "pattern": "^--color-(active-darker|green-darker|error-shade|message-reaction|voice-transcribe-button): #[0-9a-f]{6} !important$",
+        "reason": "the same token with a palette-derived value: the baseline wrote a literal Mocha hex and the port re-derives it with a `mix()`/`lighten()` of palette steps (the mapping table is in docs/design/decisions/0017-telegram.md). `npm run check` compares the *compiled* declaration, so the pattern names the re-derived colour, not the Less call."
+      },
+      {
+        "pattern": "^--color-(background|background-compact-menu|background-compact-menu-reactions|background-compact-menu-hover|background-menu-separator|borders-alternate|item-active|toast-background|default-shadow|light-shadow|marked|light-coral|code-bg|code-own-bg|message-meta-own): rgba\\([0-9]+, [0-9]+, [0-9]+, [0-9.]+\\) !important$",
+        "reason": "same, for the values the baseline wrote as an eight-digit alpha hex (`#1e1e2edd`, `#11111b66`, …): the alpha suffix is what the shared palette cannot express, so the port writes `fade()` of the palette step the token maps to and the compiled `rgba()` is reported here"
+      },
+      {
+        "pattern": "^--color-peer-bg(-active)?-[0-9]+: rgba\\([0-9]+, [0-9]+, [0-9]+, [0-9.]+\\) !important$",
+        "reason": "a peer colour's 10.2 %/16.86 % wash, written as `fade()` of the same palette step its `--color-peer-N` colour carries (docs/design/decisions/0017-telegram.md)"
+      },
+      {
+        "pattern": "^--color-primary-shade-rgb: [0-9.]+, [0-9.]+, [0-9.]+ !important$",
+        "reason": "the `R, G, B` companion of `--color-primary-shade`, taken with red()/green()/blue() of the port's `@tg-primary` mix; the channels are fractional where the baseline rounded them to `117, 98, 147`"
+      },
+      {
+        "pattern": "^border-(start-start|start-end|end-start|end-end)-radius: 0 !important$",
+        "reason": "#lib.square-hard()'s corner longhands: the shorthand already zeroes them at computed-value time, the longhands matter when the site sets one on an equal-specificity selector (docs/design/square-ui.md)"
+      },
+      {
+        "pattern": "^color-scheme: (dark|light) !important$",
+        "reason": "from #lib.scheme(): the flavor decides the scheme, so the browser paints scrollbars and form controls to match (the baseline hardcoded `dark` on :root and the theme scope)"
+      },
+      {
+        "pattern": "^background-color: #[0-9a-f]{6} !important$",
+        "reason": "the canvas rule: the baseline left the page background to `--color-background`, which Telegram paints from its own reset; the port states it explicitly so a light-scheme reader sees the theme immediately"
+      },
+      {
+        "pattern": "^color: #[0-9a-f]{6} !important$",
+        "reason": "the ink of the same canvas rule"
+      },
+      {
+        "pattern": "^border-radius: 0 !important$",
+        "reason": "#lib.square-hard(): the switch-governed reset for every element and pseudo-element"
+      },
+      {
+        "pattern": "^--border-[a-z0-9-]+: 0px !important$",
+        "reason": "#lib.square-tokens(): the site's own radius variables, zeroed so the utility classes that read them are square too"
+      },
+      {
+        "pattern": "^--(custom-emoji-border-radius|spoiler-morph-radius): 0px !important$",
+        "reason": "#lib.square-tokens(): the two remaining radius variables Telegram declares (read live: `--custom-emoji-border-radius`, `--spoiler-morph-radius`)"
+      },
+      {
+        "pattern": "^font-family: \"Maple Mono NF CN\"",
+        "reason": "#lib.typography(): the shared stack on text surfaces, switch-guarded"
+      },
+      {
+        "pattern": "^font-feature-settings:",
+        "reason": "#lib.typography() (the Maple Mono feature set)"
+      },
+      {
+        "pattern": "^[a-z-]*: *0px !important$",
+        "reason": "#lib.square-hard() corner longhands and the control pseudos"
+      }
+    ]
+  }
+}

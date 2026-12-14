@@ -1,0 +1,18 @@
+{
+  "slug": "web.telegram.org",
+  "url": "https://web.telegram.org/",
+  "status": "ok",
+  "httpStatus": 200,
+  "title": "Telegram Web",
+  "html": {
+    "sha256": "7f4a55f8b3642929c5e19f41fd363c938a995dceb9bb4c1c183f3e09a21164d0",
+    "bytes": 1587
+  },
+  "bundles": [],
+  "markers": {
+    "classes": [],
+    "ids": [],
+    "attributes": []
+  },
+  "error": null
+}

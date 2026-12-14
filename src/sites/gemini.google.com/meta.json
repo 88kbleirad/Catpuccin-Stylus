@@ -1,0 +1,68 @@
+{
+  "name": "Gemini Catppuccin",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/gemini.google.com",
+  "description": "Soothing pastel theme for Gemini",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Stylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "blue",
+  "status": "partial",
+  "statusNote": "the token layer is measured live on the logged-out app shell (npm run verify:live:rendered, docs/evidence/gemini.google.com/live-rendered.json): on https://gemini.google.com/app every one of the 459 custom properties the page itself defines and the artifact also declares takes the port's value after injection, in mocha and latte, the 67 (mocha) and 97 (latte) elements with a radius go to 0, and the page does not resize. The shell needs no account; docs/evidence/gemini.google.com/live-probe.json additionally finds 585 of the baseline's 745 custom-property names declared by its stylesheets — the compiled artifact declares all 745 of them — and 101 of the baseline's 382 selector parts matching: the app frame (chat-app, bard-sidenav, bard-sidenav-content, mat-icon, button, .mdc-list-item, .mdc-icon-button, .mdc-dialog__surface, .cdk-overlay-container), the composer shell and the progress spinner. Unmeasured: every surface the conversation owns, which the logged-out shell does not render — the conversation list, the user query bubble, message content, markdown and code blocks, the model selector, the chip and mention panels (.mat-mdc-standard-chip, .at-mentions-v2-panel), the tool menus (.gem-menu, .mat-mdc-menu-panel) and the composer textarea; the composer that does render is a rich-text editor, which the typography policy leaves alone, so the shared font stack is unverified on this site. Also unmeasured: the icon font, whose five ligature stacks the port drops under the collection's font policy (an adapter may not declare font-family; the ligature declarations stay). Disposition: docs/design/decisions/0016-gemini.md",
+  "match": [
+    "domain(\"gemini.google.com\")"
+  ],
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "ids": [
+      77
+    ],
+    "winner": 77,
+    "dropped": [
+      {
+        "pattern": "^-webkit-border-radius: 0 !important$",
+        "reason": "#lib.square() and #lib.square-hard() write the standard `border-radius` plus the four logical corner longhands; `-webkit-border-radius` is an obsolete alias of the same property and the shared engines emit no prefixed alias"
+      },
+      {
+        "pattern": "^border-radius: 50% !important$",
+        "reason": "the baseline's three circular exceptions — the progress spinner (mat-progress-spinner, .mdc-circular-progress, [class*=\"CircularProgress\"]), the native radio painting and the .gem-mic-button-wrapper overlay circles. The collection's square policy squares every radius and a hand-written radius is geometry the collection-wide squareUI switch cannot reach (decision 0003); x.com, reddit and tiktok record the same disposition for their circular rings. The elements keep their box, only the clipping shape changes"
+      },
+      {
+        "pattern": "^font-family: \"(?:Material|Google) Symbols",
+        "reason": "the baseline's 8 icon-font declarations (5 distinct stacks: Material Symbols Outlined/Rounded/Sharp and Google Symbols, first in the stack to fix broken ligatures). An adapter may not declare font-family — #lib.typography() owns the font policy and tools/test-adapter.mjs fails on one — and the baseline's runtime `@import` of the webfont is dropped with section 0, so the port carries the ligature declarations (font-feature-settings, font-variant-ligatures, `font-size: 0` mask routes) and lets Gemini's own bundle name the family"
+      },
+      {
+        "pattern": "^--mat-[a-z0-9-]+: rgba\\((?:137,180,250|205,214,244|17,17,27),0\\.(?:06|08|1|15|2|25|3|35|5|7)\\) !important$",
+        "reason": "the token is carried with the same palette step and the same alpha through fade(): the baseline wrote these 63 ripples, state layers and tints in the compact `rgba(r,g,b,a)` form, Less serialises `rgba(r, g, b, a)` with spaces, so only the comma spacing differs. The value is the step the RGB triple identifies (blue / text / crust) and the alpha is the baseline's own"
+      },
+      {
+        "pattern": "^background: repeating-linear-gradient\\( 180deg, #89b4fa 0%, #b4befe 12%, #cba6f7 24%, #f5c2e7 36%, #f38ba8 48%, #fab387 60%, #f9e2af 72%, #a6e3a1 84%, #89b4fa 100% \\) !important$",
+        "reason": "the `chat-app .gradient-strip` \"thinking\" rainbow — the same nine palette stops in the same order (@blue, @lavender, @mauve, @pink, @red, @peach, @yellow, @green, @blue); Less drops the interior spaces the baseline's multi-line source had inside the function call"
+      },
+      {
+        "pattern": "^--bard-color-sidenav-scrim: #11111b99 !important$",
+        "reason": "crust at 60 % alpha as an eight-digit hex: the palette module cannot express it, so the port writes fade(@crust, 60%) and Latte gets its own scrim colour"
+      }
+    ],
+    "added": [
+      {
+        "pattern": "^--mat-[a-z0-9-]+: rgba\\((?:137, 180, 250|205, 214, 244|17, 17, 27), 0\\.(?:06|08|1|15|2|25|3|35|5|7)\\) !important$",
+        "reason": "the same 63 tokens with the same palette step and alpha, in the canonical serialization Less emits (see the matching dropped entry)"
+      },
+      {
+        "pattern": "^background: repeating-linear-gradient\\(180deg, #89b4fa 0%, #b4befe 12%, #cba6f7 24%, #f5c2e7 36%, #f38ba8 48%, #fab387 60%, #f9e2af 72%, #a6e3a1 84%, #89b4fa 100%\\) !important$",
+        "reason": "the same nine stops, written as the palette steps @blue @lavender @mauve @pink @red @peach @yellow @green @blue so the strip follows the flavor"
+      },
+      {
+        "pattern": "^--bard-color-sidenav-scrim: rgba\\(17, 17, 27, 0\\.6\\) !important$",
+        "reason": "fade(@crust, 60%), the palette-derived form of the baseline's eight-digit hex"
+      },
+      {
+        "pattern": "^border-(?:start-start|start-end|end-start|end-end)-radius: 0 !important$",
+        "reason": "logical corner longhands from #lib.square() and #lib.square-hard(): the shorthand already zeroes them at computed-value time, the longhands matter when the site sets one on an equal-specificity selector (docs/design/square-ui.md)"
+      }
+    ]
+  }
+}

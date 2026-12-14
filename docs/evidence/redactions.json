@@ -1,0 +1,66 @@
+{
+  "generatedBy": "tools/lib/redact.mjs",
+  "note": "Screenshots whose machine-readable codes carried a credential: the region is replaced with opaque pixels and the payload is recorded as a SHA-256 prefix only. Nothing here is reversible; see docs/design/decisions/0022-evidence-privacy.md.",
+  "entries": [
+    {
+      "file": "docs/evidence/web.telegram.org/live-rendered-a-latte-mauve-sw1.png",
+      "at": "2026-12-14",
+      "class": "credential:telegram-login-qr",
+      "type": "QR-Code",
+      "method": "opaque-pixel-replacement",
+      "payloadSha256": "c5bd3a19c2462277",
+      "bytes": 63,
+      "region": {
+        "left": 506,
+        "top": 70,
+        "width": 266,
+        "height": 266
+      }
+    },
+    {
+      "file": "docs/evidence/web.telegram.org/live-rendered-a-mocha-mauve-sw1.png",
+      "at": "2026-12-14",
+      "class": "credential:telegram-login-qr",
+      "type": "QR-Code",
+      "method": "opaque-pixel-replacement",
+      "payloadSha256": "a439b497ffa44456",
+      "bytes": 63,
+      "region": {
+        "left": 506,
+        "top": 70,
+        "width": 266,
+        "height": 266
+      }
+    },
+    {
+      "file": "docs/evidence/web.telegram.org/live-rendered-k-latte-mauve-sw1.png",
+      "at": "2026-12-14",
+      "class": "credential:telegram-login-qr",
+      "type": "QR-Code",
+      "method": "opaque-pixel-replacement",
+      "payloadSha256": "dcff70da5bba11ee",
+      "bytes": 63,
+      "region": {
+        "left": 535,
+        "top": 232,
+        "width": 208,
+        "height": 208
+      }
+    },
+    {
+      "file": "docs/evidence/web.telegram.org/live-rendered-k-mocha-mauve-sw1.png",
+      "at": "2026-12-14",
+      "class": "credential:telegram-login-qr",
+      "type": "QR-Code",
+      "method": "opaque-pixel-replacement",
+      "payloadSha256": "dcff70da5bba11ee",
+      "bytes": 63,
+      "region": {
+        "left": 535,
+        "top": 232,
+        "width": 208,
+        "height": 208
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "id": 56,
+    "name": "dictionary.cambridge.org",
+    "enabled": true
+  },
+  "generatedBy": "tools/port-baseline.mjs",
+  "bytesIn": 11796,
+  "bytesOut": 11173,
+  "paletteCopiesDropped": [
+    {
+      "name": "--ced-crust",
+      "hex": "#11111b",
+      "token": "crust"
+    },
+    {
+      "name": "--ced-mantle",
+      "hex": "#181825",
+      "token": "mantle"
+    },
+    {
+      "name": "--ced-base",
+      "hex": "#1e1e2e",
+      "token": "base"
+    },
+    {
+      "name": "--ced-surface0",
+      "hex": "#313244",
+      "token": "surface0"
+    },
+    {
+      "name": "--ced-surface1",
+      "hex": "#45475a",
+      "token": "surface1"
+    },
+    {
+      "name": "--ced-surface2",
+      "hex": "#585b70",
+      "token": "surface2"
+    },
+    {
+      "name": "--ced-text",
+      "hex": "#cdd6f4",
+      "token": "text"
+    },
+    {
+      "name": "--ced-subtext1",
+      "hex": "#bac2de",
+      "token": "subtext1"
+    },
+    {
+      "name": "--ced-subtext0",
+      "hex": "#a6adc8",
+      "token": "subtext0"
+    },
+    {
+      "name": "--ced-overlay1",
+      "hex": "#7f849c",
+      "token": "overlay1"
+    },
+    {
+      "name": "--ced-mauve",
+      "hex": "#cba6f7",
+      "token": "mauve"
+    },
+    {
+      "name": "--ced-lavender",
+      "hex": "#b4befe",
+      "token": "lavender"
+    },
+    {
+      "name": "--ced-blue",
+      "hex": "#89b4fa",
+      "token": "blue"
+    },
+    {
+      "name": "--ced-green",
+      "hex": "#a6e3a1",
+      "token": "green"
+    },
+    {
+      "name": "--ced-yellow",
+      "hex": "#f9e2af",
+      "token": "yellow"
+    },
+    {
+      "name": "--ced-red",
+      "hex": "#f38ba8",
+      "token": "red"
+    },
+    {
+      "name": "--ced-teal",
+      "hex": "#94e2d5",
+      "token": "teal"
+    }
+  ],
+  "prefixCandidates": [
+    "ced"
+  ],
+  "copiesKeptWithToken": [],
+  "literalsKept": [
+    {
+      "literal": "#252537",
+      "count": 1
+    }
+  ],
+  "review": {
+    "radiusDeclarations": 6,
+    "radiusZero": 0,
+    "fontFamilyDeclarations": 0,
+    "layoutDeclarations": 0,
+    "importantDeclarations": 98,
+    "customPropertiesKept": 1
+  }
+}

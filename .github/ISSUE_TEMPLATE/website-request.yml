@@ -1,0 +1,69 @@
+name: Website request
+description: Ask for a Catppuccin theme for a website that has no adapter yet.
+title: "[website] <domain>"
+labels: ["website-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A new adapter starts in the `experimental` compatibility state — selectors
+        are not measured on the live site yet, so they may miss or over-reach
+        ([docs/maintenance/compatibility.md](../blob/main/docs/maintenance/compatibility.md)).
+        The workflow that turns a request into an adapter is
+        [docs/design/adding-a-website.md](../blob/main/docs/design/adding-a-website.md).
+  - type: input
+    id: site
+    attributes:
+      label: Website name
+      placeholder: Example
+    validations:
+      required: true
+  - type: input
+    id: domains
+    attributes:
+      label: Domains
+      description: Every host the adapter should apply to, comma separated.
+      placeholder: example.com, www.example.com
+    validations:
+      required: true
+  - type: dropdown
+    id: account
+    attributes:
+      label: Does the site need an account?
+      options:
+        - "no — the interesting pages are public"
+        - "yes — most of the site is behind a login"
+        - "unknown"
+    validations:
+      required: true
+  - type: checkboxes
+    id: surfaces
+    attributes:
+      label: What should be themed
+      options:
+        - label: Page background and text
+        - label: Links and buttons
+        - label: Form controls and dialogs
+        - label: Code blocks and tables
+  - type: input
+    id: browser
+    attributes:
+      label: Browser you use
+      placeholder: Firefox 141
+  - type: textarea
+    id: pages
+    attributes:
+      label: Pages to theme
+      description: Public URLs, or the page types if they need a login.
+      placeholder: |
+        https://example.com/
+        https://example.com/search?q=catppuccin
+    validations:
+      required: true
+  - type: checkboxes
+    id: experimental
+    attributes:
+      label: Compatibility
+      options:
+        - label: I understand that a new adapter ships as `experimental` until it is verified across flavors and pages, and that its selectors may change in any release until then.
+          required: true

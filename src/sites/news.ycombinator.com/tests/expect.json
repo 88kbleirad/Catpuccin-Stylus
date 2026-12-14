@@ -1,0 +1,19 @@
+{
+  "flavors": ["mocha", "latte"],
+  "checks": [
+    { "selector": "body", "property": "background-color", "equals": "@canvas" },
+    { "selector": "body", "property": "color", "equals": "@ink" },
+    { "selector": "#hnmain", "property": "background-color", "equals": "@canvas" },
+    { "selector": "#hnmain > tbody > tr:first-child > td", "property": "background-color", "equals": "@surface0" },
+    { "selector": ".titleline > a", "property": "color", "equals": "@accent-ink" },
+    { "selector": ".subtext", "property": "color", "equals": "@ink-muted" },
+    { "selector": ".comhead a", "property": "color", "equals": "@ink-muted" },
+    { "selector": ".commtext.c00", "property": "color", "equals": "@ink" },
+    { "selector": ".commtext.c5a", "property": "color", "equals": "@subtext1" },
+    { "selector": "input[name='q']", "property": "background-color", "equals": "@surface" },
+    { "selector": "input[name='q']", "property": "font-family", "contains": "Maple Mono" },
+    { "selector": "input[name='q']", "property": "border-radius", "equals": "0px" },
+    { "selector": "pre", "property": "background-color", "equals": "@canvas-alt" },
+    { "selector": "pre", "property": "font-family", "contains": "Maple Mono" }
+  ]
+}

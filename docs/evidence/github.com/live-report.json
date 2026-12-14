@@ -1,0 +1,61 @@
+{
+  "slug": "github.com",
+  "url": "https://github.com/",
+  "fetchedAt": "2026-12-11",
+  "cssBundles": [
+    "https://github.githubassets.com/assets/light-cd3e72af5b5a0f65.css",
+    "https://github.githubassets.com/assets/light_high_contrast-f75013fb8c82c062.css",
+    "https://github.githubassets.com/assets/dark-c5bda6dd9e5905d5.css",
+    "https://github.githubassets.com/assets/dark_high_contrast-6be201456497091d.css",
+    "https://github.githubassets.com/assets/light-cd3e72af5b5a0f65.css",
+    "https://github.githubassets.com/assets/light_high_contrast-f75013fb8c82c062.css",
+    "https://github.githubassets.com/assets/light_colorblind-a90205d1a04c2269.css",
+    "https://github.githubassets.com/assets/light_colorblind_high_contrast-a49824ad1929d1de.css",
+    "https://github.githubassets.com/assets/light_tritanopia-27f006e0a4ec4a4a.css",
+    "https://github.githubassets.com/assets/light_tritanopia_high_contrast-4a558ac9e0b7ce1b.css",
+    "https://github.githubassets.com/assets/dark-c5bda6dd9e5905d5.css",
+    "https://github.githubassets.com/assets/dark_high_contrast-6be201456497091d.css",
+    "https://github.githubassets.com/assets/dark_colorblind-fe10503235bef473.css",
+    "https://github.githubassets.com/assets/dark_colorblind_high_contrast-1fe5dcef3a34df37.css",
+    "https://github.githubassets.com/assets/dark_tritanopia-ee87048fcf677f2b.css",
+    "https://github.githubassets.com/assets/dark_tritanopia_high_contrast-ae0e5cf17c397d01.css",
+    "https://github.githubassets.com/assets/dark_dimmed-0cfb2bb9254750b7.css",
+    "https://github.githubassets.com/assets/dark_dimmed_high_contrast-fc1b4de5e24f2a0b.css",
+    "https://github.githubassets.com/assets/primer-primitives-0f17df7d0b69215c.css",
+    "https://github.githubassets.com/assets/primer-20737dd0e2deb192.css",
+    "https://github.githubassets.com/assets/global-eacf81a65379676b.css",
+    "https://github.githubassets.com/assets/github-70dd3871fe1c22a3.css",
+    "https://github.githubassets.com/assets/marketing-6eecdd7db22a47ce.css",
+    "https://github.githubassets.com/assets/home-b6df4faecb4733ce.css",
+    "https://github.githubassets.com/assets/app-runtime.42a75bcf5d09bcc2.module.css",
+    "https://github.githubassets.com/assets/primer-react-css.18f05ef2b3ee563a.module.css",
+    "https://github.githubassets.com/assets/react-core.a36299f47bc146ac.module.css",
+    "https://github.githubassets.com/assets/primer-react-brand-css.c4fdfa9c0ca4e4c4.module.css",
+    "https://github.githubassets.com/assets/landing-pages.ea058b9ca5a72542.module.css",
+    "https://github.githubassets.com/assets/38963.023d6e3c650a41ea.module.css",
+    "https://github.githubassets.com/assets/primer-react-brand-css.c4fdfa9c0ca4e4c4.module.css",
+    "https://github.githubassets.com/assets/37220.59073bc8a77e5d7f.module.css",
+    "https://github.githubassets.com/assets/56400.b594d38a2fb39941.module.css",
+    "https://github.githubassets.com/assets/primer-react-brand-css.c4fdfa9c0ca4e4c4.module.css",
+    "https://github.githubassets.com/assets/7207.e3ee22c9ec5e4962.module.css",
+    "https://github.githubassets.com/assets/primer-react-brand-css.c4fdfa9c0ca4e4c4.module.css",
+    "https://github.githubassets.com/assets/7309.9c829ea2dc3867b5.module.css"
+  ],
+  "window": "1280x1000",
+  "flavours": {
+    "mocha": {
+      "roundbefore": 152,
+      "roundAfter": 0,
+      "heightBefore": 13135,
+      "heightAfter": 13187,
+      "screenshot": "docs/evidence/github.com/github.com-after-mocha.png"
+    },
+    "latte": {
+      "roundbefore": 152,
+      "roundAfter": 0,
+      "heightBefore": 13135,
+      "heightAfter": 13187,
+      "screenshot": "docs/evidence/github.com/github.com-after-latte.png"
+    }
+  }
+}

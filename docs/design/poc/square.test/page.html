@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Square UI fixture — page</title>
+<style id="site">
+  /* The site's own stylesheet: the shapes the engine has to deal with. */
+  button, input, textarea, .card, dialog, .menu, .bubble, .scroll { border-radius: 8px; }
+  ul.menu li { border-radius: 6px; }
+  .card { border-radius: 12px; }                      /* plain: the reset wins */
+  #hostile-card { border-radius: 24px !important; }   /* specific + !important: the reset cannot win */
+  .hard-card { border-radius: 30px !important; }      /* class + !important: only the escalated reset wins */
+  .token-card { --card-corner-radius: 20px; border-radius: var(--card-corner-radius); }
+  .avatar { border-radius: 50%; }
+  .pseudo { display: inline-block; }
+  .pseudo::before { content: ""; display: block; width: 24px; height: 24px; background: currentColor; border-radius: 6px; }
+  dialog { padding: 8px; }
+  .scroll { overflow: auto; height: 60px; width: 200px; }
+  .scroll > div { height: 200px; }
+  .bubble, .card, .menu, dialog, button, input, textarea { padding: 8px; margin: 4px; display: inline-block; }
+</style>
+</head>
+<body>
+  <button data-probe="button">button</button>
+  <input data-probe="input" type="text" value="input">
+  <textarea data-probe="textarea" rows="2">textarea</textarea>
+  <div class="card" data-probe="card">card</div>
+  <div class="card token-card" data-probe="token-card">token card</div>
+  <div class="card" id="hostile-card" data-probe="hostile-card">hostile card</div>
+  <div class="card hard-card" data-probe="hard-card">hard card</div>
+  <dialog open data-probe="dialog">dialog</dialog>
+  <ul class="menu" data-probe="menu"><li data-probe="menu-item">item</li></ul>
+  <div class="bubble" data-probe="bubble">message bubble</div>
+  <div class="scroll" data-probe="scroll"><div>scrolled content</div></div>
+  <span class="pseudo" data-probe="pseudo">pseudo</span>
+  <input data-probe="range" type="range">
+  <img class="avatar" data-probe="avatar" alt="avatar" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+</body>
+</html>

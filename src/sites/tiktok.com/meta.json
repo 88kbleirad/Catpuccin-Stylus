@@ -1,0 +1,39 @@
+{
+  "name": "TikTok Catppuccin",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/tiktok.com",
+  "description": "Soothing pastel theme for TikTok (www.tiktok.com)",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Stylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "blue",
+  "status": "supported",
+  "statusNote": "live-verified on the logged-out feed and explore pages (8 variants); the logged-in surfaces were never inspected",
+  "match": [
+    "domain(\"tiktok.com\")",
+    "domain(\"www.tiktok.com\")"
+  ],
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "ids": [
+      32,
+      72,
+      84
+    ],
+    "winner": 84,
+    "dropped": [
+      {
+        "pattern": "^border-radius: 50% !important$",
+        "reason": "avatars and circular controls: ids 32/72 kept them round, id 84 (the winner) and the collection's square policy zero every radius, and #lib.square-hard() is measured to square them on the live feed (docs/evidence/tiktok.com)"
+      }
+    ],
+    "added": [
+      {
+        "pattern": "^border-(start-start|start-end|end-start|end-end)-radius: 0 !important$",
+        "reason": "logical corner longhands from #lib.square-hard(): the shorthand already zeroes them at computed-value time, the longhands matter when a site sets one on an equal-specificity selector (docs/design/square-ui.md)"
+      }
+    ]
+  }
+}

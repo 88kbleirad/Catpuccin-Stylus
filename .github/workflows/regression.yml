@@ -1,0 +1,86 @@
+# Scheduled regression testing: the browser gates on a clock.
+#
+#   weekly, and on demand: the per-adapter tests, the fixture matrix, the two live
+#   gates for reachable sites, and the clean-profile Stylus install acceptance
+#
+# A failure opens (or comments on) one issue labelled `regression` with the failing
+# step named; the evidence the gates wrote is uploaded either way. Nothing is
+# published.
+
+name: Regression
+
+on:
+  schedule:
+    - cron: '41 4 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: regression
+  cancel-in-progress: false
+
+jobs:
+  regression:
+    name: browser gates
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: install Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+      - name: point CHROME at the installed browser
+        run: echo "CHROME=${{ steps.chrome.outputs.chrome-path }}" >> "$GITHUB_ENV"
+      - name: install dependencies
+        run: npm ci
+      # Every capture below is redacted as it is taken, which needs zbarimg
+      # (docs/design/decisions/0022-evidence-privacy.md).
+      - name: install zbar (screenshot redaction)
+        run: sudo apt-get update -qq && sudo apt-get install -y -q zbar-tools
+      - name: adapter tests
+        run: npm run test:adapters
+      - name: validation matrix
+        run: npm run test:validate
+      - name: live gate (news.ycombinator.com)
+        run: npm run verify:live -- news.ycombinator.com https://news.ycombinator.com/ --flavor mocha,latte
+      - name: live gate (senglish.net)
+        run: npm run verify:live -- senglish.net https://senglish.net/ --flavor mocha,latte
+      - name: live rendered gate (tiktok.com)
+        run: >-
+          npm run verify:live:rendered -- tiktok.com https://www.tiktok.com/
+          --wait '[data-e2e="recommend-list-item-container"]' --dismiss Skip
+          --flavor mocha,latte
+      - name: Stylus install acceptance
+        run: npm run verify:install
+      - name: upload the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-evidence
+          path: |
+            docs/evidence/**/*.json
+            docs/evidence/**/*.png
+      - name: open or update the regression issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          body="$(printf 'Scheduled regression run failed: %s\n\nA gate above failed; the job log names it and the `regression-evidence` artifact holds what the gates measured.' "$RUN_URL")"
+          existing="$(gh issue list --label regression --state open --limit 1 --json number --jq '.[0].number')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "regression: a scheduled browser gate failed" --label regression --body "$body"
+          fi

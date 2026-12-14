@@ -1,0 +1,122 @@
+# Release: one draft GitHub Release, created only from an explicit, approved run.
+#
+#   gh workflow run release.yml -f version=1.0.1
+#
+# The `release` environment MUST be configured with required reviewers
+# (repository settings -> Environments -> release -> Required reviewers). The job
+# then pauses until someone approves the run, so nothing is created without
+# explicit authorization. The version input, the `dist/` artifact and a *draft*
+# release are the only effects: `--draft` keeps the release invisible until a
+# human publishes it, and package.json is private, so `npm publish` is never run.
+#
+# Manual prerequisite (documented here because these gates need the public
+# websites and their network, which this job does not depend on):
+#
+#   npm run verify:live -- senglish.net https://senglish.net/ --flavor mocha,latte
+#   npm run verify:live:rendered -- tiktok.com https://www.tiktok.com/ \
+#     --wait '[data-e2e="recommend-list-item-container"]' --dismiss Skip \
+#     --flavor mocha,latte
+#   npm run verify:install
+#
+# Run them and commit the refreshed evidence under docs/evidence/ before
+# dispatching this workflow; ci.yml runs the same gates on every push, so a
+# release whose evidence is stale shows up there as well.
+
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release, without the leading "v"; needs a "## [<version>]" section in CHANGELOG.md'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: draft release
+    runs-on: ubuntu-latest
+    # Pauses for the reviewers of the `release` environment (see the header).
+    environment: release
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: install dependencies
+        run: npm ci
+      # zbarimg backs verify:evidence-privacy, which reads the committed
+      # screenshots.
+      - name: install zbar (evidence privacy)
+        run: sudo apt-get update -qq && sudo apt-get install -y -q zbar-tools
+      - name: lint
+        run: npm run lint
+      - name: build
+        run: npm run build
+      - name: check generated styles
+        run: npm run check
+      - name: verify architecture
+        run: npm run verify:architecture
+      - name: verify palette
+        run: npm run verify:palette
+      - name: verify square
+        run: npm run verify:square
+      - name: verify typography
+        run: npm run verify:typography
+      # A release must not publish a URL that names a repository that does not
+      # exist, nor a screenshot carrying a credential (decisions 0021, 0022).
+      - name: verify repository identity
+        run: npm run verify:repo-identity
+      - name: verify evidence privacy
+        run: npm run verify:evidence-privacy
+      - name: audit gate
+        run: npm run audit:gate
+      - name: release check
+        run: npm run release:check
+      # The release notes are the changelog section of exactly this version; the
+      # step fails when the changelog does not document it yet.
+      - name: extract the changelog section
+        id: notes
+        env:
+          # Passed through the environment, never interpolated into the script.
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          # The tag is built from this, so a leading "v" is accepted as well.
+          version="${INPUT_VERSION#v}"
+          if ! grep -qE "^## \[${version}\]" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no '## [${version}]' section; document the release before tagging it"
+            exit 1
+          fi
+          awk -v version="$version" '
+            index($0, "## [" version "]") == 1 { found = 1; next }
+            found && substr($0, 1, 3) == "## " { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            echo "::error::the '## [${version}]' section of CHANGELOG.md is empty"
+            exit 1
+          fi
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "release notes for v${version}: $(grep -c '' release-notes.md) line(s)"
+      # Exactly the dist/ tree the gates above validated, kept for review.
+      - name: upload dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ steps.notes.outputs.version }}
+          path: dist/*
+      - name: create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.notes.outputs.version }}
+        run: |
+          set -euo pipefail
+          tag="v${VERSION}"
+          gh release create "$tag" --draft --title "$tag" --notes-file release-notes.md
+          echo "draft release ${tag} created; publishing it stays a manual decision"

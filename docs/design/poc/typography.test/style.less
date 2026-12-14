@@ -1,0 +1,24 @@
+// Typography fixture (docs/design/typography.md). It calls the engine and styles
+// nothing else that matters: the companion page (page.html) carries prose, code,
+// editors, form controls, CJK/Vietnamese/emoji text and an icon-font element, and
+// tools/verify-typography.mjs measures both switch states in headless Chromium.
+// Never installed: only the gates read docs/design/poc/.
+
+#lib.scheme();
+#lib.semantics();
+
+html,
+body {
+  background-color: @canvas !important;
+  color: @ink !important;
+}
+
+// The collection-wide contract: every adapter paints the canvas and uses the
+// accent once (verify-architecture checks both).
+::selection {
+  background-color: fade(@accent, 35%);
+  color: @ink;
+}
+
+// Only the typography engine, so any measurement change is its doing.
+#lib.typography();

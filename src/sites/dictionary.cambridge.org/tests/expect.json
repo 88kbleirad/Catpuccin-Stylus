@@ -1,0 +1,19 @@
+{
+  "flavors": ["mocha", "latte"],
+  "checks": [
+    { "selector": "body", "property": "background-color", "equals": "@base" },
+    { "selector": "body", "property": "color", "equals": "@text" },
+    { "selector": ".bh", "property": "background-color", "equals": "@mantle" },
+    { "selector": ".bp", "property": "background-color", "equals": "#252537" },
+    { "selector": "a", "property": "color", "equals": "@accent" },
+    { "selector": ".headword", "property": "color", "equals": "@mauve" },
+    { "selector": ".dgram", "property": "color", "equals": "@subtext0" },
+    { "selector": ".ddef_d", "property": "background-color", "equals": "rgba(0, 0, 0, 0)" },
+    { "selector": "hr", "property": "border-top-color", "equals": "@surface1" },
+    { "selector": "blockquote", "property": "background-color", "equals": "@mantle" },
+    { "selector": "blockquote", "property": "border-left-color", "equals": "@mauve" },
+    { "selector": "input.cdo-search-input", "property": "background-color", "equals": "@mantle" },
+    { "selector": "input.cdo-search-input", "property": "border-radius", "equals": "0px" },
+    { "selector": "input.cdo-search-input", "property": "font-family", "contains": "Maple Mono" }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Palette Engine Fixture",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/palette.test",
+  "description": "Fixture: emits every shared semantic token for palette validation",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Stylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "mauve",
+  "match": [
+    "domain(\"palette.test\")"
+  ]
+}

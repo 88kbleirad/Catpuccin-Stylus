@@ -1,0 +1,76 @@
+// Validation fixture for phase 6 (docs/testing/validation-report.md). It styles the
+// same component vocabulary the adapters target — surfaces, text, borders, code,
+// form controls, media, icon fonts, states — through the shared engines, and the
+// runner drives it across flavors, switches, schemes, viewports and zoom levels.
+// Not shipped: only the validation tools read docs/testing/.
+
+#lib.scheme();
+#lib.semantics();
+
+:root,
+html,
+body,
+body * {
+  --fixture-radius: 12px;
+}
+
+html,
+body {
+  background-color: @canvas !important;
+  color: @ink !important;
+}
+
+.card {
+  background-color: @surface !important;
+  color: @ink !important;
+  border: 1px solid @line !important;
+}
+
+.pill {
+  background-color: @accent-surface !important;
+  color: @ink !important;
+  border-radius: 999px !important;
+}
+
+// The documented exception, escalated the way an adapter must escalate it when the
+// square engine's :root:root reset is in use (docs/design/square-ui.md §5).
+:root:root [data-probe="exception-avatar"] {
+  border-radius: 50% !important;
+}
+
+.muted {
+  color: @ink-muted !important;
+}
+
+.muted-faint {
+  color: @ink-faint !important;
+}
+
+.accent-link {
+  color: @accent-ink !important;
+}
+
+.status-error {
+  color: @error !important;
+}
+
+.status-success {
+  color: @success !important;
+}
+
+.code-surface {
+  background-color: @canvas-deep !important;
+  color: @ink !important;
+  border: 1px solid @line-strong !important;
+}
+
+::selection {
+  background-color: fade(@accent, 35%);
+  color: @ink;
+}
+
+#lib.square-tokens(0px; fixture-radius);
+// A site whose own radius rules carry !important (the .pill below) needs the
+// escalated route, the same one senglish.net uses.
+#lib.square-hard();
+#lib.typography();

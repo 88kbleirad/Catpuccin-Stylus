@@ -1,0 +1,15 @@
+{
+  "name": "Example PoC Catppuccin",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/example.test",
+  "description": "Proof of concept adapter: shared configuration, isolated scope",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Stylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "mauve",
+  "match": [
+    "domain(\"example.test\")"
+  ]
+}

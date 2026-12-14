@@ -1,0 +1,555 @@
+{
+ "collectedBy": "/tmp/collect.mjs (throwaway) — phase 9.4 access evidence",
+ "requested": "https://meet.google.com/",
+ "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+ "blockingClass": "rendered",
+ "responses": [
+  {
+   "type": "Document",
+   "status": 200,
+   "url": "https://workspace.google.com/products/meet/",
+   "mime": "text/html"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://workspace.google.com/assets/BAxsLkHx.css",
+   "mime": "text/css"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://workspace.google.com/assets/BHMSHj42.css",
+   "mime": "text/css"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://www.gstatic.com/glue/cookienotificationbar/cookienotificationbar.min.css",
+   "mime": "text/css"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://workspace.google.com/assets/DOs-BB3q.css",
+   "mime": "text/css"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://workspace.google.com/assets/tzEkWEI5.css",
+   "mime": "text/css"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://fonts.googleapis.com/css?family=Material+Icons+Outlined&text=%20_acefghilnoprstuw&display=swap",
+   "mime": "text/css"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://workspace.google.com/assets/LH7r_X39.css",
+   "mime": "text/css"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://fonts.googleapis.com/css?family=Material+Icons|Google+Sans:500,700|Google+Sans+Text:400,500|Roboto:400,500&subset=latin&display=swap",
+   "mime": "text/css"
+  },
+  {
+   "type": "Document",
+   "status": 200,
+   "url": "https://workspace.google.com/js/components/utils/cookie-sharing.html?APPS_MARKETING_SIGNALS=undefined&_ga=GA1.1.967790826.1797174021&__utma=61317162.1983068731.1797174021.1797174021.1797174021.1&__utmb=61317162.0.10.1797174021&__utmc=61317162&__utmz=61317162.1797174021.1.1.utmcsr=(direct)|utmccn=(direct)|utmcmd=(none)",
+   "mime": "text/html"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://fonts.googleapis.com/css?family=Google+Sans:400|Google+Sans+Text:700|Roboto:700&subset=latin&display=swap",
+   "mime": "text/css"
+  }
+ ],
+ "failures": [
+  {
+   "url": "2710259.480",
+   "error": "net::ERR_ABORTED",
+   "blocked": null
+  }
+ ],
+ "url": "https://workspace.google.com/products/meet/",
+ "title": "Google Meet: Telefon- und Videokonferenzen online | Google Workspace",
+ "ready": "complete",
+ "theme": {
+  "htmlClass": "",
+  "bodyClass": "page--scroll-tracked page--scrolled-to-top page--scroll-up",
+  "dataTheme": null,
+  "dataColorMode": null,
+  "colorScheme": "normal"
+ },
+ "canvas": {
+  "html": "rgba(0, 0, 0, 0)",
+  "body": "rgba(0, 0, 0, 0)",
+  "ink": "rgb(32, 33, 36)"
+ },
+ "counts": {
+  "elements": 5037,
+  "round": 160,
+  "visible": 1431,
+  "inputs": 30,
+  "rounded": 160
+ },
+ "heights": {
+  "scrollingElement": 9329,
+  "body": 9265,
+  "documentElement": 9329,
+  "viewport": 913
+ },
+ "declaredCustomProperties": 21,
+ "adoptedStyleSheets": 0,
+ "adoptedRules": 0,
+ "inlineCustomPropertySamples": [
+  "html[style] { --gws-action-bar-height: 0px }",
+  "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 3 }",
+  "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 3 }",
+  "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 2 }",
+  "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 3 }",
+  "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 3 }",
+  "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 3 }",
+  "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 2 }",
+  "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 3 }",
+  "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 3 }",
+  "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 3 }",
+  "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 2 }",
+  "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 3 }",
+  "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 3 }",
+  "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 3 }",
+  "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 2 }",
+  "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 3 }",
+  "div.Spacer_spacer[style] { --gws-spacer-background-color: transparent }",
+  "div.Spacer_spacer[style] { --gws-spacer-mobile-size: 24px }",
+  "div.Spacer_spacer[style] { --gws-spacer-tablet-size: 24px }",
+  "div.Spacer_spacer[style] { --gws-spacer-desktop-size: 24px }",
+  "div.Grid_column[style] { --gws-column-tablet-start: 1 }",
+  "div.Grid_column[style] { --gws-column-tablet-end: 12 }",
+  "div.Grid_column[style] { --gws-column-laptop-start: 2 }",
+  "div.Grid_column[style] { --gws-column-laptop-end: 6 }",
+  "div.Grid_column[style] { --gws-column-tablet-start: 1 }",
+  "div.Grid_column[style] { --gws-column-tablet-end: 12 }",
+  "div.Grid_column[style] { --gws-column-laptop-start: 7 }",
+  "div.Grid_column[style] { --gws-column-laptop-end: 11 }",
+  "div.Grid_column[style] { --gws-column-tablet-start: 1 }",
+  "div.Grid_column[style] { --gws-column-tablet-end: 12 }",
+  "div.Grid_column[style] { --gws-column-laptop-start: 2 }",
+  "div.Grid_column[style] { --gws-column-laptop-end: 6 }",
+  "div.Grid_column[style] { --gws-column-tablet-start: 1 }",
+  "div.Grid_column[style] { --gws-column-tablet-end: 12 }",
+  "div.Grid_column[style] { --gws-column-laptop-start: 7 }",
+  "div.Grid_column[style] { --gws-column-laptop-end: 11 }",
+  "div.Spacer_spacer[style] { --gws-spacer-background-color: transparent }",
+  "div.Spacer_spacer[style] { --gws-spacer-mobile-size: 48px }",
+  "div.Spacer_spacer[style] { --gws-spacer-desktop-size: 60px }"
+ ],
+ "declared": {
+  "--gws-action-bar-height": [
+   "html[style] { --gws-action-bar-height: 0px }"
+  ],
+  "--subsection-column-count": [
+   "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 3 }",
+   "div.TemplateHeader_navSubsections[style] { --subsection-column-count: 2 }"
+  ],
+  "--gws-spacer-background-color": [
+   "div.Spacer_spacer[style] { --gws-spacer-background-color: transparent }"
+  ],
+  "--gws-spacer-mobile-size": [
+   "div.Spacer_spacer[style] { --gws-spacer-mobile-size: 24px }",
+   "div.Spacer_spacer[style] { --gws-spacer-mobile-size: 48px }",
+   "div.Spacer_spacer[style] { --gws-spacer-mobile-size: 92px }",
+   "div.Spacer_spacer[style] { --gws-spacer-mobile-size: 36px }",
+   "div.Spacer_spacer[style] { --gws-spacer-mobile-size: 60px }",
+   "div.Spacer_spacer[style] { --gws-spacer-mobile-size: 30px }"
+  ],
+  "--gws-spacer-tablet-size": [
+   "div.Spacer_spacer[style] { --gws-spacer-tablet-size: 24px }",
+   "div.Spacer_spacer[style] { --gws-spacer-tablet-size: 36px }"
+  ],
+  "--gws-spacer-desktop-size": [
+   "div.Spacer_spacer[style] { --gws-spacer-desktop-size: 24px }",
+   "div.Spacer_spacer[style] { --gws-spacer-desktop-size: 60px }",
+   "div.Spacer_spacer[style] { --gws-spacer-desktop-size: 120px }",
+   "div.Spacer_spacer[style] { --gws-spacer-desktop-size: 36px }",
+   "div.Spacer_spacer[style] { --gws-spacer-desktop-size: 80px }"
+  ],
+  "--gws-column-tablet-start": [
+   "div.Grid_column[style] { --gws-column-tablet-start: 1 }",
+   "div.Grid_column[style] { --gws-column-tablet-start: 2 }",
+   "div.Grid_column[style] { --gws-column-tablet-start: 3 }"
+  ],
+  "--gws-column-tablet-end": [
+   "div.Grid_column[style] { --gws-column-tablet-end: 12 }",
+   "div.Grid_column[style] { --gws-column-tablet-end: 11 }",
+   "div.Grid_column[style] { --gws-column-tablet-end: 10 }"
+  ],
+  "--gws-column-laptop-start": [
+   "div.Grid_column[style] { --gws-column-laptop-start: 2 }",
+   "div.Grid_column[style] { --gws-column-laptop-start: 7 }",
+   "div.Grid_column[style] { --gws-column-laptop-start: 1 }",
+   "div.Grid_column[style] { --gws-column-laptop-start: 8 }",
+   "div.Grid_column[style] { --gws-column-laptop-start: 6 }",
+   "div.Grid_column[style] { --gws-column-laptop-start: 4 }",
+   "div.Grid_column[style] { --gws-column-laptop-start: 3 }"
+  ],
+  "--gws-column-laptop-end": [
+   "div.Grid_column[style] { --gws-column-laptop-end: 6 }",
+   "div.Grid_column[style] { --gws-column-laptop-end: 11 }",
+   "div.Grid_column[style] { --gws-column-laptop-end: 7 }",
+   "div.Grid_column[style] { --gws-column-laptop-end: 5 }",
+   "div.Grid_column[style] { --gws-column-laptop-end: 12 }",
+   "div.Grid_column[style] { --gws-column-laptop-end: 9 }",
+   "div.Grid_column[style] { --gws-column-laptop-end: 10 }"
+  ],
+  "--text-font-weight": [
+   "h3.Text_container[style] { --text-font-weight: 500 }"
+  ],
+  "--card-count": [
+   "div.TemplateMulticolumnCarousel_cards[style] { --card-count: 3 }"
+  ],
+  "--gws-container-max-width": [
+   "div.Container_layout[style] { --gws-container-max-width: 100% }"
+  ],
+  "--gws-column-desktop-start": [
+   "div.Grid_column[style] { --gws-column-desktop-start: 2 }"
+  ],
+  "--gws-column-desktop-end": [
+   "div.Grid_column[style] { --gws-column-desktop-end: 11 }"
+  ],
+  "--material-icon": [
+   "button.button[style] { --material-icon: 'unfold_more' }",
+   "button.button[style] { --material-icon: 'arrow_circle_left' }"
+  ],
+  "--gws-template-tile-simple-padding-tablet": [
+   "div.TemplateTileSimple_wrapper[style] { --gws-template-tile-simple-padding-tablet: 60px 0 }"
+  ],
+  "--gws-template-tile-simple-padding-desktop": [
+   "div.TemplateTileSimple_wrapper[style] { --gws-template-tile-simple-padding-desktop: 80px 0 }"
+  ],
+  "--gws-template-tile-simple-bg": [
+   "div.TemplateTileSimple_wrapper[style] { --gws-template-tile-simple-bg: #F8F9FA }"
+  ],
+  "--icon-font-family": [
+   "button.button[style] { --icon-font-family: 'Material Icons Outlined' }"
+  ],
+  "--icon-direction": [
+   "button.button[style] { --icon-direction: row-reverse }"
+  ]
+ },
+ "computedOnRoot": {
+  "--gws-action-bar-height": "0px"
+ },
+ "stylesheets": [
+  {
+   "href": "https://fonts.googleapis.com/css?family=Material+Icons|Google+Sans:500,700|Google+Sans+Text:400,500|Roboto:400,500&subset=latin&display=swap",
+   "rules": 0,
+   "error": "SecurityError"
+  },
+  {
+   "href": null,
+   "rules": 1,
+   "error": null
+  },
+  {
+   "href": "https://www.gstatic.com/glue/cookienotificationbar/cookienotificationbar.min.css",
+   "rules": 0,
+   "error": "SecurityError"
+  },
+  {
+   "href": "https://fonts.googleapis.com/css?family=Material+Icons+Outlined&text=%20_acefghilnoprstuw&display=swap",
+   "rules": 0,
+   "error": "SecurityError"
+  },
+  {
+   "href": "https://workspace.google.com/assets/BAxsLkHx.css",
+   "rules": 47,
+   "error": null
+  },
+  {
+   "href": "https://workspace.google.com/assets/BHMSHj42.css",
+   "rules": 79,
+   "error": null
+  },
+  {
+   "href": "https://workspace.google.com/assets/LH7r_X39.css",
+   "rules": 1,
+   "error": null
+  },
+  {
+   "href": "https://workspace.google.com/assets/DOs-BB3q.css",
+   "rules": 1,
+   "error": null
+  },
+  {
+   "href": "https://workspace.google.com/assets/tzEkWEI5.css",
+   "rules": 282,
+   "error": null
+  },
+  {
+   "href": "https://fonts.googleapis.com/css?family=Google+Sans:400|Google+Sans+Text:700|Roboto:700&subset=latin&display=swap",
+   "rules": 0,
+   "error": "SecurityError"
+  }
+ ],
+ "dom": {
+  "ids": [
+   "glue-cookie-notification-bar-1",
+   "glue-cookie-notification-bar-1-label",
+   "root",
+   "mobile-nav",
+   "header-search-clip",
+   "main",
+   "m1",
+   "m2",
+   "m2-1",
+   "m2-2",
+   "m3",
+   "m4",
+   "gemini-in-meet",
+   "m6",
+   "flexible",
+   "m8",
+   "enhance",
+   "m10",
+   "m11",
+   "m12",
+   "collaborate",
+   "m14",
+   "m15",
+   "m16",
+   "m17",
+   "m18",
+   "secure",
+   "m20",
+   "hardware",
+   "m22",
+   "premium",
+   "m24",
+   "m25",
+   "m26",
+   "customers",
+   "m27-1",
+   "m27-2",
+   "m27-3",
+   "m27-4",
+   "m27-5"
+  ],
+  "testids": [],
+  "attributes": [
+   "class",
+   "id",
+   "aria-labelledby",
+   "role",
+   "data-nosnippet",
+   "tabindex",
+   "style",
+   "href",
+   "rel",
+   "aria-describedby",
+   "target",
+   "aria-label",
+   "data-wisp-detect",
+   "nonce",
+   "data-condition-type",
+   "data-match-value",
+   "slot",
+   "data-show-footer-action-bar",
+   "type",
+   "data-g-event",
+   "data-g-action",
+   "data-g-label",
+   "command",
+   "commandfor",
+   "xmlns",
+   "height",
+   "viewBox",
+   "width",
+   "fill",
+   "d",
+   "closedby",
+   "event",
+   "open",
+   "data-nav-icon",
+   "src",
+   "alt",
+   "loading",
+   "srcset",
+   "sizes",
+   "data-uj-def",
+   "data-href-android",
+   "data-href-ios",
+   "core-nav",
+   "api-endpoint",
+   "search-page-url",
+   "placeholder",
+   "search-subjects",
+   "suggestions-id",
+   "locale",
+   "aria-expanded",
+   "aria-hidden",
+   "clip-path",
+   "data-slot-id",
+   "visible",
+   "active",
+   "data-module",
+   "data-g-section-id",
+   "data-spacer-mobile",
+   "action",
+   "tracking-label"
+  ],
+  "tagNames": [
+   "div",
+   "p",
+   "span",
+   "a",
+   "button",
+   "script",
+   "gws-dynamic-module-container",
+   "gws-header",
+   "header",
+   "svg",
+   "path",
+   "dialog",
+   "details",
+   "summary",
+   "img",
+   "picture",
+   "nav",
+   "strong",
+   "gws-search-header-trigger",
+   "g",
+   "defs",
+   "clippath",
+   "rect",
+   "gws-action-bar",
+   "main",
+   "section",
+   "h1",
+   "gws-join-meeting",
+   "gws-tooltip",
+   "gws-popover",
+   "source",
+   "gws-jump-action-button",
+   "gws-jumplinks",
+   "h2",
+   "h3",
+   "gws-accordion-5050-container",
+   "gws-accordion-item",
+   "sup",
+   "gws-carousel",
+   "figure",
+   "blockquote",
+   "figcaption",
+   "gws-details-group",
+   "gws-toggle-button",
+   "slot",
+   "li",
+   "gws-details",
+   "gws-footer",
+   "gws-newsletter-intake-form",
+   "form",
+   "md-outlined-text-field",
+   "gws-phone-input",
+   "md-outlined-select",
+   "md-select-option",
+   "label",
+   "md-checkbox",
+   "hr",
+   "ul",
+   "input",
+   "footer"
+  ],
+  "classSamples": [
+   "glue-cookie-notification-bar",
+   "glue-cookie-notification-bar__text",
+   "glue-cookie-notification-bar__more",
+   "glue-cookie-notification-bar__accept",
+   "base_main",
+   "TemplateHeader_dynamicConditionalModule",
+   "TemplateHeader_header",
+   "TemplateHeader_headerContent",
+   "TemplateHeader_headerDesktopNav",
+   "TemplateHeader_hamburgerWrapper",
+   "TemplateHeader_hamburgerButton",
+   "TemplateHeader_hamburgerOpen",
+   "TemplateHeader_hamburgerClose",
+   "TemplateHeader_mobileNav",
+   "TemplateHeader_mobileNavContent",
+   "TemplateHeader_mobileNavGroup",
+   "TemplateHeader_mobileNavGroupButton",
+   "TemplateHeader_mobileNavSubsections",
+   "TemplateHeader_mobileNavSubsection",
+   "TemplateHeader_mobileNavSubsectionTitle",
+   "TemplateHeader_mobileNavItems",
+   "TemplateHeader_mobileNavItem",
+   "TemplateHeader_mobileNavItemText",
+   "TemplateHeader_mobileNavAside",
+   "TemplateHeader_mobileNavAsideItem",
+   "TemplateHeader_mobileNavItemIcon",
+   "TemplateHeader_mobileNavItemBadge",
+   "TemplateHeader_mobileNavItemBadge--grey",
+   "TemplateHeader_mobileNavButtons",
+   "gws-button",
+   "button",
+   "button--small",
+   "button--medium",
+   "button__content",
+   "TemplateHeader_mobileNavFooter",
+   "breakpoints--mobile",
+   "breakpoints--tablet",
+   "button--full-width",
+   "breakpoints--desktop",
+   "TemplateHeader_headerLogos",
+   "TemplateHeader_headerLogo",
+   "TemplateHeader_headerNav",
+   "TemplateHeader_headerSkipDesktop",
+   "TemplateHeader_headerNavGroup",
+   "TemplateHeader_headerNavGroupButton",
+   "TemplateHeader_navDropdown",
+   "TemplateHeader_navDropdownContainer",
+   "TemplateHeader_navDropdownClose",
+   "TemplateHeader_navDropdownContentWrapper",
+   "TemplateHeader_navDropdownContent",
+   "TemplateHeader_navDropdownHeader",
+   "TemplateHeader_navDropdownHeaderTitle",
+   "TemplateHeader_navSubsections",
+   "TemplateHeader_navSubsection",
+   "TemplateHeader_navSubsectionTitle",
+   "TemplateHeader_navItem",
+   "TemplateHeader_navItemText",
+   "TemplateHeader_navItemTitleRow",
+   "TemplateHeader_navItemTitle",
+   "TemplateHeader_navItemDescription",
+   "TemplateHeader_navAsideContainer",
+   "TemplateHeader_navAsideItem",
+   "--active",
+   "TemplateHeader_navItemIcon",
+   "TemplateHeader_navItemBadge",
+   "TemplateHeader_navItemBadge--grey",
+   "TemplateHeader_navAsideItem--noMargin",
+   "TemplateHeader_navDropdownHeaderButtons",
+   "TemplateHeader_headerAside",
+   "TemplateHeader_headerAsideWithSearch",
+   "AiSearchTrigger_searchTrigger",
+   "AiSearchTrigger_searchTriggerButton",
+   "WispParticle_wispParticleContainer",
+   "TemplateHeader_tabletNav",
+   "TemplateHeader_dynamicFallbackModule",
+   "Spacer_spacer",
+   "Spacer_filled",
+   "Spacer_desktop",
+   "Spacer_tablet",
+   "Spacer_mobile"
+  ],
+  "text": "Auf workspace.google.com werden Google eigene Cookies verwendet, um Google-Dienste bereitzustellen, deren Qualität zu verbessern und Datenverkehr zu analysieren. Weitere Informationen Ausblenden Skip to main content Lösungen Produkte Branchen KI Preise Ressourcen Meet für Unternehmen testen Anmelden KI-gestützte Videoanrufe KI-gestützte Videoanrufe können die Zusammenarbeit und den Austausch erleichtern. Anmelden Meet für Unternehmen testen Jetzt an einer Besprechung teilnehmen Gemini in Google "
+ },
+ "notes": []
+}

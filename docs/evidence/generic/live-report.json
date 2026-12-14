@@ -1,0 +1,150 @@
+{
+  "generated": "experimental/generic.user.css",
+  "version": "1.4.0",
+  "domains": [
+    "lite.cnn.com",
+    "example.com"
+  ],
+  "variants": {
+    "lite.cnn.com-mocha": {
+      "url": "https://lite.cnn.com/",
+      "before": {
+        "url": "https://lite.cnn.com/",
+        "canvas": {
+          "html": "rgba(0, 0, 0, 0)",
+          "body": "rgba(0, 0, 0, 0)"
+        },
+        "ink": "rgb(0, 0, 0)",
+        "link": "rgb(204, 0, 0)",
+        "elements": 618,
+        "visible": 246,
+        "height": 3084,
+        "ownBackgrounds": 5
+      },
+      "after": {
+        "url": "https://lite.cnn.com/",
+        "canvas": {
+          "html": "rgb(30, 30, 46)",
+          "body": "rgb(30, 30, 46)"
+        },
+        "ink": "rgb(205, 214, 244)",
+        "link": "rgb(203, 166, 247)",
+        "elements": 618,
+        "visible": 246,
+        "height": 3084,
+        "ownBackgrounds": 5
+      },
+      "heightDelta": 0,
+      "unthemedShare": 0.02,
+      "screenshots": [
+        "docs/evidence/generic/lite.cnn.com-before.png",
+        "docs/evidence/generic/lite.cnn.com-after-mocha.png"
+      ]
+    },
+    "example.com-mocha": {
+      "url": "https://example.com/",
+      "before": {
+        "url": "https://example.com/",
+        "canvas": {
+          "html": "rgb(238, 238, 238)",
+          "body": "rgba(0, 0, 0, 0)"
+        },
+        "ink": "rgb(0, 0, 0)",
+        "link": "rgb(0, 0, 238)",
+        "elements": 14,
+        "visible": 12,
+        "height": 871,
+        "ownBackgrounds": 0
+      },
+      "after": {
+        "url": "https://example.com/",
+        "canvas": {
+          "html": "rgb(30, 30, 46)",
+          "body": "rgb(30, 30, 46)"
+        },
+        "ink": "rgb(205, 214, 244)",
+        "link": "rgb(203, 166, 247)",
+        "elements": 14,
+        "visible": 12,
+        "height": 871,
+        "ownBackgrounds": 0
+      },
+      "heightDelta": 0,
+      "unthemedShare": 0,
+      "screenshots": [
+        "docs/evidence/generic/example.com-before.png",
+        "docs/evidence/generic/example.com-after-mocha.png"
+      ]
+    },
+    "lite.cnn.com-latte": {
+      "url": "https://lite.cnn.com/",
+      "before": {
+        "url": "https://lite.cnn.com/",
+        "canvas": {
+          "html": "rgba(0, 0, 0, 0)",
+          "body": "rgba(0, 0, 0, 0)"
+        },
+        "ink": "rgb(0, 0, 0)",
+        "link": "rgb(204, 0, 0)",
+        "elements": 618,
+        "visible": 246,
+        "height": 3084,
+        "ownBackgrounds": 5
+      },
+      "after": {
+        "url": "https://lite.cnn.com/",
+        "canvas": {
+          "html": "rgb(239, 241, 245)",
+          "body": "rgb(239, 241, 245)"
+        },
+        "ink": "rgb(76, 79, 105)",
+        "link": "rgb(136, 57, 239)",
+        "elements": 618,
+        "visible": 246,
+        "height": 3084,
+        "ownBackgrounds": 5
+      },
+      "heightDelta": 0,
+      "unthemedShare": 0.02,
+      "screenshots": [
+        "docs/evidence/generic/lite.cnn.com-before.png",
+        "docs/evidence/generic/lite.cnn.com-after-latte.png"
+      ]
+    },
+    "example.com-latte": {
+      "url": "https://example.com/",
+      "before": {
+        "url": "https://example.com/",
+        "canvas": {
+          "html": "rgb(238, 238, 238)",
+          "body": "rgba(0, 0, 0, 0)"
+        },
+        "ink": "rgb(0, 0, 0)",
+        "link": "rgb(0, 0, 238)",
+        "elements": 14,
+        "visible": 12,
+        "height": 871,
+        "ownBackgrounds": 0
+      },
+      "after": {
+        "url": "https://example.com/",
+        "canvas": {
+          "html": "rgb(239, 241, 245)",
+          "body": "rgb(239, 241, 245)"
+        },
+        "ink": "rgb(76, 79, 105)",
+        "link": "rgb(136, 57, 239)",
+        "elements": 14,
+        "visible": 12,
+        "height": 871,
+        "ownBackgrounds": 0
+      },
+      "heightDelta": 0,
+      "unthemedShare": 0,
+      "screenshots": [
+        "docs/evidence/generic/example.com-before.png",
+        "docs/evidence/generic/example.com-after-latte.png"
+      ]
+    }
+  }
+}

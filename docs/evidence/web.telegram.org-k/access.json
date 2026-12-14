@@ -1,0 +1,658 @@
+{
+ "collectedBy": "/tmp/collect.mjs (throwaway) — phase 9.4 access evidence",
+ "requested": "https://web.telegram.org/k/",
+ "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+ "blockingClass": "rendered",
+ "responses": [
+  {
+   "type": "Document",
+   "status": 200,
+   "url": "https://web.telegram.org/k/",
+   "mime": "text/html"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://web.telegram.org/k/index-Dyi2ZmBt.css",
+   "mime": "text/css"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://web.telegram.org/k/mountAuthFlow-D72jBH2T.css",
+   "mime": "text/css"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://web.telegram.org/k/mediaHeader-BFMTd5vc.css",
+   "mime": "text/css"
+  }
+ ],
+ "failures": [
+  {
+   "url": "2581124.63",
+   "error": "net::ERR_ABORTED",
+   "blocked": null
+  },
+  {
+   "url": "2581124.64",
+   "error": "net::ERR_ABORTED",
+   "blocked": null
+  },
+  {
+   "url": "2581124.65",
+   "error": "net::ERR_ABORTED",
+   "blocked": null
+  }
+ ],
+ "url": "https://web.telegram.org/k/",
+ "title": "Telegram Web",
+ "ready": "complete",
+ "theme": {
+  "htmlClass": "custom-scroll no-touch",
+  "bodyClass": "animation-level-1 animation-level-2 has-auth-pages rounded-sections right-column-floats",
+  "dataTheme": null,
+  "dataColorMode": null,
+  "colorScheme": "normal"
+ },
+ "canvas": {
+  "html": "rgba(0, 0, 0, 0)",
+  "body": "rgb(255, 255, 255)",
+  "ink": "rgb(0, 0, 0)"
+ },
+ "counts": {
+  "elements": 101,
+  "round": 13,
+  "visible": 50,
+  "inputs": 0,
+  "rounded": 13
+ },
+ "heights": {
+  "scrollingElement": 913,
+  "body": 913,
+  "documentElement": 913,
+  "viewport": 913
+ },
+ "declaredCustomProperties": 83,
+ "adoptedStyleSheets": 0,
+ "adoptedRules": 0,
+ "inlineCustomPropertySamples": [
+  "html.custom-scroll[style] { --default-column-width: 360px }",
+  "html.custom-scroll[style] { --left-column-visual-width: 360px }",
+  "html.custom-scroll[style] { --left-column-width: 360px }",
+  "html.custom-scroll[style] { --right-column-width: 360px }",
+  "html.custom-scroll[style] { --middle-column-width: 1248px }",
+  "html.custom-scroll[style] { --middle-column-width-value: 1248 }",
+  "html.custom-scroll[style] { --folders-sidebar-width: 72px }",
+  "html.custom-scroll[style] { --folders-sidebar-offset: 0px }",
+  "html.custom-scroll[style] { --chat-width: 696px }",
+  "html.custom-scroll[style] { --right-sidebar-fits: 1480px }",
+  "html.custom-scroll[style] { --page-chats-padding: 16px }",
+  "html.custom-scroll[style] { --vh: 9.13px }",
+  "html.custom-scroll[style] { --unread-messages-text: \"Unread Messages\" }",
+  "html.custom-scroll[style] { --primary-button-color: #3390ec }",
+  "html.custom-scroll[style] { --primary-color: #3390ec }",
+  "html.custom-scroll[style] { --primary-color-rgb: 51,144,236 }",
+  "html.custom-scroll[style] { --light-primary-color: rgba(51, 144, 236, 0.08) }",
+  "html.custom-scroll[style] { --light-filled-primary-color: #eef6fd }",
+  "html.custom-scroll[style] { --dark-primary-color: hsl(209.83783783783787, 82.95964125560539%, 52.27450980392157%) }",
+  "html.custom-scroll[style] { --link-color: #3390ec }",
+  "html.custom-scroll[style] { --saved-color: #3390ec }",
+  "html.custom-scroll[style] { --light-filled-saved-color: #7cb7f2 }",
+  "html.custom-scroll[style] { --message-out-gradient: none }",
+  "html.custom-scroll[style] { --message-out-gradient-image-0: none }",
+  "html.custom-scroll[style] { --message-out-gradient-image-1: none }",
+  "html.custom-scroll[style] { --message-out-gradient-image-2: none }",
+  "html.custom-scroll[style] { --message-out-gradient-image-3: none }",
+  "html.custom-scroll[style] { --message-out-gradient-image-4: none }",
+  "html.custom-scroll[style] { --message-out-gradient-image-5: none }",
+  "html.custom-scroll[style] { --message-out-gradient-image-6: none }",
+  "html.custom-scroll[style] { --message-out-gradient-image-7: none }",
+  "html.custom-scroll[style] { --message-out-gradient-freeform: 0 }",
+  "html.custom-scroll[style] { --message-out-gradient-rendering: auto }",
+  "html.custom-scroll[style] { --message-out-gradient-display: none }",
+  "html.custom-scroll[style] { --message-out-gradient-next-display: none }",
+  "html.custom-scroll[style] { --message-out-gradient-content-background: initial }",
+  "html.custom-scroll[style] { --message-out-gradient-under: transparent }",
+  "html.custom-scroll[style] { --message-out-gradient-light-primary-color: initial }",
+  "html.custom-scroll[style] { --message-out-gradient-solid-color: initial }",
+  "html.custom-scroll[style] { --message-out-background-color: #e3fee0 }"
+ ],
+ "declared": {
+  "--default-column-width": [
+   "html.custom-scroll[style] { --default-column-width: 360px }"
+  ],
+  "--left-column-visual-width": [
+   "html.custom-scroll[style] { --left-column-visual-width: 360px }"
+  ],
+  "--left-column-width": [
+   "html.custom-scroll[style] { --left-column-width: 360px }"
+  ],
+  "--right-column-width": [
+   "html.custom-scroll[style] { --right-column-width: 360px }"
+  ],
+  "--middle-column-width": [
+   "html.custom-scroll[style] { --middle-column-width: 1248px }"
+  ],
+  "--middle-column-width-value": [
+   "html.custom-scroll[style] { --middle-column-width-value: 1248 }"
+  ],
+  "--folders-sidebar-width": [
+   "html.custom-scroll[style] { --folders-sidebar-width: 72px }"
+  ],
+  "--folders-sidebar-offset": [
+   "html.custom-scroll[style] { --folders-sidebar-offset: 0px }"
+  ],
+  "--chat-width": [
+   "html.custom-scroll[style] { --chat-width: 696px }"
+  ],
+  "--right-sidebar-fits": [
+   "html.custom-scroll[style] { --right-sidebar-fits: 1480px }"
+  ],
+  "--page-chats-padding": [
+   "html.custom-scroll[style] { --page-chats-padding: 16px }",
+   "div.tabs-tab[style] { --page-chats-padding: 16px }"
+  ],
+  "--vh": [
+   "html.custom-scroll[style] { --vh: 9.13px }"
+  ],
+  "--unread-messages-text": [
+   "html.custom-scroll[style] { --unread-messages-text: \"Unread Messages\" }"
+  ],
+  "--primary-button-color": [
+   "html.custom-scroll[style] { --primary-button-color: #3390ec }"
+  ],
+  "--primary-color": [
+   "html.custom-scroll[style] { --primary-color: #3390ec }"
+  ],
+  "--primary-color-rgb": [
+   "html.custom-scroll[style] { --primary-color-rgb: 51,144,236 }"
+  ],
+  "--light-primary-color": [
+   "html.custom-scroll[style] { --light-primary-color: rgba(51, 144, 236, 0.08) }"
+  ],
+  "--light-filled-primary-color": [
+   "html.custom-scroll[style] { --light-filled-primary-color: #eef6fd }"
+  ],
+  "--dark-primary-color": [
+   "html.custom-scroll[style] { --dark-primary-color: hsl(209.83783783783787, 82.95964125560539%, 52.27450980392157%) }"
+  ],
+  "--link-color": [
+   "html.custom-scroll[style] { --link-color: #3390ec }"
+  ],
+  "--saved-color": [
+   "html.custom-scroll[style] { --saved-color: #3390ec }"
+  ],
+  "--light-filled-saved-color": [
+   "html.custom-scroll[style] { --light-filled-saved-color: #7cb7f2 }"
+  ],
+  "--message-out-gradient": [
+   "html.custom-scroll[style] { --message-out-gradient: none }"
+  ],
+  "--message-out-gradient-image-0": [
+   "html.custom-scroll[style] { --message-out-gradient-image-0: none }"
+  ],
+  "--message-out-gradient-image-1": [
+   "html.custom-scroll[style] { --message-out-gradient-image-1: none }"
+  ],
+  "--message-out-gradient-image-2": [
+   "html.custom-scroll[style] { --message-out-gradient-image-2: none }"
+  ],
+  "--message-out-gradient-image-3": [
+   "html.custom-scroll[style] { --message-out-gradient-image-3: none }"
+  ],
+  "--message-out-gradient-image-4": [
+   "html.custom-scroll[style] { --message-out-gradient-image-4: none }"
+  ],
+  "--message-out-gradient-image-5": [
+   "html.custom-scroll[style] { --message-out-gradient-image-5: none }"
+  ],
+  "--message-out-gradient-image-6": [
+   "html.custom-scroll[style] { --message-out-gradient-image-6: none }"
+  ],
+  "--message-out-gradient-image-7": [
+   "html.custom-scroll[style] { --message-out-gradient-image-7: none }"
+  ],
+  "--message-out-gradient-freeform": [
+   "html.custom-scroll[style] { --message-out-gradient-freeform: 0 }"
+  ],
+  "--message-out-gradient-rendering": [
+   "html.custom-scroll[style] { --message-out-gradient-rendering: auto }"
+  ],
+  "--message-out-gradient-display": [
+   "html.custom-scroll[style] { --message-out-gradient-display: none }"
+  ],
+  "--message-out-gradient-next-display": [
+   "html.custom-scroll[style] { --message-out-gradient-next-display: none }"
+  ],
+  "--message-out-gradient-content-background": [
+   "html.custom-scroll[style] { --message-out-gradient-content-background: initial }"
+  ],
+  "--message-out-gradient-under": [
+   "html.custom-scroll[style] { --message-out-gradient-under: transparent }"
+  ],
+  "--message-out-gradient-light-primary-color": [
+   "html.custom-scroll[style] { --message-out-gradient-light-primary-color: initial }"
+  ],
+  "--message-out-gradient-solid-color": [
+   "html.custom-scroll[style] { --message-out-gradient-solid-color: initial }"
+  ],
+  "--message-out-background-color": [
+   "html.custom-scroll[style] { --message-out-background-color: #e3fee0 }"
+  ],
+  "--message-out-background-color-rgb": [
+   "html.custom-scroll[style] { --message-out-background-color-rgb: 227,254,224 }"
+  ],
+  "--light-message-out-background-color": [
+   "html.custom-scroll[style] { --light-message-out-background-color: rgba(227, 254, 224, 0.12) }"
+  ],
+  "--light-filled-message-out-background-color": [
+   "html.custom-scroll[style] { --light-filled-message-out-background-color: #fbfefb }"
+  ],
+  "--dark-message-out-background-color": [
+   "html.custom-scroll[style] { --dark-message-out-background-color: hsl(114.00000000000001, 93.75000000000003%, 81.72549019607843%) }"
+  ],
+  "--message-out-primary-color": [
+   "html.custom-scroll[style] { --message-out-primary-color: #5ca853 }"
+  ],
+  "--message-out-primary-color-rgb": [
+   "html.custom-scroll[style] { --message-out-primary-color-rgb: 92,168,83 }"
+  ],
+  "--light-message-out-primary-color": [
+   "html.custom-scroll[style] { --light-message-out-primary-color: rgba(92, 168, 83, 0.08) }"
+  ],
+  "--light-filled-message-out-primary-color": [
+   "html.custom-scroll[style] { --light-filled-message-out-primary-color: #d8f7d4 }"
+  ],
+  "--surface-color": [
+   "html.custom-scroll[style] { --surface-color: #ffffff }"
+  ],
+  "--surface-color-rgb": [
+   "html.custom-scroll[style] { --surface-color-rgb: 255,255,255 }"
+  ],
+  "--danger-button-color": [
+   "html.custom-scroll[style] { --danger-button-color: #df3f40 }"
+  ],
+  "--danger-color": [
+   "html.custom-scroll[style] { --danger-color: #df3f40 }"
+  ],
+  "--danger-color-rgb": [
+   "html.custom-scroll[style] { --danger-color-rgb: 223,63,64 }"
+  ],
+  "--light-danger-color": [
+   "html.custom-scroll[style] { --light-danger-color: rgba(223, 63, 64, 0.08) }"
+  ],
+  "--dark-danger-color": [
+   "html.custom-scroll[style] { --dark-danger-color: hsl(359.625, 71.42857142857143%, 48.07843137254902%) }"
+  ],
+  "--primary-text-color": [
+   "html.custom-scroll[style] { --primary-text-color: #000000 }"
+  ],
+  "--primary-text-color-rgb": [
+   "html.custom-scroll[style] { --primary-text-color-rgb: 0,0,0 }"
+  ],
+  "--secondary-button-color": [
+   "html.custom-scroll[style] { --secondary-button-color: #707579 }"
+  ],
+  "--secondary-text-color": [
+   "html.custom-scroll[style] { --secondary-text-color: #707579 }"
+  ],
+  "--secondary-text-color-rgb": [
+   "html.custom-scroll[style] { --secondary-text-color-rgb: 112,117,121 }"
+  ],
+  "--light-secondary-text-color": [
+   "html.custom-scroll[style] { --light-secondary-text-color: rgba(112, 117, 121, 0.08) }"
+  ],
+  "--light-filled-secondary-text-color": [
+   "html.custom-scroll[style] { --light-filled-secondary-text-color: #f3f3f4 }"
+  ],
+  "--message-background-color": [
+   "html.custom-scroll[style] { --message-background-color: #ffffff }"
+  ],
+  "--light-message-background-color": [
+   "html.custom-scroll[style] { --light-message-background-color: rgba(255, 255, 255, 0.08) }"
+  ],
+  "--light-filled-message-background-color": [
+   "html.custom-scroll[style] { --light-filled-message-background-color: #ffffff }"
+  ],
+  "--dark-message-background-color": [
+   "html.custom-scroll[style] { --dark-message-background-color: hsl(0, 0%, 92%) }"
+  ],
+  "--green-color": [
+   "html.custom-scroll[style] { --green-color: #70b768 }"
+  ],
+  "--green-color-rgb": [
+   "html.custom-scroll[style] { --green-color-rgb: 112,183,104 }"
+  ],
+  "--background-color": [
+   "html.custom-scroll[style] { --background-color: #f4f4f5 }"
+  ],
+  "--background-color-rgb": [
+   "html.custom-scroll[style] { --background-color-rgb: 244,244,245 }"
+  ],
+  "--body-background-color": [
+   "html.custom-scroll[style] { --body-background-color: #ffffff }"
+  ],
+  "--body-background-color-rgb": [
+   "html.custom-scroll[style] { --body-background-color-rgb: 255,255,255 }"
+  ],
+  "--border-color": [
+   "html.custom-scroll[style] { --border-color: #dfe1e5 }"
+  ],
+  "--secondary-color": [
+   "html.custom-scroll[style] { --secondary-color: #c4c9cc }"
+  ],
+  "--input-search-background-color": [
+   "html.custom-scroll[style] { --input-search-background-color: #ffffff }"
+  ],
+  "--reaction-paid-outside-background-color": [
+   "html.custom-scroll[style] { --reaction-paid-outside-background-color: #FEF1D4 }"
+  ],
+  "--reaction-paid-outside-color": [
+   "html.custom-scroll[style] { --reaction-paid-outside-color: #D3720A }"
+  ],
+  "--reaction-paid-outside-chosen-background-color": [
+   "html.custom-scroll[style] { --reaction-paid-outside-chosen-background-color: #FFBC2E }"
+  ],
+  "--message-highlighting-color": [
+   "html.custom-scroll[style] { --message-highlighting-color: hsla(103.40425531914893, 39.17142857142857%, 42.69607843137255%, .4) }"
+  ],
+  "--message-highlighting-color-rgb": [
+   "html.custom-scroll[style] { --message-highlighting-color-rgb: 90,152,66 }"
+  ],
+  "--message-highlighting-alpha": [
+   "html.custom-scroll[style] { --message-highlighting-alpha: 0.4 }"
+  ],
+  "--opacity-max": [
+   "canvas._CanvasCommon_8l55w_40[style] { --opacity-max: 0.5 }"
+  ],
+  "--sticker-size": [
+   "div._sticker_16kfa_21[style] { --sticker-size: 240px }"
+  ]
+ },
+ "computedOnRoot": {
+  "--default-column-width": "360px",
+  "--left-column-visual-width": "360px",
+  "--left-column-width": "360px",
+  "--right-column-width": "360px",
+  "--middle-column-width": "1248px",
+  "--middle-column-width-value": "1248",
+  "--folders-sidebar-width": "72px",
+  "--folders-sidebar-offset": "0px",
+  "--chat-width": "696px",
+  "--right-sidebar-fits": "1480px",
+  "--page-chats-padding": "16px",
+  "--vh": "9.13px",
+  "--unread-messages-text": "\"Unread Messages\"",
+  "--primary-button-color": "#3390ec",
+  "--primary-color": "#3390ec",
+  "--primary-color-rgb": "51,144,236",
+  "--light-primary-color": "rgba(51, 144, 236, 0.08)",
+  "--light-filled-primary-color": "#eef6fd",
+  "--dark-primary-color": "hsl(209.83783783783787, 82.95964125560539%, 52.27450980392157%)",
+  "--link-color": "#3390ec",
+  "--saved-color": "#3390ec",
+  "--light-filled-saved-color": "#7cb7f2",
+  "--message-out-gradient": "none",
+  "--message-out-gradient-image-0": "none",
+  "--message-out-gradient-image-1": "none",
+  "--message-out-gradient-image-2": "none",
+  "--message-out-gradient-image-3": "none",
+  "--message-out-gradient-image-4": "none",
+  "--message-out-gradient-image-5": "none",
+  "--message-out-gradient-image-6": "none",
+  "--message-out-gradient-image-7": "none",
+  "--message-out-gradient-freeform": "0",
+  "--message-out-gradient-rendering": "auto",
+  "--message-out-gradient-display": "none",
+  "--message-out-gradient-next-display": "none",
+  "--message-out-gradient-under": "transparent",
+  "--message-out-background-color": "#e3fee0",
+  "--message-out-background-color-rgb": "227,254,224",
+  "--light-message-out-background-color": "rgba(227, 254, 224, 0.12)",
+  "--light-filled-message-out-background-color": "#fbfefb",
+  "--dark-message-out-background-color": "hsl(114.00000000000001, 93.75000000000003%, 81.72549019607843%)",
+  "--message-out-primary-color": "#5ca853",
+  "--message-out-primary-color-rgb": "92,168,83",
+  "--light-message-out-primary-color": "rgba(92, 168, 83, 0.08)",
+  "--light-filled-message-out-primary-color": "#d8f7d4",
+  "--surface-color": "#ffffff",
+  "--surface-color-rgb": "255,255,255",
+  "--danger-button-color": "#df3f40",
+  "--danger-color": "#df3f40",
+  "--danger-color-rgb": "223,63,64",
+  "--light-danger-color": "rgba(223, 63, 64, 0.08)",
+  "--dark-danger-color": "hsl(359.625, 71.42857142857143%, 48.07843137254902%)",
+  "--primary-text-color": "#000000",
+  "--primary-text-color-rgb": "0,0,0",
+  "--secondary-button-color": "#707579",
+  "--secondary-text-color": "#707579",
+  "--secondary-text-color-rgb": "112,117,121",
+  "--light-secondary-text-color": "rgba(112, 117, 121, 0.08)",
+  "--light-filled-secondary-text-color": "#f3f3f4",
+  "--message-background-color": "#ffffff",
+  "--light-message-background-color": "rgba(255, 255, 255, 0.08)",
+  "--light-filled-message-background-color": "#ffffff",
+  "--dark-message-background-color": "hsl(0, 0%, 92%)",
+  "--green-color": "#70b768",
+  "--green-color-rgb": "112,183,104",
+  "--background-color": "#f4f4f5",
+  "--background-color-rgb": "244,244,245",
+  "--body-background-color": "#ffffff",
+  "--body-background-color-rgb": "255,255,255",
+  "--border-color": "#dfe1e5",
+  "--secondary-color": "#c4c9cc",
+  "--input-search-background-color": "#ffffff",
+  "--reaction-paid-outside-background-color": "#FEF1D4",
+  "--reaction-paid-outside-color": "#D3720A",
+  "--reaction-paid-outside-chosen-background-color": "#FFBC2E",
+  "--message-highlighting-color": "hsla(103.40425531914893, 39.17142857142857%, 42.69607843137255%, .4)",
+  "--message-highlighting-color-rgb": "90,152,66",
+  "--message-highlighting-alpha": "0.4"
+ },
+ "stylesheets": [
+  {
+   "href": null,
+   "rules": 10,
+   "error": null
+  },
+  {
+   "href": "https://web.telegram.org/k/index-Dyi2ZmBt.css",
+   "rules": 5482,
+   "error": null
+  },
+  {
+   "href": "https://web.telegram.org/k/mountAuthFlow-D72jBH2T.css",
+   "rules": 67,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 1,
+   "error": null
+  },
+  {
+   "href": "https://web.telegram.org/k/mediaHeader-BFMTd5vc.css",
+   "rules": 19,
+   "error": null
+  }
+ ],
+ "dom": {
+  "ids": [
+   "svg-defs",
+   "tooltip-notch-clip",
+   "message-tail-clip",
+   "story-item-clip",
+   "message-tail",
+   "logo",
+   "poll-line",
+   "check",
+   "checkbox-cross",
+   "verified-icon-background",
+   "verified-icon-check",
+   "topic-icon",
+   "star-sparkle",
+   "paint0_linear_6651_5783",
+   "paint1_linear_6651_5783",
+   "paint2_linear_6651_5783",
+   "skip-to-content",
+   "page-chats",
+   "main-columns",
+   "column-left",
+   "chatlist-container",
+   "folders-container",
+   "search-container",
+   "column-center",
+   "column-right",
+   "boot-snapshot",
+   "stories-viewer",
+   "auth-flow-root",
+   "auth-pages"
+  ],
+  "testids": [],
+  "attributes": [
+   "aria-hidden",
+   "class",
+   "width",
+   "height",
+   "data-colors",
+   "data-original-height",
+   "style",
+   "id",
+   "d",
+   "href",
+   "clipPathUnits",
+   "fill-rule",
+   "fill",
+   "stroke-linecap",
+   "clip-rule",
+   "viewBox",
+   "x1",
+   "y1",
+   "x2",
+   "y2",
+   "gradientUnits",
+   "stop-color",
+   "offset",
+   "hidden",
+   "data-animation",
+   "role",
+   "type",
+   "tabindex",
+   "aria-label",
+   "xmlns",
+   "cx",
+   "cy",
+   "r",
+   "stroke-miterlimit"
+  ],
+  "tagNames": [
+   "div",
+   "canvas",
+   "noscript",
+   "svg",
+   "defs",
+   "clippath",
+   "path",
+   "use",
+   "symbol",
+   "lineargradient",
+   "stop",
+   "a",
+   "script",
+   "main",
+   "button",
+   "span",
+   "circle",
+   "h1",
+   "ol",
+   "li",
+   "b"
+  ],
+  "classSamples": [
+   "_Layer_8l55w_2",
+   "_Slot_8l55w_9",
+   "_IsPattern_8l55w_14",
+   "_SlotActive_8l55w_24",
+   "_CanvasCommon_8l55w_40",
+   "_GradientCanvas_8l55w_49",
+   "_Blend_8l55w_54",
+   "sr-only",
+   "sr-only-focusable",
+   "sidebar-left-overlay",
+   "whole",
+   "page-chats",
+   "tabs-container",
+   "tabs-tab",
+   "chatlist-container",
+   "sidebar",
+   "sidebar-left",
+   "main-column",
+   "sidebar-left-common",
+   "sidebar-slider",
+   "sidebar-slider-item",
+   "item-main",
+   "active",
+   "sidebar-header",
+   "main-search-sidebar-header",
+   "can-have-forum",
+   "sidebar-header__btn-container",
+   "left-sidebar-burger",
+   "animated-menu-icon",
+   "btn-icon",
+   "sidebar-back-button",
+   "sidebar-content",
+   "transition",
+   "zoom-fade",
+   "transition-item",
+   "sidebar-search",
+   "sidebar-right",
+   "night",
+   "_host_qyy5p_5",
+   "rp",
+   "darkmode_filled",
+   "_themeButton_qyy5p_21",
+   "c-ripple",
+   "tgico",
+   "button-icon",
+   "scrollable",
+   "scrollable-y",
+   "_scrollable_qyy5p_52",
+   "no-scrollbar",
+   "scrollable-thumb-container",
+   "scrollable-thumb",
+   "_placeholder_qyy5p_62",
+   "_placeholderTop_qyy5p_68",
+   "_cardsContainer_qyy5p_72",
+   "_card_qyy5p_72",
+   "_pageSignQR_qyy5p_263",
+   "_container_16kfa_1",
+   "_sticker_16kfa_21",
+   "_qrContainer_qyy5p_212",
+   "preloader",
+   "_qrPreloaderOut_qyy5p_231",
+   "preloader-circular",
+   "preloader-path",
+   "_qrCanvas_qyy5p_219",
+   "_qrCanvasIn_qyy5p_224",
+   "_title_16kfa_11",
+   "text-center",
+   "text-overflow-wrap",
+   "i18n",
+   "_subtitle_16kfa_12",
+   "secondary",
+   "_qrDescription_qyy5p_180",
+   "_qrDescriptionItem_qyy5p_204",
+   "_qrDescriptionMarker_qyy5p_190",
+   "inline-icon",
+   "icon-mirror",
+   "btn-primary",
+   "btn-secondary",
+   "btn-primary-transparent",
+   "primary"
+  ],
+  "text": " Log in by QR Code Scan with Telegram app on your phone 1 Open Telegram on your phone 2 Go to SettingsDevicesAdd Device 3 Point your phone at this screen to confirm login LOG IN BY PHONE NUMBER LOG IN BY PASSKEY"
+ },
+ "notes": []
+}

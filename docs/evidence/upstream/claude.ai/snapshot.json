@@ -1,0 +1,15 @@
+{
+  "slug": "claude.ai",
+  "url": "https://claude.ai/",
+  "status": "unreachable",
+  "httpStatus": 403,
+  "title": null,
+  "html": null,
+  "bundles": [],
+  "markers": {
+    "classes": [],
+    "ids": [],
+    "attributes": []
+  },
+  "error": "HTTP 403"
+}

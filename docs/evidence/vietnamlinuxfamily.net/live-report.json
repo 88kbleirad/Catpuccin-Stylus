@@ -1,0 +1,28 @@
+{
+  "slug": "vietnamlinuxfamily.net",
+  "url": "https://vietnamlinuxfamily.net/",
+  "fetchedAt": "2026-12-11",
+  "cssBundles": [
+    "https://vietnamlinuxfamily.net/_next/static/chunks/3q5__yq2nbdn6.css",
+    "https://vietnamlinuxfamily.net/_next/static/chunks/1er0lvhypwai9.css",
+    "https://vietnamlinuxfamily.net/_next/static/chunks/1ns7610x150t1.css",
+    "https://vietnamlinuxfamily.net/_next/static/chunks/2-w9ilmb-spyx.css"
+  ],
+  "window": "1280x1000",
+  "flavours": {
+    "mocha": {
+      "roundbefore": 246,
+      "roundAfter": 0,
+      "heightBefore": 7347,
+      "heightAfter": 7347,
+      "screenshot": "docs/evidence/vietnamlinuxfamily.net/vietnamlinuxfamily.net-after-mocha.png"
+    },
+    "latte": {
+      "roundbefore": 246,
+      "roundAfter": 0,
+      "heightBefore": 7347,
+      "heightAfter": 7347,
+      "screenshot": "docs/evidence/vietnamlinuxfamily.net/vietnamlinuxfamily.net-after-latte.png"
+    }
+  }
+}

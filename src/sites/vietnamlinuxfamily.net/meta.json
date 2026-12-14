@@ -1,0 +1,37 @@
+{
+  "name": "Vietnam Linux Family Catppuccin",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/vietnamlinuxfamily.net",
+  "description": "Soothing pastel theme for Vietnam Linux Family (vietnamlinuxfamily.net)",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Stylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "mauve",
+  "status": "supported",
+  "statusNote": "live-verified on the public home page (mocha and latte): 246 -> 0 rounded elements, page height unchanged; the client-rendered app and its login page were measured only where the public shell renders",
+  "match": [
+    "domain(\"vietnamlinuxfamily.net\")"
+  ],
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "id": 67,
+    "dropped": [
+      {
+        "pattern": "^color-scheme: dark !important$",
+        "reason": "#lib.scheme() sets color-scheme per flavor with the same importance and comes first, so a hardcoded dark would win in Latte; the shared mixin is the single source"
+      }
+    ],
+    "added": [
+      {
+        "pattern": "^border-radius: 0 !important$",
+        "reason": "the collection's square policy is applied through #lib.square(); the baseline declared no radius of its own (docs/design/square-ui.md)"
+      },
+      {
+        "pattern": "^border-(start-start|start-end|end-start|end-end)-radius: 0 !important$",
+        "reason": "logical corner longhands from #lib.square(): the shorthand already zeroes them at computed-value time, the longhands matter when a site sets one on an equal-specificity selector"
+      }
+    ]
+  }
+}

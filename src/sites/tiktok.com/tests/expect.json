@@ -1,0 +1,16 @@
+{
+  "flavors": ["mocha", "latte"],
+  "checks": [
+    { "selector": ":root", "property": "background-color", "equals": "@base" },
+    { "selector": ":root", "property": "color", "equals": "@text" },
+    { "selector": ":root", "property": "--tux-colorPrimary", "equals": "@accent" },
+    { "selector": ":root", "property": "--semi-color-primary", "equals": "@accent" },
+    { "selector": "[data-e2e='search-box']", "property": "background-color", "equals": "@surface0" },
+    { "selector": "[data-e2e='search-box']", "property": "border-radius", "equals": "0px" },
+    { "selector": "input", "property": "background-color", "equals": "@surface0" },
+    { "selector": "input", "property": "font-family", "contains": "Maple Mono" },
+    { "selector": ".TUXButton", "property": "border-radius", "equals": "0px" },
+    { "selector": "[role='tablist'] > div", "property": "background-color", "equals": "rgba(0, 0, 0, 0)" },
+    { "selector": "[data-e2e='comment-input'] div", "property": "border-radius", "equals": "0px" }
+  ]
+}

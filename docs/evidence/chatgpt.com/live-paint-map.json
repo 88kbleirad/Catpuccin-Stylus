@@ -1,0 +1,1036 @@
+{
+ "collectedBy": "/tmp/chatgpt-arch.mjs (phase 10.1) — paint declarations of the served bundle text",
+ "bundles": [
+  {
+   "url": "https://chatgpt.com/unauth-mweb/assets/stylex-initial-modern-B9-4dxym.css",
+   "sha256": "07dfb8771ca69a8f",
+   "bytes": 124292,
+   "rules": 1505,
+   "important": 12
+  },
+  {
+   "url": "https://chatgpt.com/unauth-mweb/assets/stylex-remaining-modern-1t2iIY78.css",
+   "sha256": "d6dda2218efcc578",
+   "bytes": 634150,
+   "rules": 9660,
+   "important": 2
+  }
+ ],
+ "declarations": {
+  "color|#000": [
+   "html,body",
+   ".xod0wng",
+   ".x1d2urli"
+  ],
+  "border-color|#0000": [
+   ".x9r1u3d",
+   ".x1y1fc37::-webkit-scrollbar-thumb",
+   ".xhkbipy:before"
+  ],
+  "background-color|#000": [
+   ".x1r1mewj",
+   ".x1f0ztbi",
+   ".x1drep4u,.x42x0ya"
+  ],
+  "background-color|#0000006b": [
+   ".xouqon5",
+   ".x3jy3rw::backdrop"
+  ],
+  "background-color|color-mix(in srgb,var(--x17e9krr) 94%,transparent)": [
+   ".x1jl7g13"
+  ],
+  "background-color|color-mix(in srgb,var(--x1mzx15b) 94%,transparent)": [
+   ".x1b3b2cd"
+  ],
+  "background-color|#0000": [
+   ".xjbqb8w",
+   ".xr8s1j6.xr8s1j6",
+   ".x13rt0dp.x13rt0dp"
+  ],
+  "color|color-mix(in srgb,var(--x126qe68) 55%,var(--x69dsh5))": [
+   ".x1hnstwq"
+  ],
+  "color|#0000": [
+   ".x1r02i2n.x1r02i2n:where(.xv50y6m:where(*) *)",
+   "0%",
+   ".x19co3pv"
+  ],
+  "background-color|color-mix(in srgb,var(--x69dsh5) 88%,var(--x69dsh5))": [
+   ".xckpmp8:hover"
+  ],
+  "color|#1688fa": [
+   "62.5%",
+   "85%",
+   ".x36wog1"
+  ],
+  "border-color|#0d0d0d": [
+   ".x1at6w0r"
+  ],
+  "border-color|#293b30": [
+   ".x1fo4vou"
+  ],
+  "border-color|#33443a": [
+   ".x5rm2qt"
+  ],
+  "border-color|#3a843f": [
+   ".x16c3dyi"
+  ],
+  "border-color|#cdcdcd": [
+   ".xt9c5o4"
+  ],
+  "border-color|#dedede": [
+   ".x8arp9m"
+  ],
+  "border-color|#e02e2a": [
+   ".xg8jwyx"
+  ],
+  "border-color|#fb6f53": [
+   ".xvwticz"
+  ],
+  "border-color|#ff002a": [
+   ".x1pb4w1b"
+  ],
+  "border-color|#ff542e": [
+   ".xo5hydf"
+  ],
+  "border-color|#fff": [
+   ".xg29ltk",
+   ".x7oyv2g:before"
+  ],
+  "border-color|color-mix(in srgb, currentcolor 20%, transparent)": [
+   ".xrhaycc"
+  ],
+  "border-color|color-mix(in srgb,var(--classic-text) 12%,transparent)": [
+   ".xk1yqyh"
+  ],
+  "border-color|color-mix(in srgb,var(--x126qe68) 38%,transparent)": [
+   ".x472uui"
+  ],
+  "border-color|color-mix(in srgb,var(--x69dsh5) 10%,transparent)": [
+   ".x1luv0u2"
+  ],
+  "border-color|#0000001a": [
+   ".x1rstohm",
+   ".xeztczu.xeztczu"
+  ],
+  "border-color|#00000008": [
+   ".xilvd9u"
+  ],
+  "border-color|#0000000f": [
+   ".x11iquc4"
+  ],
+  "border-color|#0d0d0d1a": [
+   ".x8cif0w"
+  ],
+  "border-color|#0d0d0d1f": [
+   ".xkh8ku5"
+  ],
+  "border-color|#0d0d0d14": [
+   ".x6973v0"
+  ],
+  "border-color|#ffffff1f": [
+   ".x4yg38j"
+  ],
+  "border-color|#ffffff24": [
+   ".x1ss6cbx"
+  ],
+  "border-color|#ffffff2e": [
+   ".x12dcwg8"
+  ],
+  "border-color|#ffffff38": [
+   ".xgjzg2p"
+  ],
+  "border-color|color-mix(in srgb,var(--classic-text) 44%,transparent)": [
+   ".xk7ttlf:hover",
+   ".x16189zm:focus"
+  ],
+  "border-color|color-mix(in srgb,var(--x69dsh5) 20%,transparent)": [
+   ".xojvrjr:hover"
+  ],
+  "border-color|color-mix(in srgb,var(--x69dsh5) 24%,transparent)": [
+   ".xwimyig:hover"
+  ],
+  "border-color|#000": [
+   ".x142gqwg.x142gqwg"
+  ],
+  "border-color|#ff6764": [
+   ".xfggxz9.xfggxz9"
+  ],
+  "border-color|color-mix(in srgb,var(--x1vdwxib),var(--lightningcss-light,oklch(62.6176% .205304 254.998))var(--lightningcss-dark,oklch(71.8574% .153638 247.945)) var(--stream-word-accent-percent,0%))": [
+   ".x17wpxpc.x17wpxpc.x17wpxpc:where(.xnzey42:where(*) *)"
+  ],
+  "background-color|#0002": [
+   ".xorhzg8",
+   ".x1qsze3o::backdrop"
+  ],
+  "background-color|#007aff": [
+   ".xy9jnzz"
+  ],
+  "background-color|#08f": [
+   ".xugkank"
+  ],
+  "background-color|#009cff": [
+   ".x19e0ylb"
+  ],
+  "background-color|#009fdf": [
+   ".x1ty3apq"
+  ],
+  "background-color|#00d554": [
+   ".x1hk18up"
+  ],
+  "background-color|#06c755": [
+   ".x7ake8v"
+  ],
+  "background-color|#0a66c2": [
+   ".xno405j"
+  ],
+  "background-color|#0a7cff": [
+   ".x1fr600"
+  ],
+  "background-color|#0d0d0d": [
+   ".x1pavrr7,.x1u1r87z"
+  ],
+  "background-color|#10a37f": [
+   ".x12gefjx"
+  ],
+  "background-color|#14a27f": [
+   ".xzygbhc"
+  ],
+  "background-color|#1877f2": [
+   ".x1utn2c2"
+  ],
+  "background-color|#1c1c1c": [
+   ".x1ro7rcl"
+  ],
+  "background-color|#229ed9": [
+   ".xwmfiyc"
+  ],
+  "background-color|#25d366": [
+   ".x16xcqpi"
+  ],
+  "background-color|#28c840": [
+   ".x13nxnto"
+  ],
+  "background-color|#293b30": [
+   ".x1r63kai",
+   ".xod59aj:hover",
+   ".x1xbq41a:active"
+  ],
+  "background-color|#2c2c2c": [
+   ".x1b37adn"
+  ],
+  "background-color|#333": [
+   ".x1npxdq9",
+   ".xj61z3o:hover"
+  ],
+  "background-color|#33443a": [
+   ".xgzjo9h"
+  ],
+  "background-color|#3667f0": [
+   ".x1ijpcff"
+  ],
+  "background-color|#3782f7": [
+   ".xnwunn5"
+  ],
+  "background-color|#3a83f7": [
+   ".x1t7zx4x"
+  ],
+  "background-color|#3a843f": [
+   ".x1bwrudu"
+  ],
+  "background-color|#3b82f6": [
+   ".x1efvng4"
+  ],
+  "background-color|#4778ff": [
+   ".x1plq5z8"
+  ],
+  "background-color|#6cc6f8": [
+   ".x11p612c"
+  ],
+  "background-color|#76d0eb": [
+   ".x1r37js6"
+  ],
+  "background-color|#8f8f8f": [
+   ".xy29axe"
+  ],
+  "background-color|#9da3fe": [
+   ".x17q44aw"
+  ],
+  "background-color|#a0a0a0": [
+   ".x1t7mdt4"
+  ],
+  "background-color|#adadad": [
+   ".x1blx2k5"
+  ],
+  "background-color|#c28bc4": [
+   ".xgyvzu2"
+  ],
+  "background-color|#cb8bd0": [
+   ".x147tcng"
+  ],
+  "background-color|#d1e5fd": [
+   ".x1shsxby"
+  ],
+  "background-color|#dce7ec": [
+   ".x8r7uce"
+  ],
+  "background-color|#dfc8fe": [
+   ".xjbq79k"
+  ],
+  "background-color|#e2c541": [
+   ".x899lyw"
+  ],
+  "background-color|#e5e5e5": [
+   ".x1qjtgi9"
+  ],
+  "background-color|#e8e8e8": [
+   ".xe6k7g4"
+  ],
+  "background-color|#e8e8fa": [
+   ".x1sc8zwp"
+  ],
+  "background-color|#e8ebef": [
+   ".xeulw1o"
+  ],
+  "background-color|#ececec": [
+   ".x13ri40t"
+  ],
+  "background-color|#ed6262": [
+   ".xj18729"
+  ],
+  "background-color|#edf7ff": [
+   ".x1k2zpzq"
+  ],
+  "background-color|#f3f3f3": [
+   ".x1ktjzyy",
+   ".xyv2ehs"
+  ],
+  "background-color|#f47b31": [
+   ".x1rd6p9n"
+  ],
+  "background-color|#f5f5f5": [
+   ".x1sprl8e"
+  ],
+  "background-color|#f8f8fb": [
+   ".xhb2u9n"
+  ],
+  "background-color|#f9f9f9": [
+   ".x1qv17b8"
+  ],
+  "background-color|#fa70ab": [
+   ".x1upg5i8"
+  ],
+  "background-color|#faf9f6": [
+   ".x1739hcr"
+  ],
+  "background-color|#fb6f53": [
+   ".x1ydyo02"
+  ],
+  "background-color|#fcfcfc": [
+   ".x39tc90"
+  ],
+  "background-color|#fcfcfd": [
+   ".xohgmqu"
+  ],
+  "background-color|#ff4500": [
+   ".xrd21uw",
+   ".xqunr62.xqunr62.xqunr62:where(.x-default-marker:not(:disabled):hover *)"
+  ],
+  "background-color|#ff542e": [
+   ".x8toaoi"
+  ],
+  "background-color|#ff5488": [
+   ".xk7xdza"
+  ],
+  "background-color|#f58": [
+   ".xxin0h5"
+  ],
+  "background-color|#ff6058": [
+   ".x2s3eha"
+  ],
+  "background-color|#ff6e3c": [
+   ".x1v61zvp"
+  ],
+  "background-color|#ff6e3d": [
+   ".x859adl"
+  ],
+  "background-color|#ffbd2e": [
+   ".xqn2njv"
+  ],
+  "background-color|#ffe812": [
+   ".x1v5v110"
+  ],
+  "background-color|#fff": [
+   ".x83z2og",
+   ".x12peec7,.x1jam9et",
+   ".xxifnqf.xxifnqf"
+  ],
+  "background-color|#fff0f0": [
+   ".x1cro8gg"
+  ],
+  "background-color|#fff8f5": [
+   ".x10tfzq6"
+  ],
+  "background-color|#fffc00": [
+   ".x12jy97z"
+  ],
+  "background-color|color-mix(in oklab,var(--classic-bg) 60%,transparent)": [
+   ".x1lb9b2a"
+  ],
+  "background-color|color-mix(in oklab,var(--classic-muted) 50%,transparent)": [
+   ".xzxikc2"
+  ],
+  "background-color|color-mix(in oklab,var(--d-image-secondary-surface) 90%,transparent)": [
+   ".xv2tf09"
+  ],
+  "background-color|color-mix(in oklab,var(--x69dsh5) 10%,transparent)": [
+   ".x5x090z"
+  ],
+  "background-color|color-mix(in oklab,var(--x7fwydj) 70%,transparent)": [
+   ".xcqsuhw"
+  ],
+  "background-color|color-mix(in oklab,var(--x7fwydj) 75%,transparent)": [
+   ".x7kg8ez"
+  ],
+  "background-color|color-mix(in srgb,currentcolor 10%,transparent)": [
+   ".xn5dbpy",
+   ".x1e50uo5:hover"
+  ],
+  "background-color|color-mix(in srgb,currentcolor 4%,transparent)": [
+   ".xfu01c8"
+  ],
+  "background-color|color-mix(in srgb,var(--classic-action) 50%,transparent)": [
+   ".xt4q7tv",
+   ".xl0nypr:disabled"
+  ],
+  "background-color|color-mix(in srgb,var(--color-surface-tertiary,var(--lightningcss-light,#eee)var(--lightningcss-dark,#2a2a2a)) 82%,transparent)": [
+   ".x1cwmb0u"
+  ],
+  "background-color|color-mix(in srgb,var(--color-surface-tertiary,var(--lightningcss-light,#eee)var(--lightningcss-dark,#2a2a2a)) 82%,var(--color-text-tertiary,#8f8f8f) 18%)": [
+   ".x3kdmm6"
+  ],
+  "background-color|color-mix(in srgb,var(--x126qe68) 12%,var(--x7fwydj))": [
+   ".xw1azkk"
+  ],
+  "background-color|color-mix(in srgb,var(--x17e9krr) 90%,transparent)": [
+   ".x1g0gz35"
+  ],
+  "background-color|color-mix(in srgb,var(--x17e9krr) 98%,var(--x69dsh5))": [
+   ".x18qq1z"
+  ],
+  "background-color|color-mix(in srgb,var(--x1qg12x5) 84%,transparent)": [
+   ".xi2vdvj",
+   ".xnfeirg:before"
+  ],
+  "background-color|color-mix(in srgb,var(--x69dsh5) 5%,transparent)": [
+   ".x9y5tk2"
+  ],
+  "background-color|color-mix(in srgb,var(--x701wd9) 55%,var(--x69dsh5))": [
+   ".x1eg8a9p"
+  ],
+  "background-color|color-mix(in srgb,var(--x7fwydj) 50%,var(--xxsqvjy))": [
+   ".x1amw8k4"
+  ],
+  "background-color|color-mix(in srgb,var(--xxsqvjy) 72%,transparent)": [
+   ".x1vkvobl"
+  ],
+  "background-color|color-mix(in srgb,var(--xxsqvjy) 80%,transparent)": [
+   ".x1agwlqb",
+   ".x1ajq1ur.x1ajq1ur"
+  ],
+  "background-color|#d3d3d3": [
+   ".x10v9rud"
+  ],
+  "background-color|#0009": [
+   ".xnf4n8c",
+   ".xvvgxqd.xvvgxqd"
+  ],
+  "background-color|#0000001a": [
+   ".x26a5tb"
+  ],
+  "background-color|#0000004d": [
+   ".xt9cq2e",
+   ".xm4qtre:before",
+   ".x75h385:focus-visible:before"
+  ],
+  "background-color|#0006": [
+   ".x5gdprt",
+   ".x1c8ul09",
+   ".xizzktv::backdrop"
+  ],
+  "background-color|#00000073": [
+   ".x1mn9ge",
+   ".xx2dg73:hover",
+   ".xe9z9b7::backdrop"
+  ],
+  "background-color|#0000007a": [
+   ".x1xne4am"
+  ],
+  "background-color|#00000080": [
+   ".x1xru9bx",
+   ".x10luung.x10luung::backdrop"
+  ],
+  "background-color|#0000008c": [
+   ".x12cimdh"
+  ],
+  "background-color|#00000012": [
+   ".x1hx5wxo"
+  ],
+  "background-color|#000000b3": [
+   ".x1h9t3s3"
+  ],
+  "background-color|#0d0d0d1a": [
+   ".x163eeqb"
+  ],
+  "background-color|#0d0d0d66": [
+   ".xx5kt85"
+  ],
+  "background-color|#0d0d0d0d": [
+   ".x1v0w2x8"
+  ],
+  "background-color|#1414148c": [
+   ".x49owc3",
+   ".xm77rbw:active",
+   ".x2tpndr.x2tpndr:hover"
+  ],
+  "background-color|#e8e8e8bf": [
+   ".x765fn"
+  ],
+  "background-color|#e9e9e980": [
+   ".x1qcs4q0"
+  ],
+  "background-color|#f5f5f5d9": [
+   ".xv5zwn1"
+  ],
+  "background-color|#fafafae0": [
+   ".x1oqz2be"
+  ],
+  "background-color|#ffffff1a": [
+   ".xhkldz1"
+  ],
+  "background-color|#ffffff80": [
+   ".xr356do"
+  ],
+  "background-color|#fff9": [
+   ".xudskjk"
+  ],
+  "background-color|#ffffffa6": [
+   ".x1rgmg3o"
+  ],
+  "background-color|#ffffffd9": [
+   ".x119s45d"
+  ],
+  "background-color|#ffffffeb": [
+   ".xxrczxa"
+  ],
+  "background-color|#fffffff2": [
+   ".xsuhtdx"
+  ],
+  "background-color|#202020b8": [
+   ".x1a7sjqr"
+  ],
+  "background-color|#0000000a": [
+   ".xzzpj8c"
+  ],
+  "background-color|#00000059": [
+   ".x1sag07j",
+   ".x15ni2a4::backdrop"
+  ],
+  "background-color|#00000061": [
+   ".x1mnjwce"
+  ],
+  "background-color|#000000a6": [
+   ".x14q89n7"
+  ],
+  "background-color|#f3f3f399": [
+   ".x1ltf2m8"
+  ],
+  "background-color|#f9f9f9eb": [
+   ".x1dgzqiy"
+  ],
+  "background-color|#ffffff8c": [
+   ".x1a02tc4"
+  ],
+  "color|#08f": [
+   ".xi665jw"
+  ],
+  "color|#008a59": [
+   ".x1pn9ctr"
+  ],
+  "color|#0385ff": [
+   ".x18prlhy"
+  ],
+  "color|#04b84c": [
+   ".x7rmcga"
+  ],
+  "color|#0d0d0d": [
+   ".x1x7nge0,.xn05lrz"
+  ],
+  "color|#0f0f0f": [
+   ".x1jl904j"
+  ],
+  "color|#10a37f": [
+   ".x1q8tewa"
+  ],
+  "color|#111": [
+   ".x1n69cu3"
+  ],
+  "color|#151515": [
+   ".xx4ptnb"
+  ],
+  "color|#171717": [
+   ".x12dlsjq,.x12vkijx"
+  ],
+  "color|#28364a": [
+   ".xcigebq"
+  ],
+  "color|#32ba76": [
+   ".x1z04vfv"
+  ],
+  "color|#3a83f7": [
+   ".x2iqi8o"
+  ],
+  "color|#3dcb40": [
+   ".x14c1gsv"
+  ],
+  "color|#415e69": [
+   ".x1ymndsl"
+  ],
+  "color|#4e6ad8": [
+   ".xotwatg"
+  ],
+  "color|#5400de": [
+   ".xymrvef"
+  ],
+  "color|#5d5d5d": [
+   ".x4clxsu,.xoy8bxw",
+   ".xaqfrmb"
+  ],
+  "color|#6264a7": [
+   ".x1hhmsqh"
+  ],
+  "color|#686868": [
+   ".x1evyzz5"
+  ],
+  "color|#6b7280": [
+   ".x93p4j0"
+  ],
+  "color|#72777e": [
+   ".x1s61ug8"
+  ],
+  "color|#777": [
+   ".xh3659q"
+  ],
+  "color|#8f8f8f": [
+   ".x5ao1dk",
+   ".x1l874hd",
+   ".x1n30jrx::placeholder"
+  ],
+  "color|#8f9091": [
+   ".x1feogk2"
+  ],
+  "color|#999": [
+   ".x1noocy9"
+  ],
+  "color|#a31212": [
+   ".xlghi0k"
+  ],
+  "color|#a855f7": [
+   ".x1n3d0di"
+  ],
+  "color|#b42318": [
+   ".x4kje85"
+  ],
+  "color|#b4b4b4": [
+   ".x1febw43"
+  ],
+  "color|#bac1d3": [
+   ".x1ft82ky"
+  ],
+  "color|#d7d7d7": [
+   ".xmkq5wk"
+  ],
+  "color|#dc2626": [
+   ".x18jtpyt"
+  ],
+  "color|#e00707": [
+   ".x1xbjrr7"
+  ],
+  "color|#e02e2a": [
+   ".xtnhbdt"
+  ],
+  "color|#ee4d83": [
+   ".xm5gh0m"
+  ],
+  "color|#f59e0b": [
+   ".x1k9jq4e"
+  ],
+  "color|#f5f5f5": [
+   ".xkfrmvk"
+  ],
+  "color|#facc15": [
+   ".x1noh0za"
+  ],
+  "color|#fbdfff": [
+   ".xui7u49"
+  ],
+  "color|#ff002a": [
+   ".xivy48y"
+  ],
+  "color|#ff3b30": [
+   ".x2rlo9q"
+  ],
+  "color|#fff": [
+   ".xfungia",
+   ".x1f7m26b",
+   ".x1awj2ng,.x1y8qifx"
+  ],
+  "color|#fffcf5": [
+   ".x1o17d37"
+  ],
+  "color|color-mix(in oklab,var(--lightningcss-light,var(--gray-750,var(--lightningcss-light,#282828)var(--lightningcss-dark,#b9b9b9)))var(--lightningcss-dark,var(--gray-850,var(--lightningcss-light,#1c1c1c)var(--lightningcss-dark,#dcdcdc))) 50%,transparent)": [
+   ".xynzkq"
+  ],
+  "color|color-mix(in oklab,var(--lightningcss-light,var(--gray-750,var(--lightningcss-light,#282828)var(--lightningcss-dark,#b9b9b9)))var(--lightningcss-dark,var(--gray-850,var(--lightningcss-light,#1c1c1c)var(--lightningcss-dark,#dcdcdc))) 60%,transparent)": [
+   ".x1m9hbq8"
+  ],
+  "color|color-mix(in srgb,var(--lightningcss-light,oklch(62.6176% .205304 254.998))var(--lightningcss-dark,oklch(71.8574% .153638 247.945)) 55%,var(--x69dsh5))": [
+   ".xyby52w"
+  ],
+  "color|color-mix(in srgb,var(--classic-text) 60%,transparent)": [
+   ".x17ozwj0"
+  ],
+  "color|color-mix(in srgb,var(--x701wd9) 55%,var(--x69dsh5))": [
+   ".x9cdrno"
+  ],
+  "color|color-mix(in srgb,var(--x701wd9) 70%,var(--x69dsh5))": [
+   ".x4wtt8d"
+  ],
+  "color|color-mix(in srgb,var(--x8axsc6) 55%,var(--x69dsh5))": [
+   ".xmq7zpz"
+  ],
+  "color|color-mix(in srgb,var(--x8axsc6) 70%,var(--x69dsh5))": [
+   ".x12sqvq8"
+  ],
+  "color|color-mix(in srgb,var(--xbn88x4) 80%,var(--x69dsh5) 20%)": [
+   ".x1h7zyla"
+  ],
+  "color|#7f64ff": [
+   ".x1fmlwg2"
+  ],
+  "color|#101012": [
+   ".x8nzk71"
+  ],
+  "color|#0d0d0d99": [
+   ".xh7ugwd"
+  ],
+  "fill|#0385ff": [
+   ".x1gao8ns"
+  ],
+  "fill|#0000": [
+   ".xy6m8k3"
+  ],
+  "stroke|#0385ff": [
+   ".xl5t86f"
+  ],
+  "stroke|#7f64ff": [
+   ".x194oe7x"
+  ],
+  "stroke|#dd9b00": [
+   ".x1j5kjov"
+  ],
+  "background-color|color-mix(in srgb,var(--x69dsh5) 12%,transparent)": [
+   ".x1yr1z85.x1yr1z85:where(.x-default-marker:not(:disabled):active *)"
+  ],
+  "background-color|color-mix(in srgb,var(--x69dsh5) 8%,transparent)": [
+   ".x19zwaha.x19zwaha:where(.x-default-marker:not(:disabled):focus-visible:not(:active) *)",
+   ".xmqjwyw.xmqjwyw.xmqjwyw.xmqjwyw:where(.x-default-marker:not(:disabled):hover:not(:active) *)"
+  ],
+  "background-color|#202020": [
+   ".xwlyofm:not(:disabled):hover"
+  ],
+  "background-color|#383838d1": [
+   ".xhyixw8:hover:not(:disabled)"
+  ],
+  "color|color-mix(in srgb,var(--classic-text) 44%,transparent)": [
+   ".x1tc6ipe:invalid"
+  ],
+  "background-color|#006ee6": [
+   ".xhn24ci:hover"
+  ],
+  "background-color|#f7f7f7": [
+   ".xy7qkip:hover"
+  ],
+  "background-color|#0000001f": [
+   ".xts1ki4:hover"
+  ],
+  "color|color-mix(in oklab,currentcolor 80%,transparent)": [
+   ".xdmfkwd:hover"
+  ],
+  "background-color|#0062cc": [
+   ".x1gi7q22:active"
+  ],
+  "background-color|color-mix(in srgb,var(--x1a4yvy8) 99%,var(--x1n240m))": [
+   ".x9urjql:active",
+   ".x5pzb7j.x5pzb7j:hover:not(:active)",
+   ".x19sum6w:active:before"
+  ],
+  "background-color|color-mix(in srgb,var(--x701wd9) 84%,black)": [
+   ".x1qdsup2:active",
+   ".x1tyy2v0:active:before"
+  ],
+  "background-color|color-mix(in srgb,var(--xlyber6) 75%,var(--xj7rxqu))": [
+   ".x1l0v8zt:active"
+  ],
+  "background-color|color-mix(in srgb,var(--xlyber6) 78%,var(--xxsqvjy))": [
+   ".xnaqpl1:active"
+  ],
+  "background-color|#202020e8": [
+   ".x166l9ym.x166l9ym"
+  ],
+  "background-color|#ab5eff": [
+   ".x14kcz03.x14kcz03"
+  ],
+  "background-color|#ee61e2": [
+   ".x1ahhk33.x1ahhk33"
+  ],
+  "background-color|#131313": [
+   ".xdslg0h.xdslg0h"
+  ],
+  "background-color|#141414": [
+   ".xquzq6j.xquzq6j"
+  ],
+  "background-color|#212121": [
+   ".x18wnd01.x18wnd01"
+  ],
+  "background-color|#273b4c": [
+   ".x59zft1.x59zft1"
+  ],
+  "background-color|#2f2f2f": [
+   ".x1mtu9dl.x1mtu9dl"
+  ],
+  "background-color|#303030": [
+   ".x1baxyd.x1baxyd"
+  ],
+  "background-color|#414141": [
+   ".x1lafr8n.x1lafr8n"
+  ],
+  "background-color|#313243": [
+   ".x54nqcz.x54nqcz"
+  ],
+  "background-color|#303030bf": [
+   ".x1505q2n.x1505q2n"
+  ],
+  "background-color|#131313eb": [
+   ".x1dvj3iv.x1dvj3iv"
+  ],
+  "background-color|#ffffff0a": [
+   ".xo72upz.xo72upz"
+  ],
+  "color|#a2a9b3": [
+   ".x1oj2v3o.x1oj2v3o"
+  ],
+  "color|#a4a5ef": [
+   ".x1oqzhu2.x1oqzhu2"
+  ],
+  "color|#afafaf": [
+   ".xbmeyu1.xbmeyu1",
+   ".xlw80h9.xlw80h9::placeholder"
+  ],
+  "color|#b897f4": [
+   ".x1ikx9s.x1ikx9s"
+  ],
+  "color|#ff6764": [
+   ".xiqxzmx.xiqxzmx"
+  ],
+  "background-color|#0077b5": [
+   ".x6zeio6.x6zeio6.x6zeio6:where(.x-default-marker:not(:disabled):hover *)"
+  ],
+  "background-color|color-mix(in srgb,var(--x69dsh5) 10%,transparent)": [
+   ".xviwe4d.xviwe4d.xviwe4d:where(.x-default-marker:not(:disabled):hover *)"
+  ],
+  "background-color|color-mix(in srgb,var(--xlyber6) 85%,var(--xj7rxqu))": [
+   ".x1azzoms.x1azzoms:hover:not(:active)"
+  ],
+  "background-color|color-mix(in srgb,var(--xlyber6) 88%,var(--xxsqvjy))": [
+   ".x2fgztv.x2fgztv:hover:not(:active)"
+  ],
+  "background-color|#ffffff1f": [
+   ".x4o1kdb.x4o1kdb:hover"
+  ],
+  "border-bottom-color|#0000000a": [
+   ".x9vmb6o"
+  ],
+  "background-color|#0f6b55": [
+   ".x1fn833a[aria-pressed=true]"
+  ],
+  "background-color|color-mix(in srgb,var(--x7fwydj) 76%,var(--x69dsh5) 8%)": [
+   ".xqsb0u1[aria-pressed=true]"
+  ],
+  "border-color|#101012": [
+   ".x6bcanu:before"
+  ],
+  "background-color|#8765dd": [
+   ".xfhdlll:before"
+  ],
+  "background-color|#afe4fc": [
+   ".x1atodyh:after,.xqbtfps:before"
+  ],
+  "background-color|#bd81b7": [
+   ".xsqbow2:after"
+  ],
+  "background-color|color-mix(in srgb,var(--classic-bg) 40%,transparent)": [
+   ".x19wyvqr::backdrop"
+  ],
+  "background-color|color-mix(in srgb,var(--color-text-prose,var(--lightningcss-light,#0d0d0d)var(--lightningcss-dark,#fff)) 10%,transparent)": [
+   ".xjr67hl:after"
+  ],
+  "background-color|color-mix(in srgb,var(--x69dsh5) 20%,transparent)": [
+   ".x785hsh:before"
+  ],
+  "background-color|color-mix(in srgb,var(--x69dsh5) 72%,transparent)": [
+   ".xwofc3w:before"
+  ],
+  "background-color|color-mix(in srgb,var(--xrh3fnw) 38%,transparent)": [
+   ".x102tp3p:before"
+  ],
+  "background-color|color-mix(in srgb,var(--xxsqvjy) 50%,transparent)": [
+   ".x15g026d::backdrop"
+  ],
+  "background-color|#0000000d": [
+   ".xd1n5v5:before"
+  ],
+  "background-color|#00000026": [
+   ".x1k9dda9:before"
+  ],
+  "background-color|#101012": [
+   ".x1s07toh:before,.x2vc28j:after"
+  ],
+  "background-color|#c9c9c980": [
+   ".x1yze8pa::backdrop"
+  ],
+  "background-color|#cdcdcd80": [
+   ".x6s97fp::backdrop"
+  ],
+  "color|color-mix(in srgb,currentcolor 40%,transparent)": [
+   ".xnofdqd::placeholder"
+  ],
+  "border-bottom-color|#101012": [
+   ".xsh835x:after"
+  ],
+  "border-bottom-color|#fff": [
+   ".x1vrfedg:after"
+  ]
+ },
+ "topColorsPerBundle": [
+  {
+   "url": "https://chatgpt.com/unauth-mweb/assets/stylex-initial-modern-B9-4dxym.css",
+   "topColors": []
+  },
+  {
+   "url": "https://chatgpt.com/unauth-mweb/assets/stylex-remaining-modern-1t2iIY78.css",
+   "topColors": [
+    [
+     "#293B30",
+     4
+    ],
+    [
+     "#8F8F8F",
+     4
+    ],
+    [
+     "#101012",
+     4
+    ],
+    [
+     "#1688FA",
+     3
+    ],
+    [
+     "#0D0D0D",
+     3
+    ],
+    [
+     "#0385FF",
+     3
+    ],
+    [
+     "#33443A",
+     2
+    ],
+    [
+     "#3A843F",
+     2
+    ],
+    [
+     "#E02E2A",
+     2
+    ],
+    [
+     "#FB6F53",
+     2
+    ],
+    [
+     "#FF002A",
+     2
+    ],
+    [
+     "#FF542E",
+     2
+    ],
+    [
+     "#FF6764",
+     2
+    ],
+    [
+     "#10A37F",
+     2
+    ],
+    [
+     "#3A83F7",
+     2
+    ],
+    [
+     "#F3F3F3",
+     2
+    ],
+    [
+     "#F5F5F5",
+     2
+    ],
+    [
+     "#FF4500",
+     2
+    ],
+    [
+     "#5D5D5D",
+     2
+    ],
+    [
+     "#7F64FF",
+     2
+    ],
+    [
+     "#AFAFAF",
+     2
+    ],
+    [
+     "#CDCDCD",
+     1
+    ],
+    [
+     "#DEDEDE",
+     1
+    ],
+    [
+     "#007AFF",
+     1
+    ],
+    [
+     "#009CFF",
+     1
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,501 @@
+{
+ "collectedBy": "/tmp/collect.mjs (throwaway) — phase 9.4 access evidence",
+ "requested": "https://chatgpt.com/",
+ "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+ "blockingClass": "rendered",
+ "responses": [
+  {
+   "type": "Document",
+   "status": 200,
+   "url": "https://chatgpt.com/",
+   "mime": "text/html"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://chatgpt.com/unauth-mweb/assets/stylex-initial-modern-B9-4dxym.css",
+   "mime": "text/css"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://chatgpt.com/unauth-mweb/assets/stylex-remaining-modern-1t2iIY78.css",
+   "mime": "text/css"
+  }
+ ],
+ "failures": [
+  {
+   "url": "2746392.164",
+   "error": "net::ERR_ABORTED",
+   "blocked": null
+  },
+  {
+   "url": "2746392.227",
+   "error": "net::ERR_ABORTED",
+   "blocked": null
+  },
+  {
+   "url": "2746392.226",
+   "error": "net::ERR_ABORTED",
+   "blocked": null
+  }
+ ],
+ "url": "https://chatgpt.com/",
+ "title": "ChatGPT: Chat, Work, Create & Code with AI",
+ "ready": "complete",
+ "theme": {
+  "htmlClass": "x108lcm5 xzx5cyk xojncy5 xy3g5xu x1nktip0 xwbwmuu x1it3fuk xh8yej3 xuu8av0 xeuugli xgs08xk x1javzw2 xfqjyog x1rob05q xvm",
+  "bodyClass": "xph554m xsajpkq xzx5cyk x1vrop33 xh8yej3 x1evy7pa x1ghz6dp x12knzco xqvgpzw xpqjby xxqldzo xbwtmyq x1plvlek xryxfnj",
+  "dataTheme": null,
+  "dataColorMode": null,
+  "colorScheme": "light dark"
+ },
+ "canvas": {
+  "html": "rgb(252, 252, 252)",
+  "body": "rgb(252, 252, 252)",
+  "ink": "rgb(13, 13, 13)"
+ },
+ "counts": {
+  "elements": 694,
+  "round": 84,
+  "visible": 170,
+  "inputs": 21,
+  "rounded": 84
+ },
+ "heights": {
+  "scrollingElement": 913,
+  "body": 913,
+  "documentElement": 913,
+  "viewport": 913
+ },
+ "declaredCustomProperties": 38,
+ "adoptedStyleSheets": 0,
+ "adoptedRules": 0,
+ "inlineCustomPropertySamples": [
+  "div.x8suto7[style] { --x---xfu8js1: 0px }",
+  "div.x8suto7[style] { --x---x1djh6ja: 0px }",
+  "div.x8suto7[style] { --x---xvbwogc: 0px }",
+  "div.x8suto7[style] { --x---x8wvql9: 0px }",
+  "div.x8suto7[style] { --x---xwpcfx0: 0px }",
+  "div.x8suto7[style] { --x---xotk40i: 100svh }",
+  "div.x8suto7[style] { --x---x179wmw9: -100% }",
+  "div.x8suto7[style] { --x---xei82a6: 61px }",
+  "div.x8suto7[style] { --x---xhr5asd: 144px }",
+  "span.xwz0xwf[style] { --x-inlineSize: 1.5rem }",
+  "span.xwz0xwf[style] { --x-minBlockSize: 1.5rem }",
+  "svg.[object[style] { --x-inlineSize: 1.5rem }",
+  "svg.[object[style] { --x-blockSize: 1.5rem }",
+  "span.x15r89dc[style] { --x-anchorName: --composer-notice--in-0- }",
+  "div.xjp7ctv[style] { --x-b9x3n8: contents }",
+  "div.xjp7ctv[style] { --x-weymn0: contents }",
+  "div.xjp7ctv[style] { --x-1wwr1cy: contents }",
+  "div.xjp7ctv[style] { --x-1luegm2: contents }",
+  "div.xjp7ctv[style] { --x-8ecpja: contents }",
+  "div.xjp7ctv[style] { --x-12wxhem: contents }",
+  "div.xjp7ctv[style] { --x-kcw3qb: none }",
+  "div.xjp7ctv[style] { --x-35sfa2: none }",
+  "div.xjp7ctv[style] { --x-jb8ur0: 36px }",
+  "div.xjp7ctv[style] { --x-1wti7pk: 32px }",
+  "div.xjp7ctv[style] { --x-1j41kd4: 4px }",
+  "div.xua3uq3[style] { --x-l1z0du: 36px }",
+  "button.xjyslct[style] { --x-ib3v9g: none }",
+  "button.xjyslct[style] { --x-1tq6gds: none }",
+  "button.xjyslct[style] { --x-tm7wjt: none }",
+  "button.xjyslct[style] { --x-visibility: hidden }",
+  "div.x1d5dutw[style] { --x-insetInlineStart: 8px }",
+  "div.x1d5dutw[style] { --x-insetBlockStart: 8px }",
+  "div.x1lliihq[style] { --x-anchorName: --composer-notice--in-0--home-footer }",
+  "div.xo2pchb[style] { --x-positionAnchor: --composer-notice--in-0--home-footer }",
+  "div.xo2pchb[style] { --x-ln9j0p: 25px }"
+ ],
+ "declared": {
+  "--x---xfu8js1": [
+   "div.x8suto7[style] { --x---xfu8js1: 0px }"
+  ],
+  "--x---x1djh6ja": [
+   "div.x8suto7[style] { --x---x1djh6ja: 0px }"
+  ],
+  "--x---xvbwogc": [
+   "div.x8suto7[style] { --x---xvbwogc: 0px }"
+  ],
+  "--x---x8wvql9": [
+   "div.x8suto7[style] { --x---x8wvql9: 0px }"
+  ],
+  "--x---xwpcfx0": [
+   "div.x8suto7[style] { --x---xwpcfx0: 0px }"
+  ],
+  "--x---xotk40i": [
+   "div.x8suto7[style] { --x---xotk40i: 100svh }"
+  ],
+  "--x---x179wmw9": [
+   "div.x8suto7[style] { --x---x179wmw9: -100% }"
+  ],
+  "--x---xei82a6": [
+   "div.x8suto7[style] { --x---xei82a6: 61px }"
+  ],
+  "--x---xhr5asd": [
+   "div.x8suto7[style] { --x---xhr5asd: 144px }"
+  ],
+  "--x-inlineSize": [
+   "span.xwz0xwf[style] { --x-inlineSize: 1.5rem }",
+   "svg.[object[style] { --x-inlineSize: 1.5rem }"
+  ],
+  "--x-minBlockSize": [
+   "span.xwz0xwf[style] { --x-minBlockSize: 1.5rem }"
+  ],
+  "--x-blockSize": [
+   "svg.[object[style] { --x-blockSize: 1.5rem }"
+  ],
+  "--x-anchorName": [
+   "span.x15r89dc[style] { --x-anchorName: --composer-notice--in-0- }",
+   "div.x1lliihq[style] { --x-anchorName: --composer-notice--in-0--home-footer }"
+  ],
+  "--x-b9x3n8": [
+   "div.xjp7ctv[style] { --x-b9x3n8: contents }"
+  ],
+  "--x-weymn0": [
+   "div.xjp7ctv[style] { --x-weymn0: contents }"
+  ],
+  "--x-1wwr1cy": [
+   "div.xjp7ctv[style] { --x-1wwr1cy: contents }"
+  ],
+  "--x-1luegm2": [
+   "div.xjp7ctv[style] { --x-1luegm2: contents }"
+  ],
+  "--x-8ecpja": [
+   "div.xjp7ctv[style] { --x-8ecpja: contents }"
+  ],
+  "--x-12wxhem": [
+   "div.xjp7ctv[style] { --x-12wxhem: contents }"
+  ],
+  "--x-kcw3qb": [
+   "div.xjp7ctv[style] { --x-kcw3qb: none }"
+  ],
+  "--x-35sfa2": [
+   "div.xjp7ctv[style] { --x-35sfa2: none }"
+  ],
+  "--x-jb8ur0": [
+   "div.xjp7ctv[style] { --x-jb8ur0: 36px }"
+  ],
+  "--x-1wti7pk": [
+   "div.xjp7ctv[style] { --x-1wti7pk: 32px }"
+  ],
+  "--x-1j41kd4": [
+   "div.xjp7ctv[style] { --x-1j41kd4: 4px }"
+  ],
+  "--x-l1z0du": [
+   "div.xua3uq3[style] { --x-l1z0du: 36px }"
+  ],
+  "--x-ib3v9g": [
+   "button.xjyslct[style] { --x-ib3v9g: none }"
+  ],
+  "--x-1tq6gds": [
+   "button.xjyslct[style] { --x-1tq6gds: none }"
+  ],
+  "--x-tm7wjt": [
+   "button.xjyslct[style] { --x-tm7wjt: none }"
+  ],
+  "--x-visibility": [
+   "button.xjyslct[style] { --x-visibility: hidden }"
+  ],
+  "--x-insetInlineStart": [
+   "div.x1d5dutw[style] { --x-insetInlineStart: 8px }"
+  ],
+  "--x-insetBlockStart": [
+   "div.x1d5dutw[style] { --x-insetBlockStart: 8px }"
+  ],
+  "--x-positionAnchor": [
+   "div.xo2pchb[style] { --x-positionAnchor: --composer-notice--in-0--home-footer }"
+  ],
+  "--x-ln9j0p": [
+   "div.xo2pchb[style] { --x-ln9j0p: 25px }"
+  ],
+  "--ds-latest-display": [
+   "@rule { --ds-latest-display: inline-grid }",
+   "@rule { --ds-latest-display: none }"
+  ],
+  "--swipable-layout-inline-progress": [
+   "@rule { --swipable-layout-inline-progress: 0 }",
+   "@rule { --swipable-layout-inline-progress: 1 }"
+  ],
+  "--x1udk7dj": [
+   "@rule { --x1udk7dj: 10.7 }",
+   "@rule { --x1udk7dj: 25.2 }",
+   "@rule { --x1udk7dj: 29.2 }",
+   "@rule { --x1udk7dj: 25 }",
+   "@rule { --x1udk7dj: 26.7 }",
+   "@rule { --x1udk7dj: 42 }",
+   "@rule { --x1udk7dj: 63.4 }",
+   "@rule { --x1udk7dj: 80.6 }",
+   "@rule { --x1udk7dj: 92.8 }",
+   "@rule { --x1udk7dj: 103.2 }",
+   "@rule { --x1udk7dj: 108 }",
+   "@rule { --x1udk7dj: 100.7 }"
+  ],
+  "--x2m8z09": [
+   "@rule { --x2m8z09: 91.4 }",
+   "@rule { --x2m8z09: 104.4 }",
+   "@rule { --x2m8z09: 107.9 }",
+   "@rule { --x2m8z09: 104 }",
+   "@rule { --x2m8z09: 98.2 }",
+   "@rule { --x2m8z09: 92.7 }",
+   "@rule { --x2m8z09: 83.7 }",
+   "@rule { --x2m8z09: 66.1 }",
+   "@rule { --x2m8z09: 40.8 }",
+   "@rule { --x2m8z09: 15.9 }",
+   "@rule { --x2m8z09: .6 }",
+   "@rule { --x2m8z09: -2.9 }"
+  ],
+  "--bottom-sheet-backdrop-opacity": [
+   "@rule { --bottom-sheet-backdrop-opacity: 0 }",
+   "@rule { --bottom-sheet-backdrop-opacity: 1 }"
+  ]
+ },
+ "computedOnRoot": {
+  "--ds-latest-display": "none",
+  "--swipable-layout-inline-progress": "1",
+  "--x1udk7dj": "0",
+  "--x2m8z09": "0",
+  "--bottom-sheet-backdrop-opacity": "0"
+ },
+ "stylesheets": [
+  {
+   "href": "https://chatgpt.com/unauth-mweb/assets/stylex-initial-modern-B9-4dxym.css",
+   "rules": 59,
+   "error": null
+  },
+  {
+   "href": "https://chatgpt.com/unauth-mweb/assets/stylex-remaining-modern-1t2iIY78.css",
+   "rules": 442,
+   "error": null
+  }
+ ],
+ "dom": {
+  "ids": [
+   "lightweight-shell",
+   "lightweight-shell-sidebar-toggle",
+   "lightweight-shell-mobile-sidebar-toggle",
+   "lightweight-shell-header-chevron",
+   "lightweight-shell-settings-back",
+   "lightweight-shell-scroll-to-bottom",
+   "lightweight-shell-close",
+   "lightweight-home-wordmark",
+   "lightweight-home-wordmark-text",
+   "lightweight-composer",
+   "lightweight-composer-send",
+   "lightweight-composer-stop",
+   "lightweight-composer-expand",
+   "lightweight-composer-collapse",
+   "lightweight-composer-add-attachment",
+   "lightweight-composer-image-attachment",
+   "lightweight-composer-web-search",
+   "lightweight-composer-remove-search",
+   "lightweight-composer-microphone",
+   "lightweight-composer-create-image",
+   "lightweight-no-auth-bidi-composer",
+   "lightweight-no-auth-bidi-composer-voice",
+   "lightweight-composer-actions",
+   "lightweight-composer-actions-camera",
+   "lightweight-composer-actions-photo",
+   "lightweight-composer-actions-file",
+   "lightweight-composer-actions-paperclip",
+   "lightweight-composer-actions-images",
+   "lightweight-composer-actions-deep-research",
+   "lightweight-composer-actions-add-files",
+   "lightweight-composer-actions-menu-check",
+   "__OCTANE_APPLICATION_AUTH__",
+   "web-mobile-root",
+   "ds-end",
+   "ds-sidebar",
+   "trends",
+   "t",
+   "lightweight-web-trending-searches-heading",
+   "octane-mobile-composer-photos-input",
+   "octane-mobile-composer-files-input"
+  ],
+  "testids": [
+   "ds-document-layout"
+  ],
+  "attributes": [
+   "data-octane-stream",
+   "nonce",
+   "type",
+   "data-octane-native-signals",
+   "data-csp-dangerous-origin-bypass",
+   "data-octane-home-intent",
+   "id",
+   "class",
+   "aria-hidden",
+   "focusable",
+   "width",
+   "height",
+   "viewBox",
+   "transform",
+   "d",
+   "fill",
+   "fill-rule",
+   "clip-rule",
+   "data-octane-cold-picker-ready",
+   "data-app-shell",
+   "data-default-home",
+   "data-centered-home-layout",
+   "data-compact-home-layout-eligible",
+   "data-mobile-shell",
+   "data-new-conversation",
+   "style",
+   "data-testid",
+   "dir",
+   "data-ds-top-chrome",
+   "data-slot",
+   "aria-label",
+   "aria-controls",
+   "aria-expanded",
+   "href",
+   "data-header-auth-actions",
+   "command",
+   "commandfor",
+   "data-login-button",
+   "data-mobile-auth-entry-action",
+   "data-mobile-auth-entry-point",
+   "data-mobile-auth-entry-trigger",
+   "data-radius",
+   "data-size",
+   "data-variant",
+   "data-w-component",
+   "data-web-mobile-conversation",
+   "data-mobile-thread",
+   "data-mobile-thread-content",
+   "data-octane-server-owned-transcript",
+   "hidden",
+   "data-conversation-stream-bootstrap",
+   "data-octane-hydrate-id",
+   "data-octane-hydrate-when",
+   "data-conversation-transcript",
+   "data-thread-bottom-anchor",
+   "data-conversation-after",
+   "data-mobile-disclosure-thread-end",
+   "data-mobile-scroll-to-bottom-threshold-anchor",
+   "data-header-wordmark",
+   "role"
+  ],
+  "tagNames": [
+   "script",
+   "svg",
+   "defs",
+   "symbol",
+   "g",
+   "path",
+   "div",
+   "header",
+   "span",
+   "button",
+   "use",
+   "main",
+   "section",
+   "ol",
+   "nav",
+   "a",
+   "aside",
+   "h2",
+   "p",
+   "footer",
+   "h1",
+   "ul",
+   "form",
+   "input",
+   "canvas",
+   "circle",
+   "label",
+   "textarea",
+   "img",
+   "dialog",
+   "select",
+   "option",
+   "template"
+  ],
+  "classSamples": [
+   "xqtp20y",
+   "xnalus7",
+   "xb3r6kr",
+   "x47corl",
+   "x10l6tqk",
+   "xjp7ctv",
+   "xrfaljq",
+   "xnpn0wm",
+   "x1mqjr8",
+   "x152kcnd",
+   "x1fs40au",
+   "x1c4igmt",
+   "x12bjfvb",
+   "x148yywu",
+   "x1jpzg1f",
+   "x8suto7",
+   "x1hhcqiw",
+   "x1cdrocz",
+   "x11aoy5q",
+   "x16vwvgv",
+   "x10ovasj",
+   "ximr1nb",
+   "xae64zy",
+   "x1n2onr6",
+   "x9f619",
+   "x1y06tjk",
+   "x742i91",
+   "x113cnm9",
+   "x1j61zf2",
+   "x1evy7pa",
+   "x9l65sq",
+   "x1q5583r",
+   "x1bwita1",
+   "x9ksc9q",
+   "x1aasc0r",
+   "x1alxkpn",
+   "x7gi5d4",
+   "xdvuw1n",
+   "x18q3bxp",
+   "xshlfun",
+   "xnbxpr1",
+   "x1gkk3eo",
+   "x1a253mx",
+   "x1umnzwm",
+   "x9r7azj",
+   "xixxii4",
+   "xlshs6z",
+   "x187pvsn",
+   "x1u9q23r",
+   "x1o0tod",
+   "xn9wirt",
+   "x1u8a7rm",
+   "x13vifvy",
+   "xmtu5z5",
+   "x1odjw0f",
+   "x1e4zzel",
+   "xc8icb0",
+   "xxy4tj9",
+   "x2lp7vo",
+   "xdxwx94",
+   "xihvle5",
+   "xvoc373",
+   "x78iy9k",
+   "xwib8y2",
+   "x1v2ro7d",
+   "x6s0dn4",
+   "xjbqb8w",
+   "x1kfc0au",
+   "x14olhu4",
+   "x8akjkg",
+   "x1k6q21i",
+   "xrvj5dj",
+   "x1i252ct",
+   "x1lgjftj",
+   "x101q0ks",
+   "x1dhpsdu",
+   "x1g1xc8v",
+   "xwyhtgf",
+   "x1uj70c0",
+   "xgu09oh"
+  ],
+  "text": "Log in Sign up for free New chat Images Plugins See plans and pricing Help Deep research Settings Get responses tailored to you Log in to get answers based on saved chats, plus create images and upload files. Log in Where should we begin? What can you do? Chat with ChatGPT ChatGPT is AI. By using it, you agree to our Terms & Privacy Policy. Chats may be reviewed and used to improve our AI models. Learn more We use cookies Cookies help this site work, measure usage, and support marketing. Manage "
+ },
+ "notes": []
+}

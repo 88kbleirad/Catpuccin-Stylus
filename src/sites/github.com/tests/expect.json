@@ -1,0 +1,74 @@
+{
+  "flavors": [
+    "mocha",
+    "latte"
+  ],
+  "checks": [
+    {
+      "selector": "html",
+      "property": "--bgColor-default",
+      "equals": "@base"
+    },
+    {
+      "selector": "html",
+      "property": "--fgColor-default",
+      "equals": "@text"
+    },
+    {
+      "selector": "html",
+      "property": "--fgColor-link",
+      "equals": "@accent"
+    },
+    {
+      "selector": "html",
+      "property": "--fgColor-accent",
+      "equals": "@accent"
+    },
+    {
+      "selector": "html",
+      "property": "--bgColor-accent-muted",
+      "equals": "@accent",
+      "alpha": 0.4
+    },
+    {
+      "selector": "html",
+      "property": "--button-primary-bgColor-rest",
+      "equals": "@accent"
+    },
+    {
+      "selector": ".highlight .pl-k",
+      "property": "color",
+      "equals": "@mauve"
+    },
+    {
+      "selector": ".highlight .pl-s",
+      "property": "color",
+      "equals": "@green"
+    },
+    {
+      "selector": ".ContributionCalendar-day[data-level='2']",
+      "property": "background-color",
+      "equals": "#516957"
+    },
+    {
+      "selector": ".ContributionCalendar-day[data-level='4']",
+      "property": "background-color",
+      "equals": "@green"
+    },
+    {
+      "selector": "input.form-control",
+      "property": "border-radius",
+      "equals": "0px"
+    },
+    {
+      "selector": "input.form-control",
+      "property": "font-family",
+      "contains": "Maple Mono"
+    },
+    {
+      "selector": "textarea",
+      "property": "font-family",
+      "contains": "Maple Mono"
+    }
+  ]
+}

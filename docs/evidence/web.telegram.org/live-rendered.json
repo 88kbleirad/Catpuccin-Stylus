@@ -1,0 +1,1239 @@
+{
+  "slug": "web.telegram.org",
+  "url": "https://web.telegram.org/k/",
+  "fetchedAt": "2026-12-13",
+  "runs": [
+    {
+      "at": "2026-12-13",
+      "window": "1280x1000",
+      "waitSelector": "body *",
+      "dismiss": "",
+      "variants": [
+        "a-mocha-mauve-sw1",
+        "a-latte-mauve-sw1"
+      ],
+      "notes": [
+        "a-mocha-mauve-sw1: no textual form control on the page, the shared font stack is unverified there",
+        "a-latte-mauve-sw1: no textual form control on the page, the shared font stack is unverified there"
+      ],
+      "before": {
+        "url": "https://web.telegram.org/a/",
+        "scheme": "normal",
+        "canvas": {
+          "html": "rgb(255, 255, 255)",
+          "body": "rgb(189, 205, 140)",
+          "ink": "rgb(0, 0, 0)"
+        },
+        "counts": {
+          "elements": 616,
+          "round": 4,
+          "pillOrCircle": 1,
+          "collapsed": 584,
+          "visible": 27,
+          "roundSample": [
+            "DIV.qr-container 24px",
+            "DIV.AnimatedSticker qr-plane opacity 50%",
+            "BUTTON.Button auth-button default prima 28px",
+            "BUTTON.Button auth-button default prima 28px"
+          ]
+        },
+        "layout": {
+          "height": 1000,
+          "width": 1280,
+          "element": "html",
+          "bodyHeight": 1000,
+          "innerScroller": null
+        },
+        "samples": {
+          "input": null,
+          "button": {
+            "radius": "28px",
+            "color": "rgb(51, 144, 236)",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-12-13",
+      "window": "1280x1000",
+      "waitSelector": "body *",
+      "dismiss": "",
+      "variants": [
+        "k-mocha-mauve-sw1",
+        "k-latte-mauve-sw1"
+      ],
+      "notes": [
+        "k-mocha-mauve-sw1: no textual form control on the page, the shared font stack is unverified there",
+        "k-latte-mauve-sw1: no textual form control on the page, the shared font stack is unverified there"
+      ],
+      "before": {
+        "url": "https://web.telegram.org/k/",
+        "scheme": "normal",
+        "canvas": {
+          "html": "rgba(0, 0, 0, 0)",
+          "body": "rgb(255, 255, 255)",
+          "ink": "rgb(0, 0, 0)"
+        },
+        "counts": {
+          "elements": 99,
+          "round": 12,
+          "pillOrCircle": 5,
+          "collapsed": 42,
+          "visible": 50,
+          "roundSample": [
+            "DIV.tabs-tab chatlist-container side 24px",
+            "DIV.animated-menu-icon 2px",
+            "DIV.btn-icon sidebar-back-button 50%",
+            "DIV.tabs-tab sidebar sidebar-right m 24px",
+            "BUTTON.rp btn-icon darkmode_filled _the 50%",
+            "DIV._card_qyy5p_72 _pageSignQR_qyy5p 32px",
+            "DIV._sticker_16kfa_21 _qrContainer_q 16px",
+            "SPAN._qrDescriptionMarker_qyy5p_190 50%"
+          ]
+        },
+        "layout": {
+          "height": 1000,
+          "width": 1280,
+          "element": "html",
+          "bodyHeight": 1000,
+          "innerScroller": null
+        },
+        "samples": {
+          "input": null,
+          "button": {
+            "radius": "50%",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(90, 152, 66, 0.4)"
+          }
+        }
+      }
+    }
+  ],
+  "variants": {
+    "a-mocha-mauve-sw1": {
+      "url": "https://web.telegram.org/a/",
+      "selections": {
+        "flavor": "mocha",
+        "accentColor": "mauve",
+        "squareUI": "1",
+        "typography": "1"
+      },
+      "scheme": "dark",
+      "canvas": {
+        "html": "rgb(30, 30, 46)",
+        "body": "rgb(30, 30, 46)",
+        "ink": "rgb(205, 214, 244)"
+      },
+      "counts": {
+        "elements": 655,
+        "roundBefore": 4,
+        "roundAfter": 0,
+        "collapsed": 623,
+        "visible": 27,
+        "roundSample": []
+      },
+      "layout": {
+        "heightBefore": 1000,
+        "heightAfter": 1000
+      },
+      "tokens": [
+        {
+          "name": "--color-background",
+          "before": "#FFFFFF",
+          "after": "#1e1e2e",
+          "declared": "#1e1e2e",
+          "tookOver": true
+        },
+        {
+          "name": "--color-background-secondary",
+          "before": "#F4F4F5",
+          "after": "#11111b",
+          "declared": "#11111b",
+          "tookOver": true
+        },
+        {
+          "name": "--color-background-secondary-accent",
+          "before": "#E4E4E5",
+          "after": "#181825",
+          "declared": "#181825",
+          "tookOver": true
+        },
+        {
+          "name": "--color-background-sidebar",
+          "before": "#E4E4E5",
+          "after": "#11111b",
+          "declared": "#11111b",
+          "tookOver": true
+        },
+        {
+          "name": "--color-background-selected",
+          "before": "#F4F4F5",
+          "after": "#313244",
+          "declared": "#313244",
+          "tookOver": true
+        },
+        {
+          "name": "--color-chat-hover",
+          "before": "#F4F4F5",
+          "after": "#313244",
+          "declared": "#313244",
+          "tookOver": true
+        },
+        {
+          "name": "--color-item-hover",
+          "before": "#F4F4F5",
+          "after": "#313244",
+          "declared": "#313244",
+          "tookOver": true
+        },
+        {
+          "name": "--color-item-active",
+          "before": "#EDEDED",
+          "after": "#242535",
+          "declared": "#242535",
+          "tookOver": true
+        },
+        {
+          "name": "--color-reply-hover",
+          "before": "#F4F4F4",
+          "after": "#232334",
+          "declared": "#232334",
+          "tookOver": true
+        },
+        {
+          "name": "--color-reply-active",
+          "before": "#E8E9E9",
+          "after": "#313244",
+          "declared": "#313244",
+          "tookOver": true
+        },
+        {
+          "name": "--color-webpage-initial-background",
+          "before": "#2e3939",
+          "after": "#181825",
+          "declared": "#181825",
+          "tookOver": true
+        },
+        {
+          "name": "--color-forum-unread-topic-hover",
+          "before": "#e9e9e9",
+          "after": "#313244",
+          "declared": "#313244",
+          "tookOver": true
+        },
+        {
+          "name": "--color-forum-hover-unread-topic-hover",
+          "before": "#e2e2e2",
+          "after": "#3b3d4f",
+          "declared": "#3b3d4f",
+          "tookOver": true
+        },
+        {
+          "name": "--color-text",
+          "before": "#000000",
+          "after": "#cdd6f4",
+          "declared": "#cdd6f4",
+          "tookOver": true
+        },
+        {
+          "name": "--color-text-secondary",
+          "before": "#707579",
+          "after": "#a6adc8",
+          "declared": "#a6adc8",
+          "tookOver": true
+        },
+        {
+          "name": "--color-text-secondary-apple",
+          "before": "#707579",
+          "after": "#bac2de",
+          "declared": "#bac2de",
+          "tookOver": true
+        },
+        {
+          "name": "--color-icon-secondary",
+          "before": "#707579",
+          "after": "#a6adc8",
+          "declared": "#a6adc8",
+          "tookOver": true
+        },
+        {
+          "name": "--color-text-meta",
+          "before": "#707579",
+          "after": "#7f849c",
+          "declared": "#7f849c",
+          "tookOver": true
+        },
+        {
+          "name": "--color-text-meta-colored",
+          "before": "#4DCD5E",
+          "after": "#b4befe",
+          "declared": "#b4befe",
+          "tookOver": true
+        },
+        {
+          "name": "--color-text-green",
+          "before": "#4fae4e",
+          "after": "#a6e3a1",
+          "declared": "#a6e3a1",
+          "tookOver": true
+        },
+        {
+          "name": "--color-gray",
+          "before": "#C4C9CC",
+          "after": "#6c7086",
+          "declared": "#6c7086",
+          "tookOver": true
+        },
+        {
+          "name": "--color-list-icon",
+          "before": "#ABAFB1",
+          "after": "#7f849c",
+          "declared": "#7f849c",
+          "tookOver": true
+        },
+        {
+          "name": "--color-placeholders",
+          "before": "#a2acb4",
+          "after": "#6c7086",
+          "declared": "#6c7086",
+          "tookOver": true
+        },
+        {
+          "name": "--color-chat-username",
+          "before": "#3C7EB0",
+          "after": "#bac2de",
+          "declared": "#bac2de",
+          "tookOver": true
+        },
+        {
+          "name": "--color-composer-button",
+          "before": "#000000",
+          "after": "#bac2de",
+          "declared": "#bac2de",
+          "tookOver": true
+        },
+        {
+          "name": "--color-borders",
+          "before": "#DADCE0",
+          "after": "#313244",
+          "declared": "#313244",
+          "tookOver": true
+        },
+        {
+          "name": "--color-borders-input",
+          "before": "#DADCE0",
+          "after": "#45475a",
+          "declared": "#45475a",
+          "tookOver": true
+        },
+        {
+          "name": "--color-dividers",
+          "before": "#C8C6CC",
+          "after": "#313244",
+          "declared": "#313244",
+          "tookOver": true
+        },
+        {
+          "name": "--color-dividers-android",
+          "before": "#E7E7E7",
+          "after": "#11111b",
+          "declared": "#11111b",
+          "tookOver": true
+        },
+        {
+          "name": "--color-primary",
+          "before": "#3390EC",
+          "after": "#8670a7",
+          "declared": "#8670a7",
+          "tookOver": true
+        },
+        {
+          "name": "--color-primary-shade",
+          "before": "#2f84d9",
+          "after": "#756293",
+          "declared": "#756293",
+          "tookOver": true
+        },
+        {
+          "name": "--color-primary-shade-darker",
+          "before": "#2b79c6",
+          "after": "#63547e",
+          "declared": "#63547e",
+          "tookOver": true
+        },
+        {
+          "name": "--color-links",
+          "before": "#3390EC",
+          "after": "#89b4fa",
+          "declared": "#89b4fa",
+          "tookOver": true
+        },
+        {
+          "name": "--color-active",
+          "before": "#3390EC",
+          "after": "#cba6f7",
+          "declared": "#cba6f7",
+          "tookOver": true
+        },
+        {
+          "name": "--color-active-darker",
+          "before": "#2f84d9",
+          "after": "#b292da",
+          "declared": "#b292da",
+          "tookOver": true
+        },
+        {
+          "name": "--color-success",
+          "before": "#00C73E",
+          "after": "#a6e3a1",
+          "declared": "#a6e3a1",
+          "tookOver": true
+        },
+        {
+          "name": "--color-green",
+          "before": "#00C73E",
+          "after": "#a6e3a1",
+          "declared": "#a6e3a1",
+          "tookOver": true
+        },
+        {
+          "name": "--color-green-darker",
+          "before": "#00A734",
+          "after": "#88b886",
+          "declared": "#88b886",
+          "tookOver": true
+        },
+        {
+          "name": "--color-error",
+          "before": "#ff3b30",
+          "after": "#f38ba8",
+          "declared": "#f38ba8",
+          "tookOver": true
+        },
+        {
+          "name": "--color-error-shade",
+          "before": "#b3261e",
+          "after": "#d57b95",
+          "declared": "#d57b95",
+          "tookOver": true
+        },
+        {
+          "name": "--color-warning",
+          "before": "#fb8c00",
+          "after": "#fab387",
+          "declared": "#fab387",
+          "tookOver": true
+        },
+        {
+          "name": "--color-yellow",
+          "before": "#fdd764",
+          "after": "#f9e2af",
+          "declared": "#f9e2af",
+          "tookOver": true
+        },
+        {
+          "name": "--color-orange",
+          "before": "#d08a31",
+          "after": "#fab387",
+          "declared": "#fab387",
+          "tookOver": true
+        },
+        {
+          "name": "--color-code",
+          "before": "#4a729a",
+          "after": "#f5c2e7",
+          "declared": "#f5c2e7",
+          "tookOver": true
+        },
+        {
+          "name": "--color-background-own",
+          "before": "#E1FFC7",
+          "after": "#756293",
+          "declared": "#756293",
+          "tookOver": true
+        },
+        {
+          "name": "--color-background-own-selected",
+          "before": "#cbe6b3",
+          "after": "#8670a7",
+          "declared": "#8670a7",
+          "tookOver": true
+        },
+        {
+          "name": "--color-chat-active",
+          "before": "#3390EC",
+          "after": "#756293",
+          "declared": "#756293",
+          "tookOver": true
+        },
+        {
+          "name": "--color-chat-active-greyed",
+          "before": "#2973bd",
+          "after": "#7176a0",
+          "declared": "#7176a0",
+          "tookOver": true
+        },
+        {
+          "name": "--color-reply-own-hover",
+          "before": "#CFF5B8",
+          "after": "#8670a7",
+          "declared": "#8670a7",
+          "tookOver": true
+        },
+        {
+          "name": "--color-reply-own-active",
+          "before": "#BEECAA",
+          "after": "#977dbb",
+          "declared": "#977dbb",
+          "tookOver": true
+        },
+        {
+          "name": "--color-accent-own",
+          "before": "#3f8c00",
+          "after": "#cdd6f4",
+          "declared": "#cdd6f4",
+          "tookOver": true
+        },
+        {
+          "name": "--color-own-links",
+          "before": "#3390EC",
+          "after": "#cdd6f4",
+          "declared": "#cdd6f4",
+          "tookOver": true
+        },
+        {
+          "name": "--color-code-own",
+          "before": "#3f8c00",
+          "after": "#cdd6f4",
+          "declared": "#cdd6f4",
+          "tookOver": true
+        },
+        {
+          "name": "--color-message-reaction",
+          "before": "#ebf3fd",
+          "after": "#272738",
+          "declared": "#272738",
+          "tookOver": true
+        },
+        {
+          "name": "--color-message-reaction-hover",
+          "before": "#c5def9",
+          "after": "#313244",
+          "declared": "#313244",
+          "tookOver": true
+        },
+        {
+          "name": "--color-message-reaction-own",
+          "before": "#c6eab2",
+          "after": "#63547e",
+          "declared": "#63547e",
+          "tookOver": true
+        },
+        {
+          "name": "--color-message-reaction-hover-own",
+          "before": "#b5e0a4",
+          "after": "#715f8e",
+          "declared": "#715f8e",
+          "tookOver": true
+        },
+        {
+          "name": "--color-message-reaction-chosen-hover",
+          "before": "#1a82ea",
+          "after": "#8670a7",
+          "declared": "#8670a7",
+          "tookOver": true
+        },
+        {
+          "name": "--color-message-reaction-chosen-hover-own",
+          "before": "#3f8c00",
+          "after": "#cdd6f4",
+          "declared": "#cdd6f4",
+          "tookOver": true
+        },
+        {
+          "name": "--color-message-non-contact",
+          "before": "#cceebf",
+          "after": "#3c4947",
+          "declared": "#3c4947",
+          "tookOver": true
+        },
+        {
+          "name": "--color-voice-transcribe-button",
+          "before": "#e8f3ff",
+          "after": "#272738",
+          "declared": "#272738",
+          "tookOver": true
+        },
+        {
+          "name": "--color-voice-transcribe-button-own",
+          "before": "#cceebf",
+          "after": "#8670a7",
+          "declared": "#8670a7",
+          "tookOver": true
+        },
+        {
+          "name": "--color-topic-blue",
+          "before": "#2F7772",
+          "after": "#94e2d5",
+          "declared": "#94e2d5",
+          "tookOver": true
+        },
+        {
+          "name": "--color-topic-yellow",
+          "before": "#7F693B",
+          "after": "#f9e2af",
+          "declared": "#f9e2af",
+          "tookOver": true
+        },
+        {
+          "name": "--color-topic-violet",
+          "before": "#8B5A96",
+          "after": "#cba6f7",
+          "declared": "#cba6f7",
+          "tookOver": true
+        },
+        {
+          "name": "--color-topic-green",
+          "before": "#44774A",
+          "after": "#a6e3a1",
+          "declared": "#a6e3a1",
+          "tookOver": true
+        },
+        {
+          "name": "--color-topic-rose",
+          "before": "#9B576B",
+          "after": "#f5c2e7",
+          "declared": "#f5c2e7",
+          "tookOver": true
+        },
+        {
+          "name": "--color-topic-red",
+          "before": "#EB6858",
+          "after": "#f38ba8",
+          "declared": "#f38ba8",
+          "tookOver": true
+        },
+        {
+          "name": "--color-topic-grey",
+          "before": "#6C6C6C",
+          "after": "#7f849c",
+          "declared": "#7f849c",
+          "tookOver": true
+        }
+      ],
+      "samples": {
+        "input": null,
+        "button": {
+          "radius": "0px",
+          "color": "rgb(134, 112, 167)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      },
+      "squareDeclared": true,
+      "typographyDeclared": true,
+      "screenshot": "docs/evidence/web.telegram.org/live-rendered-a-mocha-mauve-sw1.png"
+    },
+    "a-latte-mauve-sw1": {
+      "url": "https://web.telegram.org/a/",
+      "selections": {
+        "flavor": "latte",
+        "accentColor": "mauve",
+        "squareUI": "1",
+        "typography": "1"
+      },
+      "scheme": "light",
+      "canvas": {
+        "html": "rgb(239, 241, 245)",
+        "body": "rgb(239, 241, 245)",
+        "ink": "rgb(76, 79, 105)"
+      },
+      "counts": {
+        "elements": 613,
+        "roundBefore": 4,
+        "roundAfter": 0,
+        "collapsed": 581,
+        "visible": 27,
+        "roundSample": []
+      },
+      "layout": {
+        "heightBefore": 1000,
+        "heightAfter": 1000
+      },
+      "tokens": [
+        {
+          "name": "--color-background",
+          "before": "#FFFFFF",
+          "after": "#eff1f5",
+          "declared": "#eff1f5",
+          "tookOver": true
+        },
+        {
+          "name": "--color-background-secondary",
+          "before": "#F4F4F5",
+          "after": "#dce0e8",
+          "declared": "#dce0e8",
+          "tookOver": true
+        },
+        {
+          "name": "--color-background-secondary-accent",
+          "before": "#E4E4E5",
+          "after": "#e6e9ef",
+          "declared": "#e6e9ef",
+          "tookOver": true
+        },
+        {
+          "name": "--color-background-sidebar",
+          "before": "#E4E4E5",
+          "after": "#dce0e8",
+          "declared": "#dce0e8",
+          "tookOver": true
+        },
+        {
+          "name": "--color-background-selected",
+          "before": "#F4F4F5",
+          "after": "#ccd0da",
+          "declared": "#ccd0da",
+          "tookOver": true
+        },
+        {
+          "name": "--color-chat-hover",
+          "before": "#F4F4F5",
+          "after": "#ccd0da",
+          "declared": "#ccd0da",
+          "tookOver": true
+        },
+        {
+          "name": "--color-item-hover",
+          "before": "#F4F4F5",
+          "after": "#ccd0da",
+          "declared": "#ccd0da",
+          "tookOver": true
+        },
+        {
+          "name": "--color-item-active",
+          "before": "#EDEDED",
+          "after": "#e3e6ec",
+          "declared": "#e3e6ec",
+          "tookOver": true
+        },
+        {
+          "name": "--color-reply-hover",
+          "before": "#F4F4F4",
+          "after": "#e6e8ee",
+          "declared": "#e6e8ee",
+          "tookOver": true
+        },
+        {
+          "name": "--color-reply-active",
+          "before": "#E8E9E9",
+          "after": "#ccd0da",
+          "declared": "#ccd0da",
+          "tookOver": true
+        },
+        {
+          "name": "--color-webpage-initial-background",
+          "before": "#2e3939",
+          "after": "#e6e9ef",
+          "declared": "#e6e9ef",
+          "tookOver": true
+        },
+        {
+          "name": "--color-forum-unread-topic-hover",
+          "before": "#e9e9e9",
+          "after": "#ccd0da",
+          "declared": "#ccd0da",
+          "tookOver": true
+        },
+        {
+          "name": "--color-forum-hover-unread-topic-hover",
+          "before": "#e2e2e2",
+          "after": "#d2d5dd",
+          "declared": "#d2d5dd",
+          "tookOver": true
+        },
+        {
+          "name": "--color-text",
+          "before": "#000000",
+          "after": "#4c4f69",
+          "declared": "#4c4f69",
+          "tookOver": true
+        },
+        {
+          "name": "--color-text-secondary",
+          "before": "#707579",
+          "after": "#6c6f85",
+          "declared": "#6c6f85",
+          "tookOver": true
+        },
+        {
+          "name": "--color-text-secondary-apple",
+          "before": "#707579",
+          "after": "#5c5f77",
+          "declared": "#5c5f77",
+          "tookOver": true
+        },
+        {
+          "name": "--color-icon-secondary",
+          "before": "#707579",
+          "after": "#6c6f85",
+          "declared": "#6c6f85",
+          "tookOver": true
+        },
+        {
+          "name": "--color-text-meta",
+          "before": "#707579",
+          "after": "#8c8fa1",
+          "declared": "#8c8fa1",
+          "tookOver": true
+        },
+        {
+          "name": "--color-text-meta-colored",
+          "before": "#4DCD5E",
+          "after": "#7287fd",
+          "declared": "#7287fd",
+          "tookOver": true
+        },
+        {
+          "name": "--color-text-green",
+          "before": "#4fae4e",
+          "after": "#40a02b",
+          "declared": "#40a02b",
+          "tookOver": true
+        },
+        {
+          "name": "--color-gray",
+          "before": "#C4C9CC",
+          "after": "#9ca0b0",
+          "declared": "#9ca0b0",
+          "tookOver": true
+        },
+        {
+          "name": "--color-list-icon",
+          "before": "#ABAFB1",
+          "after": "#8c8fa1",
+          "declared": "#8c8fa1",
+          "tookOver": true
+        },
+        {
+          "name": "--color-placeholders",
+          "before": "#a2acb4",
+          "after": "#9ca0b0",
+          "declared": "#9ca0b0",
+          "tookOver": true
+        },
+        {
+          "name": "--color-chat-username",
+          "before": "#3C7EB0",
+          "after": "#5c5f77",
+          "declared": "#5c5f77",
+          "tookOver": true
+        },
+        {
+          "name": "--color-composer-button",
+          "before": "#000000",
+          "after": "#5c5f77",
+          "declared": "#5c5f77",
+          "tookOver": true
+        },
+        {
+          "name": "--color-borders",
+          "before": "#DADCE0",
+          "after": "#ccd0da",
+          "declared": "#ccd0da",
+          "tookOver": true
+        },
+        {
+          "name": "--color-borders-input",
+          "before": "#DADCE0",
+          "after": "#bcc0cc",
+          "declared": "#bcc0cc",
+          "tookOver": true
+        },
+        {
+          "name": "--color-dividers",
+          "before": "#C8C6CC",
+          "after": "#ccd0da",
+          "declared": "#ccd0da",
+          "tookOver": true
+        },
+        {
+          "name": "--color-dividers-android",
+          "before": "#E7E7E7",
+          "after": "#dce0e8",
+          "declared": "#dce0e8",
+          "tookOver": true
+        },
+        {
+          "name": "--color-primary",
+          "before": "#3390EC",
+          "after": "#b182f1",
+          "declared": "#b182f1",
+          "tookOver": true
+        },
+        {
+          "name": "--color-primary-shade",
+          "before": "#2f84d9",
+          "after": "#bb95f2",
+          "declared": "#bb95f2",
+          "tookOver": true
+        },
+        {
+          "name": "--color-primary-shade-darker",
+          "before": "#2b79c6",
+          "after": "#c6a8f3",
+          "declared": "#c6a8f3",
+          "tookOver": true
+        },
+        {
+          "name": "--color-links",
+          "before": "#3390EC",
+          "after": "#1e66f5",
+          "declared": "#1e66f5",
+          "tookOver": true
+        },
+        {
+          "name": "--color-active",
+          "before": "#3390EC",
+          "after": "#8839ef",
+          "declared": "#8839ef",
+          "tookOver": true
+        },
+        {
+          "name": "--color-active-darker",
+          "before": "#2f84d9",
+          "after": "#934fee",
+          "declared": "#934fee",
+          "tookOver": true
+        },
+        {
+          "name": "--color-success",
+          "before": "#00C73E",
+          "after": "#40a02b",
+          "declared": "#40a02b",
+          "tookOver": true
+        },
+        {
+          "name": "--color-green",
+          "before": "#00C73E",
+          "after": "#40a02b",
+          "declared": "#40a02b",
+          "tookOver": true
+        },
+        {
+          "name": "--color-green-darker",
+          "before": "#00A734",
+          "after": "#60ad51",
+          "declared": "#60ad51",
+          "tookOver": true
+        },
+        {
+          "name": "--color-error",
+          "before": "#ff3b30",
+          "after": "#d20f39",
+          "declared": "#d20f39",
+          "tookOver": true
+        },
+        {
+          "name": "--color-error-shade",
+          "before": "#b3261e",
+          "after": "#d32b50",
+          "declared": "#d32b50",
+          "tookOver": true
+        },
+        {
+          "name": "--color-warning",
+          "before": "#fb8c00",
+          "after": "#fe640b",
+          "declared": "#fe640b",
+          "tookOver": true
+        },
+        {
+          "name": "--color-yellow",
+          "before": "#fdd764",
+          "after": "#df8e1d",
+          "declared": "#df8e1d",
+          "tookOver": true
+        },
+        {
+          "name": "--color-orange",
+          "before": "#d08a31",
+          "after": "#fe640b",
+          "declared": "#fe640b",
+          "tookOver": true
+        },
+        {
+          "name": "--color-code",
+          "before": "#4a729a",
+          "after": "#ea76cb",
+          "declared": "#ea76cb",
+          "tookOver": true
+        },
+        {
+          "name": "--color-background-own",
+          "before": "#E1FFC7",
+          "after": "#bb95f2",
+          "declared": "#bb95f2",
+          "tookOver": true
+        },
+        {
+          "name": "--color-background-own-selected",
+          "before": "#cbe6b3",
+          "after": "#b182f1",
+          "declared": "#b182f1",
+          "tookOver": true
+        },
+        {
+          "name": "--color-chat-active",
+          "before": "#3390EC",
+          "after": "#bb95f2",
+          "declared": "#bb95f2",
+          "tookOver": true
+        },
+        {
+          "name": "--color-chat-active-greyed",
+          "before": "#2973bd",
+          "after": "#a4b1f7",
+          "declared": "#a4b1f7",
+          "tookOver": true
+        },
+        {
+          "name": "--color-reply-own-hover",
+          "before": "#CFF5B8",
+          "after": "#b182f1",
+          "declared": "#b182f1",
+          "tookOver": true
+        },
+        {
+          "name": "--color-reply-own-active",
+          "before": "#BEECAA",
+          "after": "#a770f1",
+          "declared": "#a770f1",
+          "tookOver": true
+        },
+        {
+          "name": "--color-accent-own",
+          "before": "#3f8c00",
+          "after": "#4c4f69",
+          "declared": "#4c4f69",
+          "tookOver": true
+        },
+        {
+          "name": "--color-own-links",
+          "before": "#3390EC",
+          "after": "#4c4f69",
+          "declared": "#4c4f69",
+          "tookOver": true
+        },
+        {
+          "name": "--color-code-own",
+          "before": "#3f8c00",
+          "after": "#4c4f69",
+          "declared": "#4c4f69",
+          "tookOver": true
+        },
+        {
+          "name": "--color-message-reaction",
+          "before": "#ebf3fd",
+          "after": "#dfe2e9",
+          "declared": "#dfe2e9",
+          "tookOver": true
+        },
+        {
+          "name": "--color-message-reaction-hover",
+          "before": "#c5def9",
+          "after": "#ccd0da",
+          "declared": "#ccd0da",
+          "tookOver": true
+        },
+        {
+          "name": "--color-message-reaction-own",
+          "before": "#c6eab2",
+          "after": "#c6a8f3",
+          "declared": "#c6a8f3",
+          "tookOver": true
+        },
+        {
+          "name": "--color-message-reaction-hover-own",
+          "before": "#b5e0a4",
+          "after": "#be99f2",
+          "declared": "#be99f2",
+          "tookOver": true
+        },
+        {
+          "name": "--color-message-reaction-chosen-hover",
+          "before": "#1a82ea",
+          "after": "#b182f1",
+          "declared": "#b182f1",
+          "tookOver": true
+        },
+        {
+          "name": "--color-message-reaction-chosen-hover-own",
+          "before": "#3f8c00",
+          "after": "#4c4f69",
+          "declared": "#4c4f69",
+          "tookOver": true
+        },
+        {
+          "name": "--color-message-non-contact",
+          "before": "#cceebf",
+          "after": "#c9dfc9",
+          "declared": "#c9dfc9",
+          "tookOver": true
+        },
+        {
+          "name": "--color-voice-transcribe-button",
+          "before": "#e8f3ff",
+          "after": "#dfe2e9",
+          "declared": "#dfe2e9",
+          "tookOver": true
+        },
+        {
+          "name": "--color-voice-transcribe-button-own",
+          "before": "#cceebf",
+          "after": "#b182f1",
+          "declared": "#b182f1",
+          "tookOver": true
+        },
+        {
+          "name": "--color-topic-blue",
+          "before": "#2F7772",
+          "after": "#179299",
+          "declared": "#179299",
+          "tookOver": true
+        },
+        {
+          "name": "--color-topic-yellow",
+          "before": "#7F693B",
+          "after": "#df8e1d",
+          "declared": "#df8e1d",
+          "tookOver": true
+        },
+        {
+          "name": "--color-topic-violet",
+          "before": "#8B5A96",
+          "after": "#8839ef",
+          "declared": "#8839ef",
+          "tookOver": true
+        },
+        {
+          "name": "--color-topic-green",
+          "before": "#44774A",
+          "after": "#40a02b",
+          "declared": "#40a02b",
+          "tookOver": true
+        },
+        {
+          "name": "--color-topic-rose",
+          "before": "#9B576B",
+          "after": "#ea76cb",
+          "declared": "#ea76cb",
+          "tookOver": true
+        },
+        {
+          "name": "--color-topic-red",
+          "before": "#EB6858",
+          "after": "#d20f39",
+          "declared": "#d20f39",
+          "tookOver": true
+        },
+        {
+          "name": "--color-topic-grey",
+          "before": "#6C6C6C",
+          "after": "#8c8fa1",
+          "declared": "#8c8fa1",
+          "tookOver": true
+        }
+      ],
+      "samples": {
+        "input": null,
+        "button": {
+          "radius": "0px",
+          "color": "rgb(177, 130, 241)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      },
+      "squareDeclared": true,
+      "typographyDeclared": true,
+      "screenshot": "docs/evidence/web.telegram.org/live-rendered-a-latte-mauve-sw1.png"
+    },
+    "k-mocha-mauve-sw1": {
+      "url": "https://web.telegram.org/k/",
+      "selections": {
+        "flavor": "mocha",
+        "accentColor": "mauve",
+        "squareUI": "1",
+        "typography": "1"
+      },
+      "scheme": "dark",
+      "canvas": {
+        "html": "rgb(30, 30, 46)",
+        "body": "rgb(30, 30, 46)",
+        "ink": "rgb(205, 214, 244)"
+      },
+      "counts": {
+        "elements": 99,
+        "roundBefore": 12,
+        "roundAfter": 0,
+        "collapsed": 42,
+        "visible": 50,
+        "roundSample": []
+      },
+      "layout": {
+        "heightBefore": 1000,
+        "heightAfter": 1000
+      },
+      "tokens": [],
+      "samples": {
+        "input": null,
+        "button": {
+          "radius": "0px",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(90, 152, 66, 0.4)"
+        }
+      },
+      "squareDeclared": true,
+      "typographyDeclared": true,
+      "screenshot": "docs/evidence/web.telegram.org/live-rendered-k-mocha-mauve-sw1.png"
+    },
+    "k-latte-mauve-sw1": {
+      "url": "https://web.telegram.org/k/",
+      "selections": {
+        "flavor": "latte",
+        "accentColor": "mauve",
+        "squareUI": "1",
+        "typography": "1"
+      },
+      "scheme": "light",
+      "canvas": {
+        "html": "rgb(239, 241, 245)",
+        "body": "rgb(239, 241, 245)",
+        "ink": "rgb(76, 79, 105)"
+      },
+      "counts": {
+        "elements": 99,
+        "roundBefore": 12,
+        "roundAfter": 0,
+        "collapsed": 42,
+        "visible": 50,
+        "roundSample": []
+      },
+      "layout": {
+        "heightBefore": 1000,
+        "heightAfter": 1000
+      },
+      "tokens": [],
+      "samples": {
+        "input": null,
+        "button": {
+          "radius": "0px",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(90, 152, 66, 0.4)"
+        }
+      },
+      "squareDeclared": true,
+      "typographyDeclared": true,
+      "screenshot": "docs/evidence/web.telegram.org/live-rendered-k-latte-mauve-sw1.png"
+    }
+  }
+}

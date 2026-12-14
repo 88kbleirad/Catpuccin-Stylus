@@ -1,0 +1,165 @@
+{
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "id": 76,
+    "name": "Gmail – Catppuccin Mocha",
+    "enabled": true
+  },
+  "generatedBy": "tools/port-baseline.mjs",
+  "bytesIn": 49458,
+  "bytesOut": 50139,
+  "paletteCopiesDropped": [],
+  "prefixCandidates": [],
+  "copiesKeptWithToken": [
+    {
+      "name": "--pkw-background",
+      "hex": "#181825",
+      "token": "mantle"
+    },
+    {
+      "name": "--pkw-outline",
+      "hex": "#313244",
+      "token": "surface0"
+    },
+    {
+      "name": "--pkw-outline-variant",
+      "hex": "#313244",
+      "token": "surface0"
+    },
+    {
+      "name": "--pkw-on-surface-variant",
+      "hex": "#cdd6f4",
+      "token": "text"
+    },
+    {
+      "name": "--gm3-dialog-refactored-container-color",
+      "hex": "#1e1e2e",
+      "token": "base"
+    },
+    {
+      "name": "--gm3-dialog-refactored-supporting-text-color",
+      "hex": "#cdd6f4",
+      "token": "text"
+    },
+    {
+      "name": "--gm3-dialog-refactored-headline-color",
+      "hex": "#cdd6f4",
+      "token": "text"
+    },
+    {
+      "name": "--gm3-button-text-label-text-color",
+      "hex": "#11111b",
+      "token": "crust"
+    },
+    {
+      "name": "--gm3-button-text-hover-label-text-color",
+      "hex": "#11111b",
+      "token": "crust"
+    },
+    {
+      "name": "--gm3-button-text-pressed-label-text-color",
+      "hex": "#11111b",
+      "token": "crust"
+    },
+    {
+      "name": "--gm3-button-text-label-text-color",
+      "hex": "#bac2de",
+      "token": "subtext1"
+    },
+    {
+      "name": "--gm3-button-text-hover-label-text-color",
+      "hex": "#cdd6f4",
+      "token": "text"
+    },
+    {
+      "name": "--gm3-button-text-focus-label-text-color",
+      "hex": "#cdd6f4",
+      "token": "text"
+    },
+    {
+      "name": "--gm3-button-text-pressed-label-text-color",
+      "hex": "#cdd6f4",
+      "token": "text"
+    }
+  ],
+  "literalsKept": [
+    {
+      "literal": "#262639",
+      "count": 3
+    },
+    {
+      "literal": "#000000",
+      "count": 2
+    },
+    {
+      "literal": "#1a1a1a",
+      "count": 2
+    },
+    {
+      "literal": "#bd8ff5",
+      "count": 1
+    },
+    {
+      "literal": "#202124",
+      "count": 1
+    },
+    {
+      "literal": "#111111",
+      "count": 1
+    },
+    {
+      "literal": "#222222",
+      "count": 1
+    },
+    {
+      "literal": "#333333",
+      "count": 1
+    },
+    {
+      "literal": "#252536",
+      "count": 1
+    },
+    {
+      "literal": "#9c81c0",
+      "count": 1
+    },
+    {
+      "literal": "#4e4466",
+      "count": 1
+    },
+    {
+      "literal": "#3c4867",
+      "count": 1
+    },
+    {
+      "literal": "#5a4c62",
+      "count": 1
+    },
+    {
+      "literal": "#5a3d50",
+      "count": 1
+    }
+  ],
+  "review": {
+    "radiusDeclarations": 5,
+    "radiusZero": 0,
+    "fontFamilyDeclarations": 0,
+    "layoutDeclarations": 2,
+    "importantDeclarations": 169,
+    "customPropertiesKept": 83
+  },
+  "portReview": {
+    "note": "the tool transcribes one style; this adapter merges the Gmail family, so the review below records what the author did with the other two ids and with the tool's own findings. The authoritative accounting is meta.json > baseline.{dropped,added} (every entry's reasons name the mechanism), verified by `node build/check.mjs --only mail.google.com`.",
+    "copiesKeptWithToken": "the 14 declarations above: Gmail's own semantic tokens (`--pkw-*` on :root, `--gm3-dialog-refactored-*` and `--gm3-button-text-*` on the aria-modal dialog). They are Gmail's vocabulary over the palette, so they stay as custom properties with token values instead of being dropped with the palette copy.",
+    "literalsKept": "kept on purpose: `#000`, `#111`, `#1a1a1a`, `#202124`, `#222`, `#333`, `#000000`, `#111111`, `#1a1a1a`, `#222222`, `#333333` are *selector text* (`[style*=\"color:#000\"]`, the sender's dark ink the port captures) and not values; the hand-mixed GM3 steps (`#252536`, `#9c81c0`, `#4e4466`, `#3c4867`, `#5a4c62`, `#5a3d50`, `#bd8ff5`, `#262639`) were replaced by the `@gm-*` mixes at the top of style.less, which reproduce each byte in Mocha and follow the flavor (see meta.json > baseline.added for the derived `R, G, B` companions).",
+    "foldedFrom": {
+      "63": "the 26-name private palette copy `--gm-*` (dropped, pattern 0), the GM3 `-fixed`/`-variant` steps and the `R, G, B` companions the winner omitted (folded into the `*` GM3 block), Gmail's role landmarks (`[role=banner]`, `[role=main]`, `[role=complementary]`, toolbar/footer ink), the search field, the `.z0 > .L3` compose button, the `.TO`/`.CL` nav ladder, the `.zA` row states, the dialog/menu family, the reading pane's `.hU`/`.hP`/`.hx`/`.ams` states and the caret/selection rules",
+      "87": "the canvas (`html, body`), the square search field's colour, border and square policy (its box metrics are dropped as geometry, patterns 7-9), the search input/button/svg states and the placeholder rules; its `*` GM3 block is byte-identical to the winner's"
+    },
+    "leftToSiblings": {
+      "chat.google.com": "87's section 13.0 (MD3 `--md-sys-*`, Material Web `--mat-sys-*`, `--google-neutral-*`, `--mdc-theme-*`), 13.2-13.6 (Chat's nav/feed/transcript/composer vocabulary, `[role=log]`, `[data-message-id]`, `[role=feed]`, `[role=tree]`), 13.7-13.9 (Chat's popovers, icons and inline-colour safety net) and the winner's own P13 best-effort block — patterns 6, 10-16 name them",
+      "meet.google.com": "87's section 14 (the `.aeF` call surfaces, `meet.google.com` iframes, the meeting action buttons and the room controls) — the same patterns"
+    },
+    "squareTokensRoute": "unused on purpose: none of the three styles declares a radius custom property (`grep` of the three sections finds `border-radius` only), so `#lib.square-tokens()` has no Gmail token to zero; the square policy is routes 2 and 3 (`#lib.square()` + `#lib.square-hard()`) plus the baseline's own `border-radius: revert !important` exceptions for images, progress bars and the sender's `.a3s` subtree."
+  }
+}

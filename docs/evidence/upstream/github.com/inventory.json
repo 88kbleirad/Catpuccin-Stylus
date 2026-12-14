@@ -1,0 +1,36 @@
+{
+  "counts": {
+    "selectors": 3,
+    "customProperties": 22,
+    "bundles": 0
+  },
+  "selectors": [
+    ":root",
+    "code",
+    "pre"
+  ],
+  "customProperties": [
+    "--carousel-pagination-item-count",
+    "--color",
+    "--column-count",
+    "--default-color",
+    "--default-opacity",
+    "--delay-color",
+    "--focus-color",
+    "--focus-opacity",
+    "--gradient-image",
+    "--product-border-color",
+    "--product-min-padding",
+    "--product-ring-color",
+    "--repository-background",
+    "--repository-backing-bottom",
+    "--repository-backing-left",
+    "--repository-backing-right",
+    "--repository-backing-top",
+    "--repository-name-dark",
+    "--repository-name-light",
+    "--row-count",
+    "--tab-size-preference",
+    "--testimonial-accent-color"
+  ]
+}

@@ -1,0 +1,427 @@
+// claude.ai (and claude.com) — port of baseline id 61 "Claude — Catppuccin Mocha"
+// (enabled, 44 KiB, 1 section, scope `domains: ["claude.ai", "claude.com"]`,
+// 46 rules, 819 declarations, 748 of them custom properties).
+//
+// What the baseline is: Claude ships a design system ("cds"). Two layers matter.
+// (1) A primitive ramp: nine hue ladders × 35 steps (`--cds-red-0` … `--cds-red-900`)
+// plus the `H S% L%` triplet of every step (`--cds-hsl-red-0` …), the step `450`
+// being the hue itself and the steps below/above it lightened/darkened stops of it.
+// (2) The semantic layer the components actually read — `--bg-*`, `--text-*`,
+// `--border-*`, `--accent-*`, `--brand-*`, `--danger-*`, `--success-*`, most of
+// them as `H S% L%` triplets consumed by `hsl(var(--token))`, plus the
+// `--cds-surface-*`, `--cds-text-*` and `--cds-fill-*` names. Both layers are
+// carried, the primitives generated from the palette and the semantic layer mapped
+// step by step (docs/design/decisions/0015-claude.md has the table).
+//
+// Scope: `claude.ai` + `claude.com`, the baseline's own two domains — kept because
+// a Stylus `domain()` match is narrower than the baseline's `url-prefix` list in
+// neither direction and dropping one would silently un-theme it.
+//
+// Accent policy: `@accent` drives the accent family the baseline painted blue —
+// `--accent-main-000/100/200` (all three are `var(--ctp-blue)` in the baseline)
+// and the `-100`/`-200`/`-900` `H S% L%` twins, plus the `--cds-text-accent`
+// name. `defaultAccent: "blue"` reproduces the baseline. Everything else keeps
+// the palette step the baseline named: `--accent-main-900` is Surface1,
+// `--accent-000` is the lighter Lavender step and the focus ring is Lavender,
+// Claude's clay/orange brand colour (`--cds-clay`, `--cds-fill-brand`,
+// `--cds-fill-brand-hover`, `--accent-brand`, `--brand-*`) and the Pro badge
+// (`--cds-text-pro`, `--accent-pro-*`) are palette steps, and the status colours
+// (danger/success/warning) keep their palette hue.
+//
+// Verification: **implementation coverage only**. `claude.ai` answers HTTP 403
+// with a Cloudflare Turnstile challenge, which this environment does not bypass,
+// so the chat surface this baseline themes was never inspected
+// (docs/evidence/claude.ai/access.json). `claude.com` renders the marketing site,
+// where none of the baseline's 748 custom properties is declared and 14 of its 137
+// selector parts match (docs/evidence/claude.ai/live-probe-claude.com.json).
+// meta.json > statusNote states the gap.
+
+// --- 1. the primitive ramp -----------------------------------------------------
+//
+// 35 steps per hue, two declarations each: the colour and its `H S% L%` triplet.
+// The ramp is a two-segment RGB lerp: step 450 is the hue itself, the steps below
+// it mix the hue toward the flavor's lightest pole (92 % of that pole at step 0,
+// none of it at 450), the steps above toward its darkest (the dark pole at 900).
+// The poles are flavor-relative on purpose: in the three dark flavors the lightest
+// surface is the ink and the darkest is the crust, in Latte the lightest is the
+// canvas and the darkest the ink. The baseline wrote Mocha literals for all four
+// flavors and its light end runs to near-white, so its 35 × 9 values are dropped as
+// regenerated rather than reproduced (docs/design/decisions/0015-claude.md).
+@cds-steps: 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 810, 820, 830, 840, 850, 860, 870, 880, 890, 900;
+@cds-light: if(@flavor = latte, @base, @text);
+@cds-dark: if(@flavor = latte, @text, @crust);
+
+// One hue ladder. `@cds-hue` is the palette step the ladder is built on; gray is
+// Claude's neutral ladder, so it is anchored on Overlay0 the way the baseline's
+// `--cds-gray-450` was.
+.cds-ramp(@cds-name; @cds-hue) {
+  each(@cds-steps, {
+    @cds-s: @value;
+    // `mix()` takes a percentage: a unitless weight is read as a fraction of one
+    // percent, which collapses the whole ladder onto its anchor.
+    @cds-p: if(@cds-s =< 450, (92% * (450 - @cds-s) / 450), (100% * (@cds-s - 450) / 450));
+    @cds-anchor: if(@cds-s =< 450, @cds-light, @cds-dark);
+    @cds-color: mix(@cds-anchor, @cds-hue, @cds-p);
+    --cds-@{cds-name}-@{cds-s}: @cds-color !important;
+    @cds-hsl-name: ~"cds-hsl-@{cds-name}-@{cds-s}";
+    #lib.hsl-triplet(@cds-hsl-name; @cds-color);
+  });
+}
+
+:root,
+.cds-root,
+.cds-root[data-mode="light"],
+.cds-root[data-mode="dark"],
+.cds-root[data-mode="system"],
+[data-theme="claude"],
+.dark {
+  .cds-ramp(gray; @overlay0);
+  .cds-ramp(red; @red);
+  .cds-ramp(orange; @peach);
+  .cds-ramp(yellow; @yellow);
+  .cds-ramp(green; @green);
+  .cds-ramp(aqua; @teal);
+  .cds-ramp(blue; @blue);
+  .cds-ramp(violet; @mauve);
+  .cds-ramp(magenta; @pink);
+}
+
+// --- 2. the semantic layer and the component rules ----------------------------
+//
+// Transcribed from the baseline rule by rule (the mapping table is in the decision
+// record), with `#lib.hsl-triplet()` where it wrote an `H S% L%` triple and palette
+// tokens everywhere else.
+
+@cl-cds-clay-emphasized: mix(@red, @peach, 22.5%);
+
+:root {
+  --cds-clay: @peach !important;
+  --cds-clay-emphasized: @cl-cds-clay-emphasized !important;
+  #lib.hsl-triplet(cds-hsl-clay; @peach);
+  #lib.hsl-triplet(cds-hsl-clay-emphasized; mix(@red, @peach, 22.5%));
+}
+
+:root,
+.cds-root,
+.cds-root[data-mode="light"],
+.cds-root[data-mode="dark"],
+.cds-root[data-mode="system"],
+[data-theme="claude"],
+.dark {
+  #lib.hsl-triplet(bg-000; @surface0);
+  #lib.hsl-triplet(bg-100; @base);
+  #lib.hsl-triplet(bg-200; @mantle);
+  #lib.hsl-triplet(bg-300; @crust);
+  #lib.hsl-triplet(bg-400; @crust);
+  #lib.hsl-triplet(bg-500; @crust);
+  #lib.hsl-triplet(text-000; @text);
+  #lib.hsl-triplet(text-100; @text);
+  #lib.hsl-triplet(text-200; @subtext1);
+  #lib.hsl-triplet(text-300; @subtext1);
+  #lib.hsl-triplet(text-400; @subtext0);
+  #lib.hsl-triplet(text-500; @subtext0);
+  #lib.hsl-triplet(border-100; @overlay0);
+  #lib.hsl-triplet(border-200; @overlay0);
+  #lib.hsl-triplet(border-300; @overlay0);
+  #lib.hsl-triplet(border-400; @overlay0);
+  #lib.hsl-triplet(brand-000; mix(@red, @peach, 22.5%));
+  #lib.hsl-triplet(brand-100; mix(@red, @peach, 22.5%));
+  #lib.hsl-triplet(brand-200; @peach);
+  #lib.hsl-triplet(brand-900; @crust);
+  #lib.hsl-triplet(accent-brand; @peach);
+  #lib.hsl-triplet(accent-000; @lavender);
+  #lib.hsl-triplet(accent-100; @accent);
+  #lib.hsl-triplet(accent-200; @accent);
+  #lib.hsl-triplet(accent-900; mix(@accent, @base, 28%));
+  #lib.hsl-triplet(accent-pro-000; mix(@pink, @text, 24.6%));
+  #lib.hsl-triplet(accent-pro-100; mix(@rosewater, @mauve, 14.1%));
+  #lib.hsl-triplet(accent-pro-200; @mauve);
+  #lib.hsl-triplet(accent-pro-900; mix(@mauve, @base, 27.8%));
+  #lib.hsl-triplet(danger-000; @maroon);
+  #lib.hsl-triplet(danger-100; @red);
+  #lib.hsl-triplet(danger-200; @red);
+  #lib.hsl-triplet(danger-900; mix(@red, @base, 24.8%));
+  #lib.hsl-triplet(success-000; mix(@rosewater, @green, 21%));
+  #lib.hsl-triplet(success-100; @green);
+  #lib.hsl-triplet(success-200; @green);
+  #lib.hsl-triplet(success-900; mix(@green, @base, 25%));
+  #lib.hsl-triplet(warning-000; mix(@rosewater, @yellow, 21.3%));
+  #lib.hsl-triplet(warning-100; @yellow);
+  #lib.hsl-triplet(warning-200; @yellow);
+  #lib.hsl-triplet(warning-900; mix(@yellow, @base, 25%));
+  #lib.hsl-triplet(oncolor-100; @crust);
+  #lib.hsl-triplet(oncolor-200; @crust);
+  #lib.hsl-triplet(oncolor-300; @crust);
+}
+
+:root,
+.cds-root,
+.cds-root[data-mode="light"],
+.cds-root[data-mode="dark"],
+.cds-root[data-mode="system"],
+[data-theme="claude"],
+.dark {
+  --cds-page-bg: @mantle !important;
+  --cds-surface-0: @crust !important;
+  --cds-surface-1: @mantle !important;
+  --cds-surface-2: @base !important;
+  --cds-surface-3: @surface0 !important;
+  --cds-surface-panel: @base !important;
+  --cds-surface-popover: @surface0 !important;
+  --cds-text-primary: @text !important;
+  --cds-text-secondary: @subtext1 !important;
+  --cds-text-muted: @subtext0 !important;
+  --cds-text-accent: @accent !important;
+  --cds-text-danger: @red !important;
+  --cds-text-success: @green !important;
+  --cds-text-warning: @yellow !important;
+  --cds-text-pro: @mauve !important;
+  --cds-fill-brand: var(--cds-clay-emphasized) !important;
+  --cds-fill-brand-hover: var(--cds-clay) !important;
+  --cds-backdrop: fade(@crust, 60%) !important;
+  --cds-shadow-color: fade(@crust, 40%) !important;
+  --cds-bg-user-message: @surface0 !important;
+  --accent-main-000: @accent !important;
+  --accent-main-100: @accent !important;
+  --accent-main-200: @accent !important;
+  --accent-main-900: @surface1 !important;
+  --cds-radius-sm: 0px !important;
+  --cds-radius-md: 0px !important;
+  --cds-radius-lg: 0px !important;
+  --cds-radius-xl: 0px !important;
+  --cds-radius-full: 0px !important;
+  --border-radius-sm: 0px !important;
+  --border-radius-md: 0px !important;
+  --border-radius-lg: 0px !important;
+  --border-radius-xl: 0px !important;
+  --radius-sm: 0px !important;
+  --radius-md: 0px !important;
+  --radius-lg: 0px !important;
+  --radius-xl: 0px !important;
+  --radius-full: 0px !important;
+  --radius: 0px !important;
+}
+
+html,
+body {
+  background-color: @mantle !important;
+  color: @text !important;
+}
+
+aside,
+nav[aria-label] {
+  background-color: @crust !important;
+}
+
+::selection {
+  background: @surface2 !important;
+  color: @text !important;
+}
+
+:focus-visible:not(input):not(textarea):not(select):not([contenteditable="true"]):not([contenteditable="plaintext-only"]) {
+  outline: 2px solid @lavender !important;
+}
+
+:root {
+  scrollbar-color: @surface1 @mantle !important;
+}
+
+::-webkit-scrollbar-track {
+  background: @mantle;
+}
+
+::-webkit-scrollbar-thumb {
+  background: @surface1;
+  border: 2px solid @mantle;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: @surface2;
+}
+
+::-webkit-scrollbar-corner {
+  background: @mantle;
+}
+
+pre {
+  background-color: @mantle !important;
+  border-color: @surface0 !important;
+  color: @text !important;
+}
+
+:not(pre) > code {
+  background-color: @surface0 !important;
+  color: @pink !important;
+}
+
+pre code, pre .hljs {
+  background: transparent !important;
+}
+
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in {
+  color: @mauve;
+}
+
+.hljs-string, .hljs-attr {
+  color: @green;
+}
+
+.hljs-number, .hljs-literal {
+  color: @peach;
+}
+
+.hljs-comment, .hljs-quote {
+  color: @overlay0;
+}
+
+.hljs-function, .hljs-title {
+  color: @blue;
+}
+
+.hljs-variable, .hljs-template-variable {
+  color: @text;
+}
+
+.hljs-type, .hljs-class {
+  color: @yellow;
+}
+
+[data-radix-popper-content-wrapper] > *,
+[role="dialog"],
+[role="menu"],
+[role="listbox"],
+[role="tooltip"] {
+  background-color: @surface0 !important;
+  color: @text !important;
+  border-color: @surface1 !important;
+}
+
+[role="menuitem"]:hover,
+[role="menuitem"][data-highlighted],
+[role="option"]:hover,
+[role="option"][aria-selected="true"] {
+  background-color: @surface1 !important;
+  color: @text !important;
+}
+
+[role="dialog"] button,
+[role="menu"] button {
+  color: @text !important;
+}
+
+::placeholder {
+  color: @overlay0 !important;
+  opacity: 1 !important;
+}
+
+input,
+select,
+textarea {
+  background-color: @surface0 !important;
+  color: @text !important;
+  border-color: @surface1 !important;
+}
+
+[contenteditable="true"],
+[contenteditable="plaintext-only"] {
+  background-color: transparent !important;
+  color: @text !important;
+  caret-color: @rosewater !important;
+}
+
+a {
+  color: @blue !important;
+}
+
+a:hover {
+  color: @sapphire !important;
+}
+
+hr {
+  border-color: @surface1 !important;
+}
+
+table, th, td {
+  border-color: @surface1 !important;
+}
+
+thead th {
+  background-color: @surface0 !important;
+}
+
+blockquote {
+  border-left-color: @surface2 !important;
+  color: @subtext1 !important;
+}
+
+kbd {
+  background-color: @surface1 !important;
+  color: @text !important;
+  border-color: @surface2 !important;
+}
+
+[contenteditable="true"],
+[contenteditable="plaintext-only"],
+[role="textbox"],
+input,
+textarea,
+select,
+[contenteditable="true"]:focus,
+[contenteditable="true"]:focus-visible,
+[contenteditable="true"]:focus-within,
+[contenteditable="plaintext-only"]:focus,
+[contenteditable="plaintext-only"]:focus-visible,
+[role="textbox"]:focus,
+[role="textbox"]:focus-visible,
+input:focus,
+input:focus-visible,
+input:focus-within,
+textarea:focus,
+textarea:focus-visible,
+textarea:focus-within,
+select:focus,
+select:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: @surface1 !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+fieldset:has([contenteditable="true"]),
+fieldset:has([contenteditable="plaintext-only"]),
+form:has([contenteditable="true"]),
+form:has([contenteditable="plaintext-only"]),
+div:has(> [contenteditable="true"]),
+div:has(> [contenteditable="plaintext-only"]),
+div:has(> div > [contenteditable="true"]),
+div:has(> div > [contenteditable="plaintext-only"]) {
+  outline: none !important;
+  box-shadow: none !important;
+  --tw-shadow: 0 0 #0000 !important;
+  --tw-shadow-colored: 0 0 #0000 !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+  --tw-ring-color: transparent !important;
+}
+
+fieldset:has([contenteditable="true"]):focus-within,
+fieldset:has([contenteditable="plaintext-only"]):focus-within,
+div:has(> [contenteditable="true"]):focus-within,
+div:has(> [contenteditable="plaintext-only"]):focus-within {
+  border-color: @surface1 !important;
+  box-shadow: none !important;
+}
+
+// --- engines ------------------------------------------------------------------
+
+// Claude is dark-only in this port (`--cds-*` above replaces both of its schemes).
+#lib.scheme();
+
+// Claude's own radius vocabulary (`--radius-sm` … `--radius-xl`, read from the
+// baseline's token list) plus the engine's reset.
+#lib.square-tokens(0px; radius-sm, radius-md, radius-lg, radius-xl);
+#lib.square-hard();
+
+// Text surfaces only; Claude renders Markdown and code blocks itself and keeps the
+// site's monospace metrics.
+#lib.typography();

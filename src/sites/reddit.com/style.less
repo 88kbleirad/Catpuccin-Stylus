@@ -1,0 +1,823 @@
+// reddit.com — one style for the three baseline styles of this domain:
+// id 33 ("reddit.com", Minimal Reddit layout), id 75 and id 82 ("Reddit –
+// Catppuccin Mocha", id 82 the only one enabled). Rationale and evidence:
+// docs/decisions/0002-reddit.md. Every declaration keeps its baseline value
+// unless it is listed as a normalization below.
+//
+// Mechanism carried over from the baselines: Reddit resolves its colors from
+// ~400 custom properties, so the port sets those tokens on `body *` with
+// `!important` (an unlayered, important declaration beats the site's own
+// cascade layers and any stylesheet it injects after load), and it squares
+// every corner both through a `border-radius: 0` reset and through Reddit's
+// own `--radius-*` tokens, which also reach shadow roots that inherit them.
+//
+// Deliberate changes against the baselines (build/check.mjs asserts each one):
+//   * the `--rd-*` / `--ctp-*` palette copies are dropped: the shared library
+//     is the single source of truth for the 26 palette colours
+//   * `#232337` (`--ctp-comment-hover`) -> @surface0, a hand-mixed grey
+//   * the primary/link/wordmark tokens, the logo, the search-bar gradient and
+//     the selection colour follow @accent; the default accent is blue, which is
+//     the value the baselines hardcoded, so @accent changes nothing until the
+//     user picks another colour
+//   * where ids 33/75/82 disagree (focus ring, placeholder colour, scrollbar
+//     colours) id 82 wins, as declared in meta.json
+//   * avatars are squared like the rest of the UI; id 33 kept them round
+//   * id 33's external font `@import`s are dropped in favour of the shared
+//     font policy, which fetches nothing at runtime
+//   * id 33's layout preferences (hidden nav extras, full-width feed, banner
+//     height, hidden overlays) are opt-in switches, off by default
+//
+// Not verified against the real site: this session cannot reach reddit.com
+// (HTTP 403 for plain HTTP and for a headless browser), so the port is a
+// declaration-level transcription of the baselines, which were themselves
+// measured against the logged-out Shreddit DOM in their own sessions. The
+// compiled style was exercised on synthetic Shreddit markup in headless
+// Chromium; see docs/decisions/0002-reddit.md.
+
+// mocha/macchiato/frappe -> dark, latte -> light.
+#lib.scheme();
+
+html,
+body {
+  background-color: @base !important;
+  color: @text !important;
+}
+
+// 01. Reddit's colour tokens (baseline id 82, extended with the tokens only
+// ids 75 and 33 declare). Roles follow id 82: backgrounds -> surface steps,
+// content -> ink, alpha kept as `fade()`.
+:root,
+html,
+body,
+body *,
+.theme-rpl,
+.theme-beta,
+.theme-dark,
+.theme-light,
+shreddit-app {
+  --button-color-background-activated: @surface2 !important;
+  --button-color-background-default: @surface0 !important;
+  --button-color-background-disabled: fade(@text, 6%) !important;
+  --button-color-background-focus: @surface1 !important;
+  --button-color-background-hover: @surface1 !important;
+  --button-color-text-activated: @text !important;
+  --button-color-text-default: @text !important;
+  --button-color-text-disabled: @overlay0 !important;
+  --color-a-default: @accent !important;
+  --color-a-hover: @lavender !important;
+  --color-a-visited: @mauve !important;
+  --color-action-downvote: @blue !important;
+  --color-action-downvote-hover: @blue !important;
+  --color-action-primary: @accent !important;
+  --color-action-secondary: @text !important;
+  --color-action-upvote: @peach !important;
+  --color-action-upvote-hover: @peach !important;
+  --color-ads-plat-info-background-highlighted: @mantle !important;
+  --color-ads-plat-info-plain: @sky !important;
+  --color-ads-plat-info-plain-weaker: fade(@sky, 22%) !important;
+  --color-adsplat-accent-background-highlighted: fade(@lavender, 22%) !important;
+  --color-adsplat-accent-plain: @mauve !important;
+  --color-adsplat-accent-plain-weaker: fade(@lavender, 22%) !important;
+  --color-ai-background-weaker: @base !important;
+  --color-ai-plain: @teal !important;
+  --color-ai-plain-hover: @teal !important;
+  --color-alert-caution: fade(@yellow, 22%) !important;
+  --color-alert-negative: @peach !important;
+  --color-alert-positive: @green !important;
+  --color-banner-brand: fade(@peach, 22%) !important;
+  --color-banner-brand-text: @text !important;
+  --color-banner-caution: @yellow !important;
+  --color-banner-caution-hover: @yellow !important;
+  --color-banner-caution-text: @overlay2 !important;
+  --color-banner-error: fade(@red, 22%) !important;
+  --color-banner-error-text: @text !important;
+  --color-banner-plain: @overlay2 !important;
+  --color-banner-plain-inverted: @subtext1 !important;
+  --color-banner-plain-inverted-text: @overlay2 !important;
+  --color-banner-plain-text: @overlay2 !important;
+  --color-banner-success: fade(@green, 22%) !important;
+  --color-banner-success-text: @text !important;
+  --color-bordered-onBackground: @surface2 !important;
+  --color-brand-background: fade(@peach, 22%) !important;
+  --color-brand-background-hover: fade(@peach, 22%) !important;
+  --color-brand-onBackground: @surface2 !important;
+  --color-button-caution-background: @yellow !important;
+  --color-button-caution-background-disabled: @surface2 !important;
+  --color-button-caution-background-hover: @yellow !important;
+  --color-button-caution-text: @overlay2 !important;
+  --color-button-favorite-text: @yellow !important;
+  --color-button-media-border-color-activated: @text !important;
+  --color-button-plain-background-activated: @surface0 !important;
+  --color-button-plain-background-hover: @base !important;
+  --color-button-plain-border-active: @overlay2 !important;
+  --color-button-plain-border-hover: @overlay2 !important;
+  --color-button-plain-inverted-activated-text: @overlay2 !important;
+  --color-button-plain-inverted-background-activated: @surface2 !important;
+  --color-button-plain-inverted-text-activated: @overlay2 !important;
+  --color-button-plain-text: @subtext0 !important;
+  --color-button-plain-text-activated: @text !important;
+  --color-button-plain-text-disabled: @overlay0 !important;
+  --color-button-plain-text-hover: @text !important;
+  --color-button-plain-text-weak: @overlay2 !important;
+  --color-button-primary-background-activated: fade(@blue, 30%) !important;
+  --color-button-primary-background-disabled: @surface2 !important;
+  --color-button-primary-background-hover: @surface2 !important;
+  --color-button-primary-border-active: @text !important;
+  --color-button-primary-border-hover: @subtext1 !important;
+  --color-button-primary-text-activated: @overlay2 !important;
+  --color-button-primary-text-disabled: @overlay0 !important;
+  --color-button-secondary-background: @base !important;
+  --color-button-secondary-background-activated: @surface0 !important;
+  --color-button-secondary-background-disabled: @surface2 !important;
+  --color-button-secondary-background-focus: @base !important;
+  --color-button-secondary-background-hover: @base !important;
+  --color-button-secondary-border-active: @base !important;
+  --color-button-secondary-border-hover: @base !important;
+  --color-button-secondary-text: @text !important;
+  --color-button-secondary-text-activated: @text !important;
+  --color-button-secondary-text-disabled: @overlay0 !important;
+  --color-button-tertiary-background-activated: @surface2 !important;
+  --color-button-tertiary-background-hover: @base !important;
+  --color-button-tertiary-border-active: @base !important;
+  --color-button-tertiary-border-hover: @base !important;
+  --color-button-tertiary-text: @subtext1 !important;
+  --color-button-tertiary-text-activated: @overlay2 !important;
+  --color-button-tertiary-text-disabled: @overlay0 !important;
+  --color-category-live: fade(@peach, 22%) !important;
+  --color-category-nsfw: fade(@pink, 22%) !important;
+  --color-category-spoiler: @text !important;
+  --color-caution-background: @yellow !important;
+  --color-caution-background-highlighted: @mantle !important;
+  --color-caution-background-hover: @yellow !important;
+  --color-caution-onBackground: @crust !important;
+  --color-caution-plain: @yellow !important;
+  --color-caution-plain-hover: @yellow !important;
+  --color-danger-background: fade(@red, 22%) !important;
+  --color-danger-background-disabled: @mantle !important;
+  --color-danger-background-highlighted: @mantle !important;
+  --color-danger-background-hover: fade(@red, 22%) !important;
+  --color-danger-background-weaker: fade(@red, 22%) !important;
+  --color-danger-content: @peach !important;
+  --color-danger-content-default: @text !important;
+  --color-danger-content-hover: @peach !important;
+  --color-danger-onBackground: @surface2 !important;
+  --color-danger-plain: @peach !important;
+  --color-danger-plain-hover: @peach !important;
+  --color-divider-default: @text !important;
+  --color-downvote-background: fade(@lavender, 22%) !important;
+  --color-downvote-background-disabled: fade(@lavender, 22%) !important;
+  --color-downvote-background-hover: fade(@lavender, 22%) !important;
+  --color-downvote-content: @mauve !important;
+  --color-downvote-content-weak: fade(@lavender, 22%) !important;
+  --color-downvote-disabled: @mauve !important;
+  --color-downvote-onBackground: @surface2 !important;
+  --color-downvote-onStrongScrim: @mauve !important;
+  --color-downvote-onStrongScrim-disabled: fade(@mauve, 30%) !important;
+  --color-downvote-onStrongScrim-weaker: @mauve !important;
+  --color-downvote-plain: @mauve !important;
+  --color-downvote-plain-disabled: @overlay0 !important;
+  --color-downvote-plain-weaker: fade(@lavender, 22%) !important;
+  --color-elevation-large1: @crust !important;
+  --color-elevation-large2: @crust !important;
+  --color-elevation-medium1: @crust !important;
+  --color-elevation-medium2: @crust !important;
+  --color-elevation-small: @crust !important;
+  --color-elevation-xsmall: @crust !important;
+  --color-favorite: @yellow !important;
+  --color-global-admin: fade(@peach, 22%) !important;
+  --color-global-admin-content: @peach !important;
+  --color-global-alienblue: fade(@blue, 22%) !important;
+  --color-global-black: @crust !important;
+  --color-global-brand-orangered: fade(@peach, 22%) !important;
+  --color-global-darkblue: @base !important;
+  --color-global-gold: @yellow !important;
+  --color-global-incognito: @teal !important;
+  --color-global-moderator: fade(@green, 22%) !important;
+  --color-global-moderator-content: @green !important;
+  --color-global-nsfw: fade(@pink, 22%) !important;
+  --color-global-nsfw-content: @pink !important;
+  --color-global-offline: @surface1 !important;
+  --color-global-online: @green !important;
+  --color-global-orangered: fade(@peach, 22%) !important;
+  --color-global-stars: @yellow !important;
+  --color-global-white: @text !important;
+  --color-identity-admin: fade(@peach, 22%) !important;
+  --color-identity-coins: @yellow !important;
+  --color-identity-moderator: fade(@green, 22%) !important;
+  --color-identity-self: fade(@teal, 22%) !important;
+  --color-input-bordered-hover: @mantle !important;
+  --color-input-bordered-text: @subtext0 !important;
+  --color-input-default: @crust !important;
+  --color-input-helper-text: @overlay2 !important;
+  --color-input-hover: @text !important;
+  --color-input-pressed: @text !important;
+  --color-input-radio: @overlay0 !important;
+  --color-input-radio-hover: @subtext0 !important;
+  --color-input-search-yellow-gradient: @yellow !important;
+  --color-input-secondary: @base !important;
+  --color-input-secondary-hover: @base !important;
+  --color-input-secondary-text: @text !important;
+  --color-input-text: @text !important;
+  --color-interactive-android-focused: fade(@text, 12%) !important;
+  --color-interactive-android-hover: fade(@text, 4%) !important;
+  --color-interactive-background-disabled: @surface2 !important;
+  --color-interactive-content-disabled: @overlay0 !important;
+  --color-interactive-focused: @sky !important;
+  --color-interactive-pressed: @text !important;
+  --color-inverted-interactive-background-disabled: @crust !important;
+  --color-inverted-interactive-content-disabled: @overlay0 !important;
+  --color-inverted-interactive-pressed: @crust !important;
+  --color-inverted-neutral-background: @surface2 !important;
+  --color-inverted-neutral-background-hover: @surface2 !important;
+  --color-inverted-neutral-border: @crust !important;
+  --color-inverted-neutral-content: @overlay2 !important;
+  --color-inverted-neutral-content-strong: @overlay2 !important;
+  --color-inverted-secondary-background: @surface2 !important;
+  --color-inverted-secondary-background-hover: @surface2 !important;
+  --color-inverted-secondary-background-selected: @surface2 !important;
+  --color-inverted-secondary-onBackground: @crust !important;
+  --color-inverted-secondary-plain: @overlay2 !important;
+  --color-inverted-secondary-plain-hover: @overlay2 !important;
+  --color-label-default: @overlay0 !important;
+  --color-media-background: @crust !important;
+  --color-media-background-hover: @crust !important;
+  --color-media-background-selected: @crust !important;
+  --color-media-border-selected: @text !important;
+  --color-media-border-weak: @text !important;
+  --color-media-onBackground: @surface2 !important;
+  --color-media-onBackground-disabled: @surface2 !important;
+  --color-media-onBackground-weak: @surface2 !important;
+  --color-media-onbackground: @surface2 !important;
+  --color-media-onbackground-disabled: @surface2 !important;
+  --color-media-onbackground-weak: @surface2 !important;
+  --color-neutral-background: @base !important;
+  --color-neutral-background-canvas: @mantle !important;
+  --color-neutral-background-container: @mantle !important;
+  --color-neutral-background-container-hover: @mantle !important;
+  --color-neutral-background-container-strong: @mantle !important;
+  --color-neutral-background-container-strong-hover: @base !important;
+  --color-neutral-background-gilded: @mantle !important;
+  --color-neutral-background-gilded-hover: @mantle !important;
+  --color-neutral-background-highlighted: @mantle !important;
+  --color-neutral-background-highlighted-strong: @base !important;
+  --color-neutral-background-hover: @surface0 !important;
+  --color-neutral-background-medium: @surface0 !important;
+  --color-neutral-background-pinned: @crust !important;
+  --color-neutral-background-selected: @surface0 !important;
+  --color-neutral-background-strong: @crust !important;
+  --color-neutral-background-strong-hover: @mantle !important;
+  --color-neutral-background-weak: @mantle !important;
+  --color-neutral-background-weak-hover: @surface0 !important;
+  --color-neutral-border: @surface1 !important;
+  --color-neutral-border-divider: @base !important;
+  --color-neutral-border-medium: @surface1 !important;
+  --color-neutral-border-strong: @surface2 !important;
+  --color-neutral-border-weak: @surface0 !important;
+  --color-neutral-content: @text !important;
+  --color-neutral-content-disabled: @overlay0 !important;
+  --color-neutral-content-strong: @text !important;
+  --color-neutral-content-weak: @subtext0 !important;
+  --color-offline: @surface1 !important;
+  --color-online: @green !important;
+  --color-opacity-08: @crust !important;
+  --color-opacity-50: @text !important;
+  --color-pizzaRed: @red !important;
+  --color-plain-inverted-onBackground: @crust !important;
+  --color-plain-onBackground: @surface2 !important;
+  --color-primary: @accent !important;
+  --color-primary-background: @base !important;
+  --color-primary-background-highlighted: @mantle !important;
+  --color-primary-background-hover: @surface2 !important;
+  --color-primary-background-selected: fade(@blue, 30%) !important;
+  --color-primary-border: @surface1 !important;
+  --color-primary-border-hover: @text !important;
+  --color-primary-hover: @lavender !important;
+  --color-primary-onBackground: @crust !important;
+  --color-primary-onBackground-selected: @crust !important;
+  --color-primary-plain: @text !important;
+  --color-primary-plain-hover: @text !important;
+  --color-primary-plain-selected: @subtext0 !important;
+  --color-primary-plain-visited: @mauve !important;
+  --color-primary-switchBackground: @surface0 !important;
+  --color-primary-switchBackground-hover: @surface0 !important;
+  --color-primary-switchBackground-selected: @surface2 !important;
+  --color-primary-switchBackground-selected-hover: @surface2 !important;
+  --color-primary-visited: @mauve !important;
+  --color-primarynext-background: @surface2 !important;
+  --color-primarynext-background-hover: @surface2 !important;
+  --color-primarynext-border: @text !important;
+  --color-primarynext-border-hover: @text !important;
+  --color-primarynext-onBackground: @crust !important;
+  --color-primarynext-plain: @accent !important;
+  --color-primarynext-plain-hover: @lavender !important;
+  --color-primarynext-plain-selected: @subtext0 !important;
+  --color-primarynext-plain-visited: @mauve !important;
+  --color-scrim: @crust !important;
+  --color-scrim-background: @crust !important;
+  --color-scrim-background-strong: @crust !important;
+  --color-scrim-strong: @crust !important;
+  --color-secondary: @subtext0 !important;
+  --color-secondary-background: @surface0 !important;
+  --color-secondary-background-hover: @surface1 !important;
+  --color-secondary-background-selected: @surface0 !important;
+  --color-secondary-border: @surface0 !important;
+  --color-secondary-hover: @text !important;
+  --color-secondary-onBackground: @surface2 !important;
+  --color-secondary-plain: @subtext1 !important;
+  --color-secondary-plain-hover: @text !important;
+  --color-secondary-plain-weak: @overlay2 !important;
+  --color-secondary-weak: @overlay0 !important;
+  --color-shimmer-background: @surface2 !important;
+  --color-success-background: fade(@green, 22%) !important;
+  --color-success-background-highlighted: @mantle !important;
+  --color-success-background-hover: fade(@green, 22%) !important;
+  --color-success-content: @green !important;
+  --color-success-hover: @green !important;
+  --color-success-onBackground: @surface2 !important;
+  --color-success-plain: @green !important;
+  --color-success-plain-hover: @green !important;
+  --color-switch-input-background-checked: @surface2 !important;
+  --color-switch-input-background-checked-disabled: @surface2 !important;
+  --color-switch-input-background-checked-hover: @surface2 !important;
+  --color-switch-input-background-default: @surface0 !important;
+  --color-switch-input-background-default-disabled: @surface2 !important;
+  --color-switch-input-background-default-hover: @surface0 !important;
+  --color-switch-input-background-disabled: @crust !important;
+  --color-switch-input-background-handle: @surface2 !important;
+  --color-switch-input-background-handle-disabled: @base !important;
+  --color-switch-input-background-hover: @base !important;
+  --color-switch-input-background-pressed-scrim: @surface2 !important;
+  --color-tags-admin-background: fade(@peach, 22%) !important;
+  --color-tags-admin-content: @peach !important;
+  --color-tags-admin-content-weaker: @peach !important;
+  --color-tags-app-background: @base !important;
+  --color-tags-app-content: @overlay2 !important;
+  --color-tags-app-content-weaker: @overlay2 !important;
+  --color-tags-author-background: fade(@blue, 22%) !important;
+  --color-tags-author-content: @lavender !important;
+  --color-tags-author-content-weaker: @lavender !important;
+  --color-tags-author-media-content-weaker: @lavender !important;
+  --color-tags-brand-background: fade(@peach, 22%) !important;
+  --color-tags-brand-content: @peach !important;
+  --color-tags-brand-content-weaker: @peach !important;
+  --color-tags-brand-media-content-weaker: @peach !important;
+  --color-tags-caution-background: @base !important;
+  --color-tags-caution-content: @yellow !important;
+  --color-tags-caution-content-weaker: @yellow !important;
+  --color-tags-caution-media-content-weaker: @yellow !important;
+  --color-tags-danger-background: fade(@red, 22%) !important;
+  --color-tags-danger-content: @peach !important;
+  --color-tags-danger-content-weaker: @peach !important;
+  --color-tags-danger-media-content-weaker: @peach !important;
+  --color-tags-moderator-background: @base !important;
+  --color-tags-moderator-content: @green !important;
+  --color-tags-moderator-content-weaker: @green !important;
+  --color-tags-moderator-media-content-weaker: @green !important;
+  --color-tags-neutral-background: @base !important;
+  --color-tags-neutral-content: @overlay2 !important;
+  --color-tags-neutral-content-weaker: @overlay2 !important;
+  --color-tags-nsfw-background: fade(@pink, 22%) !important;
+  --color-tags-nsfw-content: @pink !important;
+  --color-tags-nsfw-content-weaker: @pink !important;
+  --color-tags-nsfw-media-content-weaker: @pink !important;
+  --color-tags-success-background: @base !important;
+  --color-tags-success-content: @green !important;
+  --color-tags-success-content-weaker: @green !important;
+  --color-tags-success-media-content-weaker: @green !important;
+  --color-tags-verified-background: @base !important;
+  --color-tags-verified-content: @overlay2 !important;
+  --color-tags-verified-content-weaker: @overlay2 !important;
+  --color-tone-1: @text !important;
+  --color-tone-2: @subtext0 !important;
+  --color-tone-3: @overlay1 !important;
+  --color-tone-4: @surface1 !important;
+  --color-tone-5: @surface0 !important;
+  --color-tone-6: @mantle !important;
+  --color-tone-7: @base !important;
+  --color-tooltip-bg-inverted: @overlay1 !important;
+  --color-tooltip-bg-neutral: @mantle !important;
+  --color-tooltip-bg-primary: @subtext1 !important;
+  --color-tooltip-text-inverted: @overlay2 !important;
+  --color-tooltip-text-neutral: @overlay2 !important;
+  --color-tooltip-text-primary: @overlay2 !important;
+  --color-transparent-background-hover: @surface1 !important;
+  --color-ui-canvas: @crust !important;
+  --color-ui-modalbackground: @mantle !important;
+  --color-upvote-background: fade(@peach, 22%) !important;
+  --color-upvote-background-disabled: fade(@peach, 22%) !important;
+  --color-upvote-background-hover: fade(@peach, 22%) !important;
+  --color-upvote-content: fade(@peach, 22%) !important;
+  --color-upvote-content-weak: fade(@peach, 22%) !important;
+  --color-upvote-disabled: fade(@peach, 22%) !important;
+  --color-upvote-onBackground: @surface2 !important;
+  --color-upvote-onStrongScrim: @peach !important;
+  --color-upvote-onStrongScrim-disabled: fade(@peach, 30%) !important;
+  --color-upvote-onStrongScrim-weaker: fade(@peach, 22%) !important;
+  --color-upvote-plain: @peach !important;
+  --color-upvote-plain-disabled: @overlay0 !important;
+  --color-upvote-plain-weaker: fade(@peach, 22%) !important;
+  --color-warning-background: fade(@yellow, 30%) !important;
+  --color-warning-background-hover: @yellow !important;
+  --color-warning-content: @yellow !important;
+  --color-warning-content-hover: @yellow !important;
+  --color-warning-onBackground: @crust !important;
+  --color-avatar-gradient: @blue !important;
+  --color-global-focus: @surface1 !important;
+  --shreddit-color-wordmark: @blue !important;
+  --posts-wide-width: 100%;
+  --header-community-width: 100%;
+  --width-right-sidebar: 316px;
+  --segment-comments-color: #ffffff0d;
+  --count-posts-size: 2rem;
+  --shreddit-content-background: @base !important;
+  --shreddit-content-background-selected: @surface0 !important;
+  --header-height-factor: 0px;
+
+  // Tokens only ids 75 and 33 declare.
+  --color-avatar-gradient: @blue !important;
+  --color-global-focus: @surface1 !important;
+  --shreddit-color-wordmark: @accent !important;
+  --shreddit-content-background: @base !important;
+  --shreddit-content-background-selected: @surface0 !important;
+}
+
+// 02. Layout variables carried over from baseline id 33. `--posts-wide-width`
+// and `--header-height-factor` feed the opt-in layout below; the other three
+// were declared by id 33 without being used by its own rules.
+:root {
+  --posts-wide-width: 100%;
+  --header-community-width: 100%;
+  --width-right-sidebar: 316px;
+  --segment-comments-color: #ffffff0d;
+  --count-posts-size: 2rem;
+}
+
+.community-banner {
+  --header-height-factor: 0px;
+}
+
+// 03. Square corners (shared engine, docs/design/square-ui.md).
+// Route 1 zeroes Reddit's own radius tokens; route 3 escalates the reset because
+// id 82 needed `:root:root` to outrank Reddit's `!important` radius rules (id 75's
+// plain `*` reset was the same declaration at lower specificity). Both routes are
+// off when the user clears the `squareUI` switch.
+#lib.square-tokens(0px; radius-5, radius-md, radius-full);
+#lib.square-hard();
+
+// 04. Components (baseline id 82's section 04; its source comment there was
+// unterminated — `* /` instead of `*/` — which made the browser drop the whole
+// rule, so the selector list is restored here).
+faceplate-text-input,
+faceplate-form,
+faceplate-dropdown-menu,
+auth-flow-modal,
+shreddit-async-loader {
+  background-color: transparent !important; // the wrapper draws the surface
+  color: @text !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+textarea,
+[contenteditable]:not([contenteditable="false"]) {
+  background-color: transparent !important;
+  color: @text !important;
+  caret-color: @accent !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: @subtext0 !important;
+  opacity: 1 !important;
+}
+
+:where(a, button, [role="button"], input, textarea, [contenteditable], [tabindex]):focus-visible {
+  outline: 2px solid @lavender !important;
+  outline-offset: 1px !important;
+}
+
+// 05. Surfaces Reddit's tokens do not reach (baseline id 33's element rules,
+// which id 82 left to the token layer).
+html,
+body,
+shreddit-app,
+:is(#main-content, .main-container, .subgrid-container, .sidebar-grid, #left-sidebar-container, #right-sidebar-container, .right-sidebar-container) {
+  background-color: @base !important;
+  color: @text !important;
+}
+
+:is(reddit-header-large, reddit-header-small, .masthead, #reddit-header, [data-testid="reddit-header"], shreddit-app > header) {
+  background-color: @mantle !important;
+  color: @text !important;
+  border-color: @surface0 !important;
+}
+
+:is(reddit-sidebar-nav, #left-sidebar-container, .left-sidebar-container, [data-testid="left-sidebar"], nav[aria-label="Primary"]) {
+  background-color: @mantle !important;
+  color: @text !important;
+  border-color: @surface0 !important;
+}
+
+:is(#right-sidebar-container, .right-sidebar-container, .right-sidebar) {
+  background-color: @base !important;
+  border-color: @surface0 !important;
+}
+
+:is(#right-sidebar-container, .right-sidebar-container) :is(section, .bg-neutral-background, .bg-neutral-background-weak, faceplate-card) {
+  background-color: @surface0 !important;
+  color: @text !important;
+  border-color: @surface1 !important;
+}
+
+:is(nav, reddit-sidebar-nav, [role="navigation"]) :is(a, button, [role="menuitem"]):hover {
+  background-color: @surface0 !important;
+  color: @lavender !important;
+  border-radius: 0 !important;
+}
+
+:is(nav, reddit-sidebar-nav, [role="navigation"]) :is([aria-current="page"], [aria-selected="true"], [data-selected="true"]) {
+  color: @mauve !important;
+  background-color: @surface0 !important;
+  border-radius: 0 !important;
+}
+
+:is(shreddit-post, article:has(> shreddit-post), post-consume-tracker, shreddit-feed, community-highlight-carousel, faceplate-card) {
+  color: @text !important;
+  border-color: @surface0 !important;
+}
+
+:is(shreddit-post, article:has(> shreddit-post), .feed-card, [data-testid="post-container"]) {
+  background-color: @base !important;
+  border-color: @surface0 !important;
+}
+
+:is(shreddit-post, [data-testid="post-container"]):hover {
+  background-color: @mantle !important;
+}
+
+:is(shreddit-post, article, shreddit-comment) :is(a[href*="/r/"], a[href*="/user/"], a[href*="/u/"]) {
+  color: @lavender !important;
+  background: transparent !important;
+}
+
+:is(shreddit-post, article, shreddit-comment) :is(a[href*="/r/"], a[href*="/user/"], a[href*="/u/"]):hover {
+  color: @mauve !important;
+  background: transparent !important;
+}
+
+:is(shreddit-post, post-consume-tracker) :is(h1, h2, h3, [slot="title"]) {
+  color: @text !important;
+}
+
+:is(.community-banner, .community-header, [data-testid="community-banner"]) {
+  border-color: @surface0 !important;
+}
+
+// Comment area: darker than the page, and author names carry no background.
+:is(#comment-tree, shreddit-comment-tree, shreddit-comment, .comment-tree, [data-testid="comment-tree"], [id="comments"], .comment-section) {
+  --color-neutral-background: @mantle !important;
+  --shreddit-content-background: @mantle !important;
+  --segment-comments-color: #ffffff0d !important;
+  background-color: @mantle !important;
+  border-color: @surface0 !important;
+  color: @text !important;
+}
+
+:is(shreddit-comment, .comment, [data-testid="comment"]) {
+  background-color: @mantle !important;
+  color: @text !important;
+  border-color: @surface0 !important;
+}
+
+:is(shreddit-comment, .comment, [data-testid="comment"]):hover {
+  background-color: @surface0 !important;
+  border-radius: 0 !important;
+}
+
+:is(shreddit-comment, .comment, [data-testid="comment"]) :is(a[href*="/user/"], a[href*="/u/"], [slot="authorName"], [slot="author-name"], [data-testid*="author"], .author, .comment-author, [data-testid="comment-author"]) {
+  color: @text !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+
+:is(shreddit-comment, .comment, [data-testid="comment"]) :is(a[href*="/user/"], a[href*="/u/"], [slot="authorName"], [slot="author-name"], [data-testid*="author"], .author, .comment-author, [data-testid="comment-author"]):hover {
+  color: @lavender !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+:is(shreddit-comment, .comment, [data-testid="comment"]) :is(time, [data-testid*="timestamp"], [slot="timestamp"], .comment-meta) {
+  color: @subtext0 !important;
+}
+
+:is(shreddit-comment-tree, shreddit-comment, .comment-tree) :is([data-testid*="thread-line"], .threadline, .comment-threadline, .comment-branch, [class*="border-l"]) {
+  border-color: @surface1 !important;
+}
+
+// Search boxes and composers. The generic `input`/`textarea` members of id 33's
+// selector are dropped here: id 82's rule above already covers them.
+:is(reddit-search-bar, #reddit-search-bar, #search-input, [role="searchbox"], [role="textbox"], shreddit-composer, shreddit-comment-composer, comment-composer-host) {
+  color: @text !important;
+  background-color: @surface0 !important;
+  border-color: @surface1 !important;
+  border-radius: 0 !important;
+  caret-color: @mauve !important;
+}
+
+:is([role="menu"], [role="listbox"], [role="dialog"], [role="alertdialog"], [role="tooltip"], faceplate-menu, faceplate-dialog, faceplate-dropdown-menu, shreddit-async-loader[loading="lazy"] + [role="dialog"], [data-testid="search-dropdown"]) {
+  background-color: @surface0 !important;
+  color: @text !important;
+  border: 1px solid @surface1 !important;
+  border-radius: 0 !important;
+}
+
+:is([role="menuitem"], [role="option"], [role="tab"], [data-testid*="menu-item"]):hover,
+:is([role="menuitem"], [role="option"], [role="tab"])[aria-selected="true"] {
+  background-color: @surface1 !important;
+  color: @text !important;
+  border-radius: 0 !important;
+}
+
+:is([data-testid*="notification-count"], [data-testid*="unread-count"], .notification-badge, [class*="notification-count"]) {
+  color: #ffffff !important;
+}
+
+:where(hr, [role="separator"]) {
+  border-color: @surface0 !important;
+}
+
+// 06. Component details only id 75 carried.
+#reddit-logo circle[fill="#FF4500"] {
+  fill: @accent !important;
+}
+
+#reddit-logo path[fill="#FFF"] {
+  fill: @crust !important;
+}
+
+reddit-header-large reddit-search-large::before,
+reddit-header-large reddit-search-large::after {
+  background:
+    linear-gradient(@base, @base) padding-box,
+    linear-gradient(90deg, @accent, @accent) border-box !important;
+}
+
+shreddit-gallery-carousel .text-primary-onBackground {
+  color: @text !important;
+}
+
+shreddit-gallery-carousel .text-coolgray-350 {
+  color: @subtext1 !important;
+}
+
+// 07. Scrollbars and markdown (baseline id 82, section 05).
+html {
+  scrollbar-color: @surface2 @crust !important;
+}
+
+::-webkit-scrollbar {
+  background-color: @crust !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: @surface2 !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: @surface1 !important;
+}
+
+code,
+kbd,
+samp,
+pre {
+  background-color: @crust !important;
+  color: @teal !important;
+  box-shadow: inset 0 0 0 1px @surface0 !important;
+}
+
+table,
+thead,
+tbody,
+tr,
+th,
+td {
+  border-color: @surface1 !important;
+}
+
+th {
+  background-color: @mantle !important;
+  color: @text !important;
+}
+
+blockquote {
+  border-color: @surface1 !important;
+  color: @subtext1 !important;
+}
+
+hr {
+  border-color: @surface0 !important;
+}
+
+::selection {
+  background-color: fade(@accent, 35%) !important;
+  color: @text !important;
+}
+
+// 08. Opt-in: baseline id 33's "Minimal Reddit" layout preferences. Off by
+// default, because they change Reddit's own layout.
+.minimal-layout() when (@minimalLayout = 1) {
+  nav [data-part="secondary"],
+  nav [data-part="primary"],
+  nav [data-part="advertise"],
+  nav [data-part="chat"],
+  nav [data-part="create"] {
+    display: none !important;
+  }
+
+  // These selectors only work when the search elements are in the same DOM
+  // tree; Stylus cannot style inside a closed shadow root.
+  reddit-search-bar #reddit-trending-searches-partial-container,
+  reddit-search-bar div:has(> [icon-name="rising-outline"]) {
+    display: none !important;
+  }
+
+  reddit-header-action-items faceplate-tracker[noun="edit_avatar"],
+  #drafts-list-item,
+  reddit-header-action-items faceplate-tracker[noun="premium_menu"],
+  reddit-header-action-items faceplate-tracker[noun="advertise"],
+  reddit-header-action-items faceplate-tracker[noun="try_reddit_pro"],
+  reddit-header-action-items ul:has(> [noun="advertise"] + [noun="try_reddit_pro"]),
+  reddit-header-action-items faceplate-tracker[noun="contributor_program"],
+  reddit-header-action-items ul:has(> [noun="contributor_program"]),
+  reddit-sidebar-nav > nav > nav:has([noun="resources_menu"]) {
+    display: none !important;
+  }
+
+  .masthead {
+    width: var(--posts-wide-width) !important;
+    margin-inline: auto !important;
+  }
+
+  .community-banner {
+    height: calc(8rem + var(--header-height-factor)) !important;
+  }
+
+  @container (min-width: 80rem) {
+    .community-banner {
+      height: calc(12rem + var(--header-height-factor)) !important;
+    }
+  }
+
+  .subgrid-container {
+    max-width: 100% !important;
+    min-width: 100% !important;
+  }
+
+  .main-container {
+    justify-content: center !important;
+    max-width: 100% !important;
+  }
+
+  .main-container:has(> #right-sidebar-container) {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+
+  .wide-posts,
+  main.main,
+  main#main-content {
+    width: var(--posts-wide-width) !important;
+    justify-self: center !important;
+  }
+
+  @media (max-width: 960px) {
+    .wide-posts,
+    main.main,
+    main#main-content {
+      max-width: var(--posts-wide-width) !important;
+    }
+  }
+}
+
+.minimal-layout();
+
+// 09. Opt-in: hide Reddit's blocking overlays (baseline id 33). Left on the
+// style's own warning — remove the switch if a notice or dialog goes missing.
+.hide-overlays() when (@hideOverlays = 1) {
+  #blocking-modal,
+  #nsfw-qr-dialog,
+  body > [style*="blur(4px)"] {
+    display: none !important;
+  }
+
+  body:has(> shreddit-app > #blocking-modal) {
+    pointer-events: auto !important;
+    overflow: auto !important;
+  }
+}
+
+.hide-overlays();
+
+// 10. Font policy (additive; text surfaces only).
+#lib.typography();

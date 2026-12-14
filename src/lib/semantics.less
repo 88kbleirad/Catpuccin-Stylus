@@ -1,0 +1,121 @@
+// 02 — Semantic tokens: the role names an adapter styles against, so a site rule
+// names a job ("canvas", "ink-muted", "line-disabled") instead of a palette step.
+//
+// Call it after `#lib.palette()`, in the same scope: it only aliases the palette
+// variables that `#lib.palette()` binds, which is what lets one adapter switch
+// flavor without touching a single rule. Values are never written here — every
+// role resolves to a palette step of `src/lib/palette.less`, or to `fade()` of
+// one; `npm run verify:palette` fails if a shared module carries a literal.
+//
+// Naming: a role is solid unless it ends in `-surface` (a translucent tint) or
+// `-rgb` (the same colour as `R, G, B`, for the site-native token shapes listed
+// in docs/design/palette.md).
+//
+// A website that distinguishes finer than these roles (upvote versus downvote,
+// a brand colour of its own, an icon tint) defines that token in its adapter,
+// expressed in palette steps — see docs/design/palette.md, "Website-specific
+// distinctions".
+
+#lib {
+  .semantics() {
+    // backgrounds
+    @canvas: @base;                  // page background
+    @canvas-alt: @mantle;            // chapter: header, sidebar, comment area
+    @canvas-deep: @crust;            // well: media, code, scrollbar track
+
+    // surfaces
+    @surface: @surface0;             // raised block: card, field, menu
+    @surface-alt: @surface1;         // raised block, stronger
+    @surface-hover: @surface1;       // hovered block
+    @surface-active: @surface2;      // pressed block
+    @surface-selected: @surface2;    // selected row or tab
+    @surface-disabled: @mantle;      // disabled control
+    @overlay: @overlay0;             // scrim, neutral overlay, secondary icon
+
+    // text
+    @ink: @text;                     // primary text
+    @ink-muted: @subtext0;           // secondary text, timestamps, meta
+    @ink-faint: @overlay2;           // placeholder, hint
+    @ink-disabled: @overlay0;        // disabled text
+    @ink-on-accent: @crust;          // text drawn on an accent fill
+
+    // borders and dividers
+    @line: @surface1;                // default border
+    @line-strong: @surface2;         // emphasized border, scrollbar thumb
+    @line-faint: @surface0;          // faint divider
+    @line-disabled: @surface0;       // border of a disabled control
+
+    // accent (the user-selected colour) and focus
+    @accent-ink: @accent;            // link, primary icon, accent text
+    @accent-fill: @accent;           // primary button background
+    @accent-hover: @lavender;        // accent text/icon on hover
+    @focus-ring: @accent;            // keyboard focus indicator
+    @accent-surface: fade(@accent, 22%);        // tinted background
+    @accent-surface-hover: fade(@accent, 32%);  // tinted background, hovered
+
+    // status
+    @success: @green;
+    @warning: @yellow;
+    @error: @red;
+    @info: @sky;
+    @success-surface: fade(@green, 22%);
+    @warning-surface: fade(@yellow, 22%);
+    @error-surface: fade(@red, 22%);
+    @info-surface: fade(@sky, 22%);
+
+    // RGB triplets of every solid role, comma separated: the shape site-native
+    // tokens use for `rgb(var(--token) / α)` or `rgba(var(--token), α)`.
+    @canvas-rgb: red(@canvas), green(@canvas), blue(@canvas);
+    @canvas-alt-rgb: red(@canvas-alt), green(@canvas-alt), blue(@canvas-alt);
+    @canvas-deep-rgb: red(@canvas-deep), green(@canvas-deep), blue(@canvas-deep);
+    @surface-rgb: red(@surface), green(@surface), blue(@surface);
+    @surface-alt-rgb: red(@surface-alt), green(@surface-alt), blue(@surface-alt);
+    @surface-hover-rgb: red(@surface-hover), green(@surface-hover), blue(@surface-hover);
+    @surface-active-rgb: red(@surface-active), green(@surface-active), blue(@surface-active);
+    @surface-selected-rgb: red(@surface-selected), green(@surface-selected), blue(@surface-selected);
+    @surface-disabled-rgb: red(@surface-disabled), green(@surface-disabled), blue(@surface-disabled);
+    @overlay-rgb: red(@overlay), green(@overlay), blue(@overlay);
+    @ink-rgb: red(@ink), green(@ink), blue(@ink);
+    @ink-muted-rgb: red(@ink-muted), green(@ink-muted), blue(@ink-muted);
+    @ink-faint-rgb: red(@ink-faint), green(@ink-faint), blue(@ink-faint);
+    @ink-disabled-rgb: red(@ink-disabled), green(@ink-disabled), blue(@ink-disabled);
+    @ink-on-accent-rgb: red(@ink-on-accent), green(@ink-on-accent), blue(@ink-on-accent);
+    @line-rgb: red(@line), green(@line), blue(@line);
+    @line-strong-rgb: red(@line-strong), green(@line-strong), blue(@line-strong);
+    @line-faint-rgb: red(@line-faint), green(@line-faint), blue(@line-faint);
+    @line-disabled-rgb: red(@line-disabled), green(@line-disabled), blue(@line-disabled);
+    @accent-ink-rgb: red(@accent-ink), green(@accent-ink), blue(@accent-ink);
+    @accent-fill-rgb: red(@accent-fill), green(@accent-fill), blue(@accent-fill);
+    @accent-hover-rgb: red(@accent-hover), green(@accent-hover), blue(@accent-hover);
+    @focus-ring-rgb: red(@focus-ring), green(@focus-ring), blue(@focus-ring);
+    @success-rgb: red(@success), green(@success), blue(@success);
+    @warning-rgb: red(@warning), green(@warning), blue(@warning);
+    @error-rgb: red(@error), green(@error), blue(@error);
+    @info-rgb: red(@info), green(@info), blue(@info);
+  }
+
+  // Flavor-driven `color-scheme`, so the browser paints scrollbars, form
+  // controls and the canvas to match Latte (light) or the three dark flavors.
+  // In `themeMode: "auto"` the build calls an adapter's body inside a
+  // `prefers-color-scheme` branch, so `@flavor` is that branch's flavor and this
+  // mixin reports the matching scheme without adapter-side conditions.
+  .scheme() {
+    :root,
+    html {
+      color-scheme: if(@flavor = latte, light, dark) !important;
+    }
+  }
+
+  // The token shape shadcn/ui and Tailwind themes consume: an HSL triplet without
+  // the `hsl()` wrapper, one decimal, exactly what the site's own stylesheet
+  // writes (`--background: 240 21.1% 14.9%`, consumed as `hsl(var(--background))`).
+  // Sharing it keeps an adapter's token override readable and palette-derived;
+  // the one decimal matches the convention so the emitted CSS looks like the
+  // site's own (docs/design/palette.md, "token shapes").
+  .hsl-triplet(@name; @color) {
+    @h: round(hue(@color));
+    @s: round(saturation(@color), 1);
+    @l: round(lightness(@color), 1);
+    --@{name}: ~"@{h} @{s} @{l}" !important;
+  }
+}

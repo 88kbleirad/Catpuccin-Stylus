@@ -1,0 +1,6 @@
+{
+  "file": "stylus-2026-12-11-12-58.json",
+  "sha256": "b8b75bad1f984a6af9a77beec63a6c3d02f062ff779430c3692b5829ddf82805",
+  "styles": 32,
+  "note": "Immutable migration reference (AGENTS.md). Rewrite only when a new export is adopted on purpose; every port's baseline pointers refer to style ids in this file."
+}

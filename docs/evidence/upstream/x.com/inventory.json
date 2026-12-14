@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "selectors": 5,
+    "customProperties": 0,
+    "bundles": 0
+  },
+  "selectors": [
+    ".r-gjwjy0",
+    ".r-gjwjy0.loaded",
+    ":root",
+    ":root:not([data-theme=\"light\"]):not([data-theme=\"dark\"])",
+    ":root[data-theme=\"dark\"]"
+  ],
+  "customProperties": []
+}

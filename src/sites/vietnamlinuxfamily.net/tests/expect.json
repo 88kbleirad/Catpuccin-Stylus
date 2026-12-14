@@ -1,0 +1,22 @@
+{
+  "flavors": ["mocha", "latte"],
+  "checks": [
+    { "selector": "body", "property": "--bg", "equals": "@base" },
+    { "selector": "body", "property": "--ink", "equals": "@text" },
+    { "selector": "body", "property": "--brand", "equals": "@accent" },
+    { "selector": "body", "property": "--line", "equals": "@surface1" },
+    { "selector": "body", "property": "--auth-brand", "equals": "@accent" },
+    { "selector": ".auth-submit", "property": "background-color", "equals": "@accent" },
+    { "selector": ".auth-submit", "property": "color", "equals": "@crust" },
+    { "selector": ".live-dot", "property": "color", "equals": "@red" },
+    { "selector": ".score-streak span", "property": "color", "equals": "@yellow" },
+    { "selector": ".score-streak svg", "property": "color", "equals": "@peach" },
+    { "selector": ".welcome-banner p", "property": "color", "equals": "@subtext0" },
+    { "selector": ".score-card", "property": "color", "equals": "@text" },
+    { "selector": ".score-card .chip", "property": "color", "equals": "@subtext1" },
+    { "selector": ".code-copy", "property": "background-color", "equals": "@crust" },
+    { "selector": "input", "property": "border-radius", "equals": "0px" },
+    { "selector": "input", "property": "font-family", "contains": "Maple Mono" },
+    { "selector": "pre", "property": "font-family", "contains": "Maple Mono" }
+  ]
+}

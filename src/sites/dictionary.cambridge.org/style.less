@@ -1,0 +1,372 @@
+// dictionary.cambridge.org — port of baseline id 56 ("dictionary.cambridge.org", enabled in the export).
+//
+// Written by tools/port-baseline.mjs, then reviewed: every palette value is a token
+// from src/lib/palette.less, the style's own palette-copy layer is dropped, and
+// everything the palette cannot express is kept byte-identical (see the mapping
+// report, docs/evidence/dictionary.cambridge.org/baseline-map.json).
+//
+// Reviewed changes against the baseline (build/check.mjs asserts each one):
+//   * links follow @accent instead of the hardcoded lavender; defaultAccent is
+//     lavender, the baseline's own value, so the default output is byte-identical
+//   * the baseline's six `border-radius: 0` declarations move to #lib.square(), so
+//     the collection-wide squareUI switch can turn them off
+//
+// The metadata pointer (meta.json > baseline) makes `npm run check` prove that no
+// declaration of the baseline was lost, and the live gate is the evidence that the
+// port still fits the page: docs/evidence/dictionary.cambridge.org/.
+
+// mocha/macchiato/frappe -> dark, latte -> light.
+#lib.scheme();
+#lib.semantics();
+
+/* Cambridge Dictionary — Catppuccin Mocha / Mauve / Square UI
+ * Applies to dictionary.cambridge.org via Stylus domain scope.
+ * Built from the site's CDO class vocabulary and selected AMP elements.
+ * This is an appearance-only stylesheet. No native Firefox video-control CSS.
+ */
+
+/* 01 — Catppuccin Mocha color tokens */
+:root {
+  --ced-raised: #252537;
+  color-scheme: dark;
+}
+
+/* 02 — The page shell, typography and scrollbars */
+html,
+body {
+  background: @base !important;
+  color: @text !important;
+}
+body,
+main,
+article,
+section,
+.content,
+#main,
+#main-content,
+.cdo-content {
+  color: @text;
+}
+body {
+  scrollbar-color: @surface1 @base;
+}
+::selection {
+  background: @surface2;
+  color: @text;
+}
+:is(h1, h2, h3, h4, h5, h6, dt, strong),
+:is(.tc-d, .tc-bd, .tc-black, .tc-d a, .tc-bd a, .tc-black a),
+:is(.ddef_d, .def, .ddef_b, .ddef_block, .daccord, .dpos-h, .di-body) {
+  color: @text !important;
+}
+:is(.tc-g, .tc-bl, .tc-bi, .tc-bia, .tc-g a, .tc-bl a, .tc-bi a, .tc-bia a),
+:is(figcaption, .dimg_c, .dlab, .dgram, .ddomain, .dpron, .dv, .dipa) {
+  color: @subtext0 !important;
+}
+a,
+a.tc-a,
+a.tc-b,
+a.tc-bd,
+a.tc-bia,
+a.tc-bl,
+a.tc-d,
+.tc-a a,
+.tc-b a {
+  color: @accent !important;
+}
+a:hover,
+a:focus-visible {
+  color: @mauve !important;
+}
+hr,
+td,
+th,
+blockquote {
+  border-color: @surface1 !important;
+}
+blockquote {
+  background: @mantle;
+  color: @subtext1;
+  border-left: 3px solid @mauve !important;
+}
+
+/* 03 — Existing Cambridge CDO background utility classes
+   Do not recolor images, videos, CEFR level tags, or audio media. */
+:is(.bh, .bs, .bhb, .bbt) {
+  background-color: @mantle !important;
+  color: @text !important;
+}
+:is(.bw, .bg, .bgl, .bi, .mem, .o, .m, .ma, .blc) {
+  background-color: @base !important;
+  color: @text !important;
+}
+:is(.bp, .bb, .obp, .centerBlock, .shopBook, .txt-block) {
+  background-color: var(--ced-raised) !important;
+  color: @text !important;
+  border-color: @surface0 !important;
+}
+:is(.o, .obp)::before,
+:is(.o, .obp)::after {
+  background-color: @base !important;
+}
+:is(.c_h, .c_not, .headerSideShop) {
+  background-color: @surface0 !important;
+  color: @text !important;
+}
+:is(.c_hh, .author) {
+  color: @subtext0 !important;
+}
+
+/* 04 — Dictionary entries, examples and translations */
+:is(.di, .di-body, .entry-body, .pos-body, .ddef_block, .ddef_b,
+    .dsense_b, .di-info, .didiom-body, .dpos-h, .dpos-g,
+    .daccord, .def, .examp, .eg) {
+  background-color: transparent !important;
+}
+.dsense {
+  border-top-color: @surface1 !important;
+}
+:is(.dsense_h, .dsense_h a, .dsense_gw, .dpos-h .pos,
+    .dpos-g .dpos, .dpos-h_hw, .headword, .hw) {
+  color: @mauve !important;
+}
+:is(.ddef_d, .def, .ddef_b, .eg, .deg, .examp, .didiom-body) {
+  color: @text !important;
+}
+:is(.dtrans, .dtranszh, .dtrans-egzh) {
+  color: @blue !important;
+}
+.ddef_blockzh::before {
+  color: @mauve !important;
+}
+.dwl {
+  border-top-color: @mauve !important;
+}
+.dwla {
+  background: @mauve !important;
+  color: @crust !important;
+}
+:is(.dthesButton.synonym, .dthesButton.seeAlso, .dthesButton.compare) {
+  background-color: @surface0 !important;
+  color: @lavender !important;
+}
+.dthesButton.opposite {
+  background-color: @surface0 !important;
+  color: @red !important;
+}
+:is(.dipa, .ipa, .dpron) {
+  color: @subtext1 !important;
+}
+:is(.i-volume-up, .dpron-info .i, .dpron .i, .speaker) {
+  color: @mauve !important;
+}
+
+/* 05 — Search, keyboard, form fields and translation tool */
+:is(input:not([type="checkbox"]):not([type="radio"]),
+    textarea, select, .ft, .fpa,
+    .translate-tool__from__input, .translate-tool__output,
+    .translate-tool__from__keyboard-trig,
+    .translate-tool__select-trig, .dropdown__box,
+    .with-el, .virtualKeyboard) {
+  background-color: @mantle !important;
+  color: @text !important;
+  border-color: @surface1 !important;
+  box-shadow: none !important;
+}
+:is(input, textarea, select)::placeholder {
+  color: @subtext0 !important;
+  opacity: 1;
+}
+:is(input, textarea, select):focus-visible,
+:where([role="search"] input):focus-visible {
+  outline: 2px solid @mauve !important;
+  outline-offset: 1px;
+}
+:is(input[type="checkbox"], input[type="radio"], progress) {
+  accent-color: @mauve;
+}
+:is(.dropdown__box, .translate-tool__output, .translate-tool__header,
+    .translate-tool__result, .centerBlock, #translate-popup #translate-popup-pannel) {
+  background-color: @mantle !important;
+  color: @text !important;
+  border-color: @surface0 !important;
+}
+.dropdown__box a {
+  color: @text !important;
+}
+:is(.dropdown__box a:hover, .dropdown__box a.on,
+    .virtualKeyboard .data a:hover, .virtualKeyboard .selector a:hover) {
+  background: @surface0 !important;
+  color: @mauve !important;
+}
+.virtualKeyboard .data a {
+  background: @surface0 !important;
+  color: @text !important;
+}
+.virtualKeyboard .selector a {
+  background: @surface1 !important;
+  color: @text !important;
+}
+
+/* 06 — Buttons, pills, hover and overlays */
+:is(.btn, button:not([class*="play"]):not([class*="play-"]):not([class*="audio"]),
+    input[type="submit"], input[type="button"], .bo, .boa) {
+  border-color: @surface1;
+}
+:is(.btn, .btnWhite, .translate-tool__button-translate) {
+  background: @mauve !important;
+  color: @crust !important;
+  border: 1px solid @mauve !important;
+}
+:is(.btn:hover, .btnWhite:hover, .translate-tool__button-translate:hover) {
+  background: @lavender !important;
+  border-color: @lavender !important;
+  color: @crust !important;
+}
+:is(.dthesButton, .btn, .btnWhite, button, input, textarea, select,
+    .ft, .H2, .dropdown__box, .virtualKeyboard,
+    .virtualKeyboard a, .translate-tool__output, .centerBlock,
+    .m, .mem, .with-el, .tile, .quiz-box, .wlAddShowResult,
+    .o, .obp, .c_h, .txt-block, .daccord, #translate-popup,
+    .dwla) {
+}
+:is(.tile, .quiz-box, .wlAddShowResult, .level) {
+  background-color: @mantle !important;
+  color: @text !important;
+  border-color: @surface0 !important;
+  box-shadow: none !important;
+}
+:is(.level, .code-pre, .t-oe tr:nth-child(even) td) {
+  background-color: @surface0 !important;
+  color: @text !important;
+}
+:is(.js-plus-wordlists-filter-level label span,
+    .js-plus-wordlists-filter-type label span,
+    .js-plus-wordlists-filter-lang label span) {
+  background-color: @surface0 !important;
+  color: @text !important;
+  border-color: @surface1 !important;
+}
+:is(.js-plus-wordlists-filter-level input:checked + span,
+    .js-plus-wordlists-filter-type input:checked + span,
+    .js-plus-wordlists-filter-lang input:checked + span) {
+  background-color: @mauve !important;
+  color: @crust !important;
+}
+
+/* 07 — Cambridge +Plus, dialogs and cookie consent */
+:is(#onetrust-banner-sdk, #onetrust-pc-sdk, #ot-sync-ntfy,
+    .wlAddShowResult, .quiz-box, [role="dialog"],
+    .modal, .modal-content, .dialog) {
+  background-color: @mantle !important;
+  color: @text !important;
+  border-color: @surface1 !important;
+}
+:is(#onetrust-banner-sdk, #onetrust-pc-sdk, #ot-sync-ntfy) :is(p, li, label, h2, h3, h4, span) {
+  color: @text;
+}
+:is(#onetrust-banner-sdk, #onetrust-pc-sdk, #ot-sync-ntfy) :is(button, .ot-btn-container button) {
+}
+:is(#onetrust-banner-sdk, #onetrust-pc-sdk, #ot-sync-ntfy) a {
+  color: @lavender !important;
+}
+:where([role="dialog"] input, [role="dialog"] textarea) {
+  background-color: @surface0 !important;
+  color: @text !important;
+}
+
+/* 08 — Selected AMP components from the provided stylesheet.
+   Scoped to the Cambridge domain; not the Firefox UA media/PIp shadow DOM. */
+.i-amphtml-loader-background,
+.i-amphtml-list-load-more-button,
+amp-sidebar,
+.i-amphtml-accordion-header,
+.i-amphtml-validation-bubble,
+amp-user-notification {
+  background-color: @mantle !important;
+  color: @text !important;
+  border-color: @surface1 !important;
+}
+.i-amphtml-new-loader {
+  color: @mauve !important;
+}
+.i-amphtml-new-loader-shim {
+  background-color: rgb(17 17 27 / 85%) !important;
+}
+.i-amphtml-list-load-more-button {
+  background-color: @surface0 !important;
+  color: @text !important;
+}
+.i-amphtml-list-load-more-button:hover {
+  background-color: @surface1 !important;
+}
+.i-amphtml-validation-bubble {
+}
+.i-amphtml-validation-bubble::after {
+  border-top-color: @mantle !important;
+}
+.i-amphtml-new-loader-ad-label {
+  color: @subtext0 !important;
+}
+
+/* 09 — Keep accessibility and meaningful visuals intact */
+:is(a, button, input, textarea, select, [role="button"]):focus-visible {
+  outline-color: @mauve !important;
+}
+/* Intentional omissions: image/video filters, ::cue, Mozilla videocontrols,
+   AMP animation timing, CEFR level colors, custom icon-font overrides. */
+
+/* 10 — Cambridge top navigation: Catppuccin readable text.
+   The site's #topNavBar * {color:black} clashes with dark Mocha surfaces.
+   Deliberately keep contrasting dark text on the yellow AI Assistant button. */
+#topNavBar,
+header .bh {
+  color: @text !important;
+}
+
+/* Navigation labels, menu symbols, social icons, account and language links. */
+#topNavBar :not(.ai-header-button):not(.ai-header-button *) {
+  color: @text !important;
+}
+
+/* Make hover visibly distinct without changing the menu background. */
+#topNavBar :is(a, button, [role="button"]):not(.ai-header-button):not(.ai-header-button *):hover,
+#topNavBar :is(a, button, [role="button"]):not(.ai-header-button):not(.ai-header-button *):focus-visible {
+  color: @mauve !important;
+}
+
+/* Selected/current navigation entry. */
+#topNavBar :is([aria-current="page"], [aria-selected="true"], .active, .selected):not(.ai-header-button):not(.ai-header-button *) {
+  color: @lavender !important;
+}
+
+/* Hamburger bars have explicit black background in Cambridge's CSS. */
+#topNavBar .cb i,
+#topNavBar .cb i::before,
+#topNavBar .cb i::after,
+header .cb i,
+header .cb i::before,
+header .cb i::after {
+  background-color: @text !important;
+}
+
+/* The after pseudo-element on certain icons is also forced black. */
+#topNavBar span.ibw::after {
+  color: @text !important;
+}
+
+/* Yellow primary navigation CTA must remain high-contrast. */
+#topNavBar .ai-header-button,
+#topNavBar .ai-header-button *,
+#topNavBar .ai-button-text {
+  color: @crust !important;
+}
+
+/* Keyboard navigation and link focus. */
+#topNavBar :is(a, button, [role="button"]):focus-visible {
+  outline: 2px solid @mauve !important;
+  outline-offset: 2px;
+}
+
+#lib.square();
+#lib.typography();

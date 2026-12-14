@@ -1,0 +1,33 @@
+{
+  "name": "Senglish Catppuccin",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/senglish.net",
+  "description": "Soothing pastel theme for senglish.net",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Stylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "blue",
+  "status": "supported",
+  "statusNote": "live-verified on the public landing page (mocha and latte); the authenticated course pages were never inspected",
+  "match": [
+    "domain(\"senglish.net\")",
+    "domain(\"www.senglish.net\")"
+  ],
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "ids": [
+      83,
+      85
+    ],
+    "winner": 85,
+    "dropped": [],
+    "added": [
+      {
+        "pattern": "^border-(start-start|start-end|end-start|end-end)-radius: 0 !important$",
+        "reason": "logical corner longhands from #lib.square-hard(): the shorthand already zeroes them at computed-value time, the longhands matter when the site sets one on an equal-specificity selector (docs/design/square-ui.md)"
+      }
+    ]
+  }
+}

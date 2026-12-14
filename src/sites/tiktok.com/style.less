@@ -1,0 +1,1522 @@
+// tiktok.com — port of the three baseline styles for this domain: id 32
+// ("TikTok Catppuccin Mocha — UI Fix v4", disabled), id 72 ("TikTok –
+// Catppuccin Mocha", disabled) and id 84 ("TikTok – Catppuccin Mocha (TUX)",
+// enabled, three sections). Rationale, measurements and the merge rule:
+// docs/design/decisions/0003-tiktok-scoping.md. The body below is a
+// declaration-level transcription of id 84 — selectors and the pixel notes of
+// the original author are kept — with the changes listed here:
+//
+//   * the "--ttm-*" palette copy is dropped; every colour is a token from
+//     src/lib/palette.less (the shared library is the single source of truth)
+//   * "#202032" and "#262637" (hand-mixed greys) -> @surface0
+//   * 8-digit alpha hexes and the hand-mixed primary shades (#9cc2fb, #7ba6f1,
+//     #8eb7fa, #92bafa, #97bdfa) stay literal: fade() does not round-trip alpha
+//     10/255, so rewriting them would change the emitted bytes
+//   * --tux-colorPrimary, --tux-colorLink, --semi-color-primary and
+//     --semi-color-link follow @accent; defaultAccent is blue, the value the
+//     baseline hardcoded, so the default output is byte-identical
+//   * color-scheme follows the flavor through #lib.scheme() (Latte is light)
+//   * the baseline's 40 'border-radius: 0' declarations and its three
+//     '--semi-border-radius-*' tokens move to the shared engine
+//     (#lib.square-tokens() + #lib.square-hard(), section 42), which is
+//     switchable and measured on the live feed (docs/evidence/tiktok.com)
+//   * the 18 declarations of ids 32/72 that id 84 does not carry are folded at
+//     the end (19 absent (selector, property) keys per style, minus the one
+//     --ttm-peach palette copy)
+//
+// Everything else the disabled styles said about a (selector, property) that id
+// 84 also declares resolves to id 84's value (meta.json > baseline.winner).
+
+// mocha/macchiato/frappe -> dark, latte -> light.
+#lib.scheme();
+
+/* --- 0.5 LỚP DỰ PHÒNG SEMI DESIGN (từ bản 1.0.0) ---
+   Một số component cũ của TikTok có thể còn tiêu thụ token Semi.
+   Nếu không dùng tới thì khai báo này vô hại. */
+:root, body, body * {
+  --semi-color-bg-0: @base !important;
+  --semi-color-bg-1: @mantle !important;
+  --semi-color-bg-2: @surface0 !important;
+  --semi-color-bg-3: @surface0 !important;
+  --semi-color-bg-4: @surface0 !important;
+  --semi-color-text-0: @text !important;
+  --semi-color-text-1: @subtext1 !important;
+  --semi-color-text-2: @subtext0 !important;
+  --semi-color-text-3: @overlay1 !important;
+  --semi-color-primary: @accent !important;
+  --semi-color-primary-hover: #9cc2fb !important;
+  --semi-color-primary-active: #7ba6f1 !important;
+  --semi-color-primary-light-default: rgba(137, 180, 250, 0.15) !important;
+  --semi-color-link: @accent !important;
+  --semi-color-border: @surface1 !important;
+  --semi-color-fill-0: rgba(205, 214, 244, 0.08) !important;
+  --semi-color-fill-1: rgba(205, 214, 244, 0.12) !important;
+  --semi-color-fill-2: rgba(205, 214, 244, 0.16) !important;
+  --semi-color-danger: @red !important;
+  --semi-color-warning: @yellow !important;
+  --semi-color-success: @green !important;
+}
+
+/* --- 0. The style's private palette copy (--ttm-*) is dropped: the shared
+ library (src/lib/palette.less) is the single source of truth for these 20
+ colours. Every rule below writes the palette token instead. */
+
+/* --- 1. Token TUX v1, TUX v2 va UI cua TikTok ---
+   Phai gan tren tung phan tu mang theme, vi TikTok khai bao cac bien nay
+   tren cac container ben trong chu khong chi tren :root. */
+:is(:root, html, body, [data-theme], [data-tux-theme], [data-tux-color-scheme], .tux-web-canary) {
+  --tux-colorPrimary: @accent !important;
+  --tux-colorPrimary-tint-4: #8eb7fa !important;
+  --tux-colorPrimary-tint-8: #92bafa !important;
+  --tux-colorPrimary-tint-12: #97bdfa !important;
+  --tux-colorPrimary-opacity-0: #89b4fa00 !important;
+  --tux-colorPrimary-opacity-4: #89b4fa0a !important;
+  --tux-colorPrimary-opacity-8: #89b4fa14 !important;
+  --tux-colorPrimary-opacity-12: #89b4fa1f !important;
+  --tux-colorPrimary2: @crust !important;
+  --tux-colorLink: @accent !important;
+  --tux-colorSecondary: @lavender !important;
+  --tux-colorSecondary2: @lavender !important;
+  --tux-colorTextPrimary: @text !important;
+  --tux-colorTextSecondary: @subtext1 !important;
+  --tux-colorTextTertiary: @subtext0 !important;
+  --tux-colorTextQuaternary: @overlay2 !important;
+  --tux-colorBGPrimary: @base !important;
+  --tux-colorBGSecondary: @mantle !important;
+  --tux-colorBGSecondary-tint-4: @surface0 !important;
+  --tux-colorBGSecondary-tint-8: @surface0 !important;
+  --tux-colorBGSecondary-tint-12: @surface1 !important;
+  --tux-colorBGSecondary-opacity-0: #18182500 !important;
+  --tux-colorBGSecondary-opacity-4: #1818250a !important;
+  --tux-colorBGSecondary-opacity-8: #18182514 !important;
+  --tux-colorBGSecondary-opacity-12: #1818251f !important;
+  --tux-colorBGTertiary: @surface0 !important;
+  --tux-colorBGQuaternary: @surface1 !important;
+  --tux-colorBGQuinary: @surface2 !important;
+  --tux-colorBGSecondary2: @surface0 !important;
+  --tux-colorBGTertiary2: @surface1 !important;
+  --tux-colorBGPlaceholderDefault: @surface0 !important;
+  --tux-colorBGPlaceholderOpaque: @surface0 !important;
+  --tux-colorBGInput: @surface0 !important;
+  --tux-colorBGInput2: @surface0 !important;
+  --tux-colorBGView: @base !important;
+  --tux-colorBGCreation: @base !important;
+  --tux-colorBGCreation2: @mantle !important;
+  --tux-colorBGCreation3: @base !important;
+  --tux-colorBGCreation4: @surface0 !important;
+  --tux-colorBGHover: @surface1 !important;
+  --tux-colorBGBrand: #89b4fa1f !important;
+  --tux-colorLinePrimary: @surface1 !important;
+  --tux-colorLineSecondary: @surface0 !important;
+  --tux-colorLineInput: @overlay0 !important;
+  --tux-colorLinePrimary2: @surface1 !important;
+  --tux-colorLineSecondary2: @surface0 !important;
+  --tux-colorLineSecondary3: @surface1 !important;
+  --tux-colorLineDarker: @surface2 !important;
+  --tux-colorPositive: @green !important;
+  --tux-colorNegative: @red !important;
+  --tux-colorPositive2: @green !important;
+  --tux-colorConstBGInverseOpaque: @surface0 !important;
+  --ui-page-flat-1: @base !important;
+  --tux-v2-color-ui-page-flat-1: @base !important;
+  --ui-page-flat-2: @mantle !important;
+  --tux-v2-color-ui-page-flat-2: @mantle !important;
+  --ui-page-flat-3: @surface0 !important;
+  --tux-v2-color-ui-page-flat-3: @surface0 !important;
+  --ui-page-grouped-1: @mantle !important;
+  --tux-v2-color-ui-page-grouped-1: @mantle !important;
+  --ui-page-grouped-2: @base !important;
+  --tux-v2-color-ui-page-grouped-2: @base !important;
+  --ui-page-grouped-3: @surface0 !important;
+  --tux-v2-color-ui-page-grouped-3: @surface0 !important;
+  --ui-sheet-flat-1: @surface0 !important;
+  --tux-v2-color-ui-sheet-flat-1: @surface0 !important;
+  --ui-sheet-flat-2: @surface1 !important;
+  --tux-v2-color-ui-sheet-flat-2: @surface1 !important;
+  --ui-sheet-flat-3: @surface0 !important;
+  --tux-v2-color-ui-sheet-flat-3: @surface0 !important;
+  --ui-sheet-grouped-1: @mantle !important;
+  --tux-v2-color-ui-sheet-grouped-1: @mantle !important;
+  --ui-sheet-grouped-2: @surface0 !important;
+  --tux-v2-color-ui-sheet-grouped-2: @surface0 !important;
+  --ui-sheet-grouped-3: @surface1 !important;
+  --tux-v2-color-ui-sheet-grouped-3: @surface1 !important;
+  --ui-sheet-backdrop-1: #11111bd9 !important;
+  --tux-v2-color-ui-sheet-backdrop-1: #11111bd9 !important;
+  --ui-sheet-backdrop-2: #11111b99 !important;
+  --tux-v2-color-ui-sheet-backdrop-2: #11111b99 !important;
+  --ui-text-1: @text !important;
+  --tux-v2-color-ui-text-1: @text !important;
+  --ui-text-1-display: @text !important;
+  --tux-v2-color-ui-text-1-display: @text !important;
+  --ui-text-2: @subtext1 !important;
+  --tux-v2-color-ui-text-2: @subtext1 !important;
+  --ui-text-3: @subtext0 !important;
+  --tux-v2-color-ui-text-3: @subtext0 !important;
+  --ui-text-placeholder: @subtext0 !important;
+  --tux-v2-color-ui-text-placeholder: @subtext0 !important;
+  --ui-text-primary: @blue !important;
+  --tux-v2-color-ui-text-primary: @blue !important;
+  --ui-text-primary-display: @blue !important;
+  --tux-v2-color-ui-text-primary-display: @blue !important;
+  --ui-text-secondary: @lavender !important;
+  --tux-v2-color-ui-text-secondary: @lavender !important;
+  --ui-text-secondary-display: @lavender !important;
+  --tux-v2-color-ui-text-secondary-display: @lavender !important;
+  --ui-text-info: @blue !important;
+  --tux-v2-color-ui-text-info: @blue !important;
+  --ui-text-info-display: @blue !important;
+  --tux-v2-color-ui-text-info-display: @blue !important;
+  --ui-text-success: @green !important;
+  --tux-v2-color-ui-text-success: @green !important;
+  --ui-text-success-display: @green !important;
+  --tux-v2-color-ui-text-success-display: @green !important;
+  --ui-text-warning: @yellow !important;
+  --tux-v2-color-ui-text-warning: @yellow !important;
+  --ui-text-warning-display: @yellow !important;
+  --tux-v2-color-ui-text-warning-display: @yellow !important;
+  --ui-text-danger: @red !important;
+  --tux-v2-color-ui-text-danger: @red !important;
+  --ui-text-danger-display: @red !important;
+  --tux-v2-color-ui-text-danger-display: @red !important;
+  --ui-shape-primary: @blue !important;
+  --tux-v2-color-ui-shape-primary: @blue !important;
+  --ui-shape-primary-2: #89b4fa4f !important;
+  --tux-v2-color-ui-shape-primary-2: #89b4fa4f !important;
+  --ui-shape-primary-3: #89b4fa2e !important;
+  --tux-v2-color-ui-shape-primary-3: #89b4fa2e !important;
+  --ui-shape-primary-4: #89b4fa1c !important;
+  --tux-v2-color-ui-shape-primary-4: #89b4fa1c !important;
+  --ui-shape-primary-5: @base !important;
+  --tux-v2-color-ui-shape-primary-5: @base !important;
+  --ui-shape-secondary: @lavender !important;
+  --tux-v2-color-ui-shape-secondary: @lavender !important;
+  --ui-shape-secondary-2: #b4befe4f !important;
+  --tux-v2-color-ui-shape-secondary-2: #b4befe4f !important;
+  --ui-shape-secondary-3: #b4befe2e !important;
+  --tux-v2-color-ui-shape-secondary-3: #b4befe2e !important;
+  --ui-shape-secondary-4: #b4befe1c !important;
+  --tux-v2-color-ui-shape-secondary-4: #b4befe1c !important;
+  --ui-shape-secondary-5: #b4befe12 !important;
+  --tux-v2-color-ui-shape-secondary-5: #b4befe12 !important;
+  --ui-shape-secondary-muted: @lavender !important;
+  --tux-v2-color-ui-shape-secondary-muted: @lavender !important;
+  --ui-shape-secondary-muted-2: #b4befe4f !important;
+  --tux-v2-color-ui-shape-secondary-muted-2: #b4befe4f !important;
+  --ui-shape-secondary-muted-3: #b4befe2e !important;
+  --tux-v2-color-ui-shape-secondary-muted-3: #b4befe2e !important;
+  --ui-shape-secondary-muted-4: #b4befe1c !important;
+  --tux-v2-color-ui-shape-secondary-muted-4: #b4befe1c !important;
+  --ui-shape-secondary-muted-5: #b4befe12 !important;
+  --tux-v2-color-ui-shape-secondary-muted-5: #b4befe12 !important;
+  --ui-shape-neutral: @surface2 !important;
+  --tux-v2-color-ui-shape-neutral: @surface2 !important;
+  --ui-shape-neutral-2: #585b7066 !important;
+  --tux-v2-color-ui-shape-neutral-2: #585b7066 !important;
+  --ui-shape-neutral-3: #585b7040 !important;
+  --tux-v2-color-ui-shape-neutral-3: #585b7040 !important;
+  --ui-shape-neutral-4: #585b7026 !important;
+  --tux-v2-color-ui-shape-neutral-4: #585b7026 !important;
+  --ui-shape-text-1-on-primary: @crust !important;
+  --tux-v2-color-ui-shape-text-1-on-primary: @crust !important;
+  --ui-shape-text-2-on-primary: @mantle !important;
+  --tux-v2-color-ui-shape-text-2-on-primary: @mantle !important;
+  --ui-shape-text-1-on-secondary: @crust !important;
+  --tux-v2-color-ui-shape-text-1-on-secondary: @crust !important;
+  --ui-shape-text-1-on-secondary-muted: @crust !important;
+  --tux-v2-color-ui-shape-text-1-on-secondary-muted: @crust !important;
+  --ui-shape-text-1-on-neutral: @text !important;
+  --tux-v2-color-ui-shape-text-1-on-neutral: @text !important;
+  --ui-shape-text-2-on-neutral: @subtext1 !important;
+  --tux-v2-color-ui-shape-text-2-on-neutral: @subtext1 !important;
+  --ui-shape-text-on-secondary-2-or-3: @text !important;
+  --tux-v2-color-ui-shape-text-on-secondary-2-or-3: @text !important;
+  --ui-shape-text-on-secondary-4-or-5: @text !important;
+  --tux-v2-color-ui-shape-text-on-secondary-4-or-5: @text !important;
+  --ui-shape-text-on-secondary-muted-2-or-3: @text !important;
+  --tux-v2-color-ui-shape-text-on-secondary-muted-2-or-3: @text !important;
+  --ui-shape-text-on-secondary-muted-4-or-5: @text !important;
+  --tux-v2-color-ui-shape-text-on-secondary-muted-4-or-5: @text !important;
+  --brand-tiktok-background: @base !important;
+  --ui-image-overlay-dark-gray-a30: #11111b4d !important;
+  --tux-v2-color-misc-tooltip-background: @surface0 !important;
+  --tux-v2-color-misc-tooltip-text-1: @text !important;
+}
+
+/* --- 2. Nen trang, sidebar, header --- */
+html, body, #app, #main, main, [role="main"],
+:where([class*="DivMainContainer"], [class*="DivLayoutContainer"],
+       [class*="DivBodyContainer"], [class*="DivPageContainer"],
+       [class*="DivFeedContainer"], [class*="DivVideoFeed"],
+       [class*="main-container"]) {
+  background-color: @base !important;
+  color: @text !important;
+}
+:where(aside, nav, [role="navigation"],
+       [class*="DivSideNav"], [class*="DivSidebar"],
+       [class*="DivSideBar"], [class*="SideNavContainer"],
+       [class*="SidebarContainer"], [class*="side-nav"],
+       [data-e2e="side-nav"]) {
+  background-color: @mantle !important;
+  color: @text !important;
+  border-color: @surface0 !important;
+}
+:where(header, [role="banner"], [class*="DivHeaderContainer"],
+       [class*="DivTopBarContainer"], [class*="HeaderWrapper"]) {
+  background-color: @base !important;
+  color: @text !important;
+  border-color: @surface0 !important;
+}
+
+/* --- 3. Link trong sidebar va hang dang chon --- */
+:where(aside, nav, [role="navigation"], [class*="DivSideNav"],
+       [class*="SidebarContainer"]) :is(a, [role="link"], [role="menuitem"]) {
+  color: @text !important;
+}
+:where(aside, nav, [role="navigation"], [class*="DivSideNav"],
+       [class*="SidebarContainer"]) :is(a, [role="link"], [role="menuitem"]):hover,
+:where(aside, nav, [role="navigation"], [class*="DivSideNav"],
+       [class*="SidebarContainer"]) :is([aria-current="page"], [aria-selected="true"]) {
+  background-color: @surface0 !important;
+  color: @blue !important;
+}
+
+/* --- 4. O tim kiem va cac o nhap lieu noi chung ---
+   O nhap comment co muc rieng o phan 6 nen khong nam trong rule nay. */
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+       textarea, select, [role="searchbox"], [role="textbox"],
+       [contenteditable="true"], [class*="DivSearchFormContainer"],
+       [class*="DivSearchInputContainer"]) {
+  background-color: @surface0 !important;
+  color: @text !important;
+  border-color: @surface1 !important;
+  caret-color: @blue !important;
+}
+:where(input, textarea)::placeholder {
+  color: @subtext0 !important;
+}
+:where(input, textarea, select, [contenteditable="true"], [role="searchbox"],
+       [role="textbox"]):focus-visible,
+:where([class*="DivSearchFormContainer"], [class*="DivCommentInputContainer"]):focus-within {
+  outline: 1px solid @lavender !important;
+  outline-offset: 0 !important;
+}
+
+/* --- 5. Menu, popover, panel, hop thoai --- */
+:where([role="dialog"], [role="menu"], [role="listbox"], [role="tooltip"],
+       [role="alertdialog"], [class*="DivModalContainer"],
+       [class*="DivPopupContainer"], [class*="DivPopoverContainer"],
+       [class*="DivDropdownContainer"], [class*="DivSearchResultPanel"],
+       [class*="DivSuggestionContainer"], .TUXModal, .TUXModalContent,
+       [class*="TUXModal"], [class*="ttweb-modal"]) {
+  background-color: @surface0 !important;
+  color: @text !important;
+  border-color: @surface1 !important;
+}
+:where([role="menuitem"], [role="option"], [role="tab"],
+       [class*="DivMenuItem"], [class*="LiMenuItem"],
+       [class*="DivSugItem"], [data-e2e="content-sug-item"]):hover {
+  background-color: @surface1 !important;
+  color: @text !important;
+}
+
+/* --- 6. Khu vuc video va comment (da gop cac tweak v3, v4, v5) ---
+   Panel comment toi hon nen trang (Mantle). Hang comment trong suot,
+   hover sang Mid. Ten tac gia cung mau chu thuong, khong nen rieng. */
+:where([class*="DivCommentPanel"], [class*="DivCommentListContainer"],
+       [class*="DivCommentArea"], [class*="DivCommentContainer"],
+       [class*="DivCommentListWrapper"], [class*="DivCommentsContainer"],
+       [class*="DivVideoDetailContainer"], [class*="DivDetailContainer"],
+       [class*="DivVideoInfoContainer"],
+       [data-e2e="comment-list"], [data-e2e="comment-list-container"]) {
+  background-color: @mantle !important;
+  color: @text !important;
+  border-color: @surface0 !important;
+}
+:where([class*="DivCommentItemContainer"], [class*="DivCommentObjectWrapper"],
+       [class*="DivCommentItemWrapper"], [data-e2e="comment-item"]) {
+  background-color: transparent !important;
+  color: @text !important;
+}
+:where([class*="DivCommentItemContainer"], [class*="DivCommentObjectWrapper"],
+       [class*="DivCommentItemWrapper"], [data-e2e="comment-item"]):hover {
+  background-color: @surface0 !important;
+}
+:where([class*="DivCommentInputContainer"], [class*="DivCommentInputWrapper"],
+       [class*="DivCommentBottomContainer"], [class*="DivCommentPostContainer"],
+       [class*="DivCommentFooter"], [data-e2e="comment-input"]) {
+  background-color: @mantle !important;
+  border-color: @surface0 !important;
+}
+:where([class*="DivCommentInputContainer"], [class*="DivCommentInputWrapper"],
+       [class*="DivCommentBottomContainer"], [class*="DivCommentPostContainer"],
+       [class*="DivCommentFooter"]) :is(input, textarea, [contenteditable="true"], [role="textbox"]) {
+  background-color: @surface0 !important;
+  color: @text !important;
+  border-color: @surface1 !important;
+  caret-color: @blue !important;
+}
+/* Ten tac gia comment: mot rule duy nhat cho moi trang thai. */
+:where([class*="DivCommentItemContainer"], [class*="DivCommentObjectWrapper"],
+       [class*="DivCommentItemWrapper"], [data-e2e="comment-item"],
+       [class*="DivCommentPanel"], [class*="DivCommentListContainer"])
+  :is(a[href*="/@"], [class*="CommentUserName"], [class*="AuthorName"],
+      [class*="Nickname"], [class*="UserName"], [class*="AccountName"],
+      [data-e2e="comment-username"], [data-e2e="comment-user-name"]),
+:where([class*="DivCommentItemContainer"], [class*="DivCommentObjectWrapper"],
+       [class*="DivCommentItemWrapper"], [data-e2e="comment-item"],
+       [class*="DivCommentPanel"], [class*="DivCommentListContainer"])
+  :is(a[href*="/@"], [class*="CommentUserName"], [class*="AuthorName"],
+      [class*="Nickname"], [class*="UserName"], [class*="AccountName"],
+      [data-e2e="comment-username"], [data-e2e="comment-user-name"]):is(:hover, :focus, :focus-visible, :active) {
+  color: @text !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+/* Link khac trong comment (hashtag, link ngoai) giu mau accent,
+   nut Dang comment va link tra loi tach rieng. */
+:where([class*="DivComment"] a:not([href*="/@"])) {
+  color: @blue !important;
+}
+:where([data-e2e="comment-post"]) {
+  color: @blue !important;
+}
+:where([class*="DivCommentItemContainer"], [data-e2e="comment-item"])
+  :is(a[href*="reply"], [data-e2e*="reply"], [class*="ReplyLink"], [class*="ActionText"]) {
+  color: @subtext0 !important;
+}
+/* Khung phat video: nen theo Base cua trang, khong dung Crust.
+   Do bang computed style tren DOM that (v2.3.1): cac lop
+   DivBasicPlayerWrapper / BasePlayerContainer--DivVideoPlayerContainer
+   co rect bang dung rect the <video>, nen chi can hinh video
+   khong phu het hop (letterbox khi ti le nguon khac hop, luc
+   dang tai, hoac khe baseline) la nen Crust @crust lo ra
+   thanh mot dai toi hon nen Base @base xung quanh. Cho nen
+   khung phat trung voi nen trang de khong con duong phan cach
+   mau. */
+:where([class*="DivVideoPlayerContainer"], [class*="DivVideoPlayerWrapper"]),
+:where([class*="DivVideoContainer"], [class*="DivVideoWrapper"]):has(video) {
+  background-color: @base !important;
+}
+
+/* --- 7. Ho so, tin nhan, LIVE, dang nhap, tai len --- */
+:where([class*="DivProfileContainer"], [class*="DivMessageContainer"],
+       [class*="DivChatContainer"], [class*="DivInboxContainer"],
+       [class*="DivLiveChatContainer"], [class*="DivUploadContainer"],
+       [class*="DivLoginContainer"], [class*="DivLoginPanel"]) {
+  background-color: @base !important;
+  color: @text !important;
+}
+:where([class*="DivMessageBubble"], [class*="DivChatMessage"],
+       [class*="DivLiveChatItem"]) {
+  background-color: @surface0 !important;
+  color: @text !important;
+}
+
+/* --- 8. Chu phu, duong ke, trang thai chung --- */
+:where([data-e2e="browse-video-time"], [data-e2e="comment-time"],
+       [data-e2e="video-views"], [class*="SpanCommentTime"],
+       [class*="SpanVideoMeta"], .ttweb-desc__text--small,
+       .ttweb-desc__text--medium, .ttweb-desc__text--large,
+       .ttweb-sub-title-text--grey) {
+  color: @subtext0 !important;
+}
+:where(hr, [role="separator"], [class*="DivDivider"], [class*="DivSeparator"]) {
+  border-color: @surface1 !important;
+}
+::selection { background: @surface2; color: #fff; }
+html { scrollbar-color: @surface2 @mantle; }
+
+/* --- 9. Goc vuong cho cac control (avatar va nut hanh dong noi
+       canh video cung vuong theo phan 32). Khong dung filter len
+       video, anh hay phu de. --- */
+:where(button[data-e2e*="follow"], button[class*="FollowButton"],
+       button[class*="Button-StyledPrimary"], button[class*="Button-StyledSubmit"]) {
+  background-color: @blue !important;
+  color: @crust !important;
+}
+:where(button[data-e2e*="follow"], button[class*="FollowButton"],
+       button[class*="Button-StyledPrimary"]):hover {
+  background-color: @lavender !important;
+  color: @crust !important;
+}
+/* Huy hieu so thong bao giu chu trang de de doc. */
+:where([data-e2e="inbox-icon"], [data-e2e="top-dm-icon"]) sup,
+:where([class*="CountBadge"], [class*="Badge"] sup) {
+  color: #fff !important;
+}
+/* Phuc hoi duong vien focus ban phim sau khi doi goc vuong. */
+:where(button, a, input, textarea, [role="button"], [role="menuitem"]):focus-visible {
+  outline: 2px solid @lavender !important;
+  outline-offset: 1px !important;
+}
+
+/* --- 10. Nut dong, mo, thu gon canh sidebar va ngan keo --- */
+:where([class*="DivSideNav"], [class*="DivSidebar"], [class*="DivSideBar"],
+       [class*="SidebarContainer"], [data-e2e="side-nav"], aside, nav)
+  :is(button, [role="button"], div[role="button"]):is([aria-label*="collapse" i], [aria-label*="expand" i],
+      [aria-label*="open" i], [aria-label*="close" i],
+      [class*="Collapse"], [class*="Expand"], [class*="Fold"],
+      [class*="Toggle"], [class*="DrawerButton"], [class*="SwitchButton"],
+      [class*="SideNavButton"], [class*="SideBarButton"], [class*="MenuButton"]) {
+  background-color: @mantle !important;
+  color: @text !important;
+  border: 1px solid @surface0 !important;
+  box-shadow: none !important;
+}
+:where([class*="DivSideNav"], [class*="DivSidebar"], [class*="DivSideBar"],
+       [class*="SidebarContainer"], [data-e2e="side-nav"], aside, nav)
+  :is(button, [role="button"], div[role="button"]):is([aria-label*="collapse" i], [aria-label*="expand" i],
+      [aria-label*="open" i], [aria-label*="close" i],
+      [class*="Collapse"], [class*="Expand"], [class*="Fold"],
+      [class*="Toggle"], [class*="DrawerButton"], [class*="SwitchButton"],
+      [class*="SideNavButton"], [class*="SideBarButton"], [class*="MenuButton"]):hover {
+  background-color: @surface0 !important;
+  color: @blue !important;
+  border-color: @surface1 !important;
+}
+:where([class*="DivExpandButton"], [class*="DivCollapseButton"],
+       [class*="DivFoldButton"], [class*="DivToggleButton"],
+       [class*="DivDrawerToggle"], [class*="DivSideToggle"]) {
+  background-color: @mantle !important;
+  color: @text !important;
+  border: 1px solid @surface0 !important;
+}
+:where([class*="DivExpandButton"], [class*="DivCollapseButton"],
+       [class*="DivFoldButton"], [class*="DivToggleButton"],
+       [class*="DivDrawerToggle"], [class*="DivSideToggle"]):hover {
+  background-color: @surface0 !important;
+  color: @blue !important;
+}
+
+/* --- 11. O tim kiem: vuong ca vo ngoai (ban 6.1.0) ---
+   Dang thuoc dai cua o tim kiem do lop vo ngoai (form/khoi chua)
+   tu ve bang border-radius cua chinh no, nen vuong hoa input o
+   phan 4 la chua du; ten class cua TikTok cho lop vo nay cung
+   khong con khop cac moc cu. Ban nay khoa radius cua toan bo
+   khoi tim kiem bang ba lop moc doc lap: data-e2e cua hop tim
+   kiem, ten class chua chuoi Search o bat ky vi tri nao, va cau
+   truc form trong header; ap dung cho ca moi phan tu con ben
+   trong (o nhap, nut kinh lup, lop boc). */
+/* Dong bo mau khoi chua (ban 6.1.1): lop vo cua o tim kiem dang
+   dung Surface1 trong khi input dung Surface0 nen nhin lech tong.
+   Nhuom vo va cac lop boc div/form ben trong ve Surface0 de ca
+   khoi thanh mot mau nhu input; khong dung vao cac phan tu la
+   (span, img, nut) de tranh lam phang panel goi y va avatar.
+   Ban 6.1.3 thu hep pham vi: cac moc class tong quat (Search...)
+   chi ap dung trong header, vi o trang ket qua tim kiem, khoi
+   chua cua ca trang cung mang ten class chua chuoi Search nen
+   bi nhuom Surface0 toan bo trang. Cac moc dac trung cua rieng
+   hop tim kiem (data-e2e va hai class Form/InputContainer) thi
+   giu nguyen khong gioi han. */
+:where([data-e2e="search-box"], [data-e2e*="search-box"],
+       [class*="DivSearchFormContainer"], [class*="DivSearchInputContainer"]),
+:where([data-e2e="search-box"], [data-e2e*="search-box"],
+       [class*="DivSearchFormContainer"], [class*="DivSearchInputContainer"]) :is(div, form),
+:where(header, [class*="DivHeader"], [class*="HeaderContainer"])
+  :where([class*="SearchForm"], [class*="SearchInput"], [class*="SearchContainer"],
+         [class*="SearchWrapper"], [class*="SearchBox"], [class*="DivSearch"]),
+:where(header, [class*="DivHeader"], [class*="HeaderContainer"])
+  :where([class*="SearchForm"], [class*="SearchInput"], [class*="SearchContainer"],
+         [class*="SearchWrapper"], [class*="SearchBox"], [class*="DivSearch"]) :is(div, form),
+:where(header, [class*="DivHeader"], [class*="HeaderContainer"]) form:has(input),
+:where(header, [class*="DivHeader"], [class*="HeaderContainer"]) form:has(input) :is(div, form) {
+  background-color: @surface0 !important;
+  border-color: @surface0 !important;
+}
+/* Chi mot khung border duy nhat (ban 6.1.2): truoc day input co
+   border rieng, khoi chua co border rieng va ca outline focus nen
+   khi click vao o tim kiem thay hai khung long nhau. Gio tat
+   border cua moi lop chua va moi phan tu ben trong, tat outline
+   focus cua input lan cua khoi chua, va chi de lai mot border
+   1px tren chinh form tim kiem; khi focus, khung duy nhat nay
+   chuyen sang Mauve thay vi ve them outline. */
+:where([data-e2e="search-box"], [data-e2e*="search-box"],
+       [class*="DivSearchFormContainer"], [class*="DivSearchInputContainer"]),
+:where([data-e2e="search-box"], [data-e2e*="search-box"],
+       [class*="DivSearchFormContainer"], [class*="DivSearchInputContainer"]) :is(div, form, input, textarea, button),
+:where(header, [class*="DivHeader"], [class*="HeaderContainer"])
+  :where([class*="SearchForm"], [class*="SearchInput"], [class*="SearchContainer"],
+         [class*="SearchWrapper"], [class*="SearchBox"], [class*="DivSearch"]),
+:where(header, [class*="DivHeader"], [class*="HeaderContainer"])
+  :where([class*="SearchForm"], [class*="SearchInput"], [class*="SearchContainer"],
+         [class*="SearchWrapper"], [class*="SearchBox"], [class*="DivSearch"]) :is(div, form, input, textarea, button),
+:where(header, [class*="DivHeader"], [class*="HeaderContainer"]) form:has(input) :is(div, input, textarea, button) {
+  border-color: transparent !important;
+  outline: none !important;
+}
+:where([data-e2e="search-box"], [data-e2e*="search-box"],
+       [class*="SearchForm"], [class*="SearchInput"], [class*="SearchContainer"],
+       [class*="SearchWrapper"], [class*="SearchBox"], [class*="DivSearch"]):focus-within,
+:where(header, [class*="DivHeader"], [class*="HeaderContainer"]) form:has(input):focus-within {
+  outline: none !important;
+}
+:where(form[data-e2e="search-box"], form[data-e2e*="search-box"],
+       [class*="SearchForm"]:is(form),
+       header form:has(input), [class*="DivHeader"] form:has(input),
+       [class*="HeaderContainer"] form:has(input)) {
+  border: 1px solid @surface1 !important;
+}
+:where(form[data-e2e="search-box"], form[data-e2e*="search-box"],
+       [class*="SearchForm"]:is(form),
+       header form:has(input), [class*="DivHeader"] form:has(input),
+       [class*="HeaderContainer"] form:has(input)):focus-within {
+  border-color: @lavender !important;
+}
+/* Dong bo mau panel goi y (ban 6.1.2): vung dau panel da la
+   Surface0 nhung danh sach goi y ben duoi con la Base. Nhuom
+   panel va cac lop cau truc cua no ve Surface0 thong nhat;
+   trang thai hover cua tung muc van sang Surface1 nho rule o
+   phan 5 co do dac hieu cao hon. */
+:where([class*="DivSearchResultPanel"], [class*="DivSuggestionContainer"],
+       [class*="DivSearchPanel"], [class*="DivSearchDropdown"],
+       [class*="DivSuggestionPanel"], [data-e2e="search-dropdown"]),
+:where([class*="DivSearchResultPanel"], [class*="DivSuggestionContainer"],
+       [class*="DivSearchPanel"], [class*="DivSearchDropdown"],
+       [class*="DivSuggestionPanel"], [data-e2e="search-dropdown"]) :is(div, ul, li, section) {
+  background-color: @surface0 !important;
+}
+/* Mot duong vien duy nhat khi focus o tim kiem (ban 6.1.4):
+   anh chup cho thay 2 duong: duong ngoai nhat la border cua khoi
+   chua (TikTok), duong trong mau Mauve la outline focus o phan 9
+   danh cho input:focus-visible. Rule tat outline o ban 6.1.2 co
+   do dac hieu thap hon phan 9 nen khong thang duoc. Hai rule
+   duoi day dung selector khong boc :where (dac hieu cao hon han)
+   de tat outline cua input dang focus va outline focus-within
+   cua khoi chua trong moi ngu canh tim kiem, ke ca panel tim
+   kiem; chi con lai dung mot duong border cua khoi chua. */
+:where([data-e2e="search-box"], [data-e2e*="search-box"],
+       [class*="SearchForm"], [class*="SearchInput"], [class*="SearchContainer"],
+       [class*="SearchWrapper"], [class*="SearchBox"], [class*="DivSearch"],
+       [class*="DivSearchResultPanel"], [class*="DivSuggestionContainer"],
+       [class*="DivSearchPanel"], [class*="DivSearchDropdown"],
+       [class*="DivSuggestionPanel"], [data-e2e="search-dropdown"],
+       [class*="DivSearchDrawer"], [class*="SearchDrawer"])
+  :is(input, textarea):is(:focus, :focus-visible) {
+  outline: none !important;
+  border-color: transparent !important;
+}
+[class*="DivSearchFormContainer"]:focus-within,
+[class*="DivSearchInputContainer"]:focus-within,
+[class*="DivSearch"]:focus-within {
+  outline: none !important;
+}
+/* Khung vien om sat o input trong panel (ban 6.1.5): sau ban
+   6.1.4 chi con mot duong vien nhung do la vien cua lop boc
+   ngoai, cach o input mot khoang nen nhin khong vua va co cam
+   giac thieu sot. Ban nay tat vien cua cac lop boc ben trong
+   panel (ca border lan box-shadow neu co) va chuyen khung vien
+   len chinh o input: binh thuong Surface1, khi focus Mauve. O
+   search o header giu nguyen khung tren form nhu ban 6.1.2 vi
+   khung do da om dung ca khoi form. */
+:where([class*="DivSearchResultPanel"], [class*="DivSuggestionContainer"],
+       [class*="DivSearchPanel"], [class*="DivSearchDropdown"],
+       [class*="DivSuggestionPanel"], [data-e2e="search-dropdown"],
+       [class*="DivSearchDrawer"], [class*="SearchDrawer"]) :is(div, form) {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+:where([class*="DivSearchResultPanel"], [class*="DivSuggestionContainer"],
+       [class*="DivSearchPanel"], [class*="DivSearchDropdown"],
+       [class*="DivSuggestionPanel"], [data-e2e="search-dropdown"],
+       [class*="DivSearchDrawer"], [class*="SearchDrawer"]) :is(input, textarea) {
+  border: 1px solid @surface1 !important;
+  outline: none !important;
+}
+:where([class*="DivSearchResultPanel"], [class*="DivSuggestionContainer"],
+       [class*="DivSearchPanel"], [class*="DivSearchDropdown"],
+       [class*="DivSuggestionPanel"], [data-e2e="search-dropdown"],
+       [class*="DivSearchDrawer"], [class*="SearchDrawer"]) :is(input, textarea):is(:focus, :focus-visible) {
+  border-color: @lavender !important;
+  outline: none !important;
+}
+
+/* --- 12. Cum nut Get Coins / Get App o header (ban 6.1.6) ---
+   Cum nay dang la mot pill xam den trung tinh bo tron, chua theo
+   Mocha. Nhuom cac nut trong cum sang Surface0 giong cac nut
+   trung tinh khac cua theme (hover Surface1), nhuom khoi chua
+   phia phai header sang Surface0, va khoa radius = 0 cho ca cum
+   bang moc cau truc: khoi div chua dong thoi nut Coins va nut
+   Get App. Avatar nam trong cum cung vuong theo phan 32 (ngoai
+   le tron cu da het hieu luc). */
+:where(header, [class*="DivHeader"], [class*="HeaderContainer"])
+  :is(a, button, [role="button"]):is([class*="Coins"], [class*="GetApp"],
+      [aria-label*="Coins" i], [aria-label*="Get App" i], [data-e2e*="coin" i]) {
+  background-color: @surface0 !important;
+  color: @text !important;
+}
+:where(header, [class*="DivHeader"], [class*="HeaderContainer"])
+  :is(a, button, [role="button"]):is([class*="Coins"], [class*="GetApp"],
+      [aria-label*="Coins" i], [aria-label*="Get App" i], [data-e2e*="coin" i]):hover {
+  background-color: @surface1 !important;
+  color: @text !important;
+}
+:where([class*="HeaderRight"], [class*="DivHeaderRight"],
+       [class*="HeaderAction"], [class*="DivHeaderAction"],
+       [class*="HeaderMenuContainer"], [class*="DivHeaderMenu"]) {
+  background-color: @surface0 !important;
+  color: @text !important;
+}
+
+/* --- 13. Panel video: tab, Creator videos, o comment (ban 6.1.7) ---
+   Do pixel tu anh chup: dai tab Comments/Creator videos, thanh
+   chua o comment o day panel va nen luoi Creator videos deu la
+   #131313 (den trung tinh, chua theo Mocha), trong khi nen panel
+   comment la Mantle @mantle. Phan 13.1 nhuom cac vung do sang
+   Mantle. Phan 13.2 xu ly o nhap comment giong o search: vuong
+   het, nen Surface0, mot duong vien duy nhat om sat khoi nhap
+   (Surface1, focus chuyen Lavender), tat outline thua; avatar cua
+   nguoi dung o dau thanh cung vuong theo phan 32. */
+:where([role="tablist"]),
+:where([role="tablist"]) :is(div, ul, li),
+:where([class*="DivTabContainer"], [class*="TabContainer"], [class*="DivTabsContainer"]),
+:where([role="tabpanel"]),
+:where([class*="DivCreatorVideos"], [class*="CreatorVideos"],
+       [class*="DivCreatorVideoList"], [class*="DivVideoGrid"], [class*="VideoGrid"]),
+:where([class*="DivCommentInputWrapper"], [class*="DivInputContainerWrapper"],
+       [class*="DivCommentPostWrapper"], [class*="DivCommentFooter"]) {
+  background-color: @mantle !important;
+}
+:where([class*="DivCommentInputContainer"], [class*="DivCommentInput"],
+       [class*="CommentInput"], [data-e2e="comment-input"]) {
+  background-color: @surface0 !important;
+  border: 1px solid @surface1 !important;
+}
+:where([class*="DivCommentInputContainer"], [class*="DivCommentInput"],
+       [class*="CommentInput"], [data-e2e="comment-input"]):focus-within {
+  border-color: @lavender !important;
+}
+:where([class*="DivCommentInputContainer"], [class*="DivCommentInput"],
+       [class*="CommentInput"], [data-e2e="comment-input"])
+  :is(input, textarea, [contenteditable]):is(:focus, :focus-visible) {
+  outline: none !important;
+  border-color: transparent !important;
+}
+[class*="DivCommentInputContainer"]:focus-within {
+  outline: none !important;
+}
+
+/* --- 14. Tinh chinh panel video (ban 6.1.8) ---
+   Do pixel tu anh chup sau ban 6.1.7: duong vien dang om khoi
+   boc (gom ca vung icon @/emoji), con o nhap that la vung
+   @surface0 hep hon o ben trong. Ban nay: go khung o khoi boc,
+   chuyen khung len chinh o nhap; bo sung icon may bay giay cho
+   nut gui dang tron mau; nhuom thanh day panel va nen luoi
+   Creator videos (van #131313) sang Mantle bang moc cau truc
+   :has; trang tri lai tab dang chon. */
+:where([class*="DivCommentInputContainer"], [class*="DivCommentInput"],
+       [class*="CommentInput"], [data-e2e="comment-input"]) {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+:where([class*="DivCommentInputContainer"], [class*="DivCommentInput"],
+       [class*="CommentInput"], [data-e2e="comment-input"]):focus-within {
+  border-color: transparent !important;
+}
+[class*="DivCommentInputContainer"] :is(input, textarea, [contenteditable]),
+[class*="DivCommentInput"] :is(input, textarea, [contenteditable]),
+[class*="CommentInput"] :is(input, textarea, [contenteditable]),
+[data-e2e="comment-input"] :is(input, textarea, [contenteditable]) {
+  background-color: @surface0 !important;
+  border: 1px solid @surface1 !important;
+  outline: none !important;
+}
+[class*="DivCommentInputContainer"]:focus-within :is(input, textarea, [contenteditable]),
+[class*="DivCommentInput"]:focus-within :is(input, textarea, [contenteditable]),
+[class*="CommentInput"]:focus-within :is(input, textarea, [contenteditable]) {
+  border-color: @lavender !important;
+}
+/* Nut gui comment: nền Blue, chữ Crust, giữ nguyên icon SVG gốc của TikTok */
+:where([class*="DivPostButton"], [class*="ButtonPost"], [class*="PostButton"],
+       [class*="DivSendButton"], [class*="SendButton"], [data-e2e="comment-post"],
+       [aria-label*="Post" i], [aria-label*="Send" i]),
+:where([class*="DivCommentInputContainer"]) ~ :is(button, [role="button"]),
+:where([class*="DivCommentInput"]) ~ :is(button, [role="button"]) {
+  background-color: @blue !important;
+  color: @crust !important;
+}
+:where([class*="DivPostButton"], [class*="ButtonPost"], [class*="PostButton"],
+       [class*="DivSendButton"], [class*="SendButton"], [data-e2e="comment-post"]) :is(svg, path) {
+  fill: @crust !important;
+  color: @crust !important;
+}
+/* Thanh day panel (chua avatar + o comment + nut gui) -> Mantle */
+div:has([class*="DivCommentInputContainer"]):has([class*="Avatar"]),
+div:has([class*="DivCommentInput"]):has([class*="Avatar"]) {
+  background-color: @mantle !important;
+}
+/* Nen luoi Creator videos -> Mantle (khoi trong panel chua nhieu link video) */
+:where([class*="DivComment"], [class*="DivDetail"], [class*="DivPanel"],
+       [class*="DivBrowse"], [class*="DivVideoDetail"])
+  div:has(a[href*="/video/"]),
+:where([class*="DivMoreVideo"], [class*="MoreVideo"], [class*="DivRelatedVideo"],
+       [class*="DivTabContent"], [class*="TabContent"]) {
+  background-color: @mantle !important;
+}
+/* Tab Comments / Creator videos: chu nhat Subtext0, tab dang chon Text + gach Mauve */
+:where([role="tab"], [class*="DivTabItem"], [class*="TabItem"], [class*="DivTabLabel"]) {
+  color: @subtext0 !important;
+}
+:where([role="tab"][aria-selected="true"], [class*="DivTabItem"][class*="active"],
+       [class*="TabItem"][class*="active"], [class*="DivTabItem"][class*="Active"],
+       [class*="TabItem"][class*="Active"]) {
+  color: @text !important;
+  border-bottom-color: @blue !important;
+}
+:where([class*="DivTabLine"], [class*="TabLine"], [class*="DivUnderline"],
+       [class*="TabIndicator"], [class*="DivTabIndicator"]) {
+  background-color: @blue !important;
+}
+
+/* --- 15. Dai tab va luoi Creator videos, dac hieu cao (ban 6.1.9) ---
+   Sau ban 6.1.8 dai tab van #131313, khe luoi Creator videos van
+   den va gach chan tab van trang: cac rule boc :where (dac hieu 0)
+   o phan 13/14 thua rule nen cua chinh TikTok. Phan nay dung
+   selector KHONG boc :where va nhieu moc gap doi de thang dac
+   hieu, van chi trong pham vi khoi tab/panel video. */
+[role="tablist"],
+[role="tablist"] :is(div, ul, li, button),
+[class*="DivTabContainer"], [class*="DivTabsContainer"],
+[class*="Tab"][class*="Container"], [class*="Tab"][class*="Wrapper"],
+[class*="Tab"][class*="Bar"], [class*="Tab"][class*="Header"],
+[class*="Tab"][class*="List"] {
+  background-color: @mantle !important;
+}
+[role="tabpanel"],
+[role="tabpanel"] :is(div, ul, section),
+[class*="Video"][class*="Container"], [class*="Video"][class*="List"],
+[class*="Video"][class*="Wrapper"], [class*="Grid"][class*="Container"],
+[class*="Creator"][class*="Container"], [class*="Creator"][class*="List"],
+[class*="Creator"][class*="Wrapper"] {
+  background-color: @mantle !important;
+}
+[class*="DivComment"] div:has([class*="VideoCard"]),
+[class*="DivDetail"] div:has([class*="VideoCard"]),
+[class*="DivBrowse"] div:has([class*="VideoCard"]),
+[class*="DivPanel"] div:has([class*="VideoCard"]),
+[class*="DivComment"] div:has([data-e2e*="video-card"]),
+[class*="DivDetail"] div:has([data-e2e*="video-card"]),
+[class*="DivBrowse"] div:has([data-e2e*="video-card"]),
+[class*="DivPanel"] div:has([data-e2e*="video-card"]) {
+  background-color: @mantle !important;
+}
+[role="tab"] {
+  color: @subtext0 !important;
+}
+[class*="TabItem"], [class*="DivTabItem"] {
+  color: @subtext0 !important;
+}
+[role="tab"][aria-selected="true"],
+[class*="TabItem"][class*="ctive"], [class*="DivTabItem"][class*="ctive"] {
+  color: @text !important;
+  border-bottom-color: @blue !important;
+}
+[role="tab"][aria-selected="true"]::after,
+[class*="TabItem"][class*="ctive"]::after, [class*="DivTabItem"][class*="ctive"]::after {
+  background-color: @blue !important;
+  border-color: @blue !important;
+}
+[class*="Tab"] [class*="Line"], [class*="Tab"] [class*="ndicator"],
+[class*="Tab"] [class*="nderline"] {
+  background-color: @blue !important;
+}
+
+/* --- 16. Gach chan tab va nen section panel (ban 6.1.10) ---
+   Ban 6.1.9 da nhuom duoc dai tab sang Mantle (do pixel xac
+   nhan @mantle). Con lai: gach duoi tab dang chon van trang
+   #dedee0 va keo dai het be ngang tab, cho thay no la border,
+   pseudo-element hoac box-shadow cua chinh phan tu tab co
+   class chua "active" nhung khong chua "TabItem". Phan nay
+   doi mau tab dang chon trong pham vi panel bang ca ba co che,
+   dong thoi phu Mantle len khoi section chua danh sach comment
+   va cac khoi chua the video cua luoi Creator videos. */
+[class*="DivComment"] [class*="ctive"], [class*="DivDetail"] [class*="ctive"],
+[class*="DivBrowse"] [class*="ctive"], [class*="DivPanel"] [class*="ctive"] {
+  color: @text !important;
+  border-bottom-color: @blue !important;
+  box-shadow: inset 0 -2px 0 @blue !important;
+}
+[class*="DivComment"] [class*="ctive"]::before, [class*="DivComment"] [class*="ctive"]::after,
+[class*="DivDetail"] [class*="ctive"]::before, [class*="DivDetail"] [class*="ctive"]::after,
+[class*="DivBrowse"] [class*="ctive"]::before, [class*="DivBrowse"] [class*="ctive"]::after,
+[class*="DivPanel"] [class*="ctive"]::before, [class*="DivPanel"] [class*="ctive"]::after {
+  background-color: @blue !important;
+  border-color: @blue !important;
+}
+div:has([class*="DivCommentListContainer"]),
+div:has([class*="CommentListContainer"]) {
+  background-color: @mantle !important;
+}
+:is(div, ul, section):has([class*="VideoCard"]),
+:is(div, ul, section):has([data-e2e*="video-card"]) {
+  background-color: @mantle !important;
+}
+:where([class*="DivComment"], [class*="DivBrowse"], [class*="DivPanel"])
+  :is(div, ul, section):has(a[href*="/video/"]) {
+  background-color: @mantle !important;
+}
+
+/* --- 17. Gach chan tab, moc theo tablist va indicator (ban 6.1.11) ---
+   Do pixel ban 6.1.10: dai tab da Mantle, the thong tin da
+   Surface0, chi con gach duoi tab dang chon van trang #dedee0.
+   Cac moc pham vi panel o phan 16 khong cham duoc phan tu chua
+   duong gach nay, nen phan nay dung moc tablist (moi phan tu con
+   cua dai tab deu duoc doi mau border duoi va pseudo-element)
+   va cac moc indicator/selected khong gioi han pham vi. */
+[role="tablist"] :is(div, span, button, a) {
+  border-bottom-color: @blue !important;
+}
+[role="tablist"] :is(div, span, button, a)::before,
+[role="tablist"] :is(div, span, button, a)::after {
+  background-color: @blue !important;
+  border-color: @blue !important;
+}
+[role="tablist"] [class*="elect"], [role="tablist"] [class*="ctive"] {
+  color: @text !important;
+  border-bottom-color: @blue !important;
+  box-shadow: inset 0 -2px 0 @blue !important;
+}
+[class*="ndicator"], [class*="nderline"], [class*="TabLine"],
+[class*="ActiveLine"], [class*="SelectedLine"], [class*="DivTabLine"] {
+  background-color: @blue !important;
+  border-color: @blue !important;
+}
+
+/* --- 18. Nen trong suot cho cac lop trong comment (ban 6.1.12) ---
+   Do pixel: phan tren cua comment (dai ngang sau dong ten) la
+   Base @base, kep giua hai vung Mantle cua panel, trong khi
+   phan duoi cua chinh comment do da trong suot lo Mantle. Dai
+   Base ay la nen cua mot lop con trong comment item. Ban nay
+   cho nen cua comment item va cac lop div con ben trong thanh
+   trong suot de toan bo comment an theo nen Mantle cua panel
+   cho dong bo, dung yeu cau cua nguoi dung. Anh trong comment
+   la background-image hoac img nen khong bi anh huong vi rule
+   chi doi background-color. */
+:where([class*="DivCommentItem"], [class*="CommentItem"], [data-e2e="comment-item"]) {
+  background-color: transparent !important;
+}
+[class*="DivCommentItem"] :is(div, section, article),
+[class*="CommentItem"] :is(div, section, article),
+[data-e2e="comment-item"] :is(div, section, article) {
+  background-color: transparent !important;
+}
+
+/* --- 19. Nen trong suot cho khoi ten tac gia / caption (ban 6.1.13) ---
+   Tuong tu phan 18: do pixel cho thay dai sau dong ten tac gia
+   mang mot mau nen rieng (Mantle), trong khi vung caption ngay
+   ben duoi la nen toi cua khu vuc hien thi, lam khoi caption
+   hai tong. Ban nay cho nen cua khoi ten tac gia / caption va
+   cac lop div con ben trong thanh trong suot de ca khoi dong
+   bo theo nen xung quanh. */
+:where([class*="DivAuthorContainer"], [class*="AuthorContainer"],
+       [class*="DivCaptionContainer"], [class*="CaptionContainer"],
+       [class*="DivAuthorTitle"], [class*="DivDescContainer"]) {
+  background-color: transparent !important;
+}
+[class*="DivAuthorContainer"] :is(div, section),
+[class*="AuthorContainer"] :is(div, section),
+[class*="DivCaptionContainer"] :is(div, section),
+[class*="CaptionContainer"] :is(div, section),
+[class*="DivAuthorTitle"] :is(div, section),
+[class*="DivDescContainer"] :is(div, section) {
+  background-color: transparent !important;
+}
+
+/* --- 20. Nen trong suot cho khoi chua caption video (ban 6.1.14) ---
+   Trong anh chup feed, dong caption dau tien nam tren mot dai
+   nen dac keo ngang (mau Base/Mantle cua theme), trong khi cac
+   dong hashtag ngay ben duoi nam truc tiep tren video trong
+   suot. Nguoi dung yeu cau cho cho co mau @base nay thanh
+   trong suot. Ban nay cho nen cua phan tu caption
+   (data-e2e="video-desc") va cac lop boc van ban cua no thanh
+   trong suot de caption nam tren video nhu cac dong con lai. */
+:where([data-e2e="video-desc"], [class*="DivTextContainer"], [class*="TextContainer"],
+       [class*="DivVideoDesc"], [class*="VideoDescContainer"],
+       [class*="DivDescriptionContainer"], [class*="DescriptionContainer"],
+       [class*="DivInfoTextContainer"], [class*="InfoTextContainer"]) {
+  background-color: transparent !important;
+}
+[data-e2e="video-desc"] :is(div, section, span),
+[class*="DivTextContainer"] :is(div, section),
+[class*="TextContainer"] :is(div, section),
+[class*="DivVideoDesc"] :is(div, section),
+[class*="VideoDescContainer"] :is(div, section),
+[class*="DivDescriptionContainer"] :is(div, section),
+[class*="DescriptionContainer"] :is(div, section),
+[class*="DivInfoTextContainer"] :is(div, section),
+[class*="InfoTextContainer"] :is(div, section) {
+  background-color: transparent !important;
+}
+
+/* --- 21. Trong suot khoi tac gia/caption, dac hieu day du (ban 6.1.15) ---
+   Dai sau dong ten tac gia trong feed van con sau ban 6.1.13 vi
+   rule o phan 19 boc :where (dac hieu 0) nen thua rule nhuom
+   nen cua chinh ban nhap theme. Phan nay phat hanh lai cac moc
+   tac gia/caption o phan 19/20 bang selector khong boc :where
+   (dac hieu day du, lai nam cuoi file) va bo sung cac moc hang
+   ten tac gia: DivAuthorInfo, AuthorInfo, DivAuthorWrapper,
+   DivUsernameContainer... Kem theo phan tu lien ket tac gia
+   data-e2e="video-author-uniqueid". */
+[class*="DivAuthorContainer"], [class*="AuthorContainer"],
+[class*="DivCaptionContainer"], [class*="CaptionContainer"],
+[class*="DivAuthorTitle"], [class*="DivDescContainer"],
+[class*="DivAuthorInfo"], [class*="AuthorInfo"],
+[class*="DivAuthorWrapper"], [class*="DivUsernameContainer"],
+[class*="DivNameContainer"], [data-e2e="video-author-uniqueid"],
+[data-e2e="video-desc"], [class*="DivTextContainer"], [class*="TextContainer"],
+[class*="DivVideoDesc"], [class*="VideoDescContainer"],
+[class*="DivDescriptionContainer"], [class*="DescriptionContainer"],
+[class*="DivInfoTextContainer"], [class*="InfoTextContainer"] {
+  background-color: transparent !important;
+}
+[class*="DivAuthorContainer"] :is(div, section, a),
+[class*="AuthorContainer"] :is(div, section, a),
+[class*="DivAuthorInfo"] :is(div, section, a),
+[class*="AuthorInfo"] :is(div, section, a),
+[class*="DivCaptionContainer"] :is(div, section),
+[class*="CaptionContainer"] :is(div, section),
+[class*="DivTextContainer"] :is(div, section),
+[class*="DivInfoTextContainer"] :is(div, section) {
+  background-color: transparent !important;
+}
+
+/* --- 22. Trong suot khoi thong tin trong tung item feed (ban 6.1.16) ---
+   Dai dac sau dong ten tac gia van con sau ban 6.1.15: da doc
+   lai toan bo file theme, khong co rule nao nhuom rieng hang
+   nay, nen dai do la nen token cua chinh TikTok ve tren mot
+   lop boc khong dinh danh duoc tu ben ngoai. Ban nay gioi han
+   pham vi trong tung item cua feed (moc data-e2e item) va cho
+   trong suot moi lop chua Info/Author/Caption/Desc/Text/
+   Bottom/Overlay/Content/Title cung cac lop div con ben
+   trong, dac hieu (0,2,x) de thang cac rule nen token. The
+   thong tin o panel chi tiet khong nam trong item feed nen
+   khong bi anh huong. */
+:where([data-e2e="recommend-list-item-container"], [class*="DivItemContainer"],
+       [class*="DivFeedItemContainer"], [class*="DivVideoItemContainer"])
+  :is([class*="Info"], [class*="Author"], [class*="Caption"], [class*="Desc"],
+      [class*="Text"], [class*="Bottom"], [class*="Overlay"], [class*="Content"],
+      [class*="Title"]) {
+  background-color: transparent !important;
+}
+[data-e2e="recommend-list-item-container"]
+  :is([class*="Info"], [class*="Author"], [class*="Caption"], [class*="Desc"],
+      [class*="Bottom"], [class*="Overlay"], [class*="Content"], [class*="Title"])
+  :is(div, section, a):not([class*="Player"]):not([class*="Video"]):not([class*="Overlay"]):not([class*="MediaCard"]),
+[class*="DivItemContainer"]
+  :is([class*="Info"], [class*="Author"], [class*="Caption"], [class*="Desc"],
+      [class*="Bottom"], [class*="Overlay"], [class*="Content"], [class*="Title"])
+  :is(div, section, a):not([class*="Player"]):not([class*="Video"]):not([class*="Overlay"]):not([class*="MediaCard"]),
+[class*="DivFeedItemContainer"]
+  :is([class*="Info"], [class*="Author"], [class*="Caption"], [class*="Desc"],
+      [class*="Bottom"], [class*="Overlay"], [class*="Content"], [class*="Title"])
+  :is(div, section, a):not([class*="Player"]):not([class*="Video"]):not([class*="Overlay"]):not([class*="MediaCard"]),
+[class*="DivVideoItemContainer"]
+  :is([class*="Info"], [class*="Author"], [class*="Caption"], [class*="Desc"],
+      [class*="Bottom"], [class*="Overlay"], [class*="Content"], [class*="Title"])
+  :is(div, section, a):not([class*="Player"]):not([class*="Video"]):not([class*="Overlay"]):not([class*="MediaCard"]) {
+  background-color: transparent !important;
+}
+
+/* --- 22b. Vi sao co :not() o phan 22 (v2.3.0) ---
+   Do bang computed style tren DOM that: lop
+   DivContentFlexLayout trong moi item feed mang ten class chua
+   "Content", nen selector con cua phan 22 (dac hieu (0,2,1))
+   tung thang ca rule nen cua khung phat video va khung
+   letterbox, khien vung phat video tro thanh trong suot. Bon
+   moc :not() Player/Video/Overlay/MediaCard tra lai dung pham
+   vi "khoi thong tin van ban" cho phan 22: cac khoi do van
+   trong suot, con khung phat video do phan 6/33 quan ly. */
+
+/* --- 23. Trang profile va pill header phai (ban 6.1.17) ---
+   Do pixel trang profile: khoi thong tin dau trang (ten, thong
+   ke, nut, bio) la mot hinh chu nhat Mantle #191826 tren nen
+   trang Base, con pill Get Coins/Get App van #27272a trung
+   tinh va bo tron (ban 6.1.6 chi cham duoc nut ben trong, chua
+   cham duoc vo pill vi vo la lop div con cua khoi header phai).
+   Ban nay: cho khoi header profile trong suot de an theo nen
+   trang; nhuom Surface0 va khoa radius 0 cho moi lop div/a/
+   button ben trong khoi header phai; vuong hoa cac nut hanh
+   dong o header profile (Message, chia se...) va rieng nut
+   Message ve Surface0 nhu cac nut trung tinh khac. */
+:where([class*="DivShareTitleContainer"], [class*="DivShareLayout"],
+       [class*="DivShareInfo"], [class*="DivUserInfoContainer"],
+       [class*="DivProfileHeader"], [class*="DivUserPageHeader"],
+       [class*="DivInfoContainer"], [data-e2e="user-page"], [data-e2e="user-info"]) {
+  background-color: transparent !important;
+}
+[class*="DivShareTitleContainer"] :is(div, section),
+[class*="DivShareLayout"] :is(div, section),
+[class*="DivUserInfoContainer"] :is(div, section),
+[class*="DivProfileHeader"] :is(div, section),
+[class*="DivInfoContainer"] :is(div, section) {
+  background-color: transparent !important;
+}
+:where([class*="HeaderRight"], [class*="DivHeaderRight"],
+       [class*="HeaderAction"], [class*="DivHeaderAction"], [class*="DivHeaderActions"],
+       [class*="HeaderActions"], [class*="DivActionsContainer"]) :is(div, a, button) {
+  background-color: @surface0 !important;
+}
+:where([class*="DivMessageButton"], [class*="MessageButton"], [data-e2e*="message"]) {
+  background-color: @surface0 !important;
+  color: @text !important;
+}
+
+/* --- 24. Profile: dac hieu day du + moc cau truc (ban 6.1.18) ---
+   Sau ban 6.1.17 khoi header profile van con mot lop Mantle o
+   phan giua/duoi, nut Message van Mantle va cac nut van bo
+   tron: cac rule goc o phan 23 boc :where (dac hieu 0) nen
+   thua rule nen token cua TikTok. Phan nay phat hanh lai o dac
+   hieu day du, them moc gap doi va moc cau truc div:has(nut
+   Follow / khoi bio) cho rieng viec trong suot (trong suot la
+   trang thai tu nhien cua cac lop boc nen an toan), dong thoi
+   vuong hoa moi nut trong khoi chua nut Follow. */
+[class*="DivShareTitleContainer"], [class*="DivShareLayout"],
+[class*="DivShareInfo"], [class*="DivUserInfoContainer"],
+[class*="DivProfileHeader"], [class*="DivUserPageHeader"],
+[class*="DivInfoContainer"], [data-e2e="user-page"], [data-e2e="user-info"],
+[class*="DivShare"][class*="Container"], [class*="DivShare"][class*="Layout"] {
+  background-color: transparent !important;
+}
+div:has([data-e2e="follow-button"]),
+div:has([data-e2e="user-bio"]),
+div:has([class*="DivBio"]) {
+  background-color: transparent !important;
+}
+[class*="DivMessageButton"], [class*="MessageButton"],
+[data-e2e="message-button"], [data-e2e*="message"] {
+  background-color: @surface0 !important;
+  color: @text !important;
+}
+
+/* --- 25. Dai bio va dai tab o trang profile (ban 6.1.19) ---
+   Do pixel: dai sau dong bio (Donate...) va dai tab
+   Videos/Reposts/Liked o trang profile deu la Mantle @mantle
+   tren nen trang Base. Dai tab bi nhuom boi chinh rule tablist
+   Mantle o phan 15 (rule do danh cho panel video, noi nen
+   panel la Mantle), con dai bio la nen token tren chinh phan
+   tu bio (moc div:has o phan 24 chi cham duoc to tien cua no).
+   Ban nay: cho dai tab trong pham vi profile thanh trong suot
+   (dac hieu (0,2,x) thang rule tablist o phan 15), va cho
+   chinh phan tu bio trong suot. */
+[class*="DivShare"] [role="tablist"], [class*="DivUserPage"] [role="tablist"],
+[class*="DivProfile"] [role="tablist"], [data-e2e="user-page"] [role="tablist"],
+[class*="DivShare"] [class*="DivTabContainer"], [class*="DivUserPage"] [class*="DivTabContainer"],
+[class*="DivProfile"] [class*="DivTabContainer"], [data-e2e="user-page"] [class*="DivTabContainer"] {
+  background-color: transparent !important;
+}
+[class*="DivShare"] [role="tablist"] :is(div, ul, li, button),
+[class*="DivUserPage"] [role="tablist"] :is(div, ul, li, button),
+[class*="DivProfile"] [role="tablist"] :is(div, ul, li, button),
+[data-e2e="user-page"] [role="tablist"] :is(div, ul, li, button) {
+  background-color: transparent !important;
+}
+[class*="DivBio"], [class*="BioContainer"], [data-e2e="user-bio"],
+[class*="DivShareBio"], [class*="DivUserBio"] {
+  background-color: transparent !important;
+}
+[class*="DivBio"] :is(div, section), [class*="BioContainer"] :is(div, section),
+[data-e2e="user-bio"] :is(div, section) {
+  background-color: transparent !important;
+}
+
+/* --- 26. Luoi cau truc cho dai bio va dai tab (ban 6.1.20) ---
+   Theo dung cach Dariel goi y: cho cho toi hon thanh trong
+   suot. Hai dai nay la cac lop boc quanh tablist va quanh bio,
+   nhung ten class that cua chung khong doan trung qua cac moc
+   o phan 23-25. Ban nay dung luoi cau truc: moi to tien cua
+   tablist (ngoai panel binh luan, duoc loai tru bang :not) va
+   moi to tien cua phan tu Bio deu thanh trong suot, chinh
+   tablist cung trong suot (o panel video no se hien Mantle
+   cua khung panel ben duoi, dung nhu truoc), kem cac lop con
+   cua khoi share o dac hieu day du. */
+:is(div, section):has([role="tablist"]):not([class*="Comment"]):not([class*="Detail"]):not([class*="Browse"]):not([class*="VideoInfo"]),
+:is(div, section):has([class*="Bio"]),
+:is(div, section):has([data-e2e="user-bio"]) {
+  background-color: transparent !important;
+}
+[role="tablist"], [role="tablist"] :is(div, ul, li) {
+  background-color: transparent !important;
+}
+[class*="DivShareTitleContainer"] :is(div, section),
+[class*="DivShareLayout"] :is(div, section),
+[class*="DivShareInfo"] :is(div, section),
+[class*="DivUserInfoContainer"] :is(div, section) {
+  background-color: transparent !important;
+}
+
+/* --- 27. Dai tab va khoi donate: mo rong luoi (ban 6.1.21) ---
+   Sau ban 6.1.20 hai dai van dung Mantle @mantle. Kiem tra
+   file: theme co remap token --tux-colorBGSecondary thanh
+   Mantle, nen dai duoc ve bang token tren phan tu chua trung
+   luoi (luoi cu chi gom the div/section va chi tat
+   background-color). Ban nay mo rong: moi the
+   (div/section/header/nav/main/article/aside/footer), tat ca
+   background-color lan background-image (gradient), ca
+   pseudo ::before/::after cua cac to tien, va ca cac phan tu
+   con cua moi to tien cua tablist/bio (bat duoc lop nen la
+   anh em cua tablist). Panel binh luan van duoc loai tru o
+   luoi to tien; rieng luoi phan tu con thi khung panel giu
+   nguyen mau cua chinh no nen khong doi hinh. */
+:is(div, section, header, nav, main, article, aside, footer):has([role="tablist"]):not([class*="Comment"]):not([class*="Detail"]):not([class*="Browse"]):not([class*="VideoInfo"]),
+:is(div, section, header, nav, main, article, aside, footer):has([class*="Bio"]):not([class*="VideoInfo"]),
+:is(div, section, header, nav, main, article, aside, footer):has([data-e2e="user-bio"]):not([class*="VideoInfo"]) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+:is(div, section, header, nav, main, article, aside, footer):has([role="tablist"]):not([class*="Comment"]):not([class*="Detail"]):not([class*="Browse"]):not([class*="VideoInfo"])::before,
+:is(div, section, header, nav, main, article, aside, footer):has([role="tablist"]):not([class*="Comment"]):not([class*="Detail"]):not([class*="Browse"]):not([class*="VideoInfo"])::after,
+:is(div, section, header, nav, main, article, aside, footer):has([class*="Bio"]):not([class*="VideoInfo"])::before,
+:is(div, section, header, nav, main, article, aside, footer):has([class*="Bio"]):not([class*="VideoInfo"])::after {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+*:has([role="tablist"]) > *:not([class*="Player"]):not([class*="Video"]):not([class*="Overlay"]):not([class*="MediaCard"]),
+*:has([class*="Bio"]) > *,
+*:has([data-e2e="user-bio"]) > * {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+[role="tablist"], [role="tablist"] :is(div, ul, li, button) {
+  background-image: none !important;
+}
+
+/* --- 28. Cot toi o mep phai sidebar khi mo popup (ban 6.1.22) ---
+   Do pixel: khi mo popup, phan sidebar chinh la Base nhung
+   mot cot doc o mep phai (tu khoang 83% chieu rong) la Mantle
+   @mantle. Kiem tra file: phan 3 cua theme tu son cac
+   container sidebar (aside, nav, role navigation, DivSideNav,
+   DivSidebar, DivSideBar, SideNavContainer, SidebarContainer,
+   data-e2e side-nav) mau Mantle; container noi dung ben trong
+   da la Base nen chi phan aside lo ra ngoai moi thay. Ban nay
+   cho chinh cac container sidebar do thanh trong suot o dac
+   hieu day du (thang rule :where o phan 3), nen Base cua trang
+   hien qua va cot Mantle bien mat; phan noi dung sidebar
+   khong doi. */
+aside, nav, [role="navigation"],
+[class*="DivSideNav"], [class*="DivSidebar"], [class*="DivSideBar"],
+[class*="SideNavContainer"], [class*="SidebarContainer"],
+[class*="side-nav"], [data-e2e="side-nav"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* --- 29. Nen den ben trong card video o man xem (ban 6.1.23) ---
+   Khi bam icon comment mo popup, phan toi lo ra la ben trong
+   card video: do pixel ngoai card da la Base, panel comment
+   da la Mantle, chi co nen card (vung tren/duoi khung hinh va
+   sau caption) la den thuan #000000. Ban nay son nen cac lop
+   chua video (card container, player container va luoi cau
+   truc [class]:has(video)) ve Base cho dong bo; khong cham
+   vao phan tu video, canvas hay img nen hinh anh phat van
+   nguyen ven. */
+[class*="DivVideoCardContainer"], [class*="DivVideoCard"],
+[class*="DivPlayerContainer"], [class*="DivVideoContainer"],
+[class*="DivBasicPlayerContainer"], [class*="DivBrowseVideoContainer"],
+[data-e2e="browse-video"] {
+  background-color: @base !important;
+}
+[class]:has(video) {
+  background-color: @base !important;
+}
+
+/* --- 30. Hang icon chia se con tron (ban 6.1.24) ---
+   Do pixel anh Dariel gui: nut vang (dang bai lai) da vuong
+   (fill 1.00, 4 goc day) nhung cac nut chia se lien
+   (nhung ma, Telegram, Facebook, WhatsApp) la hinh tron
+   hoan hao (fill 0.77-0.82, dung ti le hinh tron).
+   Nguyen nhan: quy tac vuong o phan 9 nam trong :where()
+   (dac hieu 0) va khong bao cac the a; cac nut chia se nay
+   la the a va dia tron nam o lop trong, nen rule cua
+   TikTok thang. Ban nay khoa radius = 0 cho hang chia se
+   bang 3 lop moc o dac hieu that: container chua Share,
+   menu/dialog, va dia trong cua nut; avatar va cum nut hanh
+   dong canh video cung vuong theo phan 32. */
+/* --- 31. CHỐNG SỌC TỐI MÉP TRÁI (v2.1.0) ---
+   Section 28 cho sidebar trong suốt; nếu lớp phía sau còn nét tối gốc
+   TikTok (#121212/#161823) thì lộ thành sọc. Sơ cứu: tô đà Mọi container
+   bao ngoài toàn trang về Base + dọn background-image, để bất kỳ vùng
+   trong suốt nào cũng lộ Mocha thay vì nền đen gốc. */
+html, body, #app, #main, main,
+[class*="AppContainer"], [class*="DivAppContainer"],
+[class*="DivLayoutContainer"], [class*="main-container"],
+[class*="DivBodyContainer"], [class*="DivPageContainer"] {
+  background-color: @base !important;
+  background-image: none !important;
+}
+/* Do bang computed style tren DOM that (v2.3.0): voi rule
+   tren, body van tinh ra rgba(0,0,0,0) vi TikTok khai bao
+   background trong suot bang !important o dac hieu tuong
+   duong va duoc nap sau. html va #app da la Base nen khong
+   lo mau, nhung lop nay khoa lai ro rang (dac hieu (0,0,2)
+   cho html body va (1,0,2) cho #app) de moi truong hop
+   wrapper khac khong con lo trang/den goc. */
+html body, html body #app, html body #main, html body main {
+  background-color: @base !important;
+  background-image: none !important;
+}
+
+/* --- 32. VUÔNG HÓA TOÀN BỘ (v2.1.0 – theo yêu cầu "vuông hết") ---
+   Đè mọi radius của TikTok lẫn các rule chọn lọc phía trên:
+   avatar, nút hành động cạnh video, thumbnail... tất cả góc vuông. */
+
+/* --- 33. Khung phat video: nen theo Base, khong dung Crust
+       (v2.3.0, chinh o v2.3.1) ---
+   Do bang computed style tren DOM that: lop
+   BasePlayerContainer--DivVideoPlayerContainer va
+   DivBasicPlayerWrapper co rect TRUNG KHIT rect the <video>
+   (vi du 564x564 / 552x736 / 765x430) va do theme son nen
+   Crust @crust. Nen chi can hinh video khong phu het hop -
+   letterbox khi ti le nguon lech ti le hop, luc video chua
+   nap xong, hoac khe baseline - la Crust lo ra thanh mot dai
+   ngang toi hon nen Base @base xung quanh, dung hien tuong
+   nguoi dung bao. Ban nay doi hai lop nay ve @base
+   de nen thua hoa vao nen trang, khong con duong phan cach
+   mau; phan 6 o dau file cung duoc doi theo cho dong bo.
+   Chi doi background-color cua lop boc: the video, canvas,
+   img nen (thumbnail/phu de) khong bi cham, ti le va kieu
+   crop giu nguyen. */
+[class*="BasePlayerContainer"][class],
+[class*="DivVideoPlayerContainer"][class],
+[class*="DivVideoPlayerWrapper"][class],
+[class*="DivBasicPlayerWrapper"][class],
+[class*="DivBasicPlayerContainer"][class] {
+  background-color: @base !important;
+}
+
+/* --- 34. Cum nut header phai (v2.3.0) ---
+   Do bang computed style: khoi DivTopRightContainer >
+   DivActionBarContainer (rong 173x48, goc phai tren) mang nen
+   trang mo rgba(255,255,255,0.8) - mot mang sang tren nen
+   Base. Ten class DivActionBarContainer con duoc dung cho cum
+   nut hanh dong canh video (32x32, dang trong suot), nen
+   khong the nhuom theo ten class chung: pham vi duoc khoa
+   trong khoi header phai. Lop boc thanh trong suot de an
+   theo nen header, cac nut ben trong giu mau rieng (Get Coins
+   Surface0, Log in Blue). */
+[class*="DivTopRightContainer"] [class*="DivActionBarContainer"],
+[class*="DivHeaderRightContainer"] [class*="DivActionBarContainer"],
+[class*="DivHeaderRight"] [class*="DivActionBarContainer"],
+[class*="DivTopRight"] > [class*="DivActionBar"] {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* --- 35. Component TUX (v2.3.0) ---
+   Do bang computed style: nut that cua TikTok mang class
+   TUXButton (TUXButton--capsule, --primary, --secondary). Ngay
+   sau khi theme duoc nap, nut Log in tinh ra radius 999px va
+   nen do trong khoang 0-200ms roi tu chay ve 0px/Blue: do la
+   hieu ung chuyen tiep (chinh nut nay khai bao
+   transition: 0.2s ease-in-out) chu khong phai rule theme bi
+   thua, vi sau khi o dinh hinh moi truong deu la 0px (da do
+   o 1365px va 1026px). Cac rule duoi day van duoc giu de khoa
+   radius cho component TUX o dac hieu (0,2,0) - phong truong
+   hop TikTok phat hanh declaration !important mang class, va
+   de dua nut TUXButton--primary (Log in...) ve dung bang mau:
+   nen Blue, chu Crust, hover Lavender, active #7ba6f1,
+   disabled Surface0/Overlay0 - bon trang thai van phan biet
+   duoc. */
+[class*="TUXButton"][class*="primary"][class]:not(:disabled),
+[class*="TUXButton"][class*="Primary"][class]:not(:disabled) {
+  background-color: @blue !important;
+  color: @crust !important;
+  border-color: @blue !important;
+}
+[class*="TUXButton"][class*="primary"][class]:not(:disabled):hover,
+[class*="TUXButton"][class*="Primary"][class]:not(:disabled):hover {
+  background-color: @lavender !important;
+  color: @crust !important;
+  border-color: @lavender !important;
+}
+[class*="TUXButton"][class*="primary"][class]:not(:disabled):active,
+[class*="TUXButton"][class*="Primary"][class]:not(:disabled):active {
+  background-color: #7ba6f1 !important;
+  color: @crust !important;
+  border-color: #7ba6f1 !important;
+}
+
+/* --- 36. Trang thai disabled (v2.3.0) ---
+   Yeu cau: trang thai thuong/hover/selected/active/disabled
+   phai phan biet duoc. Nut bi vo hieu hoa ve Surface0 + chu
+   Overlay0 (khong dung opacity nen de khong lam mo icon ben
+   trong); o nhap chi doi mau chu va vien de giu nguyen nen
+   o nhap dang dung. */
+:is(button, [role="button"], select):is([disabled], [aria-disabled="true"]) {
+  background-color: @surface0 !important;
+  color: @overlay0 !important;
+  border-color: @surface1 !important;
+  cursor: not-allowed !important;
+}
+:is(input, textarea, [contenteditable="true"]):is([disabled], [aria-disabled="true"]) {
+  color: @overlay0 !important;
+  border-color: @surface1 !important;
+  cursor: not-allowed !important;
+}
+
+/* --- 37. Logo TikTok (v2.3.0) ---
+   Do bang computed style: svg logo that gom cac path mang fill
+   #25F4EE (xanh), #FE2C55 (hong) va #000 (glyph not nhac +
+   chu "TikTok"). Tren nen Base, cac path #000 gan nhu khong
+   doc duoc. Phan nay chi doi dung cac phan tu mang fill #000
+   cua logo sang Text; hai mau thuong hieu giu nguyen, khong
+   dung filter/invert, khong doi kich thuoc hay hinh dang. */
+[data-e2e="tiktok-logo"] {
+  color: @text !important;
+}
+[data-e2e="tiktok-logo"] :is(path, g, rect, circle, polygon):is([fill="#000"], [fill="#000000"], [fill="black"]) {
+  fill: @text !important;
+}
+
+/* --- 38. Trang LIVE (kham pha) (v2.3.0) ---
+   Trang /live dung styled-jsx voi ten class dang tiktok-xxxx
+   (khong phai moc Div... nhu cac trang khac) nen lop theme cu
+   khong cham toi. Do bang computed style tren DOM that, con
+   lai dung ba mau goc cua TikTok tren nen Base:
+   1) chip trong bang trang 32x32 (div chua svg trong thanh tab
+      danh muc) -> Surface0;
+   2) tab danh muc: tab dang chon nen #161823 va tab thuong nen
+      #1618230f -> Surface0 / trong suot, chu theo Text/Subtext0;
+   3) link "See all" o sidebar dung mau do thuong hieu -> Blue
+      theo quy uoc link cua theme; nut noi (FAB) 32x32 nen do ->
+      Blue + chu Crust.
+   Moc duoc dung deu la data-e2e that (discover-nav-category-tab,
+   live-side-more-button) va quan he cau truc :has(), khong phu
+   thuoc ten class tu sinh cua styled-jsx. Badge LIVE (data-e2e
+   live-tag) va logo TikTok giu mau thuong hieu theo yeu cau. */
+[data-e2e="discover-nav-category-tab"] {
+  background-color: transparent !important;
+  color: @subtext0 !important;
+}
+[data-e2e="discover-nav-category-tab"]:hover {
+  background-color: @surface1 !important;
+  color: @text !important;
+}
+[data-e2e="discover-nav-category-tab"]:is([class*="tab-active"], [aria-selected="true"]) {
+  background-color: @surface0 !important;
+  color: @text !important;
+}
+div:has(> div > [data-e2e="discover-nav-category-tab"]) div:has(> svg) {
+  background-color: @surface0 !important;
+}
+[data-e2e="live-side-more-button"] {
+  color: @blue !important;
+}
+:is(div, main):has(> div [data-e2e="discover-nav-category-tab"]) > button:has(> svg) {
+  background-color: @blue !important;
+  color: @crust !important;
+}
+:is(div, main):has(> div [data-e2e="discover-nav-category-tab"]) > button:has(> svg):hover {
+  background-color: @lavender !important;
+  color: @crust !important;
+}
+
+/* --- 39. Dai tab trang ho so (v2.3.0) ---
+   Do bang computed style tren DOM that: dai tab
+   Videos/Short dramas/Reposts/Favorites/Liked o trang ho so la
+   lop DivFeedTabWrapper rong 1061x46 mang nen Mantle, tuc mot
+   dai ngang tren nen Base - dung hien tuong ma cac ban
+   6.1.19-6.1.21 nham bo. Cac ban do key theo [role="tablist"]
+   nhung DOM hien tai khong con dat role nay (tab chi co
+   role="tab" + aria-selected), nen rule cu khong chay. Phan
+   nay dung dung moc that DivFeedTabWrapper/DivVideoFeedTab voi
+   dac hieu (0,2,0) nam cuoi file de cho dai tab trong suot, an
+   theo nen cua khung ben duoi (o panel video la Mantle cua
+   chinh khung do, o trang ho so la Base cua trang). Trang thai
+   tab van phan biet duoc: tab dang chon chu Text, tab khac chu
+   Subtext0, gach chan do TikTok ve. */
+[class*="FeedTab"][class*="Wrapper"],
+[class*="FeedTab"][class*="Container"],
+[class*="DivVideoFeedTab"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* --- 40. Phan tu phat trong khung video (v2.3.1) ---
+   Kiem tra tren DOM that o 1365 / 1026 / 820px: the <video>
+   luon tinh ra display:block va mep duoi trung mep hop nen
+   khong co khe baseline; vay nguyen nhan dai toi la nen lop
+   boc (da sua o phan 6 va 33), khong phai baseline. Rule nay
+   giu hai dieu kien do trong dung pham vi khung phat: vo phat
+   (xgplayer-container) va the video khong tu ve nen rieng -
+   neu TikTok doi sang nen den thi phan thua se theo nen Base
+   cua khung thay vi thanh mot dai toi; va neu mot ban dung
+   khac dat display:inline thi khe baseline khong lam lo nen
+   nua. Khong dat kich thuoc, khong doi ti le hay kieu crop,
+   khong cham vao noi dung video, phu de hay thanh dieu khien. */
+[class*="xgplayer-container"],
+[class*="BasePlayerContainer"] video,
+[class*="DivVideoPlayerContainer"] video,
+[class*="DivBasicPlayerWrapper"] video,
+[class*="DivBasicPlayerContainer"] video,
+[class*="xgplayer-container"] video {
+  background-color: transparent !important;
+}
+[class*="BasePlayerContainer"] video,
+[class*="DivVideoPlayerContainer"] video,
+[class*="DivBasicPlayerWrapper"] video,
+[class*="DivBasicPlayerContainer"] video,
+[class*="xgplayer-container"] video {
+  display: block !important;
+}
+
+/* --- 41. Dai tien trinh sat mep duoi khung video (v2.3.1) ---
+   Do bang computed style tren DOM that: lop
+   DivVideoProgressContainer la mot dai cao 16px nam SAT MEP
+   DUOI ben trong khung video (do duoc 612x16 tai toa do
+   674..690 trong khi khung video la 78..690) va bi rule o
+   phan 15 nhuom Mantle @mantle chi vi ten class chua ca
+   "Video" lan "Container" - day chinh la dai ngang toi hon nen
+   xung quanh ngay duoi hinh video ma nguoi dung bao. Phan nay
+   cho dai do trong suot de hinh video hoac nen Base cua khung
+   hien qua, khong con duong phan cach mau. Selector duoc viet
+   voi ba moc class ([class*="Video"][class*="Progress"][class]
+   = dac hieu (0,3,0)) de thang rule nen Mantle (0,2,0) o phan
+   15 ma khong phai sua dac hieu cua phan 15. Cac phan tu con
+   ben trong (chu thoi gian, thanh tien trinh, nut dieu khien)
+   khong bi cham: chieu cao, vi tri, ti le video, phu de va
+   toan bo chuc nang phat giu nguyen. */
+[class*="Video"][class*="Progress"][class],
+[class*="VideoProgress"][class*="Container"][class],
+[class*="DivVideoProgressContainer"][class][class] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+// 42. Square corners, from baseline section 32 and the 39 targeted radius rules
+// that came with it. Measured on the live feed: elements with a radius go 66 -> 0
+// with the engine on and stay at the site's own ~66 with squareUI off
+// (docs/evidence/tiktok.com/live-rendered.json), so nothing the baseline squared
+// by hand is lost by moving it here.
+#lib.square-tokens(0; semi-border-radius-small, semi-border-radius-medium, semi-border-radius-large);
+#lib.square-hard();
+
+// 43. Declarations folded from the two disabled baseline styles (ids 32, 72): the
+// (selector, property) keys the enabled id 84 does not carry. The values are
+// identical in both disabled styles. Re-measured on the live page as part of the
+// port review (decision 0003, follow-up 2).
+:where([class*="DivPostButton"], [class*="ButtonPost"], [class*="PostButton"], [class*="DivSendButton"], [class*="SendButton"], [data-e2e="comment-post"], [aria-label*="Post" i], [aria-label*="Send" i]),
+:where([class*="DivCommentInputContainer"]) ~ :is(button, [role="button"]),
+:where([class*="DivCommentInput"]) ~ :is(button, [role="button"]) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2311111b' d='M2.01 21L23 12 2.01 3 2 10l15 2-15 2z'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 22px 22px !important;
+}
+
+[data-e2e="recommend-list-item-container"] :is([class*="Info"], [class*="Author"], [class*="Caption"], [class*="Desc"], [class*="Bottom"], [class*="Overlay"], [class*="Content"], [class*="Title"]) :is(div, section, a),
+[class*="DivItemContainer"] :is([class*="Info"], [class*="Author"], [class*="Caption"], [class*="Desc"], [class*="Bottom"], [class*="Overlay"], [class*="Content"], [class*="Title"]) :is(div, section, a),
+[class*="DivFeedItemContainer"] :is([class*="Info"], [class*="Author"], [class*="Caption"], [class*="Desc"], [class*="Bottom"], [class*="Overlay"], [class*="Content"], [class*="Title"]) :is(div, section, a),
+[class*="DivVideoItemContainer"] :is([class*="Info"], [class*="Author"], [class*="Caption"], [class*="Desc"], [class*="Bottom"], [class*="Overlay"], [class*="Content"], [class*="Title"]) :is(div, section, a) {
+  background-color: transparent !important;
+}
+
+*:has([role="tablist"]) > * {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+// 44. Font policy (additive; text surfaces only).
+#lib.typography();

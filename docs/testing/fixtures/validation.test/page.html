@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Validation fixture</title>
+<style id="site">
+  /* The site's own stylesheet: proportional prose, literal radii, an icon font, a
+     dark-mode variant, a mobile breakpoint and prefers-color-scheme support. */
+  body { font-family: Georgia, serif; font-size: 16px; line-height: 1.5; }
+  .card, .panel { border-radius: 12px; background: #f4f4f4; padding: 12px; margin: 8px; }
+  .pill { border-radius: 999px; }
+  button, input, textarea, select { font-family: "Site UI", Arial, sans-serif; border-radius: 8px; padding: 6px; margin: 4px; }
+  .code-surface, pre, code, kbd, samp { font-family: "Site Mono", monospace; }
+  .material-symbols { font-family: "Material Symbols Outlined"; font-size: 24px; }
+  .avatar { border-radius: 50%; width: 48px; height: 48px; }
+  .media { border-radius: 10px; }
+  .scrollbox { width: 220px; height: 60px; overflow: auto; border-radius: 6px; }
+  .scrollbox > div { height: 200px; }
+  .wrapbox { width: 240px; }
+  .dark .card { background: #111; }
+  @media (prefers-color-scheme: dark) { body { background: #101010; } }
+  @media (max-width: 600px) { .card { font-size: 14px; } }
+</style>
+</head>
+<body>
+  <div class="card" data-probe="card">card surface with <span class="muted" data-probe="contrast-muted">muted text</span> and <span data-probe="contrast-ink">primary text</span> and <a class="accent-link" href="#a" data-probe="contrast-accent">an accent link</a></div>
+  <div class="card panel" id="swap" data-probe="panel">panel <span class="status-error" data-probe="contrast-error">error</span> <span class="status-success" data-probe="contrast-success">success</span> <span class="muted-faint" data-probe="contrast-faint">faint</span></div>
+  <span class="pill" data-probe="pill">pill</span>
+  <button data-probe="button" aria-expanded="false">button</button>
+  <input data-probe="input" type="text" value="input value">
+  <textarea data-probe="textarea" rows="2">textarea</textarea>
+  <select data-probe="select"><option>option label</option></select>
+  <pre class="code-surface" data-probe="pre">fn main() { println!("a line long enough to overflow a narrow pre block"); }</pre>
+  <p><code class="code-surface" data-probe="code">inline_code()</code> <kbd data-probe="kbd">Ctrl</kbd> <samp data-probe="samp">1.2.3</samp></p>
+  <span class="material-symbols" data-probe="icon-font">home</span>
+  <svg data-probe="svg" width="32" height="32" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/></svg>
+  <img class="media" data-probe="media" alt="media" width="64" height="40" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+  <img class="avatar" data-probe="exception-avatar" alt="avatar" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+  <div class="scrollbox" data-probe="scrollbox"><div>scroll content</div></div>
+  <div class="card wrapbox" data-probe="wrapbox">CJK 漢字テキストの折り返し確認用に十分長い行をここに書きます。改行の挙動を測ります。</div>
+  <div class="card wrapbox" data-probe="longword">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</div>
+  <div class="card" data-probe="unchanged-collapsed" style="width:0;height:0"></div>
+  <button id="inject" data-probe="inject-button">inject nodes</button>
+  <button id="spa" data-probe="spa-button">simulate navigation</button>
+  <div id="dynamic"></div>
+</body>
+</html>

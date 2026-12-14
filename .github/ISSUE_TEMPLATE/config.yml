@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Compatibility states
+    url: https://github.com/88kbleirad/Catpuccin-Stylus/blob/main/docs/maintenance/compatibility.md
+    about: What supported, partial, experimental and unsupported mean, and which state each website is in.
+  - name: How to capture sanitized DOM evidence
+    url: https://github.com/88kbleirad/Catpuccin-Stylus/blob/main/docs/maintenance/dom-evidence.md
+    about: The DevTools capture, the sanitizer command, and the three things never to send.
+  - name: Known limitations
+    url: https://github.com/88kbleirad/Catpuccin-Stylus/blob/main/README.md#known-limitations
+    about: Read this before reporting a gap that is already documented.

@@ -1,0 +1,38 @@
+{
+  "name": "YouTube Catppuccin",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/youtube.com",
+  "description": "Soothing pastel theme for YouTube (www.youtube.com)",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Stylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "blue",
+  "status": "supported",
+  "statusNote": "live-verified on the logged-out home, results and watch pages (mocha and latte): 190/190 declared custom properties take over YouTube's own values and 188/640/648 rounded elements go to 0; the live-chat and Shorts selector groups are carried from the baseline and were never measured live (they need an active stream and a signed-in feed), see docs/design/decisions/0011-youtube.md",
+  "match": [
+    "domain(\"youtube.com\")",
+    "domain(\"www.youtube.com\")"
+  ],
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "ids": [
+      80,
+      79
+    ],
+    "winner": 80,
+    "dropped": [
+      {
+        "pattern": "^background-color: #1e1e2e !important$",
+        "reason": "live chat: id 79 painted every chat row with the canvas colour, id 80 (the winner) keeps the rows transparent so one message is not painted as a band, and keeps YouTube's price-tier background for Super Chat and membership items on purpose (docs/design/decisions/0011-youtube.md)"
+      }
+    ],
+    "added": [
+      {
+        "pattern": "^border-(start-start|start-end|end-start|end-end)-radius: 0 !important$",
+        "reason": "logical corner longhands from #lib.square-hard(): the shorthand already zeroes them at computed-value time, the longhands matter when the site sets one on an equal-specificity selector (docs/design/square-ui.md)"
+      }
+    ]
+  }
+}

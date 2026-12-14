@@ -1,0 +1,1368 @@
+{
+ "collectedBy": "/tmp/collect.mjs (throwaway) — phase 9.4 access evidence",
+ "requested": "https://web.telegram.org/a/",
+ "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+ "blockingClass": "rendered",
+ "responses": [
+  {
+   "type": "Document",
+   "status": 200,
+   "url": "https://web.telegram.org/a/",
+   "mime": "text/html"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://web.telegram.org/a/view-transitions.css",
+   "mime": "text/css"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://web.telegram.org/a/wallpaper-snapshot.css",
+   "mime": "text/css"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://web.telegram.org/a/skeleton-snapshot.css",
+   "mime": "text/css"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://web.telegram.org/a/assets/index-DFlvvryr.css",
+   "mime": "text/css"
+  }
+ ],
+ "failures": [],
+ "url": "https://web.telegram.org/a/",
+ "title": "Telegram",
+ "ready": "complete",
+ "theme": {
+  "htmlClass": "notranslate theme-light",
+  "bodyClass": "Y7owXZmb is-pointer-env no-right-column-animations is-linux",
+  "dataTheme": null,
+  "dataColorMode": null,
+  "colorScheme": "normal"
+ },
+ "canvas": {
+  "html": "rgb(255, 255, 255)",
+  "body": "rgb(189, 205, 140)",
+  "ink": "rgb(0, 0, 0)"
+ },
+ "counts": {
+  "elements": 619,
+  "round": 4,
+  "visible": 27,
+  "inputs": 0,
+  "rounded": 4
+ },
+ "heights": {
+  "scrollingElement": 913,
+  "body": 913,
+  "documentElement": 913,
+  "viewport": 913
+ },
+ "declaredCustomProperties": 283,
+ "adoptedStyleSheets": 0,
+ "adoptedRules": 0,
+ "inlineCustomPropertySamples": [
+  "html.notranslate[style] { --vh: 9.13px }",
+  "html.notranslate[style] { --action-message-bg: #6aa15ad9 }",
+  "html.notranslate[style] { --composer-text-size: 16px }",
+  "html.notranslate[style] { --message-meta-height: 20px }",
+  "html.notranslate[style] { --message-text-size: 16px }",
+  "html.notranslate[style] { --color-primary: #3390EC }",
+  "html.notranslate[style] { --color-primary-opacity: #3390EC1e }",
+  "html.notranslate[style] { --color-primary-opacity-hover: #3390EC40 }",
+  "html.notranslate[style] { --color-primary-tint: #3390EC1a }",
+  "html.notranslate[style] { --color-primary-shade: #2f84d9 }",
+  "html.notranslate[style] { --color-primary-shade-darker: #2b79c6 }",
+  "html.notranslate[style] { --color-background: #FFFFFF }",
+  "html.notranslate[style] { --color-background-compact-menu: #FFFFFFBB }",
+  "html.notranslate[style] { --color-web-app-browser: #FFFFFFBB }",
+  "html.notranslate[style] { --color-background-compact-menu-hover: #00000011 }",
+  "html.notranslate[style] { --color-background-secondary: #F4F4F5 }",
+  "html.notranslate[style] { --color-background-secondary-accent: #E4E4E5 }",
+  "html.notranslate[style] { --color-background-sidebar: #E4E4E5 }",
+  "html.notranslate[style] { --color-background-own: #E1FFC7 }",
+  "html.notranslate[style] { --color-background-selected: #F4F4F5 }",
+  "html.notranslate[style] { --color-background-own-selected: #cbe6b3 }",
+  "html.notranslate[style] { --color-chat-hover: #F4F4F5 }",
+  "html.notranslate[style] { --color-chat-active: #3390EC }",
+  "html.notranslate[style] { --color-chat-active-greyed: #2973bd }",
+  "html.notranslate[style] { --color-item-hover: #F4F4F5 }",
+  "html.notranslate[style] { --color-item-active: #EDEDED }",
+  "html.notranslate[style] { --color-text: #000000 }",
+  "html.notranslate[style] { --color-text-own: #000000 }",
+  "html.notranslate[style] { --color-text-secondary-own: #3f8c00cc }",
+  "html.notranslate[style] { --color-text-secondary: #707579 }",
+  "html.notranslate[style] { --color-icon-secondary: #707579 }",
+  "html.notranslate[style] { --color-text-secondary-apple: #707579 }",
+  "html.notranslate[style] { --color-borders: #DADCE0 }",
+  "html.notranslate[style] { --color-borders-input: #DADCE0 }",
+  "html.notranslate[style] { --color-dividers: #C8C6CC }",
+  "html.notranslate[style] { --color-dividers-android: #E7E7E7 }",
+  "html.notranslate[style] { --color-links: #3390EC }",
+  "html.notranslate[style] { --color-gray: #C4C9CC }",
+  "html.notranslate[style] { --color-list-icon: #ABAFB1 }",
+  "html.notranslate[style] { --color-default-shadow: #72727240 }"
+ ],
+ "declared": {
+  "--vh": [
+   "html.notranslate[style] { --vh: 9.13px }"
+  ],
+  "--action-message-bg": [
+   "html.notranslate[style] { --action-message-bg: #6aa15ad9 }"
+  ],
+  "--composer-text-size": [
+   "html.notranslate[style] { --composer-text-size: 16px }"
+  ],
+  "--message-meta-height": [
+   "html.notranslate[style] { --message-meta-height: 20px }"
+  ],
+  "--message-text-size": [
+   "html.notranslate[style] { --message-text-size: 16px }"
+  ],
+  "--color-primary": [
+   "html.notranslate[style] { --color-primary: #3390EC }"
+  ],
+  "--color-primary-opacity": [
+   "html.notranslate[style] { --color-primary-opacity: #3390EC1e }"
+  ],
+  "--color-primary-opacity-hover": [
+   "html.notranslate[style] { --color-primary-opacity-hover: #3390EC40 }"
+  ],
+  "--color-primary-tint": [
+   "html.notranslate[style] { --color-primary-tint: #3390EC1a }"
+  ],
+  "--color-primary-shade": [
+   "html.notranslate[style] { --color-primary-shade: #2f84d9 }"
+  ],
+  "--color-primary-shade-darker": [
+   "html.notranslate[style] { --color-primary-shade-darker: #2b79c6 }"
+  ],
+  "--color-background": [
+   "html.notranslate[style] { --color-background: #FFFFFF }"
+  ],
+  "--color-background-compact-menu": [
+   "html.notranslate[style] { --color-background-compact-menu: #FFFFFFBB }"
+  ],
+  "--color-web-app-browser": [
+   "html.notranslate[style] { --color-web-app-browser: #FFFFFFBB }"
+  ],
+  "--color-background-compact-menu-hover": [
+   "html.notranslate[style] { --color-background-compact-menu-hover: #00000011 }"
+  ],
+  "--color-background-secondary": [
+   "html.notranslate[style] { --color-background-secondary: #F4F4F5 }"
+  ],
+  "--color-background-secondary-accent": [
+   "html.notranslate[style] { --color-background-secondary-accent: #E4E4E5 }"
+  ],
+  "--color-background-sidebar": [
+   "html.notranslate[style] { --color-background-sidebar: #E4E4E5 }"
+  ],
+  "--color-background-own": [
+   "html.notranslate[style] { --color-background-own: #E1FFC7 }"
+  ],
+  "--color-background-selected": [
+   "html.notranslate[style] { --color-background-selected: #F4F4F5 }"
+  ],
+  "--color-background-own-selected": [
+   "html.notranslate[style] { --color-background-own-selected: #cbe6b3 }"
+  ],
+  "--color-chat-hover": [
+   "html.notranslate[style] { --color-chat-hover: #F4F4F5 }"
+  ],
+  "--color-chat-active": [
+   "html.notranslate[style] { --color-chat-active: #3390EC }"
+  ],
+  "--color-chat-active-greyed": [
+   "html.notranslate[style] { --color-chat-active-greyed: #2973bd }"
+  ],
+  "--color-item-hover": [
+   "html.notranslate[style] { --color-item-hover: #F4F4F5 }"
+  ],
+  "--color-item-active": [
+   "html.notranslate[style] { --color-item-active: #EDEDED }"
+  ],
+  "--color-text": [
+   "html.notranslate[style] { --color-text: #000000 }"
+  ],
+  "--color-text-own": [
+   "html.notranslate[style] { --color-text-own: #000000 }"
+  ],
+  "--color-text-secondary-own": [
+   "html.notranslate[style] { --color-text-secondary-own: #3f8c00cc }"
+  ],
+  "--color-text-secondary": [
+   "html.notranslate[style] { --color-text-secondary: #707579 }"
+  ],
+  "--color-icon-secondary": [
+   "html.notranslate[style] { --color-icon-secondary: #707579 }"
+  ],
+  "--color-text-secondary-apple": [
+   "html.notranslate[style] { --color-text-secondary-apple: #707579 }"
+  ],
+  "--color-borders": [
+   "html.notranslate[style] { --color-borders: #DADCE0 }"
+  ],
+  "--color-borders-input": [
+   "html.notranslate[style] { --color-borders-input: #DADCE0 }"
+  ],
+  "--color-dividers": [
+   "html.notranslate[style] { --color-dividers: #C8C6CC }"
+  ],
+  "--color-dividers-android": [
+   "html.notranslate[style] { --color-dividers-android: #E7E7E7 }"
+  ],
+  "--color-links": [
+   "html.notranslate[style] { --color-links: #3390EC }"
+  ],
+  "--color-gray": [
+   "html.notranslate[style] { --color-gray: #C4C9CC }"
+  ],
+  "--color-list-icon": [
+   "html.notranslate[style] { --color-list-icon: #ABAFB1 }"
+  ],
+  "--color-default-shadow": [
+   "html.notranslate[style] { --color-default-shadow: #72727240 }"
+  ],
+  "--color-light-shadow": [
+   "html.notranslate[style] { --color-light-shadow: #7272722B }"
+  ],
+  "--color-active": [
+   "html.notranslate[style] { --color-active: #3390EC }"
+  ],
+  "--color-active-darker": [
+   "html.notranslate[style] { --color-active-darker: #2f84d9 }"
+  ],
+  "--color-green": [
+   "html.notranslate[style] { --color-green: #00C73E }"
+  ],
+  "--color-green-darker": [
+   "html.notranslate[style] { --color-green-darker: #00A734 }"
+  ],
+  "--color-success": [
+   "html.notranslate[style] { --color-success: #00C73E }"
+  ],
+  "--color-text-meta-colored": [
+   "html.notranslate[style] { --color-text-meta-colored: #4DCD5E }"
+  ],
+  "--color-reply-hover": [
+   "html.notranslate[style] { --color-reply-hover: #F4F4F4 }"
+  ],
+  "--color-reply-active": [
+   "html.notranslate[style] { --color-reply-active: #E8E9E9 }"
+  ],
+  "--color-reply-own-hover": [
+   "html.notranslate[style] { --color-reply-own-hover: #CFF5B8 }"
+  ],
+  "--color-reply-own-active": [
+   "html.notranslate[style] { --color-reply-own-active: #BEECAA }"
+  ],
+  "--color-accent-own": [
+   "html.notranslate[style] { --color-accent-own: #3f8c00 }"
+  ],
+  "--color-message-meta-own": [
+   "html.notranslate[style] { --color-message-meta-own: #3f8c00cc }"
+  ],
+  "--color-poll-check-own": [
+   "html.notranslate[style] { --color-poll-check-own: #ffffff }"
+  ],
+  "--color-own-links": [
+   "html.notranslate[style] { --color-own-links: #3390EC }"
+  ],
+  "--color-code": [
+   "html.notranslate[style] { --color-code: #4a729a }"
+  ],
+  "--color-code-own": [
+   "html.notranslate[style] { --color-code-own: #3f8c00 }"
+  ],
+  "--color-code-bg": [
+   "html.notranslate[style] { --color-code-bg: #70757914 }"
+  ],
+  "--color-code-own-bg": [
+   "html.notranslate[style] { --color-code-own-bg: #70757914 }"
+  ],
+  "--color-composer-button": [
+   "html.notranslate[style] { --color-composer-button: #000000 }"
+  ],
+  "--color-message-reaction": [
+   "html.notranslate[style] { --color-message-reaction: #ebf3fd }"
+  ],
+  "--color-message-reaction-hover": [
+   "html.notranslate[style] { --color-message-reaction-hover: #c5def9 }"
+  ],
+  "--color-message-reaction-own": [
+   "html.notranslate[style] { --color-message-reaction-own: #c6eab2 }"
+  ],
+  "--color-message-reaction-hover-own": [
+   "html.notranslate[style] { --color-message-reaction-hover-own: #b5e0a4 }"
+  ],
+  "--color-message-reaction-chosen-hover": [
+   "html.notranslate[style] { --color-message-reaction-chosen-hover: #1a82ea }"
+  ],
+  "--color-message-reaction-chosen-hover-own": [
+   "html.notranslate[style] { --color-message-reaction-chosen-hover-own: #3f8c00 }"
+  ],
+  "--color-message-non-contact": [
+   "html.notranslate[style] { --color-message-non-contact: #cceebf }"
+  ],
+  "--color-voice-transcribe-button": [
+   "html.notranslate[style] { --color-voice-transcribe-button: #e8f3ff }"
+  ],
+  "--color-voice-transcribe-button-own": [
+   "html.notranslate[style] { --color-voice-transcribe-button-own: #cceebf }"
+  ],
+  "--color-topic-blue": [
+   "html.notranslate[style] { --color-topic-blue: #2F7772 }"
+  ],
+  "--color-topic-yellow": [
+   "html.notranslate[style] { --color-topic-yellow: #7F693B }"
+  ],
+  "--color-topic-violet": [
+   "html.notranslate[style] { --color-topic-violet: #8B5A96 }"
+  ],
+  "--color-topic-green": [
+   "html.notranslate[style] { --color-topic-green: #44774A }"
+  ],
+  "--color-topic-rose": [
+   "html.notranslate[style] { --color-topic-rose: #9B576B }"
+  ],
+  "--color-topic-red": [
+   "html.notranslate[style] { --color-topic-red: #EB6858 }"
+  ],
+  "--color-topic-grey": [
+   "html.notranslate[style] { --color-topic-grey: #6C6C6C }"
+  ],
+  "--color-forum-unread-topic-hover": [
+   "html.notranslate[style] { --color-forum-unread-topic-hover: #e9e9e9 }"
+  ],
+  "--color-forum-hover-unread-topic-hover": [
+   "html.notranslate[style] { --color-forum-hover-unread-topic-hover: #e2e2e2 }"
+  ],
+  "--color-chat-username": [
+   "html.notranslate[style] { --color-chat-username: #3C7EB0 }"
+  ],
+  "--color-borders-read-story": [
+   "html.notranslate[style] { --color-borders-read-story: #C4C9CC }"
+  ],
+  "--color-background-menu-separator": [
+   "html.notranslate[style] { --color-background-menu-separator: #0000001a }"
+  ],
+  "--color-web-app-placeholder": [
+   "html.notranslate[style] { --color-web-app-placeholder: #EFEFF4 }"
+  ],
+  "--color-hover-overlay": [
+   "html.notranslate[style] { --color-hover-overlay: #00000006 }"
+  ],
+  "--color-toast-background": [
+   "html.notranslate[style] { --color-toast-background: #202020 }"
+  ],
+  "--message-incoming-text": [
+   "html.notranslate[style] { --message-incoming-text: #000000 }"
+  ],
+  "--message-incoming-text-rgb": [
+   "html.notranslate[style] { --message-incoming-text-rgb: 0, 0, 0 }"
+  ],
+  "--message-incoming-secondary": [
+   "html.notranslate[style] { --message-incoming-secondary: #52525299 }"
+  ],
+  "--message-incoming-secondary-rgb": [
+   "html.notranslate[style] { --message-incoming-secondary-rgb: 82, 82, 82 }"
+  ],
+  "--message-incoming-meta": [
+   "html.notranslate[style] { --message-incoming-meta: #52525299 }"
+  ],
+  "--message-incoming-meta-rgb": [
+   "html.notranslate[style] { --message-incoming-meta-rgb: 82, 82, 82 }"
+  ],
+  "--message-incoming-accent": [
+   "html.notranslate[style] { --message-incoming-accent: #3390EC }"
+  ],
+  "--message-incoming-accent-rgb": [
+   "html.notranslate[style] { --message-incoming-accent-rgb: 51, 144, 236 }"
+  ],
+  "--message-incoming-background": [
+   "html.notranslate[style] { --message-incoming-background: #FFFFFF }"
+  ],
+  "--message-incoming-links": [
+   "html.notranslate[style] { --message-incoming-links: #3390EC }"
+  ],
+  "--message-incoming-links-decoration": [
+   "html.notranslate[style] { --message-incoming-links-decoration: none }"
+  ],
+  "--message-incoming-links-decoration-hover": [
+   "html.notranslate[style] { --message-incoming-links-decoration-hover: underline }"
+  ],
+  "--message-incoming-accent-foreground": [
+   "html.notranslate[style] { --message-incoming-accent-foreground: #ffffff }"
+  ],
+  "--message-incoming-control": [
+   "html.notranslate[style] { --message-incoming-control: #3390EC }"
+  ],
+  "--message-incoming-control-foreground": [
+   "html.notranslate[style] { --message-incoming-control-foreground: #ffffff }"
+  ],
+  "--message-incoming-file-title": [
+   "html.notranslate[style] { --message-incoming-file-title: #000000 }"
+  ],
+  "--message-incoming-file-description": [
+   "html.notranslate[style] { --message-incoming-file-description: #999999 }"
+  ],
+  "--message-incoming-tint": [
+   "html.notranslate[style] { --message-incoming-tint: #3390EC1f }"
+  ],
+  "--message-incoming-tint-hover": [
+   "html.notranslate[style] { --message-incoming-tint-hover: #3390EC3d }"
+  ],
+  "--message-incoming-ripple": [
+   "html.notranslate[style] { --message-incoming-ripple: #ffffff14 }"
+  ],
+  "--message-incoming-selected": [
+   "html.notranslate[style] { --message-incoming-selected: #e6e6e6 }"
+  ],
+  "--message-incoming-selected-text": [
+   "html.notranslate[style] { --message-incoming-selected-text: #000000 }"
+  ],
+  "--message-incoming-code-dark": [
+   "html.notranslate[style] { --message-incoming-code-dark: 0 }"
+  ],
+  "--message-outgoing-text": [
+   "html.notranslate[style] { --message-outgoing-text: #000000 }"
+  ],
+  "--message-outgoing-text-rgb": [
+   "html.notranslate[style] { --message-outgoing-text-rgb: 0, 0, 0 }"
+  ],
+  "--message-outgoing-secondary": [
+   "html.notranslate[style] { --message-outgoing-secondary: #3f8c00cc }"
+  ],
+  "--message-outgoing-secondary-rgb": [
+   "html.notranslate[style] { --message-outgoing-secondary-rgb: 63, 140, 0 }"
+  ],
+  "--message-outgoing-meta": [
+   "html.notranslate[style] { --message-outgoing-meta: #3f8c00cc }"
+  ],
+  "--message-outgoing-meta-rgb": [
+   "html.notranslate[style] { --message-outgoing-meta-rgb: 63, 140, 0 }"
+  ],
+  "--message-outgoing-accent": [
+   "html.notranslate[style] { --message-outgoing-accent: #3f8c00 }"
+  ],
+  "--message-outgoing-accent-rgb": [
+   "html.notranslate[style] { --message-outgoing-accent-rgb: 63, 140, 0 }"
+  ],
+  "--message-outgoing-background": [
+   "html.notranslate[style] { --message-outgoing-background: #E1FFC7 }"
+  ],
+  "--message-outgoing-links": [
+   "html.notranslate[style] { --message-outgoing-links: #3390EC }"
+  ],
+  "--message-outgoing-links-decoration": [
+   "html.notranslate[style] { --message-outgoing-links-decoration: none }"
+  ],
+  "--message-outgoing-links-decoration-hover": [
+   "html.notranslate[style] { --message-outgoing-links-decoration-hover: underline }"
+  ],
+  "--message-outgoing-accent-foreground": [
+   "html.notranslate[style] { --message-outgoing-accent-foreground: #ffffff }"
+  ],
+  "--message-outgoing-control": [
+   "html.notranslate[style] { --message-outgoing-control: #3f8c00 }"
+  ],
+  "--message-outgoing-control-foreground": [
+   "html.notranslate[style] { --message-outgoing-control-foreground: #ffffff }"
+  ],
+  "--message-outgoing-file-title": [
+   "html.notranslate[style] { --message-outgoing-file-title: #000000 }"
+  ],
+  "--message-outgoing-file-description": [
+   "html.notranslate[style] { --message-outgoing-file-description: #3f8c00cc }"
+  ],
+  "--message-outgoing-tint": [
+   "html.notranslate[style] { --message-outgoing-tint: #3f8c001f }"
+  ],
+  "--message-outgoing-tint-hover": [
+   "html.notranslate[style] { --message-outgoing-tint-hover: #3f8c003d }"
+  ],
+  "--message-outgoing-ripple": [
+   "html.notranslate[style] { --message-outgoing-ripple: #ffffff14 }"
+  ],
+  "--message-outgoing-selected": [
+   "html.notranslate[style] { --message-outgoing-selected: #cbe6b3 }"
+  ],
+  "--message-outgoing-selected-text": [
+   "html.notranslate[style] { --message-outgoing-selected-text: #000000 }"
+  ],
+  "--message-outgoing-code-dark": [
+   "html.notranslate[style] { --message-outgoing-code-dark: 0 }"
+  ],
+  "--color-text-rgb": [
+   "html.notranslate[style] { --color-text-rgb: 0, 0, 0 }"
+  ],
+  "--color-text-secondary-rgb": [
+   "html.notranslate[style] { --color-text-secondary-rgb: 112, 117, 121 }"
+  ],
+  "--color-text-meta": [
+   "html.notranslate[style] { --color-text-meta: #707579 }"
+  ],
+  "--color-text-meta-rgb": [
+   "html.notranslate[style] { --color-text-meta-rgb: 112, 117, 121 }"
+  ],
+  "--color-text-meta-apple": [
+   "html.notranslate[style] { --color-text-meta-apple: #707579 }"
+  ],
+  "--color-error": [
+   "html.notranslate[style] { --color-error: #ff3b30 }"
+  ],
+  "--color-error-rgb": [
+   "html.notranslate[style] { --color-error-rgb: 255, 59, 48 }"
+  ],
+  "--color-error-background": [
+   "html.notranslate[style] { --color-error-background: #b3261e }"
+  ],
+  "--color-error-shade": [
+   "html.notranslate[style] { --color-error-shade: #b3261e }"
+  ],
+  "--color-error-foreground": [
+   "html.notranslate[style] { --color-error-foreground: #ffffff }"
+  ],
+  "--color-primary-foreground": [
+   "html.notranslate[style] { --color-primary-foreground: #ffffff }"
+  ],
+  "--color-primary-shade-rgb": [
+   "html.notranslate[style] { --color-primary-shade-rgb: 47, 132, 217 }"
+  ],
+  "--color-text-selection": [
+   "html.notranslate[style] { --color-text-selection: #3390EC4d }"
+  ],
+  "--color-selection-highlight-emoji": [
+   "html.notranslate[style] { --color-selection-highlight-emoji: #3390EC4d }"
+  ],
+  "--color-text-own-rgb": [
+   "html.notranslate[style] { --color-text-own-rgb: 0, 0, 0 }"
+  ],
+  "--color-text-secondary-own-rgb": [
+   "html.notranslate[style] { --color-text-secondary-own-rgb: 63, 140, 0 }"
+  ],
+  "--color-accent-own-rgb": [
+   "html.notranslate[style] { --color-accent-own-rgb: 63, 140, 0 }"
+  ],
+  "--message-incoming-checkbox-fill": [
+   "html.notranslate[style] { --message-incoming-checkbox-fill: #3390EC }"
+  ],
+  "--message-incoming-checkbox-foreground": [
+   "html.notranslate[style] { --message-incoming-checkbox-foreground: #ffffff }"
+  ],
+  "--message-outgoing-checkbox-fill": [
+   "html.notranslate[style] { --message-outgoing-checkbox-fill: #3f8c00 }"
+  ],
+  "--message-outgoing-checkbox-foreground": [
+   "html.notranslate[style] { --message-outgoing-checkbox-foreground: #ffffff }"
+  ],
+  "--message-incoming-table-background": [
+   "html.notranslate[style] { --message-incoming-table-background: #0000000d }"
+  ],
+  "--message-incoming-table-border": [
+   "html.notranslate[style] { --message-incoming-table-border: #0000001a }"
+  ],
+  "--message-outgoing-table-background": [
+   "html.notranslate[style] { --message-outgoing-table-background: #3f8c001a }"
+  ],
+  "--message-outgoing-table-border": [
+   "html.notranslate[style] { --message-outgoing-table-border: #3f8c0040 }"
+  ],
+  "--message-outgoing-text-selection": [
+   "html.notranslate[style] { --message-outgoing-text-selection: #bbde9f }"
+  ],
+  "--message-outgoing-text-selection-emoji": [
+   "html.notranslate[style] { --message-outgoing-text-selection-emoji: #bbde9fb3 }"
+  ],
+  "--message-service-background": [
+   "html.notranslate[style] { --message-service-background: var(--action-message-bg) }"
+  ],
+  "--message-service-text": [
+   "html.notranslate[style] { --message-service-text: #ffffff }"
+  ],
+  "--message-call-success": [
+   "html.notranslate[style] { --message-call-success: #63da6e }"
+  ],
+  "--message-media-background": [
+   "html.notranslate[style] { --message-media-background: #000000b3 }"
+  ],
+  "--message-media-text": [
+   "html.notranslate[style] { --message-media-text: #ffffff }"
+  ],
+  "--message-code-dark": [
+   "html.notranslate[style] { --message-code-dark: 0 }"
+  ],
+  "--scrollbar-width": [
+   "html.notranslate[style] { --scrollbar-width: 0px }",
+   ":root { --scrollbar-width: 0 }"
+  ],
+  "--theme-background-color": [
+   "body.Y7owXZmb[style] { --theme-background-color: #bdcd8c }"
+  ],
+  "--spoiler-morph-radius": [
+   "@rule { --spoiler-morph-radius: 0px }",
+   "@rule { --spoiler-morph-radius: var(--spoiler-morph-max-radius) }"
+  ],
+  "--_upload-rotation": [
+   "@rule { --_upload-rotation: 1turn }"
+  ],
+  "--border-radius-modal": [
+   "@rule { --border-radius-modal: 3.43rem }"
+  ],
+  "--border-radius-menu": [
+   ":root { --border-radius-menu: 1rem }",
+   "@rule { --border-radius-menu: 1.715rem }"
+  ],
+  "--border-radius-list-item": [
+   ":root { --border-radius-list-item: 1rem }",
+   "@rule { --border-radius-list-item: 1.715rem }"
+  ],
+  "--border-radius-island": [
+   ":root { --border-radius-island: 1.5rem }",
+   "@rule { --border-radius-island: 2.573rem }"
+  ],
+  "--border-radius-pane": [
+   ":root { --border-radius-pane: 1.5rem }"
+  ],
+  "--shadow-island": [
+   ":root { --shadow-island: 0 1px 4px 0 #0000000d }"
+  ],
+  "--shadow-pane": [
+   ":root { --shadow-pane: 0 1px 5px -1px #00000036 }"
+  ],
+  "--shadow-footer": [
+   ":root { --shadow-footer: 0 1px 8px 1px #0000001f }"
+  ],
+  "--shadow-chat-list-panel": [
+   ":root { --shadow-chat-list-panel: 0 1px 8px 0 #0000001a }"
+  ],
+  "--glass-tint": [
+   ":root { --glass-tint: 72% }"
+  ],
+  "--glass-filter": [
+   ":root { --glass-filter: blur(1.25rem) saturate(180%) }"
+  ],
+  "--color-glass-highlight": [
+   ":root { --color-glass-highlight: #ffffffd9 }"
+  ],
+  "--color-glass-reflection": [
+   ":root { --color-glass-reflection: #ffffff8c }"
+  ],
+  "--color-glass-rim": [
+   ":root { --color-glass-rim: #fff3 }"
+  ],
+  "--glass-light-strength": [
+   ":root { --glass-light-strength: 100% }"
+  ],
+  "--shadow-glass-edge": [
+   ":root { --shadow-glass-edge: inset 0 1px 0 0 color-mix(in srgb, var(--color-glass-highlight) var(--glass-light-strength), transparent), inset 0 -1px 0 0 color-mix(in srgb, var(--color-glass-reflection) var(--glass-light-strength), transparent) }"
+  ],
+  "--shadow-glass-light": [
+   ":root { --shadow-glass-light: var(--shadow-glass-edge), inset 0 .625rem .75rem -.625rem color-mix(in srgb, color-mix(in srgb, var(--color-glass-highlight) var(--glass-light-strength), transparent) 70%, transparent), inset 0 -.625rem .75rem -.625rem color-mix(in srgb, color-mix(in srgb, var(--color-glass-reflection) var(--glass-light-strength), transparent) 70%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--color-glass-rim) var(--glass-light-strength), transparent) }"
+  ],
+  "--shadow-glass": [
+   ":root { --shadow-glass: 0 .25rem 1.25rem -.25rem #00000029, 0 0 0 1px #00000008 }"
+  ],
+  "--border-radius-default": [
+   ":root { --border-radius-default: 1rem }"
+  ],
+  "--border-radius-default-small": [
+   ":root { --border-radius-default-small: .625rem }"
+  ],
+  "--border-radius-default-tiny": [
+   ":root { --border-radius-default-tiny: .375rem }"
+  ],
+  "--border-radius-messages": [
+   ":root { --border-radius-messages: .9375rem }"
+  ],
+  "--border-radius-messages-small": [
+   ":root { --border-radius-messages-small: .375rem }"
+  ],
+  "--border-radius-forum-avatar": [
+   ":root { --border-radius-forum-avatar: 33.3333% }",
+   "@rule { --border-radius-forum-avatar: 57.167% }"
+  ],
+  "--messages-container-width": [
+   ":root { --messages-container-width: 47.5rem }"
+  ],
+  "--right-column-width": [
+   ":root { --right-column-width: 26.5rem }"
+  ],
+  "--right-column-padding": [
+   ":root { --right-column-padding: 1rem }"
+  ],
+  "--right-column-content-width": [
+   ":root { --right-column-content-width: calc(var(--right-column-width) - var(--right-column-padding)) }"
+  ],
+  "--middle-panel-inline-padding": [
+   ":root { --middle-panel-inline-padding: 1rem }"
+  ],
+  "--chat-list-inline-inset": [
+   ":root { --chat-list-inline-inset: .5rem }"
+  ],
+  "--folders-sidebar-width": [
+   ":root { --folders-sidebar-width: 4.5rem }"
+  ],
+  "--window-controls-width": [
+   ":root { --window-controls-width: 0rem }"
+  ],
+  "--middle-header-height": [
+   ":root { --middle-header-height: 3rem }"
+  ],
+  "--middle-header-gap": [
+   ":root { --middle-header-gap: .5rem }"
+  ],
+  "--column-header-height": [
+   ":root { --column-header-height: 4rem }"
+  ],
+  "--emoji-size": [
+   ":root { --emoji-size: 1.25em }"
+  ],
+  "--custom-emoji-size": [
+   ":root { --custom-emoji-size: var(--emoji-size) }"
+  ],
+  "--custom-emoji-border-radius": [
+   ":root { --custom-emoji-border-radius: 0 }"
+  ],
+  "--symbol-menu-width": [
+   ":root { --symbol-menu-width: 24rem }"
+  ],
+  "--symbol-menu-height": [
+   ":root { --symbol-menu-height: 22.375rem }"
+  ],
+  "--symbol-menu-footer-height": [
+   ":root { --symbol-menu-footer-height: 3rem }"
+  ],
+  "--z-overlay-effects": [
+   ":root { --z-overlay-effects: 12000 }"
+  ],
+  "--z-modal-confirm": [
+   ":root { --z-modal-confirm: 10500 }"
+  ],
+  "--z-reaction-picker": [
+   ":root { --z-reaction-picker: 10200 }"
+  ],
+  "--z-portal-menu": [
+   ":root { --z-portal-menu: 10000 }"
+  ],
+  "--z-symbol-menu-modal": [
+   ":root { --z-symbol-menu-modal: 5000 }"
+  ],
+  "--z-lock-screen": [
+   ":root { --z-lock-screen: 3000 }"
+  ],
+  "--z-ui-loader-mask": [
+   ":root { --z-ui-loader-mask: 2000 }"
+  ],
+  "--z-notification": [
+   ":root { --z-notification: 1700 }"
+  ],
+  "--z-confetti": [
+   ":root { --z-confetti: 1600 }"
+  ],
+  "--z-round-video-recorder": [
+   ":root { --z-round-video-recorder: 1160 }"
+  ],
+  "--z-story-viewer": [
+   ":root { --z-story-viewer: 1150 }"
+  ],
+  "--z-reaction-interaction-effect": [
+   ":root { --z-reaction-interaction-effect: 1100 }"
+  ],
+  "--z-right-column": [
+   ":root { --z-right-column: 900 }"
+  ],
+  "--z-right-column-menu": [
+   ":root { --z-right-column-menu: 950 }"
+  ],
+  "--z-header-menu": [
+   ":root { --z-header-menu: 990 }"
+  ],
+  "--z-header-menu-backdrop": [
+   ":root { --z-header-menu-backdrop: 980 }"
+  ],
+  "--z-modal": [
+   ":root { --z-modal: 1510 }"
+  ],
+  "--z-modal-menu": [
+   ":root { --z-modal-menu: 1600 }"
+  ],
+  "--z-resize-grip": [
+   ":root { --z-resize-grip: 1000 }"
+  ],
+  "--z-media-viewer": [
+   ":root { --z-media-viewer: 1500 }"
+  ],
+  "--z-modal-low-priority": [
+   ":root { --z-modal-low-priority: 1400 }"
+  ],
+  "--z-video-player-controls": [
+   ":root { --z-video-player-controls: 3 }"
+  ],
+  "--z-drop-area": [
+   ":root { --z-drop-area: 55 }"
+  ],
+  "--z-animation-fade": [
+   ":root { --z-animation-fade: 50 }"
+  ],
+  "--z-menu-bubble": [
+   ":root { --z-menu-bubble: 21 }"
+  ],
+  "--z-menu-backdrop": [
+   ":root { --z-menu-backdrop: 20 }"
+  ],
+  "--z-message-effect": [
+   ":root { --z-message-effect: 15 }"
+  ],
+  "--z-message-highlighted": [
+   ":root { --z-message-highlighted: 14 }"
+  ],
+  "--z-forum-panel": [
+   ":root { --z-forum-panel: 13 }"
+  ],
+  "--z-message-context-menu": [
+   ":root { --z-message-context-menu: 13 }"
+  ],
+  "--z-scroll-down-button": [
+   ":root { --z-scroll-down-button: 12 }"
+  ],
+  "--z-local-search": [
+   ":root { --z-local-search: 12 }"
+  ],
+  "--z-left-header": [
+   ":root { --z-left-header: 11 }"
+  ],
+  "--z-middle-header": [
+   ":root { --z-middle-header: 11 }"
+  ],
+  "--z-middle-footer": [
+   ":root { --z-middle-footer: 11 }"
+  ],
+  "--z-middle-header-panes": [
+   ":root { --z-middle-header-panes: 10 }"
+  ],
+  "--z-scroll-notch": [
+   ":root { --z-scroll-notch: 10 }"
+  ],
+  "--z-story-ribbon": [
+   ":root { --z-story-ribbon: 10 }"
+  ],
+  "--z-country-code-input-group": [
+   ":root { --z-country-code-input-group: 10 }"
+  ],
+  "--z-message-select-control": [
+   ":root { --z-message-select-control: 9 }"
+  ],
+  "--z-message-select-area": [
+   ":root { --z-message-select-area: 8 }"
+  ],
+  "--z-sticky-date": [
+   ":root { --z-sticky-date: 9 }"
+  ],
+  "--z-register-add-avatar": [
+   ":root { --z-register-add-avatar: 5 }"
+  ],
+  "--z-media-viewer-head": [
+   ":root { --z-media-viewer-head: 3 }"
+  ],
+  "--z-symbol-menu-mobile": [
+   ":root { --z-symbol-menu-mobile: calc(var(--z-story-viewer) + 1) }"
+  ],
+  "--z-resize-handle": [
+   ":root { --z-resize-handle: 2 }"
+  ],
+  "--z-below": [
+   ":root { --z-below: -1 }"
+  ],
+  "--z-chat-ripple": [
+   ":root { --z-chat-ripple: 6 }"
+  ],
+  "--z-chat-float-button": [
+   ":root { --z-chat-float-button: calc(var(--z-chat-ripple) + 1) }"
+  ],
+  "--spinner-white-data": [
+   ":root { --spinner-white-data: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEwLjggMjIuNEM2IDIxLjkgMi4xIDE4IDEuNiAxMy4yLjkgNy4xIDUuNCAxLjkgMTEuMyAxLjVjLjQgMCAuNy0uMy43LS43IDAtLjQtLjQtLjgtLjgtLjhDNC44LjQtLjIgNS45IDAgMTIuNS4yIDE4LjYgNS40IDIzLjggMTEuNSAyNGM2LjYuMiAxMi00LjggMTIuNC0xMS4yIDAtLjQtLjMtLjgtLjgtLjgtLjQgMC0uNy4zLS43LjctLjMgNS45LTUuNSAxMC40LTExLjYgOS43eiIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==) }"
+  ],
+  "--spinner-white-thin-data": [
+   ":root { --spinner-white-thin-data: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTEyIDIzQzUuOSAyMyAxIDE4LjEgMSAxMlM1LjkgMSAxMiAxVjBDNS40IDAgMCA1LjQgMCAxMnM1LjQgMTIgMTIgMTIgMTItNS40IDEyLTEyaC0xYzAgNi4xLTQuOSAxMS0xMSAxMXoiLz48L3N2Zz4=) }"
+  ],
+  "--spinner-blue-data": [
+   ":root { --spinner-blue-data: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEwLjggMjIuNEM2IDIxLjkgMi4xIDE4IDEuNiAxMy4yLjkgNy4xIDUuNCAxLjkgMTEuMyAxLjVjLjQgMCAuNy0uMy43LS43IDAtLjQtLjQtLjgtLjgtLjhDNC44LjQtLjIgNS45IDAgMTIuNS4yIDE4LjYgNS40IDIzLjggMTEuNSAyNGM2LjYuMiAxMi00LjggMTIuNC0xMS4yIDAtLjQtLjMtLjgtLjgtLjgtLjQgMC0uNy4zLS43LjctLjMgNS45LTUuNSAxMC40LTExLjYgOS43eiIgZmlsbD0iIzRlYTRmNiIvPjwvc3ZnPg==) }"
+  ],
+  "--spinner-dark-blue-data": [
+   ":root { --spinner-dark-blue-data: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEwLjggMjIuNEM2IDIxLjkgMi4xIDE4IDEuNiAxMy4yLjkgNy4xIDUuNCAxLjkgMTEuMyAxLjVjLjQgMCAuNy0uMy43LS43IDAtLjQtLjQtLjgtLjgtLjhDNC44LjQtLjIgNS45IDAgMTIuNS4yIDE4LjYgNS40IDIzLjggMTEuNSAyNGM2LjYuMiAxMi00LjggMTIuNC0xMS4yIDAtLjQtLjMtLjgtLjgtLjgtLjQgMC0uNy4zLS43LjctLjMgNS45LTUuNSAxMC40LTExLjYgOS43eiIgZmlsbD0iIzgzNzhEQiIvPjwvc3ZnPg==) }"
+  ],
+  "--spinner-black-data": [
+   ":root { --spinner-black-data: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEwLjggMjIuNEM2IDIxLjkgMi4xIDE4IDEuNiAxMy4yLjkgNy4xIDUuNCAxLjkgMTEuMyAxLjVjLjQgMCAuNy0uMy43LS43IDAtLjQtLjQtLjgtLjgtLjhDNC44LjQtLjIgNS45IDAgMTIuNS4yIDE4LjYgNS40IDIzLjggMTEuNSAyNGM2LjYuMiAxMi00LjggMTIuNC0xMS4yIDAtLjQtLjMtLjgtLjgtLjgtLjQgMC0uNy4zLS43LjctLjMgNS45LTUuNSAxMC40LTExLjYgOS43eiIgZmlsbD0iIzJlMzkzOSIvPjwvc3ZnPg==) }"
+  ],
+  "--spinner-green-data": [
+   ":root { --spinner-green-data: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEwLjggMjIuNEM2IDIxLjkgMi4xIDE4IDEuNiAxMy4yLjkgNy4xIDUuNCAxLjkgMTEuMyAxLjVjLjQgMCAuNy0uMy43LS43IDAtLjQtLjQtLjgtLjgtLjhDNC44LjQtLjIgNS45IDAgMTIuNS4yIDE4LjYgNS40IDIzLjggMTEuNSAyNGM2LjYuMiAxMi00LjggMTIuNC0xMS4yIDAtLjQtLjMtLjgtLjgtLjgtLjQgMC0uNy4zLS43LjctLjMgNS45LTUuNSAxMC40LTExLjYgOS43eiIgZmlsbD0iIzRmYWU0ZSIvPjwvc3ZnPg==) }"
+  ],
+  "--spinner-gray-data": [
+   ":root { --spinner-gray-data: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEwLjggMjIuNEM2IDIxLjkgMi4xIDE4IDEuNiAxMy4yLjkgNy4xIDUuNCAxLjkgMTEuMyAxLjVjLjQgMCAuNy0uMy43LS43IDAtLjQtLjQtLjgtLjgtLjhDNC44LjQtLjIgNS45IDAgMTIuNS4yIDE4LjYgNS40IDIzLjggMTEuNSAyNGM2LjYuMiAxMi00LjggMTIuNC0xMS4yIDAtLjQtLjMtLjgtLjgtLjgtLjQgMC0uNy4zLS43LjctLjMgNS45LTUuNSAxMC40LTExLjYgOS43eiIgZmlsbD0iIzcwNzU3OSIvPjwvc3ZnPg==) }"
+  ],
+  "--spinner-yellow-data": [
+   ":root { --spinner-yellow-data: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEwLjggMjIuNEM2IDIxLjkgMi4xIDE4IDEuNiAxMy4yLjkgNy4xIDUuNCAxLjkgMTEuMyAxLjVjLjQgMCAuNy0uMy43LS43IDAtLjQtLjQtLjgtLjgtLjhDNC44LjQtLjIgNS45IDAgMTIuNS4yIDE4LjYgNS40IDIzLjggMTEuNSAyNGM2LjYuMiAxMi00LjggMTIuNC0xMS4yIDAtLjQtLjMtLjgtLjgtLjgtLjQgMC0uNy4zLS43LjctLjMgNS45LTUuNSAxMC40LTExLjYgOS43eiIgZmlsbD0iI0ZERDc2NCIvPjwvc3ZnPg==) }"
+  ],
+  "--premium-gradient": [
+   ":root { --premium-gradient: linear-gradient(84.4deg, #6c93ff -4.85%, #976fff 51.72%, #df69d1 110.7%) }"
+  ],
+  "--layer-blackout-opacity": [
+   ":root { --layer-blackout-opacity: .1 }"
+  ],
+  "--layer-transition": [
+   ":root { --layer-transition: .3s cubic-bezier(.33, 1, .68, 1) }"
+  ],
+  "--layer-transition-behind": [
+   ":root { --layer-transition-behind: .3s cubic-bezier(.33, 1, .68, 1) }"
+  ],
+  "--slide-transition": [
+   ":root { --slide-transition: .3s cubic-bezier(.25, 1, .5, 1) }"
+  ],
+  "--top-stack-transition": [
+   ":root { --top-stack-transition: .45s cubic-bezier(.25, 1, .5, 1) }"
+  ],
+  "--mask-glide-transition": [
+   ":root { --mask-glide-transition: .15s }"
+  ],
+  "--select-transition": [
+   ":root { --select-transition: .2s ease-out }"
+  ],
+  "--chat-transform-transition": [
+   ":root { --chat-transform-transition: .2s ease-out }"
+  ],
+  "--safe-area-top": [
+   ":root { --safe-area-top: env(safe-area-inset-top) }"
+  ],
+  "--safe-area-right": [
+   ":root { --safe-area-right: env(safe-area-inset-right) }"
+  ],
+  "--safe-area-bottom": [
+   ":root { --safe-area-bottom: env(safe-area-inset-bottom) }"
+  ],
+  "--safe-area-left": [
+   ":root { --safe-area-left: env(safe-area-inset-left) }"
+  ],
+  "--picker-title-shift": [
+   ":root { --picker-title-shift: 1rem }"
+  ],
+  "--font-weight-normal": [
+   ":root { --font-weight-normal: 400 }"
+  ],
+  "--font-weight-medium": [
+   ":root { --font-weight-medium: 500 }"
+  ],
+  "--middle-header-panes-height": [
+   ":root { --middle-header-panes-height: 0px }"
+  ],
+  "--middle-header-player-height": [
+   ":root { --middle-header-player-height: 0px }"
+  ]
+ },
+ "computedOnRoot": {
+  "--vh": "9.13px",
+  "--action-message-bg": "#6aa15ad9",
+  "--composer-text-size": "16px",
+  "--message-meta-height": "20px",
+  "--message-text-size": "16px",
+  "--color-primary": "#3390EC",
+  "--color-primary-opacity": "#3390EC1e",
+  "--color-primary-opacity-hover": "#3390EC40",
+  "--color-primary-tint": "#3390EC1a",
+  "--color-primary-shade": "#2f84d9",
+  "--color-primary-shade-darker": "#2b79c6",
+  "--color-background": "#FFFFFF",
+  "--color-background-compact-menu": "#FFFFFFBB",
+  "--color-web-app-browser": "#FFFFFFBB",
+  "--color-background-compact-menu-hover": "#00000011",
+  "--color-background-secondary": "#F4F4F5",
+  "--color-background-secondary-accent": "#E4E4E5",
+  "--color-background-sidebar": "#E4E4E5",
+  "--color-background-own": "#E1FFC7",
+  "--color-background-selected": "#F4F4F5",
+  "--color-background-own-selected": "#cbe6b3",
+  "--color-chat-hover": "#F4F4F5",
+  "--color-chat-active": "#3390EC",
+  "--color-chat-active-greyed": "#2973bd",
+  "--color-item-hover": "#F4F4F5",
+  "--color-item-active": "#EDEDED",
+  "--color-text": "#000000",
+  "--color-text-own": "#000000",
+  "--color-text-secondary-own": "#3f8c00cc",
+  "--color-text-secondary": "#707579",
+  "--color-icon-secondary": "#707579",
+  "--color-text-secondary-apple": "#707579",
+  "--color-borders": "#DADCE0",
+  "--color-borders-input": "#DADCE0",
+  "--color-dividers": "#C8C6CC",
+  "--color-dividers-android": "#E7E7E7",
+  "--color-links": "#3390EC",
+  "--color-gray": "#C4C9CC",
+  "--color-list-icon": "#ABAFB1",
+  "--color-default-shadow": "#72727240",
+  "--color-light-shadow": "#7272722B",
+  "--color-active": "#3390EC",
+  "--color-active-darker": "#2f84d9",
+  "--color-green": "#00C73E",
+  "--color-green-darker": "#00A734",
+  "--color-success": "#00C73E",
+  "--color-text-meta-colored": "#4DCD5E",
+  "--color-reply-hover": "#F4F4F4",
+  "--color-reply-active": "#E8E9E9",
+  "--color-reply-own-hover": "#CFF5B8",
+  "--color-reply-own-active": "#BEECAA",
+  "--color-accent-own": "#3f8c00",
+  "--color-message-meta-own": "#3f8c00cc",
+  "--color-poll-check-own": "#ffffff",
+  "--color-own-links": "#3390EC",
+  "--color-code": "#4a729a",
+  "--color-code-own": "#3f8c00",
+  "--color-code-bg": "#70757914",
+  "--color-code-own-bg": "#70757914",
+  "--color-composer-button": "#000000",
+  "--color-message-reaction": "#ebf3fd",
+  "--color-message-reaction-hover": "#c5def9",
+  "--color-message-reaction-own": "#c6eab2",
+  "--color-message-reaction-hover-own": "#b5e0a4",
+  "--color-message-reaction-chosen-hover": "#1a82ea",
+  "--color-message-reaction-chosen-hover-own": "#3f8c00",
+  "--color-message-non-contact": "#cceebf",
+  "--color-voice-transcribe-button": "#e8f3ff",
+  "--color-voice-transcribe-button-own": "#cceebf",
+  "--color-topic-blue": "#2F7772",
+  "--color-topic-yellow": "#7F693B",
+  "--color-topic-violet": "#8B5A96",
+  "--color-topic-green": "#44774A",
+  "--color-topic-rose": "#9B576B",
+  "--color-topic-red": "#EB6858",
+  "--color-topic-grey": "#6C6C6C",
+  "--color-forum-unread-topic-hover": "#e9e9e9",
+  "--color-forum-hover-unread-topic-hover": "#e2e2e2",
+  "--color-chat-username": "#3C7EB0",
+  "--color-borders-read-story": "#C4C9CC",
+  "--color-background-menu-separator": "#0000001a",
+  "--color-web-app-placeholder": "#EFEFF4",
+  "--color-hover-overlay": "#00000006",
+  "--color-toast-background": "#202020",
+  "--message-incoming-text": "#000000",
+  "--message-incoming-text-rgb": "0, 0, 0",
+  "--message-incoming-secondary": "#52525299",
+  "--message-incoming-secondary-rgb": "82, 82, 82",
+  "--message-incoming-meta": "#52525299",
+  "--message-incoming-meta-rgb": "82, 82, 82",
+  "--message-incoming-accent": "#3390EC",
+  "--message-incoming-accent-rgb": "51, 144, 236",
+  "--message-incoming-background": "#FFFFFF",
+  "--message-incoming-links": "#3390EC",
+  "--message-incoming-links-decoration": "none",
+  "--message-incoming-links-decoration-hover": "underline",
+  "--message-incoming-accent-foreground": "#ffffff",
+  "--message-incoming-control": "#3390EC",
+  "--message-incoming-control-foreground": "#ffffff",
+  "--message-incoming-file-title": "#000000",
+  "--message-incoming-file-description": "#999999",
+  "--message-incoming-tint": "#3390EC1f",
+  "--message-incoming-tint-hover": "#3390EC3d",
+  "--message-incoming-ripple": "#ffffff14",
+  "--message-incoming-selected": "#e6e6e6",
+  "--message-incoming-selected-text": "#000000",
+  "--message-incoming-code-dark": "0",
+  "--message-outgoing-text": "#000000",
+  "--message-outgoing-text-rgb": "0, 0, 0",
+  "--message-outgoing-secondary": "#3f8c00cc",
+  "--message-outgoing-secondary-rgb": "63, 140, 0",
+  "--message-outgoing-meta": "#3f8c00cc",
+  "--message-outgoing-meta-rgb": "63, 140, 0",
+  "--message-outgoing-accent": "#3f8c00",
+  "--message-outgoing-accent-rgb": "63, 140, 0",
+  "--message-outgoing-background": "#E1FFC7",
+  "--message-outgoing-links": "#3390EC",
+  "--message-outgoing-links-decoration": "none",
+  "--message-outgoing-links-decoration-hover": "underline",
+  "--message-outgoing-accent-foreground": "#ffffff",
+  "--message-outgoing-control": "#3f8c00",
+  "--message-outgoing-control-foreground": "#ffffff",
+  "--message-outgoing-file-title": "#000000",
+  "--message-outgoing-file-description": "#3f8c00cc",
+  "--message-outgoing-tint": "#3f8c001f",
+  "--message-outgoing-tint-hover": "#3f8c003d",
+  "--message-outgoing-ripple": "#ffffff14",
+  "--message-outgoing-selected": "#cbe6b3",
+  "--message-outgoing-selected-text": "#000000",
+  "--message-outgoing-code-dark": "0",
+  "--color-text-rgb": "0, 0, 0",
+  "--color-text-secondary-rgb": "112, 117, 121",
+  "--color-text-meta": "#707579",
+  "--color-text-meta-rgb": "112, 117, 121",
+  "--color-text-meta-apple": "#707579",
+  "--color-error": "#ff3b30",
+  "--color-error-rgb": "255, 59, 48",
+  "--color-error-background": "#b3261e",
+  "--color-error-shade": "#b3261e",
+  "--color-error-foreground": "#ffffff",
+  "--color-primary-foreground": "#ffffff",
+  "--color-primary-shade-rgb": "47, 132, 217",
+  "--color-text-selection": "#3390EC4d",
+  "--color-selection-highlight-emoji": "#3390EC4d",
+  "--color-text-own-rgb": "0, 0, 0",
+  "--color-text-secondary-own-rgb": "63, 140, 0",
+  "--color-accent-own-rgb": "63, 140, 0",
+  "--message-incoming-checkbox-fill": "#3390EC",
+  "--message-incoming-checkbox-foreground": "#ffffff",
+  "--message-outgoing-checkbox-fill": "#3f8c00",
+  "--message-outgoing-checkbox-foreground": "#ffffff",
+  "--message-incoming-table-background": "#0000000d",
+  "--message-incoming-table-border": "#0000001a",
+  "--message-outgoing-table-background": "#3f8c001a",
+  "--message-outgoing-table-border": "#3f8c0040",
+  "--message-outgoing-text-selection": "#bbde9f",
+  "--message-outgoing-text-selection-emoji": "#bbde9fb3",
+  "--message-service-background": "#6aa15ad9",
+  "--message-service-text": "#ffffff",
+  "--message-call-success": "#63da6e",
+  "--message-media-background": "#000000b3",
+  "--message-media-text": "#ffffff",
+  "--message-code-dark": "0",
+  "--scrollbar-width": "0px",
+  "--spoiler-morph-radius": "0px",
+  "--_upload-rotation": "0deg",
+  "--border-radius-modal": "3.43rem",
+  "--border-radius-menu": "1.715rem",
+  "--border-radius-list-item": "1.715rem",
+  "--border-radius-island": "2.573rem",
+  "--border-radius-pane": "1.5rem",
+  "--shadow-island": "0 1px 4px 0 #0000000d",
+  "--shadow-pane": "0 1px 5px -1px #00000036",
+  "--shadow-footer": "0 1px 8px 1px #0000001f",
+  "--shadow-chat-list-panel": "0 1px 8px 0 #0000001a",
+  "--glass-tint": "72%",
+  "--glass-filter": "blur(1.25rem) saturate(180%)",
+  "--color-glass-highlight": "#ffffffd9",
+  "--color-glass-reflection": "#ffffff8c",
+  "--color-glass-rim": "#fff3",
+  "--glass-light-strength": "100%",
+  "--shadow-glass-edge": "inset 0 1px 0 0 color-mix(in srgb, #ffffffd9 100%, transparent), inset 0 -1px 0 0 color-mix(in srgb, #ffffff8c 100%, transparent)",
+  "--shadow-glass-light": "inset 0 1px 0 0 color-mix(in srgb, #ffffffd9 100%, transparent), inset 0 -1px 0 0 color-mix(in srgb, #ffffff8c 100%, transparent), inset 0 .625rem .75rem -.625rem color-mix(in srgb, color-mix(in srgb, #ffffffd9 100%, transparent) 70%, transparent), inset 0 -.625rem .75rem -.625rem color-mix(in srgb, color-mix(in srgb, #ffffff8c 100%, transparent) 70%, transparent), inset 0 0 0 1px color-mix(in srgb, #fff3 100%, transparent)",
+  "--shadow-glass": "0 .25rem 1.25rem -.25rem #00000029, 0 0 0 1px #00000008",
+  "--border-radius-default": "1rem",
+  "--border-radius-default-small": ".625rem",
+  "--border-radius-default-tiny": ".375rem",
+  "--border-radius-messages": ".9375rem",
+  "--border-radius-messages-small": ".375rem",
+  "--border-radius-forum-avatar": "57.167%",
+  "--messages-container-width": "47.5rem",
+  "--right-column-width": "25vw",
+  "--right-column-padding": "1rem",
+  "--right-column-content-width": "calc(25vw - 1rem)",
+  "--middle-panel-inline-padding": "1rem",
+  "--chat-list-inline-inset": ".5rem",
+  "--folders-sidebar-width": "4.5rem",
+  "--window-controls-width": "0rem",
+  "--middle-header-height": "3rem",
+  "--middle-header-gap": ".5rem",
+  "--column-header-height": "4rem",
+  "--emoji-size": "1.25em",
+  "--custom-emoji-size": "1.25em",
+  "--custom-emoji-border-radius": "0",
+  "--symbol-menu-width": "24rem",
+  "--symbol-menu-height": "22.375rem",
+  "--symbol-menu-footer-height": "3rem",
+  "--z-overlay-effects": "12000",
+  "--z-modal-confirm": "10500",
+  "--z-reaction-picker": "10200",
+  "--z-portal-menu": "10000",
+  "--z-symbol-menu-modal": "5000",
+  "--z-lock-screen": "3000",
+  "--z-ui-loader-mask": "2000",
+  "--z-notification": "1700",
+  "--z-confetti": "1600",
+  "--z-round-video-recorder": "1160",
+  "--z-story-viewer": "1150",
+  "--z-reaction-interaction-effect": "1100",
+  "--z-right-column": "900",
+  "--z-right-column-menu": "950",
+  "--z-header-menu": "990",
+  "--z-header-menu-backdrop": "980",
+  "--z-modal": "1510",
+  "--z-modal-menu": "1600",
+  "--z-resize-grip": "1000",
+  "--z-media-viewer": "1500",
+  "--z-modal-low-priority": "1400",
+  "--z-video-player-controls": "3",
+  "--z-drop-area": "55",
+  "--z-animation-fade": "50",
+  "--z-menu-bubble": "21",
+  "--z-menu-backdrop": "20",
+  "--z-message-effect": "15",
+  "--z-message-highlighted": "14",
+  "--z-forum-panel": "13",
+  "--z-message-context-menu": "13",
+  "--z-scroll-down-button": "12",
+  "--z-local-search": "12",
+  "--z-left-header": "11",
+  "--z-middle-header": "11",
+  "--z-middle-footer": "11",
+  "--z-middle-header-panes": "10",
+  "--z-scroll-notch": "10",
+  "--z-story-ribbon": "10",
+  "--z-country-code-input-group": "10",
+  "--z-message-select-control": "9",
+  "--z-message-select-area": "8",
+  "--z-sticky-date": "9",
+  "--z-register-add-avatar": "5",
+  "--z-media-viewer-head": "3",
+  "--z-symbol-menu-mobile": "calc(1150 + 1)",
+  "--z-resize-handle": "2",
+  "--z-below": "-1",
+  "--z-chat-ripple": "6",
+  "--z-chat-float-button": "calc(6 + 1)",
+  "--spinner-white-data": "url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEwLjggMjIuNEM2IDIxLjkgMi4xIDE4IDEuNiAxMy4yLjkgNy4xIDUuNCAxLjkgMTEuMyAxLjVjLjQgMCAuNy0uMy43LS43IDAtLjQtLjQtLjgtLjgtLjhDNC44LjQtLjIgNS45IDAgMTIuNS4yIDE4LjYgNS40IDIzLjggMTEuNSAyNGM2LjYuMiAxMi00LjggMTIuNC0xMS4yIDAtLjQtLjMtLjgtLjgtLjgtLjQgMC0uNy4zLS43LjctLjMgNS45LTUuNSAxMC40LTExLjYgOS43eiIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==)",
+  "--spinner-white-thin-data": "url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTEyIDIzQzUuOSAyMyAxIDE4LjEgMSAxMlM1LjkgMSAxMiAxVjBDNS40IDAgMCA1LjQgMCAxMnM1LjQgMTIgMTIgMTIgMTItNS40IDEyLTEyaC0xYzAgNi4xLTQuOSAxMS0xMSAxMXoiLz48L3N2Zz4=)",
+  "--spinner-blue-data": "url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEwLjggMjIuNEM2IDIxLjkgMi4xIDE4IDEuNiAxMy4yLjkgNy4xIDUuNCAxLjkgMTEuMyAxLjVjLjQgMCAuNy0uMy43LS43IDAtLjQtLjQtLjgtLjgtLjhDNC44LjQtLjIgNS45IDAgMTIuNS4yIDE4LjYgNS40IDIzLjggMTEuNSAyNGM2LjYuMiAxMi00LjggMTIuNC0xMS4yIDAtLjQtLjMtLjgtLjgtLjgtLjQgMC0uNy4zLS43LjctLjMgNS45LTUuNSAxMC40LTExLjYgOS43eiIgZmlsbD0iIzRlYTRmNiIvPjwvc3ZnPg==)",
+  "--spinner-dark-blue-data": "url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEwLjggMjIuNEM2IDIxLjkgMi4xIDE4IDEuNiAxMy4yLjkgNy4xIDUuNCAxLjkgMTEuMyAxLjVjLjQgMCAuNy0uMy43LS43IDAtLjQtLjQtLjgtLjgtLjhDNC44LjQtLjIgNS45IDAgMTIuNS4yIDE4LjYgNS40IDIzLjggMTEuNSAyNGM2LjYuMiAxMi00LjggMTIuNC0xMS4yIDAtLjQtLjMtLjgtLjgtLjgtLjQgMC0uNy4zLS43LjctLjMgNS45LTUuNSAxMC40LTExLjYgOS43eiIgZmlsbD0iIzgzNzhEQiIvPjwvc3ZnPg==)",
+  "--spinner-black-data": "url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEwLjggMjIuNEM2IDIxLjkgMi4xIDE4IDEuNiAxMy4yLjkgNy4xIDUuNCAxLjkgMTEuMyAxLjVjLjQgMCAuNy0uMy43LS43IDAtLjQtLjQtLjgtLjgtLjhDNC44LjQtLjIgNS45IDAgMTIuNS4yIDE4LjYgNS40IDIzLjggMTEuNSAyNGM2LjYuMiAxMi00LjggMTIuNC0xMS4yIDAtLjQtLjMtLjgtLjgtLjgtLjQgMC0uNy4zLS43LjctLjMgNS45LTUuNSAxMC40LTExLjYgOS43eiIgZmlsbD0iIzJlMzkzOSIvPjwvc3ZnPg==)",
+  "--spinner-green-data": "url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEwLjggMjIuNEM2IDIxLjkgMi4xIDE4IDEuNiAxMy4yLjkgNy4xIDUuNCAxLjkgMTEuMyAxLjVjLjQgMCAuNy0uMy43LS43IDAtLjQtLjQtLjgtLjgtLjhDNC44LjQtLjIgNS45IDAgMTIuNS4yIDE4LjYgNS40IDIzLjggMTEuNSAyNGM2LjYuMiAxMi00LjggMTIuNC0xMS4yIDAtLjQtLjMtLjgtLjgtLjgtLjQgMC0uNy4zLS43LjctLjMgNS45LTUuNSAxMC40LTExLjYgOS43eiIgZmlsbD0iIzRmYWU0ZSIvPjwvc3ZnPg==)",
+  "--spinner-gray-data": "url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEwLjggMjIuNEM2IDIxLjkgMi4xIDE4IDEuNiAxMy4yLjkgNy4xIDUuNCAxLjkgMTEuMyAxLjVjLjQgMCAuNy0uMy43LS43IDAtLjQtLjQtLjgtLjgtLjhDNC44LjQtLjIgNS45IDAgMTIuNS4yIDE4LjYgNS40IDIzLjggMTEuNSAyNGM2LjYuMiAxMi00LjggMTIuNC0xMS4yIDAtLjQtLjMtLjgtLjgtLjgtLjQgMC0uNy4zLS43LjctLjMgNS45LTUuNSAxMC40LTExLjYgOS43eiIgZmlsbD0iIzcwNzU3OSIvPjwvc3ZnPg==)",
+  "--spinner-yellow-data": "url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEwLjggMjIuNEM2IDIxLjkgMi4xIDE4IDEuNiAxMy4yLjkgNy4xIDUuNCAxLjkgMTEuMyAxLjVjLjQgMCAuNy0uMy43LS43IDAtLjQtLjQtLjgtLjgtLjhDNC44LjQtLjIgNS45IDAgMTIuNS4yIDE4LjYgNS40IDIzLjggMTEuNSAyNGM2LjYuMiAxMi00LjggMTIuNC0xMS4yIDAtLjQtLjMtLjgtLjgtLjgtLjQgMC0uNy4zLS43LjctLjMgNS45LTUuNSAxMC40LTExLjYgOS43eiIgZmlsbD0iI0ZERDc2NCIvPjwvc3ZnPg==)",
+  "--premium-gradient": "linear-gradient(84.4deg, #6c93ff -4.85%, #976fff 51.72%, #df69d1 110.7%)",
+  "--layer-blackout-opacity": ".1",
+  "--layer-transition": ".3s cubic-bezier(.33, 1, .68, 1)",
+  "--layer-transition-behind": ".3s cubic-bezier(.33, 1, .68, 1)",
+  "--slide-transition": ".3s cubic-bezier(.25, 1, .5, 1)",
+  "--top-stack-transition": ".45s cubic-bezier(.25, 1, .5, 1)",
+  "--mask-glide-transition": ".15s",
+  "--select-transition": ".2s ease-out",
+  "--chat-transform-transition": ".2s ease-out",
+  "--safe-area-top": "0px",
+  "--safe-area-right": "0px",
+  "--safe-area-bottom": "0px",
+  "--safe-area-left": "0px",
+  "--picker-title-shift": "1rem",
+  "--font-weight-normal": "400",
+  "--font-weight-medium": "500",
+  "--middle-header-panes-height": "0px",
+  "--middle-header-player-height": "0px"
+ },
+ "stylesheets": [
+  {
+   "href": "https://web.telegram.org/a/view-transitions.css",
+   "rules": 3,
+   "error": null
+  },
+  {
+   "href": "https://web.telegram.org/a/wallpaper-snapshot.css",
+   "rules": 0,
+   "error": null
+  },
+  {
+   "href": "https://web.telegram.org/a/skeleton-snapshot.css",
+   "rules": 0,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 3,
+   "error": null
+  },
+  {
+   "href": "https://web.telegram.org/a/assets/index-DFlvvryr.css",
+   "rules": 1320,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 0,
+   "error": null
+  }
+ ],
+ "dom": {
+  "ids": [
+   "portals",
+   "auth-qr-form",
+   "clip-path-background-color-1",
+   "clip-path-dot-color-1"
+  ],
+  "testids": [],
+  "attributes": [
+   "class",
+   "aria-hidden",
+   "id",
+   "src",
+   "style",
+   "width",
+   "height",
+   "xmlns:xlink",
+   "viewBox",
+   "x",
+   "y",
+   "d",
+   "transform",
+   "cx",
+   "cy",
+   "r",
+   "clip-rule",
+   "clip-path",
+   "fill",
+   "href",
+   "xlink:href",
+   "type"
+  ],
+  "tagNames": [
+   "div",
+   "noscript",
+   "script",
+   "svg",
+   "defs",
+   "clippath",
+   "rect",
+   "path",
+   "circle",
+   "image",
+   "canvas",
+   "h1",
+   "ol",
+   "li",
+   "span",
+   "b",
+   "button"
+  ],
+  "classSamples": [
+   "initial-folders-sidebar",
+   "initial-left-column",
+   "initial-right-column",
+   "Transition",
+   "full-height",
+   "is-auth",
+   "Auth",
+   "Transition_slide",
+   "Transition_slide-active",
+   "custom-scroll",
+   "auth-form",
+   "qr",
+   "qr-outer",
+   "qr-inner",
+   "opacity-transition",
+   "slow",
+   "open",
+   "shown",
+   "qr-container",
+   "AnimatedSticker",
+   "qr-plane",
+   "tlottie-canvas",
+   "Button",
+   "auth-button",
+   "default",
+   "primary",
+   "text"
+  ],
+  "text": "Log in to Telegram by QR Code Open Telegram on your phone Go to Settings > Devices > Add Device Point your phone at this screen to confirm login LOG IN BY PHONE NUMBER LOG IN WITH PASSKEY"
+ },
+ "notes": []
+}

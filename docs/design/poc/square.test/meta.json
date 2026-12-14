@@ -1,0 +1,15 @@
+{
+  "name": "Square UI Fixture",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/square.test",
+  "description": "Fixture: square-UI engine over the components the phase names",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Stylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "mauve",
+  "match": [
+    "domain(\"square.test\")"
+  ]
+}

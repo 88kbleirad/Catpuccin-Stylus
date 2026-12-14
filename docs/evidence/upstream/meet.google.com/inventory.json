@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "selectors": 0,
+    "customProperties": 20,
+    "bundles": 5
+  },
+  "selectors": [],
+  "customProperties": [
+    "--card-count",
+    "--gws-column-desktop-end",
+    "--gws-column-desktop-start",
+    "--gws-column-laptop-end",
+    "--gws-column-laptop-start",
+    "--gws-column-tablet-end",
+    "--gws-column-tablet-start",
+    "--gws-container-max-width",
+    "--gws-spacer-background-color",
+    "--gws-spacer-desktop-size",
+    "--gws-spacer-mobile-size",
+    "--gws-spacer-tablet-size",
+    "--gws-template-tile-simple-bg",
+    "--gws-template-tile-simple-padding-desktop",
+    "--gws-template-tile-simple-padding-tablet",
+    "--icon-direction",
+    "--icon-font-family",
+    "--material-icon",
+    "--subsection-column-count",
+    "--text-font-weight"
+  ]
+}

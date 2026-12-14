@@ -1,0 +1,202 @@
+// chatgpt.com — live layer over the "octane" build (phase 10.1).
+//
+// WHAT THIS ADAPTER IS
+//
+// A colour layer for the build chatgpt.com serves today. The reachable page is
+// the logged-out home ("lightweight shell"): 926 elements, a sidebar
+// (`aside#ds-sidebar`), a composer (`form` with `textarea#mobile-composer-prompt`),
+// the auth/new-chat dialogs and the model/action popovers. Every colour below was
+// read off that page with `tools/verify-live-rendered.mjs` and the phase 10.1
+// architecture probe; the evidence is `docs/evidence/chatgpt.com/`.
+//
+// WHY THE OLD TOKEN BLOCK IS GONE
+//
+// Baseline id 57 painted `--app-color-*`, `--color-surface-*`, `--color-token-*`,
+// `--ctp-*` and friends. The build the site serves declares **none** of those
+// names: 213 of the baseline's custom properties, 0 declared by the 863 custom
+// properties of the two bundles the browser loads (758 KB of CSS text, scanned
+// with postcss, not through `document.styleSheets`) and 0 by the 1,144 of the
+// legacy bundles the server's HTML references (863 of which are the modern set).
+// Keeping a 24 KiB block of declarations for a vocabulary no served stylesheet
+// declares — with 323 `!important`s that outrank the site's own rules — buys
+// nothing and fights the app; the removal is dispositioned in
+// `docs/design/decisions/0020-chatgpt-recovery.md` and every dropped family is
+// listed in `meta.json > baseline.dropped` with its measurement.
+//
+// WHAT THE BUILD ACTUALLY USES (measured, not assumed)
+//
+//   * 1,594 atomic StyleX classes (`x…`, content-hashed) paint literal colours;
+//     the custom properties the bundles declare are layout, chart and animation
+//     values, and **no paint declaration of the page resolves through one**
+//     (`live-paint-map.json`: not one `var()`-driven colour on a visible element).
+//     Targeting those hashes would be a per-deploy guess, so this adapter targets
+//     the site's stable hooks instead: ids, roles, element and control selectors.
+//   * The light/dark switch is `--lightningcss-light` / `--lightningcss-dark`
+//     (lightningcss's `light-dark()` polyfill): the html/body class sets one to
+//     `initial` (the value is then read from the fallback) and the other to an
+//     empty value, so every token resolves to its own light or dark colour.
+//   * 5 radius tokens (`--d-field-radius`, `--d-segment-radius`,
+//     `--d-segment-inner-radius`, `--d-select-radius`, `--popover-radius`) and two
+//     component radii (24px cards, 28px composer, 999px pills, 50% circles).
+
+// --- shared engines ---------------------------------------------------------
+// mocha/frappe/macchiato -> dark, latte -> light.
+#lib.scheme();
+#lib.semantics();
+#lib.typography();
+#lib.square();
+#lib.square-hard();
+#lib.square-tokens(0px; d-field-radius, d-segment-inner-radius, d-segment-radius, d-select-radius, popover-radius);
+
+// --- 1. the site's own theme switch -----------------------------------------
+// The page decides light or dark from the class the build puts on <html> and
+// <body>; both carry the token block, so the switch is flipped on both (a
+// `!important` on `:root` alone would not reach a subtree whose own element
+// re-declares it). With the site in the flavor's mode, everything this adapter
+// does not repaint — muted text, SVG fills, gradients — is already the site's
+// matching-mode colour instead of ink on ink.
+:root,
+body {
+  --lightningcss-light: if(@flavor = latte, initial, ~" ") !important;
+  --lightningcss-dark: if(@flavor = latte, ~" ", initial) !important;
+}
+
+// --- 2. canvas, sidebar, surfaces ------------------------------------------
+// Canvas: the site paints `<html>`/`<body>` and the application root. Sidebar:
+// `#ds-sidebar` carries the panel colour (measured: rgb(252 252 252) light,
+// rgb(0 0 0) dark — the site's own two canvases).
+:root,
+html,
+body,
+#web-mobile-root {
+  background-color: @canvas !important;
+  color: @ink !important;
+}
+
+#ds-sidebar,
+aside#ds-sidebar {
+  background-color: @canvas-alt !important;
+  border-color: @line !important;
+}
+
+// Raised surfaces: the composer form (measured rgb(255 255 255) light /
+// rgb(33 33 33) dark, 1px hairline), dialogs (rgb(18 18 18)) and the popover
+// family the page opens for the model/action menus.
+    form,
+    dialog,
+    [role="dialog"],
+    [popover],
+    [role="menu"],
+    [role="listbox"],
+    [role="tooltip"] {
+      background-color: @surface !important;
+      color: @ink !important;
+      border-color: @line !important;
+    }
+
+    // The row surfaces inside those containers. id 57 painted the hovered and
+    // keyboard-highlighted row of a menu, combobox or tab strip with its
+    // surface1 step (the `@surface-hover` role) and kept the ink role; the roles
+    // are the stable hooks this adapter targets, and the popovers they belong to
+    // are closed in the logged-out measurement (`[role="menu"]` matched 0
+    // elements then), so the declaration is carried rather than re-derived from a
+    // hovered state the probe could not capture.
+    [role="menuitem"]:hover,
+    [role="option"]:hover,
+    [role="menuitem"][data-highlighted],
+    [role="option"][data-highlighted],
+    [role="tab"]:hover {
+      background-color: @surface-hover !important;
+      color: @ink !important;
+    }
+
+// --- 3. text controls -------------------------------------------------------
+// The site leaves the controls themselves transparent and paints the surface
+// behind them, so no background is set here — only ink, caret and placeholder.
+input,
+textarea,
+select,
+[contenteditable],
+[contenteditable="true"] {
+  color: @ink !important;
+  caret-color: @accent !important;
+  border-color: @line !important;
+}
+
+::placeholder {
+  color: @ink-faint !important;
+  opacity: 1 !important;
+}
+
+// --- 4. focus, selection, scrollbars ---------------------------------------
+// The ring keeps the site's geometry: only its colour is stated, so a control
+// that shows a focus indicator keeps showing one.
+:focus-visible {
+  outline-color: @accent !important;
+}
+
+::selection {
+  background-color: @accent-surface !important;
+  color: @ink !important;
+}
+
+html,
+body {
+  scrollbar-color: @line-strong @canvas-deep !important;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: @line-strong !important;
+}
+
+*::-webkit-scrollbar-track {
+  background-color: @canvas-deep !important;
+}
+
+// --- 5. links and content surfaces -----------------------------------------
+a {
+  color: @accent-ink !important;
+}
+
+a:visited {
+  color: @mauve !important;
+}
+
+// Block and inline code: element-level hooks the app's markdown rendering uses
+// (not measured logged out — this page carries none — and recorded as such in
+// the decision record). The fence is stated with the collection's well and
+// hairline roles (`@canvas-deep`, `@line`) rather than id 57's mantle/surface
+// pair — recorded in the dropped side; the inline chip states id 57's roles with
+// the `!important` the declaration needs to outrank the build's atomic class.
+pre {
+  background-color: @canvas-deep !important;
+  border-color: @line !important;
+  color: @ink !important;
+}
+
+:not(pre) > code,
+kbd {
+  background-color: @surface !important;
+  border-color: @line !important;
+  color: @ink !important;
+}
+
+samp {
+  color: @ink !important;
+}
+
+hr,
+table,
+th,
+td {
+  border-color: @line !important;
+}
+
+// Status and consent text keeps its role colour, but on the themed surface.
+[role="status"] {
+  color: @ink-muted !important;
+}
+
+[role="alert"] {
+  color: @error !important;
+}

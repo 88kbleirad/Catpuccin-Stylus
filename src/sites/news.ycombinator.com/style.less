@@ -1,0 +1,138 @@
+// news.ycombinator.com — Hacker News.
+//
+// HN is a server-rendered, table-based page: the shell is painted with HTML
+// `bgcolor` attributes (#f6f6ef on #hnmain, #ff6600 on the header bar), which any
+// author rule overrides, and news.css itself only sets typography and link
+// colours. So the port states colours and nothing else: no width, no padding, no
+// display, and the voting arrow (a background image on .votearrow) is untouched.
+//
+// There is no baseline style for this website in the migration export, so this
+// adapter has no `baseline` pointer in meta.json and `npm run check` compares it
+// against nothing; the live measurement is the evidence instead:
+// docs/evidence/news.ycombinator.com/live-report.json.
+
+// mocha/macchiato/frappe -> dark, latte -> light.
+#lib.scheme();
+#lib.semantics();
+
+html,
+body {
+  background-color: @canvas !important;
+  color: @ink !important;
+}
+
+// The beige shell (#f6f6ef) and the orange header bar (#ff6600).
+#hnmain {
+  background-color: @canvas !important;
+}
+
+#hnmain > tbody > tr:first-child > td {
+  background-color: @surface0 !important;
+}
+
+// Text roles. news.css colours `body`, `td` and every component class #828282,
+// so the roles are stated per component rather than once on `td`.
+body,
+td,
+.default,
+.title,
+.comment,
+.commtext,
+.toptext,
+.pagetop {
+  color: @ink !important;
+}
+
+.subtext,
+.subtext td,
+.comhead,
+.sitebit,
+.sitestr,
+.age,
+.rank,
+.score,
+.hnmore,
+.morelink,
+.yclinks {
+  color: @ink-muted !important;
+}
+
+// Links: the accent for the story titles and everything else, a quieter step for
+// visited ones, and the metadata keeps its own colour.
+a:link,
+a:visited,
+.titleline > a:link,
+.titleline > a:visited {
+  color: @accent-ink !important;
+}
+
+a:visited {
+  color: @mauve !important;
+}
+
+.subtext a:link,
+.subtext a:visited,
+.comhead a:link,
+.comhead a:visited,
+.sitestr a:link,
+.sitestr a:visited,
+.yclinks a:link,
+.yclinks a:visited,
+.hnmore a:link,
+.morelink:link,
+.morelink:visited {
+  color: @ink-muted !important;
+}
+
+// Comment depth: news.css walks .c00 (darkest) to .cdd (lightest) with grey
+// literals. The ladder keeps the ordering readable on the dark canvas.
+.c00 { color: @ink !important; }
+.c5a { color: @subtext1 !important; }
+.c73 { color: @subtext0 !important; }
+.c82 { color: @subtext0 !important; }
+.c88 { color: @overlay2 !important; }
+.c9c { color: @overlay2 !important; }
+.cae { color: @overlay1 !important; }
+.cbe { color: @overlay1 !important; }
+.cce { color: @overlay0 !important; }
+.cdd { color: @overlay0 !important; }
+
+// The header bar's own text, and the highlighted tab.
+.pagetop,
+.pagetop a:link,
+.pagetop a:visited {
+  color: @ink !important;
+}
+
+.topsel a:link,
+.topsel a:visited {
+  color: @ink !important;
+}
+
+// Forms: the search box, the textareas of the reply forms and their read-only
+// preview fields. No border is added, so the box keeps its size.
+input,
+textarea {
+  background-color: @surface !important;
+  color: @ink !important;
+  border-color: @line !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: @ink-faint !important;
+}
+
+// Code blocks in comments and profile pages (news.css styles `pre`).
+pre {
+  background-color: @canvas-alt !important;
+  color: @ink !important;
+}
+
+::selection {
+  background-color: fade(@accent, 35%) !important;
+  color: @ink !important;
+}
+
+#lib.square();
+#lib.typography();

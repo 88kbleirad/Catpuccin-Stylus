@@ -1,0 +1,17 @@
+{
+  "name": "Hacker News Catppuccin",
+  "namespace": "github.com/88kbleirad/Catpuccin-Stylus/news.ycombinator.com",
+  "description": "Soothing pastel theme for Hacker News (news.ycombinator.com)",
+  "homepageURL": "https://github.com/88kbleirad/Catpuccin-Stylus",
+  "supportURL": "https://github.com/88kbleirad/Catpuccin-Stylus/issues",
+  "author": "Catpuccin-Stylus",
+  "license": "MIT",
+  "themeMode": "fixed",
+  "defaultFlavor": "mocha",
+  "defaultAccent": "mauve",
+  "status": "supported",
+  "statusNote": "live-verified on the public front page (mocha and latte); comments and forms are themed from the same markup, not measured separately",
+  "match": [
+    "domain(\"news.ycombinator.com\")"
+  ]
+}

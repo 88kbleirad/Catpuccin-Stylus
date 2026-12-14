@@ -1,0 +1,782 @@
+{
+ "collectedBy": "/tmp/collect.mjs (throwaway) — phase 9.4 access evidence",
+ "requested": "https://gemini.google.com/",
+ "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+ "blockingClass": "rendered",
+ "responses": [
+  {
+   "type": "Document",
+   "status": 200,
+   "url": "https://gemini.google.com/",
+   "mime": "text/html"
+  },
+  {
+   "type": "Stylesheet",
+   "status": 200,
+   "url": "https://www.gstatic.com/og/_/ss/k=og.qtm.EGa39nrnpwo.L.W.O/m=qcwid,d_b_gm3,d_wi_gm3,d_lo_gm3/excm=qaaw,qadd,qaid,qein,qhaw,qhba,qhbr,qhch,qhga,qhid,qhin/d=1/ed=1/ct=zgms/rs=AA2YrTuNTDrifqkzeklsGQ5JsORPIYYHBQ",
+   "mime": "text/css"
+  },
+  {
+   "type": "Document",
+   "status": 200,
+   "url": "https://gemini.google.com/_/bscframe",
+   "mime": "text/html"
+  }
+ ],
+ "failures": [
+  {
+   "url": "2581318.14",
+   "error": "",
+   "blocked": "csp"
+  },
+  {
+   "url": "2581318.301",
+   "error": "",
+   "blocked": "csp"
+  }
+ ],
+ "url": "https://gemini.google.com/app",
+ "title": "Google Gemini",
+ "ready": "complete",
+ "theme": {
+  "htmlClass": "",
+  "bodyClass": "ssr-nav-open enable-lm-loading-animation lr26 enable-lm-fast-follows chat-app-side-nav-open chrome-context-v39 light-the",
+  "dataTheme": null,
+  "dataColorMode": null,
+  "colorScheme": "normal"
+ },
+ "canvas": {
+  "html": "rgba(0, 0, 0, 0)",
+  "body": "rgb(250, 249, 249)",
+  "ink": "rgb(31, 31, 31)"
+ },
+ "counts": {
+  "elements": 507,
+  "round": 73,
+  "visible": 347,
+  "inputs": 5,
+  "rounded": 73
+ },
+ "heights": {
+  "scrollingElement": 913,
+  "body": 913,
+  "documentElement": 913,
+  "viewport": 913
+ },
+ "declaredCustomProperties": 20,
+ "adoptedStyleSheets": 0,
+ "adoptedRules": 0,
+ "inlineCustomPropertySamples": [
+  "chat-app.side-nav-open[style] { --internal-bar-offset: 0px }",
+  "chat-app.side-nav-open[style] { --announcement-banner-padding-top: 0px }",
+  "side-navigation-content.ia-redesign[style] { --side-nav-transition-duration: 300ms }",
+  "side-navigation-content.ia-redesign[style] { --side-nav-open-close-animation-curve: cubic-bezier(0.2, 0, 0, 1) }",
+  "side-navigation-content.ia-redesign[style] { --side-nav-open-item-opacity-duration: 150ms }",
+  "side-navigation-content.ia-redesign[style] { --side-nav-open-item-opacity-delay: 100ms }",
+  "side-navigation-content.ia-redesign[style] { --side-nav-close-item-opacity-duration: 100ms }",
+  "side-navigation-content.ia-redesign[style] { --side-nav-open-close-opacity-animation-curve: cubic-bezier(0, 0, 0, 0) }",
+  "mat-progress-spinner.mat-mdc-progress-spinner[style] { --mat-progress-spinner-size: 24px }",
+  "mat-progress-spinner.mat-mdc-progress-spinner[style] { --mat-progress-spinner-active-indicator-width: 24px }",
+  "chat-window-content.ng-tns-c2664167679-1[style] { --input-area-height: 64px }",
+  "div.modular-zero-state-container[style] { --animation-duration: 300ms }",
+  "div.top-section-container[style] { --top-section-container-height: 298.5px }",
+  "h1.gds-display-m[style] { --animation-delay: 0ms }",
+  "div.input-area-container[style] { --initial-input-half-height: 32px }",
+  "div.single-line-format[style] { --chat-container-height: 699 }",
+  "rich-textarea.text-input-field_textarea[style] { --textarea-max-rows: 7 }",
+  "rich-textarea.text-input-field_textarea[style] { --chat-container-height: 699px }",
+  "div.capabilities-disclaimer[style] { --align-text: center }",
+  "top-bar-actions.hide-on-print[style] { --ogb-width: 0px }",
+  "mat-dialog-container.mat-mdc-dialog-container[style] { --mat-dialog-transition-duration: 150ms }"
+ ],
+ "declared": {
+  "--internal-bar-offset": [
+   "chat-app.side-nav-open[style] { --internal-bar-offset: 0px }"
+  ],
+  "--announcement-banner-padding-top": [
+   "chat-app.side-nav-open[style] { --announcement-banner-padding-top: 0px }"
+  ],
+  "--side-nav-transition-duration": [
+   "side-navigation-content.ia-redesign[style] { --side-nav-transition-duration: 300ms }"
+  ],
+  "--side-nav-open-close-animation-curve": [
+   "side-navigation-content.ia-redesign[style] { --side-nav-open-close-animation-curve: cubic-bezier(0.2, 0, 0, 1) }"
+  ],
+  "--side-nav-open-item-opacity-duration": [
+   "side-navigation-content.ia-redesign[style] { --side-nav-open-item-opacity-duration: 150ms }"
+  ],
+  "--side-nav-open-item-opacity-delay": [
+   "side-navigation-content.ia-redesign[style] { --side-nav-open-item-opacity-delay: 100ms }"
+  ],
+  "--side-nav-close-item-opacity-duration": [
+   "side-navigation-content.ia-redesign[style] { --side-nav-close-item-opacity-duration: 100ms }"
+  ],
+  "--side-nav-open-close-opacity-animation-curve": [
+   "side-navigation-content.ia-redesign[style] { --side-nav-open-close-opacity-animation-curve: cubic-bezier(0, 0, 0, 0) }"
+  ],
+  "--mat-progress-spinner-size": [
+   "mat-progress-spinner.mat-mdc-progress-spinner[style] { --mat-progress-spinner-size: 24px }"
+  ],
+  "--mat-progress-spinner-active-indicator-width": [
+   "mat-progress-spinner.mat-mdc-progress-spinner[style] { --mat-progress-spinner-active-indicator-width: 24px }"
+  ],
+  "--input-area-height": [
+   "chat-window-content.ng-tns-c2664167679-1[style] { --input-area-height: 64px }"
+  ],
+  "--animation-duration": [
+   "div.modular-zero-state-container[style] { --animation-duration: 300ms }"
+  ],
+  "--top-section-container-height": [
+   "div.top-section-container[style] { --top-section-container-height: 298.5px }"
+  ],
+  "--animation-delay": [
+   "h1.gds-display-m[style] { --animation-delay: 0ms }"
+  ],
+  "--initial-input-half-height": [
+   "div.input-area-container[style] { --initial-input-half-height: 32px }"
+  ],
+  "--chat-container-height": [
+   "div.single-line-format[style] { --chat-container-height: 699 }",
+   "rich-textarea.text-input-field_textarea[style] { --chat-container-height: 699px }"
+  ],
+  "--textarea-max-rows": [
+   "rich-textarea.text-input-field_textarea[style] { --textarea-max-rows: 7 }"
+  ],
+  "--align-text": [
+   "div.capabilities-disclaimer[style] { --align-text: center }"
+  ],
+  "--ogb-width": [
+   "top-bar-actions.hide-on-print[style] { --ogb-width: 0px }"
+  ],
+  "--mat-dialog-transition-duration": [
+   "mat-dialog-container.mat-mdc-dialog-container[style] { --mat-dialog-transition-duration: 150ms }"
+  ]
+ },
+ "computedOnRoot": {},
+ "stylesheets": [
+  {
+   "href": null,
+   "rules": 751,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 174,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 10,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 5,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 180,
+   "error": null
+  },
+  {
+   "href": "https://www.gstatic.com/og/_/ss/k=og.qtm.EGa39nrnpwo.L.W.O/m=qcwid,d_b_gm3,d_wi_gm3,d_lo_gm3/excm=qaaw,qadd,qaid,qein,qhaw,qhba,qhbr,qhch,qhga,qhid,qhin/d=1/ed=1/ct=zgms/rs=AA2YrTuNTDrifqkzeklsGQ5JsORPIYYHBQ",
+   "rules": 0,
+   "error": "SecurityError"
+  },
+  {
+   "href": null,
+   "rules": 40,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 12,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 1,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 61,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 44,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 1,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 4,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 124,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 115,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 9,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 371,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 25,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 1,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 4,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 7,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 291,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 34,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 30,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 2,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 20,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 7,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 99,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 127,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 96,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 31,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 48,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 440,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 77,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 11,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 44,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 2,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 108,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 84,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 162,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 15,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 310,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 32,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 50,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 3,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 40,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 6,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 48,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 47,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 39,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 4,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 5,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 5,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 13,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 18,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 31,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 33,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 13,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 1,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 29,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 4,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 1,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 12,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 2,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 28,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 24,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 1,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 11,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 7,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 2,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 190,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 146,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 10,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 7,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 33,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 3,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 38,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 2,
+   "error": null
+  },
+  {
+   "href": null,
+   "rules": 2,
+   "error": null
+  }
+ ],
+ "dom": {
+  "ids": [
+   "gb",
+   "gbwa",
+   "bard-initial-data",
+   "app-root",
+   "xap-skip-link-target",
+   "chat-history",
+   "base-js",
+   "cdk-live-announcer-0",
+   "cdk-describedby-message-ng-1-2",
+   "cdk-describedby-message-ng-1-3",
+   "cdk-describedby-message-ng-1-5",
+   "cdk-describedby-message-ng-1-6",
+   "cdk-describedby-message-ng-1-7",
+   "cdk-overlay-0",
+   "mat-mdc-dialog-0",
+   "cookie-banner-title"
+  ],
+  "testids": [],
+  "attributes": [
+   "style",
+   "aria-hidden",
+   "nonce",
+   "class",
+   "id",
+   "ng-non-bindable",
+   "data-ogsr-up",
+   "data-ogsr-fb",
+   "data-ogsr-alt",
+   "aria-label",
+   "href",
+   "aria-expanded",
+   "role",
+   "tabindex",
+   "focusable",
+   "viewBox",
+   "d",
+   "src",
+   "alt",
+   "height",
+   "width",
+   "target",
+   "data-payload",
+   "ng-version",
+   "_nghost-ng-c3066404768",
+   "_ngcontent-ng-c3066404768",
+   "_nghost-ng-c116472443",
+   "_ngcontent-ng-c116472443",
+   "data-test-id",
+   "_nghost-ng-c3049608187",
+   "_ngcontent-ng-c3049608187",
+   "_nghost-ng-c2530956619",
+   "_ngcontent-ng-c2530956619",
+   "jslog",
+   "mat-icon-button",
+   "theme",
+   "gemtooltipposition",
+   "mat-ripple-loader-uninitialized",
+   "mat-ripple-loader-class-name",
+   "mat-ripple-loader-centered",
+   "mat-ripple-loader-disabled",
+   "disabled",
+   "_nghost-ng-c3034982528",
+   "_ngcontent-ng-c3034982528",
+   "data-mat-icon-type",
+   "data-mat-icon-name",
+   "data-mat-icon-namespace",
+   "fonticon",
+   "_nghost-ng-c1009926283",
+   "_ngcontent-ng-c1009926283",
+   "_nghost-ng-c2250766368",
+   "_nghost-ng-c2203819265",
+   "lcpregion",
+   "_nghost-ng-c3892375909",
+   "data-lcp-region",
+   "data-hveid",
+   "decode-data-ved",
+   "data-ved",
+   "_nghost-ng-c834077994",
+   "_ngcontent-ng-c834077994"
+  ],
+  "tagNames": [
+   "div",
+   "script",
+   "a",
+   "svg",
+   "path",
+   "image",
+   "span",
+   "chat-app-orchestrator",
+   "chat-app",
+   "main",
+   "chat-app-side-nav-menu-button",
+   "side-nav-sparkle-button",
+   "img",
+   "button",
+   "gem-icon",
+   "mat-icon",
+   "side-navigation-v2",
+   "chat-notifications",
+   "bard-sidenav-container",
+   "bard-sidenav",
+   "side-navigation-content",
+   "gem-icon-button",
+   "mat-nav-list",
+   "gem-nav-list-item",
+   "infinite-scroller",
+   "mat-progress-spinner",
+   "circle",
+   "sidenav-error-message",
+   "gem-popover-menu",
+   "mat-action-list",
+   "location-footer",
+   "sidenav-mavatar-footer",
+   "gem-button",
+   "mat-menu",
+   "bard-sidenav-content",
+   "chat-loading-animation",
+   "chat-app-banners",
+   "chat-app-announcement-banners",
+   "bot-banner",
+   "router-outlet",
+   "chat-window",
+   "chat-window-content",
+   "zero-state-banners",
+   "modular-zero-state",
+   "zero-state-block-picker",
+   "assistant-messages-primary",
+   "h1",
+   "zero-state-takeover-collage",
+   "zero-state-disclaimers",
+   "user-profile-picture",
+   "input-container",
+   "back-to-bottom-fab",
+   "resque-banner",
+   "file-drop-indicator",
+   "input-area-v2",
+   "auto-suggest",
+   "fieldset",
+   "simplified-input-menu",
+   "toolbox-drawer",
+   "uploader"
+  ],
+  "classSamples": [
+   "boqOnegoogleliteOgbOneGoogleBar",
+   "gb_Za",
+   "gb_2d",
+   "gb_Xb",
+   "gb_e",
+   "gb_qb",
+   "gb_Ad",
+   "gb_oe",
+   "gb_Ub",
+   "gb_fe",
+   "gb_1d",
+   "gb_Hd",
+   "gb_L",
+   "gb_Td",
+   "gb_fa",
+   "gb_D",
+   "gb_C",
+   "gb_H",
+   "gb_bb",
+   "gb_je",
+   "gb_gb",
+   "gb_3d",
+   "gb_fb",
+   "side-nav-open",
+   "enable-lr26-markdown-styling",
+   "lr26",
+   "ng-tns-c116472443-0",
+   "chat-app",
+   "side-nav-menu-button",
+   "hide-on-print",
+   "with-pill-ui",
+   "ng-tns-c3049608187-6",
+   "ng-star-inserted",
+   "side-nav-sparkle-button",
+   "xap-count-badge-container",
+   "sparkle-image",
+   "gemini-sidenav-text",
+   "gds-title-l-emphasized",
+   "expanded",
+   "mdc-icon-button",
+   "mat-mdc-icon-button",
+   "mat-mdc-button-base",
+   "mat-mdc-tooltip-trigger",
+   "mat-mdc-button-disabled",
+   "mat-unthemed",
+   "lm-enabled",
+   "mat-mdc-button-persistent-ripple",
+   "mdc-icon-button__ripple",
+   "mat-icon",
+   "notranslate",
+   "lm-icon-m",
+   "mat-icon-rtl-mirror",
+   "lumi-symbols",
+   "mat-ligature-font",
+   "mat-icon-no-color",
+   "sparkle-image-container",
+   "mat-focus-indicator",
+   "mat-mdc-button-touch-target",
+   "content",
+   "enable-mweb-nav-improvements",
+   "mystuff-side-nav-update",
+   "disable-onload-animations",
+   "sidenav-open",
+   "ng-tns-c3892375909-3",
+   "ng-trigger",
+   "ng-trigger-widthTransition",
+   "ia-redesign",
+   "sidenav-mavatar-migration-enabled",
+   "rail",
+   "p42",
+   "sidenav-with-history-container",
+   "content-loaded",
+   "side-nav-mystuff-update",
+   "sidenav-header-buttons",
+   "sidenav-header-buttons-desktop",
+   "close-sidenav-button",
+   "close-sidenav-button-desktop",
+   "p42-enabled",
+   "gem-button",
+   "gem-button-badge-size-small"
+  ],
+  "text": "Gemini New chat Images Sign in to save activity Settings Germany From your IP address Sign in Get App Hi, I'm Gemini. Where should we start? Auto Google Terms Opens in a new window and the Privacy Policy Opens in a new window apply. Gemini is AI and can make mistakes, including about people. Your privacy & Gemini Opens in a new window About Gemini Subscriptions For Business Get App Sign in EN-US Sign in Before you continue to Google We use cookies and data, including IP addresses, to Deliver and"
+ },
+ "notes": []
+}

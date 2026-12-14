@@ -1,0 +1,173 @@
+{
+  "baseline": {
+    "file": "stylus-2026-12-11-12-58.json",
+    "id": 80,
+    "name": "YouTube – Catppuccin Mocha",
+    "enabled": true
+  },
+  "generatedBy": "tools/port-baseline.mjs",
+  "bytesIn": 65989,
+  "bytesOut": 62573,
+  "paletteCopiesDropped": [
+    {
+      "name": "--ctp-rosewater",
+      "hex": "#f5e0dc",
+      "token": "rosewater"
+    },
+    {
+      "name": "--ctp-flamingo",
+      "hex": "#f2cdcd",
+      "token": "flamingo"
+    },
+    {
+      "name": "--ctp-pink",
+      "hex": "#f5c2e7",
+      "token": "pink"
+    },
+    {
+      "name": "--ctp-mauve",
+      "hex": "#cba6f7",
+      "token": "mauve"
+    },
+    {
+      "name": "--ctp-red",
+      "hex": "#f38ba8",
+      "token": "red"
+    },
+    {
+      "name": "--ctp-maroon",
+      "hex": "#eba0ac",
+      "token": "maroon"
+    },
+    {
+      "name": "--ctp-peach",
+      "hex": "#fab387",
+      "token": "peach"
+    },
+    {
+      "name": "--ctp-yellow",
+      "hex": "#f9e2af",
+      "token": "yellow"
+    },
+    {
+      "name": "--ctp-green",
+      "hex": "#a6e3a1",
+      "token": "green"
+    },
+    {
+      "name": "--ctp-teal",
+      "hex": "#94e2d5",
+      "token": "teal"
+    },
+    {
+      "name": "--ctp-sky",
+      "hex": "#89dceb",
+      "token": "sky"
+    },
+    {
+      "name": "--ctp-sapphire",
+      "hex": "#74c7ec",
+      "token": "sapphire"
+    },
+    {
+      "name": "--ctp-blue",
+      "hex": "#89b4fa",
+      "token": "blue"
+    },
+    {
+      "name": "--ctp-lavender",
+      "hex": "#b4befe",
+      "token": "lavender"
+    },
+    {
+      "name": "--ctp-text",
+      "hex": "#cdd6f4",
+      "token": "text"
+    },
+    {
+      "name": "--ctp-subtext1",
+      "hex": "#bac2de",
+      "token": "subtext1"
+    },
+    {
+      "name": "--ctp-subtext0",
+      "hex": "#a6adc8",
+      "token": "subtext0"
+    },
+    {
+      "name": "--ctp-overlay2",
+      "hex": "#9399b2",
+      "token": "overlay2"
+    },
+    {
+      "name": "--ctp-overlay1",
+      "hex": "#7f849c",
+      "token": "overlay1"
+    },
+    {
+      "name": "--ctp-overlay0",
+      "hex": "#6c7086",
+      "token": "overlay0"
+    },
+    {
+      "name": "--ctp-surface2",
+      "hex": "#585b70",
+      "token": "surface2"
+    },
+    {
+      "name": "--ctp-surface1",
+      "hex": "#45475a",
+      "token": "surface1"
+    },
+    {
+      "name": "--ctp-surface0",
+      "hex": "#313244",
+      "token": "surface0"
+    },
+    {
+      "name": "--ctp-base",
+      "hex": "#1e1e2e",
+      "token": "base"
+    },
+    {
+      "name": "--ctp-mantle",
+      "hex": "#181825",
+      "token": "mantle"
+    },
+    {
+      "name": "--ctp-crust",
+      "hex": "#11111b",
+      "token": "crust"
+    }
+  ],
+  "prefixCandidates": [
+    "ctp"
+  ],
+  "copiesKeptWithToken": [],
+  "literalsKept": [
+    {
+      "literal": "#0f0f0f",
+      "count": 5
+    },
+    {
+      "literal": "#c6c6c6",
+      "count": 2
+    },
+    {
+      "literal": "#606060",
+      "count": 2
+    },
+    {
+      "literal": "#131313",
+      "count": 1
+    }
+  ],
+  "review": {
+    "radiusDeclarations": 4,
+    "radiusZero": 0,
+    "fontFamilyDeclarations": 0,
+    "layoutDeclarations": 1,
+    "importantDeclarations": 520,
+    "customPropertiesKept": 308
+  }
+}

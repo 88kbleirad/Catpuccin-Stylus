@@ -1,0 +1,531 @@
+/* ==UserStyle==
+@name        Hacker News Catppuccin
+@namespace   github.com/88kbleirad/Catpuccin-Stylus/news.ycombinator.com
+@homepageURL https://github.com/88kbleirad/Catpuccin-Stylus
+@supportURL  https://github.com/88kbleirad/Catpuccin-Stylus/issues
+@version     1.4.0
+@updateURL   https://raw.githubusercontent.com/88kbleirad/Catpuccin-Stylus/main/dist/news.ycombinator.com.user.less
+@downloadURL https://raw.githubusercontent.com/88kbleirad/Catpuccin-Stylus/main/dist/news.ycombinator.com.user.less
+@description Soothing pastel theme for Hacker News (news.ycombinator.com)
+@author      Catpuccin-Stylus
+@license     MIT
+
+@preprocessor less
+@var select flavor "Flavor" ["latte:Latte", "frappe:Frappé", "macchiato:Macchiato", "mocha:Mocha*"]
+@var select accentColor "Accent" ["rosewater:Rosewater", "flamingo:Flamingo", "pink:Pink", "mauve:Mauve*", "red:Red", "maroon:Maroon", "peach:Peach", "yellow:Yellow", "green:Green", "teal:Teal", "sky:Sky", "sapphire:Sapphire", "blue:Blue", "lavender:Lavender", "subtext0:Gray"]
+@var checkbox squareUI "Square UI" 1
+@var checkbox typography "Maple Mono typography" 1
+==/UserStyle== */
+
+// 01 — Palette: the 26 Catppuccin colours, for the four official flavors.
+//
+// Values are copied from the canonical palette repository
+// https://github.com/catppuccin/catppuccin (MIT). Do not edit them here; they
+// are upstream data, not a local design choice.
+//
+// Variables consumed from the metadata block injected by Stylus:
+//   @lightFlavor  (themeMode: auto)
+//   @darkFlavor   (themeMode: auto)
+//   @flavor       (themeMode: fixed)
+//   @accentColor  (always)
+//
+// `#lib.palette()` must be called from inside a mixin that has `@flavor` in
+// scope, because it resolves `@catppuccin[@@flavor]`.
+
+// deno-fmt-ignore
+@catppuccin: {
+  @latte:     { @rosewater: #dc8a78; @flamingo: #dd7878; @pink: #ea76cb; @mauve: #8839ef; @red: #d20f39; @maroon: #e64553; @peach: #fe640b; @yellow: #df8e1d; @green: #40a02b; @teal: #179299; @sky: #04a5e5; @sapphire: #209fb5; @blue: #1e66f5; @lavender: #7287fd; @text: #4c4f69; @subtext1: #5c5f77; @subtext0: #6c6f85; @overlay2: #7c7f93; @overlay1: #8c8fa1; @overlay0: #9ca0b0; @surface2: #acb0be; @surface1: #bcc0cc; @surface0: #ccd0da; @base: #eff1f5; @mantle: #e6e9ef; @crust: #dce0e8; };
+  @frappe:    { @rosewater: #f2d5cf; @flamingo: #eebebe; @pink: #f4b8e4; @mauve: #ca9ee6; @red: #e78284; @maroon: #ea999c; @peach: #ef9f76; @yellow: #e5c890; @green: #a6d189; @teal: #81c8be; @sky: #99d1db; @sapphire: #85c1dc; @blue: #8caaee; @lavender: #babbf1; @text: #c6d0f5; @subtext1: #b5bfe2; @subtext0: #a5adce; @overlay2: #949cbb; @overlay1: #838ba7; @overlay0: #737994; @surface2: #626880; @surface1: #51576d; @surface0: #414559; @base: #303446; @mantle: #292c3c; @crust: #232634; };
+  @macchiato: { @rosewater: #f4dbd6; @flamingo: #f0c6c6; @pink: #f5bde6; @mauve: #c6a0f6; @red: #ed8796; @maroon: #ee99a0; @peach: #f5a97f; @yellow: #eed49f; @green: #a6da95; @teal: #8bd5ca; @sky: #91d7e3; @sapphire: #7dc4e4; @blue: #8aadf4; @lavender: #b7bdf8; @text: #cad3f5; @subtext1: #b8c0e0; @subtext0: #a5adcb; @overlay2: #939ab7; @overlay1: #8087a2; @overlay0: #6e738d; @surface2: #5b6078; @surface1: #494d64; @surface0: #363a4f; @base: #24273a; @mantle: #1e2030; @crust: #181926; };
+  @mocha:     { @rosewater: #f5e0dc; @flamingo: #f2cdcd; @pink: #f5c2e7; @mauve: #cba6f7; @red: #f38ba8; @maroon: #eba0ac; @peach: #fab387; @yellow: #f9e2af; @green: #a6e3a1; @teal: #94e2d5; @sky: #89dceb; @sapphire: #74c7ec; @blue: #89b4fa; @lavender: #b4befe; @text: #cdd6f4; @subtext1: #bac2de; @subtext0: #a6adc8; @overlay2: #9399b2; @overlay1: #7f849c; @overlay0: #6c7086; @surface2: #585b70; @surface1: #45475a; @surface0: #313244; @base: #1e1e2e; @mantle: #181825; @crust: #11111b; };
+};
+
+#lib {
+  // Binds the current flavor's colors plus the user-selected accent.
+  // Requires `@flavor` and `@accentColor` in the calling scope.
+  .palette() {
+    @rosewater: @catppuccin[@@flavor][@rosewater];
+    @flamingo: @catppuccin[@@flavor][@flamingo];
+    @pink: @catppuccin[@@flavor][@pink];
+    @mauve: @catppuccin[@@flavor][@mauve];
+    @red: @catppuccin[@@flavor][@red];
+    @maroon: @catppuccin[@@flavor][@maroon];
+    @peach: @catppuccin[@@flavor][@peach];
+    @yellow: @catppuccin[@@flavor][@yellow];
+    @green: @catppuccin[@@flavor][@green];
+    @teal: @catppuccin[@@flavor][@teal];
+    @sky: @catppuccin[@@flavor][@sky];
+    @sapphire: @catppuccin[@@flavor][@sapphire];
+    @blue: @catppuccin[@@flavor][@blue];
+    @lavender: @catppuccin[@@flavor][@lavender];
+    @text: @catppuccin[@@flavor][@text];
+    @subtext1: @catppuccin[@@flavor][@subtext1];
+    @subtext0: @catppuccin[@@flavor][@subtext0];
+    @overlay2: @catppuccin[@@flavor][@overlay2];
+    @overlay1: @catppuccin[@@flavor][@overlay1];
+    @overlay0: @catppuccin[@@flavor][@overlay0];
+    @surface2: @catppuccin[@@flavor][@surface2];
+    @surface1: @catppuccin[@@flavor][@surface1];
+    @surface0: @catppuccin[@@flavor][@surface0];
+    @base: @catppuccin[@@flavor][@base];
+    @mantle: @catppuccin[@@flavor][@mantle];
+    @crust: @catppuccin[@@flavor][@crust];
+    @accent: @catppuccin[@@flavor][@@accentColor];
+  }
+}
+
+// 02 — Semantic tokens: the role names an adapter styles against, so a site rule
+// names a job ("canvas", "ink-muted", "line-disabled") instead of a palette step.
+//
+// Call it after `#lib.palette()`, in the same scope: it only aliases the palette
+// variables that `#lib.palette()` binds, which is what lets one adapter switch
+// flavor without touching a single rule. Values are never written here — every
+// role resolves to a palette step of `src/lib/palette.less`, or to `fade()` of
+// one; `npm run verify:palette` fails if a shared module carries a literal.
+//
+// Naming: a role is solid unless it ends in `-surface` (a translucent tint) or
+// `-rgb` (the same colour as `R, G, B`, for the site-native token shapes listed
+// in docs/design/palette.md).
+//
+// A website that distinguishes finer than these roles (upvote versus downvote,
+// a brand colour of its own, an icon tint) defines that token in its adapter,
+// expressed in palette steps — see docs/design/palette.md, "Website-specific
+// distinctions".
+
+#lib {
+  .semantics() {
+    // backgrounds
+    @canvas: @base;                  // page background
+    @canvas-alt: @mantle;            // chapter: header, sidebar, comment area
+    @canvas-deep: @crust;            // well: media, code, scrollbar track
+
+    // surfaces
+    @surface: @surface0;             // raised block: card, field, menu
+    @surface-alt: @surface1;         // raised block, stronger
+    @surface-hover: @surface1;       // hovered block
+    @surface-active: @surface2;      // pressed block
+    @surface-selected: @surface2;    // selected row or tab
+    @surface-disabled: @mantle;      // disabled control
+    @overlay: @overlay0;             // scrim, neutral overlay, secondary icon
+
+    // text
+    @ink: @text;                     // primary text
+    @ink-muted: @subtext0;           // secondary text, timestamps, meta
+    @ink-faint: @overlay2;           // placeholder, hint
+    @ink-disabled: @overlay0;        // disabled text
+    @ink-on-accent: @crust;          // text drawn on an accent fill
+
+    // borders and dividers
+    @line: @surface1;                // default border
+    @line-strong: @surface2;         // emphasized border, scrollbar thumb
+    @line-faint: @surface0;          // faint divider
+    @line-disabled: @surface0;       // border of a disabled control
+
+    // accent (the user-selected colour) and focus
+    @accent-ink: @accent;            // link, primary icon, accent text
+    @accent-fill: @accent;           // primary button background
+    @accent-hover: @lavender;        // accent text/icon on hover
+    @focus-ring: @accent;            // keyboard focus indicator
+    @accent-surface: fade(@accent, 22%);        // tinted background
+    @accent-surface-hover: fade(@accent, 32%);  // tinted background, hovered
+
+    // status
+    @success: @green;
+    @warning: @yellow;
+    @error: @red;
+    @info: @sky;
+    @success-surface: fade(@green, 22%);
+    @warning-surface: fade(@yellow, 22%);
+    @error-surface: fade(@red, 22%);
+    @info-surface: fade(@sky, 22%);
+
+    // RGB triplets of every solid role, comma separated: the shape site-native
+    // tokens use for `rgb(var(--token) / α)` or `rgba(var(--token), α)`.
+    @canvas-rgb: red(@canvas), green(@canvas), blue(@canvas);
+    @canvas-alt-rgb: red(@canvas-alt), green(@canvas-alt), blue(@canvas-alt);
+    @canvas-deep-rgb: red(@canvas-deep), green(@canvas-deep), blue(@canvas-deep);
+    @surface-rgb: red(@surface), green(@surface), blue(@surface);
+    @surface-alt-rgb: red(@surface-alt), green(@surface-alt), blue(@surface-alt);
+    @surface-hover-rgb: red(@surface-hover), green(@surface-hover), blue(@surface-hover);
+    @surface-active-rgb: red(@surface-active), green(@surface-active), blue(@surface-active);
+    @surface-selected-rgb: red(@surface-selected), green(@surface-selected), blue(@surface-selected);
+    @surface-disabled-rgb: red(@surface-disabled), green(@surface-disabled), blue(@surface-disabled);
+    @overlay-rgb: red(@overlay), green(@overlay), blue(@overlay);
+    @ink-rgb: red(@ink), green(@ink), blue(@ink);
+    @ink-muted-rgb: red(@ink-muted), green(@ink-muted), blue(@ink-muted);
+    @ink-faint-rgb: red(@ink-faint), green(@ink-faint), blue(@ink-faint);
+    @ink-disabled-rgb: red(@ink-disabled), green(@ink-disabled), blue(@ink-disabled);
+    @ink-on-accent-rgb: red(@ink-on-accent), green(@ink-on-accent), blue(@ink-on-accent);
+    @line-rgb: red(@line), green(@line), blue(@line);
+    @line-strong-rgb: red(@line-strong), green(@line-strong), blue(@line-strong);
+    @line-faint-rgb: red(@line-faint), green(@line-faint), blue(@line-faint);
+    @line-disabled-rgb: red(@line-disabled), green(@line-disabled), blue(@line-disabled);
+    @accent-ink-rgb: red(@accent-ink), green(@accent-ink), blue(@accent-ink);
+    @accent-fill-rgb: red(@accent-fill), green(@accent-fill), blue(@accent-fill);
+    @accent-hover-rgb: red(@accent-hover), green(@accent-hover), blue(@accent-hover);
+    @focus-ring-rgb: red(@focus-ring), green(@focus-ring), blue(@focus-ring);
+    @success-rgb: red(@success), green(@success), blue(@success);
+    @warning-rgb: red(@warning), green(@warning), blue(@warning);
+    @error-rgb: red(@error), green(@error), blue(@error);
+    @info-rgb: red(@info), green(@info), blue(@info);
+  }
+
+  // Flavor-driven `color-scheme`, so the browser paints scrollbars, form
+  // controls and the canvas to match Latte (light) or the three dark flavors.
+  // In `themeMode: "auto"` the build calls an adapter's body inside a
+  // `prefers-color-scheme` branch, so `@flavor` is that branch's flavor and this
+  // mixin reports the matching scheme without adapter-side conditions.
+  .scheme() {
+    :root,
+    html {
+      color-scheme: if(@flavor = latte, light, dark) !important;
+    }
+  }
+
+  // The token shape shadcn/ui and Tailwind themes consume: an HSL triplet without
+  // the `hsl()` wrapper, one decimal, exactly what the site's own stylesheet
+  // writes (`--background: 240 21.1% 14.9%`, consumed as `hsl(var(--background))`).
+  // Sharing it keeps an adapter's token override readable and palette-derived;
+  // the one decimal matches the convention so the emitted CSS looks like the
+  // site's own (docs/design/palette.md, "token shapes").
+  .hsl-triplet(@name; @color) {
+    @h: round(hue(@color));
+    @s: round(saturation(@color), 1);
+    @l: round(lightness(@color), 1);
+    --@{name}: ~"@{h} @{s} @{l}" !important;
+  }
+}
+
+// 03 — Square UI engine: the collection's zero-radius policy, switchable.
+//
+// `@squareUI` is a standard `checkbox` variable every artifact ships (generated by
+// build/build.mjs, default 1). With it off, every mixin here compiles to nothing,
+// so a user can keep a style's palette and typography without squaring the site's
+// interface.
+//
+// Three routes, in the order the audit says to prefer them:
+//
+//   1. `#lib.square-tokens(0px; radius-5, radius-md, …)` zeroes the site's own
+//      radius tokens (`--card-corner-radius`, `--radius-md`,
+//      `--semi-border-radius-*`, …). This is the only route that reaches geometry a
+//      selector cannot: id 30 (Facebook) rounds cards inside `clip-path` reading
+//      `--card-corner-radius`, and it is the only route immune to selector
+//      specificity.
+//   2. `#lib.square()` resets `border-radius` on every element, pseudo-element and
+//      the control pseudos (`::file-selector-button`, scrollbar, slider, progress)
+//      that a bare `*` does not reach. The four logical corner longhands are set
+//      too: the shorthand already covers them at computed-value time, the explicit
+//      longhands only matter when a site sets one on an equal-specificity selector.
+//   3. `#lib.square-hard()` repeats the reset on `:root:root`-escalated selectors,
+//      for sites whose own `!important` radius rules outrank the plain reset
+//      (id 30's own comment: `*` at specificity 0,0,0 lost to twelve `!important`
+//      rules, hence the escalation).
+//
+// What no route can do — recorded here instead of pretended:
+//   * a site rule that is more specific *and* `!important` beats the plain reset
+//     (the fixture measures `#hostile-card` still at 24px while `#lib.square()` is
+//     in use);
+//   * an id-selector `!important` radius rule beats even `square-hard()`
+//     (`:root:root` is 0,2,0);
+//   * `clip-path`/`mask`/SVG geometry is untouched unless it reads a token route 1
+//     zeroes (id 30's does); ids 76/87 instead declare
+//     `border-radius: revert !important`, which no reset outranks by specificity;
+//   * UA-internal control parts (a range thumb's own painting, native checkbox and
+//     radio rendering) keep whatever the engine draws.
+//
+// Exceptions live in the adapter, not here: an adapter that needs round geometry on
+// a functional or content-bearing element re-declares it after this reset and
+// documents it (`docs/design/square-ui.md`, "Documented exceptions").
+
+#lib {
+  .square() when (@squareUI = 1) {
+    *,
+    *::before,
+    *::after {
+      border-radius: 0 !important;
+      border-start-start-radius: 0 !important;
+      border-start-end-radius: 0 !important;
+      border-end-start-radius: 0 !important;
+      border-end-end-radius: 0 !important;
+    }
+
+    ::-webkit-scrollbar-thumb,
+    ::-webkit-scrollbar-corner,
+    ::-webkit-slider-thumb,
+    ::-webkit-slider-runnable-track,
+    ::-webkit-progress-bar,
+    ::-webkit-progress-value,
+    ::-moz-range-thumb,
+    ::-moz-range-track,
+    ::-moz-progress-bar,
+    ::file-selector-button {
+      border-radius: 0 !important;
+    }
+  }
+
+  .square() when (@squareUI = 0) {}
+
+  .square-hard() when (@squareUI = 1) {
+    :root:root,
+    :root:root *,
+    :root:root *::before,
+    :root:root *::after {
+      border-radius: 0 !important;
+      border-start-start-radius: 0 !important;
+      border-start-end-radius: 0 !important;
+      border-end-start-radius: 0 !important;
+      border-end-end-radius: 0 !important;
+    }
+
+    :root:root::-webkit-scrollbar-thumb,
+    :root:root *::-webkit-scrollbar-thumb,
+    :root:root *::-webkit-scrollbar-corner,
+    :root:root *::-webkit-slider-thumb,
+    :root:root *::-webkit-slider-runnable-track,
+    :root:root *::-webkit-progress-bar,
+    :root:root *::-webkit-progress-value,
+    :root:root *::-moz-range-thumb,
+    :root:root *::-moz-range-track,
+    :root:root *::-moz-progress-bar,
+    :root:root *::file-selector-button {
+      border-radius: 0 !important;
+    }
+  }
+
+  .square-hard() when (@squareUI = 0) {}
+
+  // The first argument is the value your baseline declared (`0` or `0px`) so the
+  // fidelity diff stays clean; the rest are the site's own radius tokens, taken
+  // from the audit's per-site radius inventory (docs/design/square-ui.md). The
+  // declarations are `!important`: a site rule reading the token would otherwise
+  // keep its own value.
+  //
+  // The mixin emits one rule on `:root, html, body, body *` — the union of the
+  // selector lists the baseline styles used for these tokens (id 30/82:
+  // `:root, body, body *`, id 84 similar). A site that needs another scope writes
+  // the declarations in its adapter and documents them; a bare mixin call at the
+  // top level would emit declarations outside any ruleset, which no browser
+  // applies (`npm run check` fails on that).
+  .square-tokens(@zero; @names...) when (@squareUI = 1) {
+    :root,
+    html,
+    body,
+    body * {
+      each(@names, {
+        --@{value}: @zero !important;
+      });
+    }
+  }
+
+  .square-tokens(@zero; @names...) when (@squareUI = 0) {}
+}
+
+// 04 — Typography engine: Maple Mono NF CN first, switchable.
+//
+// `@typography` is a standard `checkbox` variable every artifact ships (generated
+// by build/build.mjs, default 1). With it off, no `font-family` is set at all.
+//
+// Family names verified against the official v7.9 release files with `fc-scan`
+// (docs/design/typography.md): "Maple Mono NF CN" (Nerd Font icons + CJK),
+// "Maple Mono NF" (icons), "Maple Mono" (plain), "Maple Mono NL" (no ligatures).
+// "Maple Mono CN" follows the documented naming rule (`base + locale`), the same
+// rule the verified `NF-CN` file follows.
+//
+// Covered surfaces — code and machine text, plus plain form values:
+//   code, pre, kbd, samp, code/pre descendants that are editable, textarea, and
+//   the single-line input types.
+// Deliberately not covered, so nothing functional breaks:
+//   prose (body text keeps the site's font), rich-text editors
+//   (`[contenteditable]` outside `pre`/`code` — Gmail, ChatGPT and friends),
+//   `select` (its options are usually prose labels), icon-font elements
+//   (Material Symbols and friends), SVG, images, video and emoji.
+//
+// No `@font-face` and no URL: the font is installed by the user, because a
+// webfont would be a runtime network fetch, which the collection forbids (0006).
+// Weight, style, size, line-height and letter-spacing are never set, so a site
+// keeps its hierarchy, its italics and its `font-weight` tokens.
+//
+// The stack falls through per script: Maple families first, then system
+// monoscripts (Vietnamese-capable), then CJK monoscripts, then the generic
+// keyword. Hangul is not in the CN build and emoji are not in the font at all;
+// both are served by the operating system's own fallback, which is why no emoji
+// or Korean family is pinned here (measured, docs/design/typography.md).
+
+#lib {
+  .typography() when (@typography = 1) {
+    @font-stack: "Maple Mono NF CN", "Maple Mono NF", "Maple Mono CN",
+      "Maple Mono", "Maple Mono NL", ui-monospace, "SFMono-Regular", Menlo,
+      Consolas, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC",
+      "Sarasa Mono SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei",
+      "Malgun Gothic", monospace;
+
+    code,
+    pre,
+    kbd,
+    samp,
+    pre [contenteditable],
+    code [contenteditable],
+    textarea,
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    input[type="password"],
+    input[type="url"],
+    input[type="tel"],
+    input[type="number"] {
+      // `!important` for the same reason the square engine uses it: a site rule
+      // that names a font for its own code block is a class selector and would
+      // otherwise win (measured, docs/design/typography.md).
+      font-family: @font-stack !important;
+    }
+  }
+
+  .typography() when (@typography = 0) {}
+}
+
+
+@-moz-document domain("news.ycombinator.com") {
+  #catppuccin(@flavor);
+  #catppuccin(@flavor) {
+    #lib.palette();
+
+    // news.ycombinator.com — Hacker News.
+    //
+    // HN is a server-rendered, table-based page: the shell is painted with HTML
+    // `bgcolor` attributes (#f6f6ef on #hnmain, #ff6600 on the header bar), which any
+    // author rule overrides, and news.css itself only sets typography and link
+    // colours. So the port states colours and nothing else: no width, no padding, no
+    // display, and the voting arrow (a background image on .votearrow) is untouched.
+    //
+    // There is no baseline style for this website in the migration export, so this
+    // adapter has no `baseline` pointer in meta.json and `npm run check` compares it
+    // against nothing; the live measurement is the evidence instead:
+    // docs/evidence/news.ycombinator.com/live-report.json.
+
+    // mocha/macchiato/frappe -> dark, latte -> light.
+    #lib.scheme();
+    #lib.semantics();
+
+    html,
+    body {
+      background-color: @canvas !important;
+      color: @ink !important;
+    }
+
+    // The beige shell (#f6f6ef) and the orange header bar (#ff6600).
+    #hnmain {
+      background-color: @canvas !important;
+    }
+
+    #hnmain > tbody > tr:first-child > td {
+      background-color: @surface0 !important;
+    }
+
+    // Text roles. news.css colours `body`, `td` and every component class #828282,
+    // so the roles are stated per component rather than once on `td`.
+    body,
+    td,
+    .default,
+    .title,
+    .comment,
+    .commtext,
+    .toptext,
+    .pagetop {
+      color: @ink !important;
+    }
+
+    .subtext,
+    .subtext td,
+    .comhead,
+    .sitebit,
+    .sitestr,
+    .age,
+    .rank,
+    .score,
+    .hnmore,
+    .morelink,
+    .yclinks {
+      color: @ink-muted !important;
+    }
+
+    // Links: the accent for the story titles and everything else, a quieter step for
+    // visited ones, and the metadata keeps its own colour.
+    a:link,
+    a:visited,
+    .titleline > a:link,
+    .titleline > a:visited {
+      color: @accent-ink !important;
+    }
+
+    a:visited {
+      color: @mauve !important;
+    }
+
+    .subtext a:link,
+    .subtext a:visited,
+    .comhead a:link,
+    .comhead a:visited,
+    .sitestr a:link,
+    .sitestr a:visited,
+    .yclinks a:link,
+    .yclinks a:visited,
+    .hnmore a:link,
+    .morelink:link,
+    .morelink:visited {
+      color: @ink-muted !important;
+    }
+
+    // Comment depth: news.css walks .c00 (darkest) to .cdd (lightest) with grey
+    // literals. The ladder keeps the ordering readable on the dark canvas.
+    .c00 { color: @ink !important; }
+    .c5a { color: @subtext1 !important; }
+    .c73 { color: @subtext0 !important; }
+    .c82 { color: @subtext0 !important; }
+    .c88 { color: @overlay2 !important; }
+    .c9c { color: @overlay2 !important; }
+    .cae { color: @overlay1 !important; }
+    .cbe { color: @overlay1 !important; }
+    .cce { color: @overlay0 !important; }
+    .cdd { color: @overlay0 !important; }
+
+    // The header bar's own text, and the highlighted tab.
+    .pagetop,
+    .pagetop a:link,
+    .pagetop a:visited {
+      color: @ink !important;
+    }
+
+    .topsel a:link,
+    .topsel a:visited {
+      color: @ink !important;
+    }
+
+    // Forms: the search box, the textareas of the reply forms and their read-only
+    // preview fields. No border is added, so the box keeps its size.
+    input,
+    textarea {
+      background-color: @surface !important;
+      color: @ink !important;
+      border-color: @line !important;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: @ink-faint !important;
+    }
+
+    // Code blocks in comments and profile pages (news.css styles `pre`).
+    pre {
+      background-color: @canvas-alt !important;
+      color: @ink !important;
+    }
+
+    ::selection {
+      background-color: fade(@accent, 35%) !important;
+      color: @ink !important;
+    }
+
+    #lib.square();
+    #lib.typography();
+  }
+}

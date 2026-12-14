@@ -1,0 +1,41 @@
+// Proof-of-concept adapter for the architecture gate (docs/design/architecture.md).
+// It is deliberately tiny: one canvas, one raised block, one accent use and the
+// shared square/typography policy. It is never shipped — `tools/verify-architecture.mjs`
+// builds it into a temporary directory and asserts the architecture's guarantees.
+//
+// Reference for the conventions of a real adapter: docs/design/architecture.md.
+//
+// Every adapter body runs inside a mixin that has already called
+// `#lib.palette()` (see build/build.mjs). `#lib.semantics()` adds the role
+// aliases this file styles against.
+
+#lib.scheme();
+#lib.semantics();
+
+html {
+  background-color: @canvas !important;
+  color: @ink !important;
+}
+
+body {
+  background-color: @canvas !important;
+  color: @ink !important;
+}
+
+.card {
+  background-color: @surface !important;
+  color: @ink !important;
+  border: 1px solid @line !important;
+}
+
+a {
+  color: @accent-ink !important;
+}
+
+::selection {
+  background-color: fade(@accent, 35%);
+  color: @ink;
+}
+
+#lib.square();
+#lib.typography();

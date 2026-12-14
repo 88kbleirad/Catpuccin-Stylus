@@ -1,0 +1,51 @@
+<!-- Synthetic page for src/sites/youtube.com/style.less: the masthead and guide
+     frames, the search box, a filled button and the Subscribe button, a video
+     card, the comment box, a live-chat row with an owner chip, the permission
+     bar and the ambient-mode layers. Not a copy of the live DOM — it is the
+     contract the adapter must keep; the live pages are measured by
+     `npm run verify:live:rendered` (docs/evidence/youtube.com/live-rendered.json). -->
+<ytd-app>
+  <ytd-masthead><div id="masthead-container"><div id="background" class="ytd-masthead"></div></div></ytd-masthead>
+  <ytd-mini-guide-renderer><a href="/" class="guide-icon">Home</a></ytd-mini-guide-renderer>
+
+  <yt-searchbox>
+    <div class="ytSearchboxComponentInputContainer">
+      <div class="ytSearchboxComponentInputBox"><input class="ytSearchboxComponentInput" placeholder="Search" /></div>
+    </div>
+    <div class="ytSearchboxComponentSuggestionsContainer">
+      <div class="ytSuggestionComponentSuggestion">suggestion</div>
+    </div>
+  </yt-searchbox>
+
+  <button class="ytSpecButtonShapeNextFilled">Subscribe</button>
+  <div id="subscribe-button"><button>Subscribe</button></div>
+
+  <ytd-video-renderer>
+    <a id="video-title-link" href="/watch?v=x"><h3 id="video-title"><yt-formatted-string>Title</yt-formatted-string></h3></a>
+    <div id="metadata-line"><span>1M views</span></div>
+  </ytd-video-renderer>
+
+  <ytd-comment-view-model>
+    <div id="content-text">text <a href="/watch?v=x">link</a></div>
+    <div id="author-text">author</div>
+    <div id="published-time-text">2 hours ago</div>
+  </ytd-comment-view-model>
+  <ytd-comment-simplebox-renderer>
+    <div id="placeholder-area">Add a comment</div>
+    <div id="contenteditable-root" contenteditable="true"></div>
+  </ytd-comment-simplebox-renderer>
+
+  <yt-live-chat-item-list-renderer>
+    <div id="items">
+      <yt-live-chat-text-message-renderer>
+        <yt-live-chat-author-chip is-owner><span id="author-name">owner</span></yt-live-chat-author-chip>
+      </yt-live-chat-text-message-renderer>
+    </div>
+  </yt-live-chat-item-list-renderer>
+
+  <ytd-permission-role-bottom-bar-renderer>Permissions</ytd-permission-role-bottom-bar-renderer>
+  <div id="cinematics-container"><div id="cinematics"></div></div>
+
+  <pre>code sample</pre>
+  <label><input type="checkbox" checked /> <input type="radio" checked /></label>
+</ytd-app>
