@@ -94,6 +94,10 @@ jobs:
         uses: ./.github/actions/setup-typography
       - name: install dependencies
         run: npm ci
+      - name: build
+        run: npm run build
+      - name: check generated styles
+        run: npm run check
       - name: validation matrix
         run: npm run test:validate
       - name: injection benchmark
