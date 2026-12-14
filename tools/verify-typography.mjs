@@ -114,6 +114,7 @@ async function verify() {
       const el = document.createElement("code");
       el.className = "code-surface";
       el.id = name;
+      el.dataset.probe = `sample-${name}`;
       el.textContent = text;
       document.body.append(el);
     }
@@ -161,10 +162,10 @@ async function verify() {
   };
 
   const html = await readFile(PAGE, "utf8");
-  const pages = [];
-  for (const typography of ["1", "0"]) {
+  const pages = { native: html };
+  for (const [state, typography] of [["on", "1"], ["off", "0"]]) {
     const css = unwrapDocument(await compileArtifact(fixture.file, { ...selectionsFromArtifact(fixture.file), typography }));
-    pages.push(html.replace("</head>", `<style>${css}</style></head>`));
+    pages[state] = html.replace("</head>", `<style>${css}</style></head>`);
   }
   const { installed, missing } = await fontEnvironments(workRoot);
   const browserVersion = execFileSync(CHROME, ["--version"], { encoding: "utf8" }).trim();
@@ -173,8 +174,9 @@ async function verify() {
   const host = `${os} | ${browserVersion} | ${inventory}`;
   console.log(`Typography environment: ${host}`);
 
-  function checkFaces(fonts, key, scenario, enabled, env) {
-    const label = `${scenario}/${enabled ? "on" : "off"}/${key}`;
+  function checkFaces(fonts, key, scenario, state, covers) {
+    const label = `${scenario}/${state}/${key}`;
+    const enabled = state === "on";
     const primary = scenario === "installed" && enabled && !["hangul", "emoji"].includes(key);
     const style = key === "bold" ? "Bold" : key === "italic-em" ? "Italic" : "Regular";
     if (!fonts.length) fail(label, "no rendered glyphs");
@@ -183,24 +185,47 @@ async function verify() {
       if (primary) {
         if (familyName !== VERIFIED_FAMILIES[0] || postScriptName !== `MapleMono-NF-CN-${style}`)
           fail(label, `expected Maple Mono NF CN ${style}, rendered ${postScriptName}`);
-      } else if (familyName.startsWith("Maple Mono")) fail(label, `unexpected Maple face ${postScriptName}`);
-      if (!enabled || !samples[key]) continue;
-      // Chromium counts missing-glyph boxes too. Require the face to cover the sample.
-      const charset = [...new Set(samples[key])].map((c) => c.codePointAt(0).toString(16)).join(" ");
-      if (!fontList(env, `:charset=${charset}`).some((line) => line.startsWith(`${familyName}|${postScriptName}|`)))
-        fail(label, `${postScriptName} lacks sample coverage`);
-      if (scenario === "missing" && ["latin", "vietnamese", "cjk"].includes(key) && !FALLBACK_HINTS.includes(familyName))
+      } else if ((enabled || scenario === "missing") && familyName.startsWith("Maple Mono")) fail(label, `unexpected Maple face ${postScriptName}`);
+      if (!samples[key]) continue;
+      // Site fonts can shape accents from combining marks. Keep ON strict.
+      const text = samples[key];
+      const face = `${familyName}|${postScriptName}|`;
+      if (!covers(face, text) && (enabled || !covers(face, text.normalize("NFD")))) fail(label, `${postScriptName} lacks sample coverage`);
+      if (enabled && scenario === "missing" && ["latin", "vietnamese", "cjk"].includes(key) && !FALLBACK_HINTS.includes(familyName))
         fail(label, `unexpected fallback ${familyName}`);
     }
   }
 
+  // Chromium can pick Maple for a native generic family. Compare the same
+  // profile's site-only page before deciding whether the switch leaked a rule.
+  function checkDisabled({ native, off }, scenario) {
+    for (const [key, element] of Object.entries(native.elements)) {
+      for (const prop of ["family", ...TYPO_PROPS]) {
+        const actual = off.elements[key]?.[prop];
+        if (actual !== element[prop]) fail(`${scenario}/off/${key}`, `${prop} differs from native: ${element[prop]} -> ${actual}`);
+      }
+    }
+    for (const [key, faces] of Object.entries(native.faces)) {
+      if (faces !== off.faces[key]) fail(`${scenario}/off/${key}`, `rendered faces differ from native: ${faces} -> ${off.faces[key]}`);
+    }
+  }
+
   const run = async (scenario, env) => {
+    // Fontconfig inventory is constant across the three pages of this profile.
+    const coverage = new Map();
+    function covers(face, text) {
+      if (!coverage.has(text)) {
+        const charset = [...new Set(text)].map((c) => c.codePointAt(0).toString(16)).join(" ");
+        coverage.set(text, fontList(env, `:charset=${charset}`));
+      }
+      return coverage.get(text).some((line) => line.startsWith(face));
+    }
     const match = execFileSync("fc-match", [VERIFIED_FAMILIES[0]], { env, encoding: "utf8" }).trim();
     console.log(`${scenario} fc-match: ${match}`);
     const chrome = await connect({ env, hideScrollbars: false, args: [`--user-data-dir=${join(workRoot, scenario)}`] });
-    const results = [];
+    const results = {};
     try {
-      for (const [index, content] of pages.entries()) {
+      for (const [state, content] of Object.entries(pages)) {
         const page = await chrome.newPage();
         const { frameTree } = await page.call("Page.getFrameTree");
         await page.call("Page.setDocumentContent", { frameId: frameTree.frame.id, html: content });
@@ -208,26 +233,28 @@ async function verify() {
         await page.call("DOM.enable");
         await page.call("CSS.enable");
         const { root } = await page.call("DOM.getDocument");
-        const evidence = [];
+        result.faces = {};
         for (const key of [...Object.keys(samples), "code", ...INHERITED]) {
           const selector = samples[key] ? `#${key}` : `[data-probe="${key}"]`;
           const { nodeId } = await page.call("DOM.querySelector", { nodeId: root.nodeId, selector });
           const { fonts } = await page.call("CSS.getPlatformFontsForNode", { nodeId });
-          checkFaces(fonts, key, scenario, index === 0, env);
-          for (const font of fonts) evidence.push(`${key}=${font.postScriptName}(${font.glyphCount})`);
+          checkFaces(fonts, key, scenario, state, covers);
+          result.faces[key] = fonts.map((font) => `${font.postScriptName}(${font.glyphCount})`).sort().join(",");
         }
-        console.log(`${scenario}/${index ? "off" : "on"}: ${evidence.join(" ")}`);
-        results.push(result);
+        const evidence = Object.entries(result.faces).map(([key, faces]) => `${key}=${faces}`);
+        console.log(`${scenario}/${state}: ${evidence.join(" ")}`);
+        results[state] = result;
         await page.close();
       }
     } finally {
       await chrome.close();
     }
+    checkDisabled(results, scenario);
     return results;
   };
 
-  const [on, off] = await run("installed", process.env);
-  const [withoutFont, withoutOff] = await run("missing", missing);
+  const { on, off } = await run("installed", process.env);
+  const { on: withoutFont, off: withoutOff } = await run("missing", missing);
   const rows = [];
   for (const name of ["hangul", "emoji"]) {
     const metrics = on.metrics[name];

@@ -40,6 +40,15 @@ Maple families through a process-specific Fontconfig configuration in the second
 browser. Both profiles exercise the compiled fixture with both switch states.
 [CSS.getPlatformFontsForNode](https://chromedevtools.github.io/devtools-protocol/tot/CSS/#method-getPlatformFontsForNode)
 provides the local face and glyph counts. `fc-list :charset=` checks coverage.
+In [PR run 49274618650](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/49274618650),
+Chromium rendered six CJK glyphs with Maple while the switch was off. A generic
+family can resolve to Maple. Compare the disabled page with a site-only page in
+each profile, including computed typography, PostScript names and glyph counts.
+The isolated profile must reject Maple in every state.
+For native and disabled pages, a face can cover the original sample or its
+canonical decomposition. DejaVu Sans Mono lacks precomposed `ế` (U+1EBF) on
+the reference host but covers the decomposed sample. Both pages rendered 16
+Vietnamese glyphs. The enabled stack must still cover the original code points.
 The [reference table](../typography.md#7-measurements) keeps its original
 measurements. Ordinary checks validate the row contract, evidence digest and
 reference host record. Exact comparison also requires matching OS, Chromium and
@@ -55,8 +64,10 @@ jobs would lose coverage of current Chrome in the live and installation gates.
 
 Run `npm run verify:typography`, `npm run test:typography` and `npm run test:validate`.
 Negative scenarios remove the required faces, force a different rendered face,
-keep the switch on, force proportional fallback or corrupt the reference in a
-temporary copy. Run `npm run verify:typography -- --reference` on the recorded host.
+keep the switch on, force proportional fallback, override the disabled family,
+change the disabled face or corrupt the reference in a temporary copy. A site
+stack with Maple as CJK fallback must pass. Run `npm run verify:typography -- --reference`
+on the recorded host.
 
 ## Limitations
 

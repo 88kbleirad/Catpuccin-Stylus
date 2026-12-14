@@ -185,12 +185,17 @@ Each environment gets a fresh Chromium profile. `fc-list` checks the installed
 faces and then confirms that Fontconfig excludes every Maple family in the second
 process. `fc-match` is logged for diagnosis. With the switch on, separate Latin,
 Vietnamese and CJK nodes must use the intended local face and cover all sample
-characters. The fallback run requires mono fallback faces. The switch-off run
-must restore site fonts. Bold and italic probes require the actual variants.
+characters. The fallback run requires mono fallback faces. Bold and italic
+probes require the actual variants. Each profile also loads the page with only
+its own CSS. With the switch off, computed families and typography properties
+must match that page. The rendered PostScript names and glyph counts must also
+match for each font sample, with character coverage checked in all three states.
+Chromium may choose Maple for native CJK fallback only in the installed profile.
 Ordinary CI checks the reference host record, row schema and SHA-256 of the
 reviewed table. Use `--reference` on the matching host for exact live comparison.
 Review changes to reference evidence explicitly. Neither command rewrites it.
-Run `npm run test:typography` to exercise five failure paths in a temporary copy.
+Run `npm run test:typography` to exercise native Maple fallback and seven failure
+paths in a temporary copy.
 
 * `npm run verify:typography` — declaration diff (only `font-family` may differ
   when the switch flips, in the fixture and every shipped adapter), stack

@@ -11,7 +11,9 @@ const dir = await mkdtemp(join(tmpdir(), "typography-negative-"));
 const page = "docs/design/poc/typography.test/page.html";
 const doc = "docs/design/typography.md";
 
-async function reject(name, expected, { file, from, to, env = process.env }) {
+const style = "docs/design/poc/typography.test/style.less";
+
+async function run(name, { file, from, to, env = process.env }) {
   if (file) {
     const original = await readFile(join(root, file), "utf8");
     const changed = original.replace(from, to);
@@ -20,6 +22,11 @@ async function reject(name, expected, { file, from, to, env = process.env }) {
   }
   const result = spawnSync(process.execPath, ["tools/verify-typography.mjs"], { cwd: dir, env, encoding: "utf8" });
   if (file) await cp(join(root, file), join(dir, file));
+  return result;
+}
+
+async function reject(name, expected, mutation) {
+  const result = await run(name, mutation);
   assert.equal(result.status, 1, `${name}: ${result.stderr || result.stdout}`);
   assert.match(result.stderr, expected);
   console.log(`${name}: rejected (${result.stderr.match(expected)[0]})`);
@@ -30,6 +37,28 @@ try {
     await cp(join(root, path), join(dir, path), { recursive: true });
   }
   await symlink(join(root, "node_modules"), join(dir, "node_modules"));
+  // Liberation Mono lacks the CJK sample, so the site's second face must render it.
+  const native = await run("native Maple fallback", {
+    file: page,
+    from: "</style>",
+    to: '#cjk { font-family: "Liberation Mono", "Maple Mono NF CN", monospace; }</style>',
+  });
+  assert.equal(native.status, 0, native.stderr || native.stdout);
+  for (const state of ["native", "off"]) {
+    const row = native.stdout.split("\n").find((line) => line.startsWith(`installed/${state}:`));
+    assert.match(row, /cjk=MapleMono-NF-CN-Regular\(6\)/);
+  }
+  console.log("native Maple fallback: preserved for all six CJK glyphs");
+  await reject("disabled family override", /installed\/off\/code: family differs from native[^\n]+/, {
+    file: style,
+    from: "#lib.typography();",
+    to: "#lib.typography();\ncode when (@typography = 0) { font-family: serif !important; }",
+  });
+  await reject("disabled face substitution", /installed\/off\/latin: rendered faces differ from native[^\n]+/, {
+    file: style,
+    from: "#lib.typography();",
+    to: "#lib.typography();\n#latin when (@typography = 0) { font-weight: 700; }",
+  });
   const { missing } = await fontEnvironments(dir);
   await reject("missing required font", /Maple Mono NF CN Regular unavailable in fc-list/, { env: missing });
   await reject("substituted face", /installed\/on\/latin: expected Maple Mono NF CN Regular, rendered [^\n]+/, {
