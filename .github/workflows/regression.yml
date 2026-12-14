@@ -34,19 +34,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: install Chrome
-        id: chrome
-        uses: browser-actions/setup-chrome@v1
-        with:
-          chrome-version: stable
-      - name: point CHROME at the installed browser
-        run: echo "CHROME=${{ steps.chrome.outputs.chrome-path }}" >> "$GITHUB_ENV"
+      - name: install Chrome, typography fonts and zbar (screenshot redaction)
+        uses: ./.github/actions/setup-typography
       - name: install dependencies
         run: npm ci
-      # Every capture below is redacted as it is taken, which needs zbarimg
-      # (docs/design/decisions/0022-evidence-privacy.md).
-      - name: install zbar (screenshot redaction)
-        run: sudo apt-get update -qq && sudo apt-get install -y -q zbar-tools
       - name: adapter tests
         run: npm run test:adapters
       - name: validation matrix

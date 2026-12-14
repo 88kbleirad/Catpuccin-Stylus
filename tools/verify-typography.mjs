@@ -6,12 +6,12 @@
 //   node tools/verify-typography.mjs            # run the checks
 //   node tools/verify-typography.mjs --report   # print the table used by docs/design/typography.md
 //
-// The browser half runs `docs/design/poc/typography.test/page.html` in headless
-// Chromium twice (switch on/off) and reads, per probe: computed font properties,
-// layout sizes and the number of client rects (wrapping); plus a canvas
-// measurement that resolves which family actually paints a string.
+//   node tools/verify-typography.mjs --reference  # also require the reference host and exact measurements
 
-import { readFile, writeFile, mkdtemp, rm, mkdir } from "node:fs/promises";
+import { readFile, mkdtemp, rm } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { connect } from "./lib/cdp.mjs";
+import { fontEnvironments, fontList, mapleFamilies as VERIFIED_FAMILIES } from "./lib/typography-fonts.mjs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
@@ -25,234 +25,293 @@ const MODULE = join(ROOT, "src", "lib", "typography.less");
 const DOC = join(ROOT, "docs", "design", "typography.md");
 const CHROME = process.env.CHROME ?? "chromium";
 
-// Family names verified against the official v7.9 release files with fc-scan.
-const VERIFIED_FAMILIES = ["Maple Mono NF CN", "Maple Mono NF", "Maple Mono CN", "Maple Mono", "Maple Mono NL"];
 const FALLBACK_HINTS = ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC"];
 // Surfaces the engine must style, and surfaces it must leave alone.
 const TEXT_SURFACES = ["code", "pre", "kbd", "samp", "textarea", "input-text", "input-search", "input-number", "ce-plain-inner"];
 const UNTOUCHED = ["prose", "select", "ce-rich", "icon-font", "svg-icon", "emoji"];
 // Inside a text surface: the family is inherited, the weight/style come from the site.
 const INHERITED = ["bold", "italic-em"];
-const TYPO_PROPS = ["font-size", "font-weight", "font-style", "line-height", "letter-spacing", "font-variant-caps", "text-transform"];
+const TYPO_PROPS = ["fontSize", "fontWeight", "fontStyle", "lineHeight", "letterSpacing", "fontVariantCaps", "textTransform"];
+const digest = (text) => createHash("sha256").update(text).digest("hex");
 
 const failures = [];
 const fail = (scope, message) => failures.push(`${scope}: ${message}`);
 const report = process.argv.includes("--report");
 
 const workRoot = await mkdtemp(join(tmpdir(), "catppuccin-type-"));
-const [fixture] = await build({ siteRoot: join(ROOT, "docs", "design", "poc"), outDir: join(workRoot, "poc"), only: ["typography.test"] });
-const shipped = await build({ outDir: join(workRoot, "shipped") });
-if (!fixture) {
-  console.error("typography gate FAILED (1)\n  - docs/design/poc/typography.test was not built");
-  process.exit(1);
-}
-
-// 1. static: only font-family may differ between the switch states -------------
-
-const declarationsOf = (css) => {
-  const map = new Map();
-  postcss.parse(css).walkDecls((decl) => map.set(`${decl.prop}: ${decl.value.replace(/\s+/g, " ").trim()}${decl.important ? " !important" : ""}`, (map.get(`${decl.prop}: ${decl.value.replace(/\s+/g, " ").trim()}${decl.important ? " !important" : ""}`) ?? 0) + 1));
-  return map;
-};
-
-for (const artifact of [{ ...fixture, kind: "fixture" }, ...shipped.map((s) => ({ ...s, kind: "shipped" }))]) {
-  const base = selectionsFromArtifact(artifact.file);
-  const on = declarationsOf(await compileArtifact(artifact.file, { ...base, typography: "1" }));
-  const off = declarationsOf(await compileArtifact(artifact.file, { ...base, typography: "0" }));
-  const changed = new Set([...on.keys(), ...off.keys()].filter((key) => on.get(key) !== off.get(key)));
-  if (changed.size === 0) fail(`${artifact.slug} (${artifact.kind})`, "the typography switch does not change the output");
-  for (const key of changed) {
-    const prop = key.slice(0, key.indexOf(":"));
-    if (prop !== "font-family") fail(`${artifact.slug} (${artifact.kind})`, `typography changes a non-font-family declaration: ${key}`);
-  }
-  if (![...on.keys()].some((key) => key.startsWith("font-family:"))) {
-    fail(`${artifact.slug} (${artifact.kind})`, "no font-family appears in the compiled artifact with the switch on");
-  }
-  if ([...off.keys()].some((key) => key.startsWith("font-family:"))) {
-    fail(`${artifact.slug} (${artifact.kind})`, "a font-family survives with the switch off");
-  }
-}
-
-// 2. the stack itself ---------------------------------------------------------
-
-// Comments explain the policy and therefore mention @font-face and URL; only real
-// declarations are scanned.
-const moduleSource = (await readFile(MODULE, "utf8"))
-  .replace(/\/\*[\s\S]*?\*\//g, "")
-  .replace(/^\s*\/\/.*$/gm, "");
-if (/url\(/.test(moduleSource) || /@font-face/.test(moduleSource)) {
-  fail("src/lib/typography.less", "the module loads a font at runtime (@font-face/url); the font must be installed locally");
-}
-const fixtureCss = await compileArtifact(fixture.file, selectionsFromArtifact(fixture.file));
-const stack = (fixtureCss.match(/font-family:\s*([^;]+);/)?.[1] ?? "").replace(/\s*!important\s*$/i, "").replace(/\s+/g, " ").trim();
-{
-  const order = VERIFIED_FAMILIES.map((family) => stack.indexOf(`"${family}"`));
-  if (order.some((index) => index === -1)) fail("stack", `the stack is missing a verified family: ${stack}`);
-  else if (order.some((index, i) => i > 0 && index < order[i - 1])) fail("stack", `the verified families are out of order: ${stack}`);
-  for (const hint of FALLBACK_HINTS) {
-    if (!stack.includes(hint)) fail("stack", `the stack has no ${hint} fallback: ${stack}`);
-  }
-  if (!stack.trim().endsWith("monospace")) fail("stack", `the stack does not end in the generic keyword: ${stack}`);
-  if (/url\(|@font-face/.test(fixtureCss)) fail("stack", "the compiled fixture fetches a font");
-}
-
-// 3. browser: two runs --------------------------------------------------------
-
-const probeScript = `<pre id="probe"></pre>
-<script>
-(() => {
-  const measure = (font, text) => {
-    const canvas = document.createElement("canvas");
-    const ctx = canvas.getContext("2d");
-    ctx.font = font;
-    return Number(ctx.measureText(text).width.toFixed(3));
-  };
-  const out = { metrics: {}, elements: {} };
-  const maple = '"Maple Mono NF CN", monospace';
-  const plain = "monospace";
-  const samples = { latin: "Hamburgefonstiv 0123456789", vietnamese: "Tiếng Việt Đặng", cjk: "漢字テキスト", hangul: "한국어", emoji: "😀" };
-  for (const [name, text] of Object.entries(samples)) {
-    out.metrics[name] = { maple: measure("16px " + maple, text), plain: measure("16px " + plain, text) };
-  }
-  out.metrics.fontFaceAvailable = document.fonts.check('16px "Maple Mono NF CN"');
-  for (const el of document.querySelectorAll("[data-probe]")) {
-    const cs = getComputedStyle(el);
-    out.elements[el.dataset.probe] = {
-      family: cs.fontFamily.replace(/\\s+/g, " ").trim(),
-      size: cs.fontSize,
-      weight: cs.fontWeight,
-      style: cs.fontStyle,
-      lineHeight: cs.lineHeight,
-      letterSpacing: cs.letterSpacing,
-      clientWidth: el.clientWidth,
-      clientHeight: el.clientHeight,
-      scrollWidth: el.scrollWidth,
-      scrollHeight: el.scrollHeight,
-      rectWidth: Math.round(el.getBoundingClientRect().width),
-      rectHeight: Math.round(el.getBoundingClientRect().height),
-      rects: el.getClientRects().length,
-      text: (el.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 16),
-    };
-  }
-  document.getElementById("probe").textContent = JSON.stringify(out);
-})();
-</script>`;
-
-const run = async (typography, env = {}) => {
-  const css = unwrapDocument(await compileArtifact(fixture.file, { ...selectionsFromArtifact(fixture.file), typography }));
-  const page = (await readFile(PAGE, "utf8"))
-    .replace("</head>", `<style id="usercss">\n${css}\n</style>\n</head>`)
-    .replace("</body>", `${probeScript}\n</body>`);
-  const file = join(workRoot, `page-${typography}.html`);
-  await writeFile(file, page);
-  const dom = execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--no-sandbox", "--virtual-time-budget=1500", "--dump-dom", `file://${file}`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], env: { ...process.env, ...env } });
-  const json = dom.match(/<pre id="probe">([\s\S]*?)<\/pre>/)?.[1];
-  if (!json) throw new Error("the probe produced no output");
-  return JSON.parse(json.replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " "));
-};
-
-let on = null;
-let off = null;
-let withoutFont = null;
 try {
-  on = await run("1");
-  off = await run("0");
-  // The other half of the acceptance gate: a machine where the family is not
-  // installed. A bare HOME hides the per-user font directory from fontconfig,
-  // leaving the system fonts in place.
-  const bareHome = join(workRoot, "nohome");
-  await mkdir(bareHome, { recursive: true });
-  withoutFont = await run("1", { HOME: bareHome, XDG_DATA_HOME: join(bareHome, ".local/share"), XDG_CACHE_HOME: join(bareHome, ".cache"), XDG_CONFIG_HOME: join(bareHome, ".config") });
-} catch (error) {
-  fail("browser", `${error.message} (CHROME=${CHROME})`);
+  await verify();
+} finally {
+  await rm(workRoot, { recursive: true, force: true });
 }
 
-const rows = [];
-if (on && off) {
-  const mapleInstalled = on.metrics.fontFaceAvailable;
-  const branch = mapleInstalled ? "available" : "fallback";
+async function verify() {
+  const [fixture] = await build({ siteRoot: join(ROOT, "docs", "design", "poc"), outDir: join(workRoot, "poc"), only: ["typography.test"] });
+  const shipped = await build({ outDir: join(workRoot, "shipped") });
+  if (!fixture) throw new Error("docs/design/poc/typography.test was not built");
 
-  // resolution: the first family actually consulted
-  const resolved = (metrics) => (metrics.maple !== metrics.plain ? "Maple Mono NF CN" : "first available fallback");
-  for (const name of ["latin", "vietnamese", "cjk", "hangul", "emoji"]) {
+  // 1. static: only font-family may differ between the switch states -------------
+
+  const declarationsOf = (css) => {
+    const map = new Map();
+    postcss
+      .parse(css)
+      .walkDecls((decl) =>
+        map.set(
+          `${decl.prop}: ${decl.value.replace(/\s+/g, " ").trim()}${decl.important ? " !important" : ""}`,
+          (map.get(`${decl.prop}: ${decl.value.replace(/\s+/g, " ").trim()}${decl.important ? " !important" : ""}`) ?? 0) + 1,
+        ),
+      );
+    return map;
+  };
+
+  for (const artifact of [{ ...fixture, kind: "fixture" }, ...shipped.map((s) => ({ ...s, kind: "shipped" }))]) {
+    const base = selectionsFromArtifact(artifact.file);
+    const on = declarationsOf(await compileArtifact(artifact.file, { ...base, typography: "1" }));
+    const off = declarationsOf(await compileArtifact(artifact.file, { ...base, typography: "0" }));
+    const changed = new Set([...on.keys(), ...off.keys()].filter((key) => on.get(key) !== off.get(key)));
+    if (changed.size === 0) fail(`${artifact.slug} (${artifact.kind})`, "the typography switch does not change the output");
+    for (const key of changed) {
+      const prop = key.slice(0, key.indexOf(":"));
+      if (prop !== "font-family") fail(`${artifact.slug} (${artifact.kind})`, `typography changes a non-font-family declaration: ${key}`);
+    }
+    if (![...on.keys()].some((key) => key.startsWith("font-family:"))) {
+      fail(`${artifact.slug} (${artifact.kind})`, "no font-family appears in the compiled artifact with the switch on");
+    }
+    if ([...off.keys()].some((key) => key.startsWith("font-family:"))) {
+      fail(`${artifact.slug} (${artifact.kind})`, "a font-family survives with the switch off");
+    }
+  }
+
+  // 2. the stack itself ---------------------------------------------------------
+
+  // Comments explain the policy and therefore mention @font-face and URL; only real
+  // declarations are scanned.
+  const moduleSource = (await readFile(MODULE, "utf8")).replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  if (/url\(/.test(moduleSource) || /@font-face/.test(moduleSource)) {
+    fail("src/lib/typography.less", "the module loads a font at runtime (@font-face/url); the font must be installed locally");
+  }
+  const fixtureCss = await compileArtifact(fixture.file, selectionsFromArtifact(fixture.file));
+  const stack = (fixtureCss.match(/font-family:\s*([^;]+);/)?.[1] ?? "")
+    .replace(/\s*!important\s*$/i, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  {
+    const order = VERIFIED_FAMILIES.map((family) => stack.indexOf(`"${family}"`));
+    if (order.some((index) => index === -1)) fail("stack", `the stack is missing a verified family: ${stack}`);
+    else if (order.some((index, i) => i > 0 && index < order[i - 1])) fail("stack", `the verified families are out of order: ${stack}`);
+    for (const hint of FALLBACK_HINTS) {
+      if (!stack.includes(hint)) fail("stack", `the stack has no ${hint} fallback: ${stack}`);
+    }
+    if (!stack.trim().endsWith("monospace")) fail("stack", `the stack does not end in the generic keyword: ${stack}`);
+    if (/url\(|@font-face/.test(fixtureCss)) fail("stack", "the compiled fixture fetches a font");
+  }
+
+  // 3. Render the compiled fixture with both switch states in each font environment.
+  const samples = { latin: "Hamburgefonstiv 0123456789", vietnamese: "Tiếng Việt Đặng", cjk: "漢字テキスト", hangul: "한국어", emoji: "😀" };
+  const probe = async (samples, props) => {
+    for (const [name, text] of Object.entries(samples)) {
+      const el = document.createElement("code");
+      el.className = "code-surface";
+      el.id = name;
+      el.textContent = text;
+      document.body.append(el);
+    }
+    for (const key of ["cjk-wrap", "long-word"]) {
+      const box = document.createElement("code");
+      box.className = "code-surface box";
+      box.dataset.probe = `code-${key}`;
+      box.style.cssText = "display:block;overflow-wrap:anywhere";
+      box.textContent = document.querySelector(`[data-probe="${key}"]`).textContent;
+      document.body.append(box);
+    }
+    await document.fonts.ready;
+    const ctx = document.createElement("canvas").getContext("2d");
+    const measure = (font, text) => {
+      ctx.font = font;
+      return Number(ctx.measureText(text).width.toFixed(3));
+    };
+    const out = { metrics: {}, elements: {} };
+    const maple = '"Maple Mono NF CN", monospace';
+    const plain = "monospace";
+    for (const [name, text] of Object.entries(samples)) {
+      out.metrics[name] = { maple: measure("16px " + maple, text), plain: measure("16px " + plain, text) };
+    }
+    for (const el of document.querySelectorAll("[data-probe]")) {
+      const cs = getComputedStyle(el);
+      out.elements[el.dataset.probe] = {
+        family: cs.fontFamily,
+        ...Object.fromEntries(props.map((key) => [key, cs[key]])),
+        weight: cs.fontWeight,
+        style: cs.fontStyle,
+        clientWidth: el.clientWidth,
+        clientHeight: el.clientHeight,
+        scrollWidth: el.scrollWidth,
+        scrollHeight: el.scrollHeight,
+        rectWidth: Math.round(el.getBoundingClientRect().width),
+        rectHeight: Math.round(el.getBoundingClientRect().height),
+      };
+    }
+    const range = document.createRange();
+    for (const key of ["cjk-wrap", "long-word", "code-cjk-wrap", "code-long-word"]) {
+      range.selectNodeContents(document.querySelector(`[data-probe="${key}"]`));
+      out.elements[key].lines = new Set(Array.from(range.getClientRects(), (rect) => rect.top)).size;
+    }
+    return out;
+  };
+
+  const html = await readFile(PAGE, "utf8");
+  const pages = [];
+  for (const typography of ["1", "0"]) {
+    const css = unwrapDocument(await compileArtifact(fixture.file, { ...selectionsFromArtifact(fixture.file), typography }));
+    pages.push(html.replace("</head>", `<style>${css}</style></head>`));
+  }
+  const { installed, missing } = await fontEnvironments(workRoot);
+  const browserVersion = execFileSync(CHROME, ["--version"], { encoding: "utf8" }).trim();
+  const os = (await readFile("/etc/os-release", "utf8")).match(/^PRETTY_NAME="?([^"\n]+)/m)[1];
+  const inventory = digest(installed.join("\n") + "\n");
+  const host = `${os} | ${browserVersion} | ${inventory}`;
+  console.log(`Typography environment: ${host}`);
+
+  function checkFaces(fonts, key, scenario, enabled, env) {
+    const label = `${scenario}/${enabled ? "on" : "off"}/${key}`;
+    const primary = scenario === "installed" && enabled && !["hangul", "emoji"].includes(key);
+    const style = key === "bold" ? "Bold" : key === "italic-em" ? "Italic" : "Regular";
+    if (!fonts.length) fail(label, "no rendered glyphs");
+    for (const { familyName, postScriptName, glyphCount, isCustomFont } of fonts) {
+      if (isCustomFont || !glyphCount || !postScriptName) fail(label, "expected local glyphs");
+      if (primary) {
+        if (familyName !== VERIFIED_FAMILIES[0] || postScriptName !== `MapleMono-NF-CN-${style}`)
+          fail(label, `expected Maple Mono NF CN ${style}, rendered ${postScriptName}`);
+      } else if (familyName.startsWith("Maple Mono")) fail(label, `unexpected Maple face ${postScriptName}`);
+      if (!enabled || !samples[key]) continue;
+      // Chromium counts missing-glyph boxes too. Require the face to cover the sample.
+      const charset = [...new Set(samples[key])].map((c) => c.codePointAt(0).toString(16)).join(" ");
+      if (!fontList(env, `:charset=${charset}`).some((line) => line.startsWith(`${familyName}|${postScriptName}|`)))
+        fail(label, `${postScriptName} lacks sample coverage`);
+      if (scenario === "missing" && ["latin", "vietnamese", "cjk"].includes(key) && !FALLBACK_HINTS.includes(familyName))
+        fail(label, `unexpected fallback ${familyName}`);
+    }
+  }
+
+  const run = async (scenario, env) => {
+    const match = execFileSync("fc-match", [VERIFIED_FAMILIES[0]], { env, encoding: "utf8" }).trim();
+    console.log(`${scenario} fc-match: ${match}`);
+    const chrome = await connect({ env, hideScrollbars: false, args: [`--user-data-dir=${join(workRoot, scenario)}`] });
+    const results = [];
+    try {
+      for (const [index, content] of pages.entries()) {
+        const page = await chrome.newPage();
+        const { frameTree } = await page.call("Page.getFrameTree");
+        await page.call("Page.setDocumentContent", { frameId: frameTree.frame.id, html: content });
+        const result = await page.evaluateFn(probe, samples, TYPO_PROPS);
+        await page.call("DOM.enable");
+        await page.call("CSS.enable");
+        const { root } = await page.call("DOM.getDocument");
+        const evidence = [];
+        for (const key of [...Object.keys(samples), "code", ...INHERITED]) {
+          const selector = samples[key] ? `#${key}` : `[data-probe="${key}"]`;
+          const { nodeId } = await page.call("DOM.querySelector", { nodeId: root.nodeId, selector });
+          const { fonts } = await page.call("CSS.getPlatformFontsForNode", { nodeId });
+          checkFaces(fonts, key, scenario, index === 0, env);
+          for (const font of fonts) evidence.push(`${key}=${font.postScriptName}(${font.glyphCount})`);
+        }
+        console.log(`${scenario}/${index ? "off" : "on"}: ${evidence.join(" ")}`);
+        results.push(result);
+        await page.close();
+      }
+    } finally {
+      await chrome.close();
+    }
+    return results;
+  };
+
+  const [on, off] = await run("installed", process.env);
+  const [withoutFont, withoutOff] = await run("missing", missing);
+  const rows = [];
+  for (const name of ["hangul", "emoji"]) {
     const metrics = on.metrics[name];
-    if (metrics.maple === 0 && metrics.plain === 0) fail("browser", `the ${name} sample renders at zero width`);
-    if (mapleInstalled && (name === "latin" || name === "cjk") && metrics.maple === metrics.plain) {
-      fail("browser", `Maple Mono NF CN is installed but the ${name} sample measures the same as the fallback (${metrics.maple}px)`);
-    }
-    if (name === "hangul" || name === "emoji") {
-      // Maple Mono NF CN carries neither Hangul nor emoji (checked with
-      // `fc-list :charset=` in the docs), so the OS fallback serves them; a
-      // different number here only means a build with that script is installed.
-      rows.push({ probe: `${name} (script)`, detail: `stack ${metrics.maple}px vs monospace ${metrics.plain}px — OS fallback expected` });
-    }
+    rows.push({ probe: `${name} (script)`, detail: `stack ${metrics.maple}px vs monospace ${metrics.plain}px — OS fallback expected` });
   }
 
-  // surfaces the engine must style
-  for (const key of TEXT_SURFACES) {
-    const element = on.elements[key];
-    if (!element) {
-      fail("browser", `probe ${key} is missing from the page`);
-      continue;
+  function checkLayout(on, off, scenario) {
+    for (const [name, metrics] of Object.entries(on.metrics)) {
+      if (!(metrics.maple > 0 && metrics.plain > 0)) fail(scenario, `${name} renders at zero width`);
     }
-    if (!element.family.includes("Maple Mono NF CN")) fail("browser", `${key} does not use the shared stack: ${element.family}`);
-    if (off.elements[key]?.family === element.family) fail("browser", `${key} uses the same family with the switch off`);
-    // readability: nothing is clipped (a `pre` scrolls horizontally by design and
-    // is measured separately below)
-    if (key !== "pre" && element.scrollWidth > element.clientWidth + 1) {
-      fail("browser", `${key} overflows horizontally: ${element.scrollWidth} > ${element.clientWidth}`);
-    }
-    if (element.scrollHeight > element.clientHeight + 1 && key !== "textarea") {
-      fail("browser", `${key} is clipped vertically: ${element.scrollHeight} > ${element.clientHeight}`);
-    }
-  }
-
-  // inherited inside a text surface: family from the engine, weight/style from the site
-  for (const key of INHERITED) {
-    const element = on.elements[key];
-    if (!element) {
-      fail("browser", `probe ${key} is missing from the page`);
-      continue;
-    }
-    if (!element.family.includes("Maple Mono NF CN")) fail("browser", `${key} does not inherit the shared stack: ${element.family}`);
-    if (element.weight !== off.elements[key]?.weight || element.style !== off.elements[key]?.style) {
-      fail("browser", `${key} changes weight/style with the switch: ${off.elements[key]?.weight}/${off.elements[key]?.style} -> ${element.weight}/${element.style}`);
-    }
-  }
-  if (on.elements.bold?.weight !== "700") fail("browser", `bold inside a code surface is ${on.elements.bold?.weight}, expected 700`);
-  if (on.elements["italic-em"]?.style !== "italic") fail("browser", `italic inside a code surface is ${on.elements["italic-em"]?.style}, expected italic`);
-
-  // surfaces the engine must leave alone
-  for (const key of UNTOUCHED) {
-    const element = on.elements[key];
-    if (!element) {
-      fail("browser", `probe ${key} is missing from the page`);
-      continue;
-    }
-    if (element.family !== off.elements[key]?.family) {
-      fail("browser", `${key} is a functional surface but its family changed: ${off.elements[key]?.family} -> ${element.family}`);
-    }
-    if (element.family.includes("Maple Mono NF CN")) fail("browser", `${key} is not a text surface but got the shared stack`);
-  }
-
-  // semantics preserved: weight, style, size, line-height, letter-spacing
-  for (const [key, element] of Object.entries(on.elements)) {
-    for (const prop of TYPO_PROPS) {
-      if (element[prop.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] !== off.elements[key]?.[prop.replace(/-([a-z])/g, (_, c) => c.toUpperCase())]) {
-        fail("browser", `${key} changes ${prop} with the switch: ${off.elements[key]?.[prop]} -> ${element[prop]}`);
+    // surfaces the engine must style
+    for (const key of TEXT_SURFACES) {
+      const element = on.elements[key];
+      if (!element) {
+        fail(scenario, `probe ${key} is missing from the page`);
+        continue;
+      }
+      if (!element.family.includes("Maple Mono NF CN")) fail(scenario, `${key} does not use the shared stack: ${element.family}`);
+      if (off.elements[key]?.family === element.family) fail(scenario, `${key} uses the same family with the switch off`);
+      if (!element.rectWidth || !element.rectHeight) fail(scenario, `${key} has no visible box`);
+      // readability: nothing is clipped (a `pre` scrolls horizontally by design and
+      // is measured separately below)
+      if (key !== "pre" && element.scrollWidth > element.clientWidth + 1) {
+        fail(scenario, `${key} overflows horizontally: ${element.scrollWidth} > ${element.clientWidth}`);
+      }
+      if (element.scrollHeight > element.clientHeight + 1 && key !== "textarea") {
+        fail(scenario, `${key} is clipped vertically: ${element.scrollHeight} > ${element.clientHeight}`);
       }
     }
-  }
 
-  // wrapping and overflow behaviour
-  const pre = on.elements.pre;
-  if (pre.scrollWidth <= pre.clientWidth) fail("browser", "the long code line no longer scrolls (the narrow pre should overflow horizontally)");
-  if (pre.scrollHeight > pre.clientHeight + 1) fail("browser", `the code block is clipped vertically: ${pre.scrollHeight} > ${pre.clientHeight}`);
-  const cjk = on.elements["cjk-wrap"];
-  if (cjk.scrollHeight <= parseFloat(cjk.lineHeight)) fail("browser", "the CJK paragraph does not wrap onto more than one line");
-  if (on.elements["long-word"].scrollHeight <= parseFloat(on.elements["long-word"].lineHeight)) {
-    fail("browser", "the long unbroken word does not wrap");
+    // inherited inside a text surface: family from the engine, weight/style from the site
+    for (const key of INHERITED) {
+      const element = on.elements[key];
+      if (!element) {
+        fail(scenario, `probe ${key} is missing from the page`);
+        continue;
+      }
+      if (!element.family.includes("Maple Mono NF CN")) fail(scenario, `${key} does not inherit the shared stack: ${element.family}`);
+      if (element.weight !== off.elements[key]?.weight || element.style !== off.elements[key]?.style) {
+        fail(
+          scenario,
+          `${key} changes weight/style with the switch: ${off.elements[key]?.weight}/${off.elements[key]?.style} -> ${element.weight}/${element.style}`,
+        );
+      }
+    }
+    if (on.elements.bold?.weight !== "700") fail(scenario, `bold inside a code surface is ${on.elements.bold?.weight}, expected 700`);
+    if (on.elements["italic-em"]?.style !== "italic") fail(scenario, `italic inside a code surface is ${on.elements["italic-em"]?.style}, expected italic`);
+
+    // surfaces the engine must leave alone
+    for (const key of UNTOUCHED) {
+      const element = on.elements[key];
+      if (!element) {
+        fail(scenario, `probe ${key} is missing from the page`);
+        continue;
+      }
+      if (element.family !== off.elements[key]?.family) {
+        fail(scenario, `${key} is a functional surface but its family changed: ${off.elements[key]?.family} -> ${element.family}`);
+      }
+      if (element.family.includes("Maple Mono NF CN")) fail(scenario, `${key} is not a text surface but got the shared stack`);
+    }
+
+    // semantics preserved: weight, style, size, line-height, letter-spacing
+    for (const [key, element] of Object.entries(on.elements)) {
+      for (const prop of TYPO_PROPS) {
+        if (element[prop] !== off.elements[key]?.[prop]) {
+          fail(scenario, `${key} changes ${prop} with the switch: ${off.elements[key]?.[prop]} -> ${element[prop]}`);
+        }
+      }
+    }
+
+    // wrapping and overflow behaviour
+    const pre = on.elements.pre;
+    if (pre.scrollWidth <= pre.clientWidth) fail(scenario, "the long code line no longer scrolls (the narrow pre should overflow horizontally)");
+    if (pre.scrollHeight > pre.clientHeight + 1) fail(scenario, `the code block is clipped vertically: ${pre.scrollHeight} > ${pre.clientHeight}`);
+    for (const key of ["cjk-wrap", "long-word", "code-cjk-wrap", "code-long-word"]) {
+      const box = on.elements[key];
+      if (box.lines < 2) fail(scenario, `${key} does not wrap`);
+      if (box.scrollWidth > box.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1) fail(scenario, `${key} clips or overflows`);
+    }
   }
+  checkLayout(on, off, "installed");
+  checkLayout(withoutFont, withoutOff, "missing");
+  if (withoutFont.elements.code.weight !== on.elements.code.weight) fail("fallback", "weight changes without the font installed");
+  if (withoutFont.metrics.latin.maple !== withoutFont.metrics.latin.plain) fail("fallback", "missing Maple changes the bare monospace width");
 
   for (const key of TEXT_SURFACES) {
     const element = on.elements[key];
@@ -264,55 +323,48 @@ if (on && off) {
   }
   for (const key of [...UNTOUCHED, ...INHERITED]) {
     const element = on.elements[key];
-    rows.push({ probe: key, detail: `${UNTOUCHED.includes(key) ? "untouched" : "inherits the stack"} · ${element.family.split(",")[0]} · weight ${element.weight} · style ${element.style} · ${element.rectWidth}×${element.rectHeight}` });
+    rows.push({
+      probe: key,
+      detail: `${UNTOUCHED.includes(key) ? "untouched" : "inherits the stack"} · ${element.family.split(",")[0]} · weight ${element.weight} · style ${element.style} · ${element.rectWidth}×${element.rectHeight}`,
+    });
   }
-  // fallback branch
-  if (withoutFont) {
-    const paintedWithout = withoutFont.metrics.latin.maple !== withoutFont.metrics.latin.plain;
-    if (paintedWithout) {
-      rows.push({ probe: "fallback branch", detail: `not exercised: a Maple build is still visible without HOME (latin ${withoutFont.metrics.latin.maple}px vs monospace ${withoutFont.metrics.latin.plain}px)` });
-    } else {
-      for (const key of TEXT_SURFACES) {
-        const element = withoutFont.elements[key];
-        if (!element.family.includes("Maple Mono NF CN")) fail("fallback", `${key} lost the stack without the font installed: ${element.family}`);
-        if (element.scrollWidth > element.clientWidth + 1 && key !== "pre") fail("fallback", `${key} overflows without the font installed`);
-        if (element.rectWidth === 0) fail("fallback", `${key} has no box without the font installed`);
-      }
-      if (withoutFont.metrics.latin.maple !== withoutFont.metrics.latin.plain) {
-        fail("fallback", "the Latin sample paints differently from bare monospace although the family is not installed");
-      }
-      if (withoutFont.elements.code.weight !== on.elements.code.weight) fail("fallback", "weight changes without the font installed");
-      rows.push({
-        probe: "fallback branch (family not installed)",
-        detail: `exercised: latin ${withoutFont.metrics.latin.maple}px = monospace ${withoutFont.metrics.latin.plain}px · cjk ${withoutFont.metrics.cjk.maple}/${withoutFont.metrics.cjk.plain} · code box ${withoutFont.elements.code.rectWidth}×${withoutFont.elements.code.rectHeight} · weight ${withoutFont.elements.code.weight} · no overflow`,
-      });
-    }
+  rows.push({
+    probe: "fallback branch (family not installed)",
+    detail: `exercised: latin ${withoutFont.metrics.latin.maple}px = monospace ${withoutFont.metrics.latin.plain}px · cjk ${withoutFont.metrics.cjk.maple}/${withoutFont.metrics.cjk.plain} · code box ${withoutFont.elements.code.rectWidth}×${withoutFont.elements.code.rectHeight} · weight ${withoutFont.elements.code.weight} · no overflow`,
+  });
+  rows.push({
+    probe: "resolution",
+    detail: `available: the shared stack vs \`monospace\` — latin ${on.metrics.latin.maple}px/${on.metrics.latin.plain}px, vietnamese ${on.metrics.vietnamese.maple}/${on.metrics.vietnamese.plain}, cjk ${on.metrics.cjk.maple}/${on.metrics.cjk.plain}, hangul ${on.metrics.hangul.maple}/${on.metrics.hangul.plain}, emoji ${on.metrics.emoji.maple}/${on.metrics.emoji.plain}`,
+  });
+
+  const table = ["| probe | measured (switch on; off where it matters) |", "| --- | --- |", ...rows.map((row) => `| \`${row.probe}\` | ${row.detail} |`)].join(
+    "\n",
+  );
+
+  if (report) console.log(table);
+
+  // Preserve the reviewed evidence regardless of the runner's font metrics.
+  const doc = await readFile(DOC, "utf8");
+  const reference = doc.match(/^## 7\. Measurements\n[\s\S]*?^(\| probe \|[^\n]*\n(?:\|[^\n]+\n)+)/m)?.[1] ?? "";
+  const lines = reference.trimEnd().split("\n");
+  if (lines.length !== rows.length + 2 || rows.some(({ probe }, i) => !lines[i + 2]?.startsWith(`| \`${probe}\` | `)))
+    fail("docs", "missing or misordered measurement rows");
+  if (digest(reference) !== "80a66567d5343ae02b0e6a27c3097d3956fc93d98b08e78fc37e0f0b8f3853cb") fail("docs", "reviewed reference measurements changed");
+  const referenceHost =
+    "Debian GNU/Linux 13 (trixie) | Chromium 154.0.8037.57 built on Debian GNU/Linux 13 (trixie) | 31638a1b32057886cb1570e10504e5440174b2bb8076385c53a276ea7b15c8fa";
+  if (!doc.includes(referenceHost)) fail("docs", "missing reference OS, browser or font inventory");
+  if (process.argv.includes("--reference")) {
+    if (host !== referenceHost) fail("reference", "OS, Chromium or font inventory differs from the reference environment");
+    else if (reference !== `${table}\n`) fail("reference", "live measurements differ from the reviewed table");
   }
-  rows.push({ probe: "resolution", detail: `${branch}: the shared stack vs \`monospace\` — latin ${on.metrics.latin.maple}px/${on.metrics.latin.plain}px, vietnamese ${on.metrics.vietnamese.maple}/${on.metrics.vietnamese.plain}, cjk ${on.metrics.cjk.maple}/${on.metrics.cjk.plain}, hangul ${on.metrics.hangul.maple}/${on.metrics.hangul.plain}, emoji ${on.metrics.emoji.maple}/${on.metrics.emoji.plain}` });
+
+  if (failures.length) {
+    console.error(`typography gate FAILED (${failures.length})`);
+    for (const failure of failures) console.error(`  - ${failure}`);
+    process.exitCode = 1;
+    return;
+  }
+  console.log(
+    `typography gate OK — switch changes font-family only (${shipped.length + 1} artifacts); stack order and fallbacks verified; ${TEXT_SURFACES.length} text surfaces use it, ${UNTOUCHED.length} functional surfaces untouched, weight/style/size/line-height/letter-spacing unchanged; wrapping and overflow as documented.`,
+  );
 }
-
-const table = [
-  "| probe | measured (switch on; off where it matters) |",
-  "| --- | --- |",
-  ...rows.map((row) => `| \`${row.probe}\` | ${row.detail} |`),
-].join("\n");
-
-if (report) {
-  console.log(table);
-  process.exit(failures.length ? 1 : 0);
-}
-
-const doc = await readFile(DOC, "utf8").catch(() => null);
-if (doc === null) fail("docs", "docs/design/typography.md is missing");
-else if (!doc.includes(table)) fail("docs", "docs/design/typography.md does not carry this gate's table; run npm run verify:typography:report");
-
-await rm(workRoot, { recursive: true, force: true });
-
-if (failures.length) {
-  console.error(`typography gate FAILED (${failures.length})`);
-  for (const failure of failures) console.error(`  - ${failure}`);
-  process.exit(1);
-}
-console.log(
-  `typography gate OK — switch changes font-family only (${shipped.length + 1} artifacts); stack order and fallbacks verified; ${TEXT_SURFACES.length} text surfaces use it, ${UNTOUCHED.length} functional surfaces untouched, weight/style/size/line-height/letter-spacing unchanged; wrapping and overflow as documented.`,
-);

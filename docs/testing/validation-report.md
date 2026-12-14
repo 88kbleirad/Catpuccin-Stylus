@@ -21,7 +21,7 @@ Artifacts: `docs/testing/results-fixture.json`, `docs/testing/results-live.json`
 | four flavors | verified, Chromium | `flavor-latte` … `flavor-mocha`, 31 checks each |
 | square UI on/off | verified | `square-off` (site radii return), `both-off` |
 | typography on/off | verified | `typography-off`, `both-off` |
-| font installed / unavailable | verified | `font-missing` (`HOME` emptied for the run) plus `npm run verify:typography`, which measures the painted width with and without the font |
+| font installed / unavailable | verified | The archived matrix emptied `HOME`. Current runs use Fontconfig exclusion and `npm run verify:typography` checks Chromium's actual faces and glyph coverage in both environments. |
 | desktop / mobile viewport | verified | `flavor-mocha` 1280×1000 vs `mobile-390` 390×844 |
 | zoom levels | partially verified | `zoom-150` sets `--force-device-scale-factor=1.5`; that scales the device pixel ratio, it is not the browser's own zoom control |
 | native light/dark | partially verified | `scheme-dark` uses `--force-dark-mode`; the fixture's `prefers-color-scheme: dark` block is the only native scheme input, and the site-side light/dark toggle of a real site (e.g. senglish.net's `dark:` utilities) is a per-site matter |

@@ -19,6 +19,7 @@
     "verify:square:report": "node tools/verify-square.mjs --report",
     "verify:typography": "node tools/verify-typography.mjs",
     "verify:typography:report": "node tools/verify-typography.mjs --report",
+    "test:typography": "node tools/test-typography.mjs",
     "verify:live": "node tools/verify-live.mjs",
     "verify:live:rendered": "node tools/verify-live-rendered.mjs",
     "verify:install": "node tools/verify-install.mjs",

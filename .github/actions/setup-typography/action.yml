@@ -1,0 +1,21 @@
+name: Set up typography
+description: Install Chrome, verified Maple faces, fallback fonts and zbar for the gates
+runs:
+  using: composite
+  steps:
+    - uses: browser-actions/setup-chrome@v1
+      id: chrome
+      with:
+        chrome-version: stable
+    - shell: bash
+      env:
+        CHROME: ${{ steps.chrome.outputs.chrome-path }}
+      run: |
+        echo "CHROME=$CHROME" >> "$GITHUB_ENV"
+        "$CHROME" --version
+        cat /etc/os-release
+        packages=(fontconfig fonts-dejavu-core fonts-liberation fonts-noto-cjk fonts-noto-color-emoji unzip zbar-tools)
+        sudo apt-get update -qq
+        sudo apt-get install -y -q "${packages[@]}"
+        dpkg-query -W "${packages[@]}"
+        bash tools/install-typography-fonts.sh

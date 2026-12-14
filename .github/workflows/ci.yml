@@ -1,5 +1,4 @@
-# Continuous integration: every gate the repository ships, in two jobs so the
-# dependency-free ones report fast and the Chromium ones stay isolated.
+# Both jobs need Chromium. The first includes the square and typography fixtures.
 #
 #   static   lint, build, check, the static verify gates, the audit gate,
 #            release:check, then proof that the committed dist/ is exactly what
@@ -42,13 +41,8 @@ jobs:
           cache: npm
       - name: install dependencies
         run: npm ci
-      # zbarimg reads the machine-readable codes in the committed screenshots
-      # (verify:evidence-privacy). The browser job installs it too: every capture
-      # is redacted by tools/lib/redact.mjs *as it is taken*, and that redaction
-      # needs zbarimg — without it a capture fails rather than publishing an
-      # unredacted screenshot (docs/design/decisions/0022-evidence-privacy.md).
-      - name: install zbar (evidence privacy)
-        run: sudo apt-get update -qq && sudo apt-get install -y -q zbar-tools
+      - name: install Chrome, typography fonts and zbar (evidence privacy)
+        uses: ./.github/actions/setup-typography
       - name: lint
         run: npm run lint
       - name: build
@@ -63,6 +57,8 @@ jobs:
         run: npm run verify:square
       - name: verify typography
         run: npm run verify:typography
+      - name: test typography failures
+        run: npm run test:typography
       - name: verify repository identity
         run: npm run verify:repo-identity
       - name: verify evidence privacy
@@ -94,22 +90,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: install Chrome
-        id: chrome
-        uses: browser-actions/setup-chrome@v1
-        with:
-          chrome-version: stable
-      # The tools resolve the browser from CHROME (tools/lib/cdp.mjs); the job
-      # environment must not reference a step output, so pass it through.
-      - name: point CHROME at the installed browser
-        run: echo "CHROME=${{ steps.chrome.outputs.chrome-path }}" >> "$GITHUB_ENV"
+      - name: install Chrome, typography fonts and zbar (screenshot redaction)
+        uses: ./.github/actions/setup-typography
       - name: install dependencies
         run: npm ci
-      # The gates below capture screenshots (live rendered, Stylus install, the
-      # benchmark), and every capture is redacted as it is taken, which needs
-      # zbarimg (docs/design/decisions/0022-evidence-privacy.md).
-      - name: install zbar (screenshot redaction)
-        run: sudo apt-get update -qq && sudo apt-get install -y -q zbar-tools
       - name: validation matrix
         run: npm run test:validate
       - name: injection benchmark

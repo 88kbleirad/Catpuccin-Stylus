@@ -16,9 +16,10 @@ generated from it (`npm run build`). Do not edit `dist/` by hand.
   anything: the font is **not** bundled and nothing is fetched at runtime. Install
   instructions per platform are in [docs/design/typography.md](docs/design/typography.md)
   §9. Without it the stack falls back to a system monospace.
-* **Chromium on `PATH`** (`CHROME`) and network access, only for the browser
-  gates (`verify:live`, `verify:live:rendered`, `verify:install`). Using the
-  styles needs neither.
+* **Chromium on `PATH`** (or set `CHROME`) for browser gates. The Linux
+  `verify:typography` and `test:validate` gates require Fontconfig, Maple Mono NF CN
+  Regular, Bold and Italic and fallback fonts. See [test setup](docs/design/typography.md#8-validation).
+  Live and installation gates also need network access.
 * **Node 22 or newer** to develop: the build and every gate are Node ESM
   (`package.json`), and the browser tools drive Chrome over CDP with the global
   `WebSocket` (`tools/lib/cdp.mjs`). `less` and `postcss` are the only

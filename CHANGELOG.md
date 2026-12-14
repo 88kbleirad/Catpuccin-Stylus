@@ -190,6 +190,10 @@ unverified surface here — named as unmeasured in its `statusNote`.
 
 ### Fixed
 
+- **Typography checks could report an absent font as installed.** CI now provisions
+  Maple Mono NF CN v7.9, checks the faces Chromium renders with and without Maple,
+  and reserves exact pixel comparisons for the recorded reference environment
+  ([decision 0023](docs/design/decisions/0023-typography-reproducibility.md)).
 - **Repository URLs named a repository that does not exist.** The artifacts, the
   documentation, the issue templates and the site metadata spelled
   `Catppuccin-Stylus` (the palette's spelling) where the repository is
