@@ -1,0 +1,169 @@
+{
+  "source": "src/sites/*/meta.json (match: domain(\"…\"))",
+  "generatedBy": "node native/build/build-css.mjs",
+  "adapters": [
+    {
+      "slug": "chat.google.com",
+      "domains": [
+        "chat.google.com"
+      ],
+      "status": "experimental",
+      "flavor": "mocha",
+      "accent": "mauve"
+    },
+    {
+      "slug": "chatgpt.com",
+      "domains": [
+        "chatgpt.com"
+      ],
+      "status": "experimental",
+      "flavor": "mocha",
+      "accent": "mauve"
+    },
+    {
+      "slug": "claude.ai",
+      "domains": [
+        "claude.ai",
+        "claude.com"
+      ],
+      "status": "experimental",
+      "flavor": "mocha",
+      "accent": "blue"
+    },
+    {
+      "slug": "dictionary.cambridge.org",
+      "domains": [
+        "dictionary.cambridge.org"
+      ],
+      "status": "supported",
+      "flavor": "mocha",
+      "accent": "lavender"
+    },
+    {
+      "slug": "facebook.com",
+      "domains": [
+        "facebook.com",
+        "messenger.com",
+        "www.facebook.com"
+      ],
+      "status": "experimental",
+      "flavor": "mocha",
+      "accent": "blue"
+    },
+    {
+      "slug": "gemini.google.com",
+      "domains": [
+        "gemini.google.com"
+      ],
+      "status": "partial",
+      "flavor": "mocha",
+      "accent": "blue"
+    },
+    {
+      "slug": "github.com",
+      "domains": [
+        "github.com"
+      ],
+      "status": "supported",
+      "flavor": "mocha",
+      "accent": "blue"
+    },
+    {
+      "slug": "mail.google.com",
+      "domains": [
+        "gmail.google.com",
+        "mail.google.com"
+      ],
+      "status": "experimental",
+      "flavor": "mocha",
+      "accent": "mauve"
+    },
+    {
+      "slug": "meet.google.com",
+      "domains": [
+        "meet.google.com"
+      ],
+      "status": "experimental",
+      "flavor": "mocha",
+      "accent": "mauve"
+    },
+    {
+      "slug": "news.ycombinator.com",
+      "domains": [
+        "news.ycombinator.com"
+      ],
+      "status": "supported",
+      "flavor": "mocha",
+      "accent": "mauve"
+    },
+    {
+      "slug": "reddit.com",
+      "domains": [
+        "old.reddit.com",
+        "reddit.com",
+        "www.reddit.com"
+      ],
+      "status": "partial",
+      "flavor": "mocha",
+      "accent": "blue"
+    },
+    {
+      "slug": "senglish.net",
+      "domains": [
+        "senglish.net",
+        "www.senglish.net"
+      ],
+      "status": "supported",
+      "flavor": "mocha",
+      "accent": "blue"
+    },
+    {
+      "slug": "tiktok.com",
+      "domains": [
+        "tiktok.com",
+        "www.tiktok.com"
+      ],
+      "status": "supported",
+      "flavor": "mocha",
+      "accent": "blue"
+    },
+    {
+      "slug": "vietnamlinuxfamily.net",
+      "domains": [
+        "vietnamlinuxfamily.net"
+      ],
+      "status": "supported",
+      "flavor": "mocha",
+      "accent": "mauve"
+    },
+    {
+      "slug": "web.telegram.org",
+      "domains": [
+        "web.telegram.org"
+      ],
+      "status": "partial",
+      "flavor": "mocha",
+      "accent": "mauve"
+    },
+    {
+      "slug": "x.com",
+      "domains": [
+        "twitter.com",
+        "x.com"
+      ],
+      "status": "supported",
+      "flavor": "mocha",
+      "accent": "mauve"
+    },
+    {
+      "slug": "youtube.com",
+      "domains": [
+        "www.youtube.com",
+        "youtube.com"
+      ],
+      "status": "supported",
+      "flavor": "mocha",
+      "accent": "blue"
+    }
+  ]
+}

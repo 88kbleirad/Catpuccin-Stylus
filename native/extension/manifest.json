@@ -1,0 +1,28 @@
+{
+  "manifest_version": 2,
+  "name": "Catppuccin Stylus Theme Bridge",
+  "version": "0.1.0",
+  "description": "Proof of concept: applies the Catppuccin flavor a terminal command sends over native messaging.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "catpuccin-stylus@local",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": [
+    "theme",
+    "nativeMessaging",
+    "storage",
+    "tabs",
+    "https://github.com/*",
+    "https://*.github.com/*",
+    "https://senglish.net/*",
+    "https://*.senglish.net/*",
+    "https://example.com/*",
+    "https://*.example.com/*"
+  ],
+  "background": {
+    "persistent": true,
+    "scripts": ["flavors.js", "theme-map.js", "background.js"]
+  }
+}

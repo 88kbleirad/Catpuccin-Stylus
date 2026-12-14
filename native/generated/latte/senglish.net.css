@@ -1,0 +1,406 @@
+
+:root,
+html {
+  color-scheme: light !important;
+}
+:root,
+html,
+body,
+body *,
+html[class*="light-"],
+html[class*="dark-"],
+html.auth-pending {
+  --background: 220 23.1% 94.9% !important;
+  --foreground: 234 16% 35.5% !important;
+  --card: 223 15.9% 82.7% !important;
+  --card-foreground: 234 16% 35.5% !important;
+  --popover: 223 15.9% 82.7% !important;
+  --popover-foreground: 234 16% 35.5% !important;
+  --primary: 220 91.5% 53.9% !important;
+  --primary-foreground: 220 20.7% 88.6% !important;
+  --secondary: 220 22% 92% !important;
+  --secondary-foreground: 234 16% 35.5% !important;
+  --muted: 223 15.9% 82.7% !important;
+  --muted-foreground: 233 10.4% 47.3% !important;
+  --accent: 225 13.6% 76.9% !important;
+  --accent-foreground: 234 16% 35.5% !important;
+  --destructive: 347 86.7% 44.1% !important;
+  --destructive-foreground: 220 20.7% 88.6% !important;
+  --warning: 35 77% 49.4% !important;
+  --warning-foreground: 220 20.7% 88.6% !important;
+  --success: 109 57.6% 39.8% !important;
+  --success-foreground: 220 20.7% 88.6% !important;
+  --info: 220 91.5% 53.9% !important;
+  --info-foreground: 220 20.7% 88.6% !important;
+  --border: 225 13.6% 76.9% !important;
+  --input: 225 13.6% 76.9% !important;
+  --ring: 231 97.2% 72% !important;
+  --chart-1: 220 91.5% 53.9% !important;
+  --chart-2: 266 85% 58% !important;
+  --chart-3: 109 57.6% 39.8% !important;
+  --chart-4: 22 99.2% 52% !important;
+  --chart-5: 183 73.9% 34.5% !important;
+  --radius: 0px !important;
+}
+html,
+body {
+  background-color: #eff1f5 !important;
+  color: #4c4f69 !important;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #1e66f5;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+textarea,
+select,
+[contenteditable]:not([contenteditable="false"]) {
+  background-color: #ccd0da !important;
+  color: #4c4f69 !important;
+  border-color: #bcc0cc !important;
+  caret-color: #1e66f5 !important;
+}
+input::placeholder,
+textarea::placeholder,
+[contenteditable]::placeholder {
+  color: #6c6f85 !important;
+  opacity: 1 !important;
+}
+:where(input, textarea, select, [contenteditable], button, a, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid #7287fd !important;
+  outline-offset: 1px !important;
+}
+[role="dialog"],
+[role="menu"],
+[role="listbox"],
+[role="tooltip"] {
+  background-color: #ccd0da !important;
+  color: #4c4f69 !important;
+  border-color: #bcc0cc !important;
+  box-shadow: 0 4px 18px rgba(220, 224, 232, 0.65) !important;
+}
+[role="tooltip"] {
+  background-color: #bcc0cc !important;
+  box-shadow: 0 2px 10px rgba(220, 224, 232, 0.6) !important;
+}
+[role="menuitem"]:hover,
+[role="option"]:hover,
+[role="menuitem"][aria-selected="true"],
+[role="option"][aria-selected="true"],
+[role="tab"][aria-selected="true"],
+[data-state="active"],
+[data-state="on"] {
+  background-color: #acb0be !important;
+  color: #4c4f69 !important;
+}
+[disabled],
+[aria-disabled="true"],
+:disabled {
+  color: #9ca0b0 !important;
+}
+progress {
+  accent-color: #1e66f5;
+  background-color: #bcc0cc !important;
+  color: #1e66f5 !important;
+}
+::selection {
+  background-color: rgba(30, 102, 245, 0.35) !important;
+  color: #4c4f69 !important;
+}
+.bg-white {
+  background-color: #acb0be !important;
+  color: #4c4f69 !important;
+}
+.bg-white *,
+.bg-white .text-black,
+.bg-white .text-white {
+  color: #4c4f69 !important;
+}
+.bg-white\/90,
+.bg-white\/80 {
+  background-color: #e6e9ef !important;
+}
+.text-white,
+.text-black {
+  color: #4c4f69 !important;
+}
+.bg-black\/25,
+.bg-black\/40,
+.bg-black\/60 {
+  background-color: rgba(220, 224, 232, 0.55) !important;
+}
+.bg-orange-500,
+.bg-orange-400 {
+  background-color: #fe640b !important;
+  color: #dce0e8 !important;
+}
+.bg-red-500,
+.bg-red-400 {
+  background-color: #d20f39 !important;
+  color: #dce0e8 !important;
+}
+.bg-yellow-500,
+.bg-yellow-400 {
+  background-color: #df8e1d !important;
+  color: #dce0e8 !important;
+}
+.bg-green-500,
+.bg-green-400 {
+  background-color: #40a02b !important;
+  color: #dce0e8 !important;
+}
+.bg-primary,
+.bg-primary *,
+.bg-primary .text-white,
+.bg-primary .text-black,
+.bg-destructive,
+.bg-destructive *,
+.bg-destructive .text-white,
+.bg-destructive .text-black,
+.bg-warning,
+.bg-warning *,
+.bg-warning .text-white,
+.bg-warning .text-black,
+.bg-success,
+.bg-success *,
+.bg-success .text-white,
+.bg-success .text-black,
+.bg-info,
+.bg-info *,
+.bg-info .text-white,
+.bg-info .text-black {
+  color: #dce0e8 !important;
+}
+.bg-primary svg,
+.bg-destructive svg,
+.bg-warning svg,
+.bg-success svg,
+.bg-info svg {
+  color: #dce0e8 !important;
+}
+.bg-primary svg polygon,
+.bg-destructive svg polygon,
+.bg-warning svg polygon,
+.bg-success svg polygon,
+.bg-info svg polygon {
+  fill: currentColor !important;
+}
+.bg-foreground,
+[class*="bg-foreground"] {
+  background-color: #4c4f69 !important;
+  color: #dce0e8 !important;
+}
+.bg-foreground *,
+[class*="bg-foreground"] *,
+.text-background,
+[class*="text-background"],
+.text-background *,
+[class*="text-background"] * {
+  color: #dce0e8 !important;
+}
+.bg-foreground svg,
+[class*="bg-foreground"] svg,
+.text-background svg,
+[class*="text-background"] svg {
+  color: #dce0e8 !important;
+}
+.bg-foreground svg polygon,
+[class*="bg-foreground"] svg polygon,
+.text-background svg polygon,
+[class*="text-background"] svg polygon {
+  fill: #dce0e8 !important;
+  stroke: #dce0e8 !important;
+}
+.bg-foreground svg path,
+[class*="bg-foreground"] svg path,
+.text-background svg path,
+[class*="text-background"] svg path {
+  fill: none !important;
+  stroke: currentColor !important;
+}
+button svg path,
+button svg polyline,
+button svg line {
+  fill: none !important;
+  stroke: currentColor !important;
+}
+button svg polygon {
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+button:hover svg path,
+button:hover svg polyline,
+button:hover svg line {
+  stroke: #1e66f5 !important;
+}
+[class*="bg-clip-text"][class*="bg-gradient-"],
+[class*="bg-clip-text"] {
+  background-image: linear-gradient(90deg, #8839ef, #1e66f5) !important;
+}
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) {
+  background-image: linear-gradient(135deg, #ccd0da, #e6e9ef) !important;
+  background-color: #ccd0da !important;
+  border-color: #bcc0cc !important;
+  color: #4c4f69 !important;
+}
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button:has(svg polygon:only-child),
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button:has(svg rect),
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button:has(svg line + line),
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button.bg-foreground,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button[class*="bg-foreground"],
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button.text-background,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button[class*="text-background"] {
+  background-color: #4c4f69 !important;
+  color: #dce0e8 !important;
+}
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button:has(svg polygon:only-child) svg,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button:has(svg rect) svg,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button:has(svg line + line) svg,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button.bg-foreground svg,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button[class*="bg-foreground"] svg,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button.text-background svg,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button[class*="text-background"] svg {
+  color: #dce0e8 !important;
+  stroke: #dce0e8 !important;
+}
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button:has(svg polygon:only-child) svg polygon,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button.bg-foreground svg polygon,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button[class*="bg-foreground"] svg polygon {
+  fill: #dce0e8 !important;
+  stroke: #dce0e8 !important;
+}
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button {
+  color: #4c4f69 !important;
+  opacity: 1 !important;
+}
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button.bg-foreground,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button[class*="bg-foreground"],
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button.bg-white,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button[class*="bg-white"],
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button.text-background,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button[class*="text-background"],
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button[data-state="active"],
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button[data-state="on"] {
+  background-color: #4c4f69 !important;
+  color: #dce0e8 !important;
+  font-weight: 700 !important;
+}
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button.bg-foreground *,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button[class*="bg-foreground"] *,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button.bg-white *,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button[class*="bg-white"] *,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button.text-background *,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button[class*="text-background"] *,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button[data-state="active"] *,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button[data-state="on"] * {
+  color: #dce0e8 !important;
+  font-weight: 700 !important;
+}
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button:not(.bg-foreground):not([class*="bg-foreground"]):not(.text-background):not([class*="text-background"]) svg {
+  color: #4c4f69 !important;
+  opacity: 1 !important;
+}
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button:not(.bg-foreground):not([class*="bg-foreground"]):not(.text-background):not([class*="text-background"]) svg path,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button:not(.bg-foreground):not([class*="bg-foreground"]):not(.text-background):not([class*="text-background"]) svg polyline,
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button:not(.bg-foreground):not([class*="bg-foreground"]):not(.text-background):not([class*="text-background"]) svg line {
+  fill: none !important;
+  stroke: currentColor !important;
+}
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button:not(.bg-foreground):not([class*="bg-foreground"]):not(.text-background):not([class*="text-background"]) svg polygon {
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+[class*="bg-gradient-"]:not([class*="bg-clip-text"]) button:not(.bg-foreground):not([class*="bg-foreground"]):not(.text-background):not([class*="text-background"]):hover svg {
+  color: #1e66f5 !important;
+}
+.border-red-200 {
+  border-color: #d20f39 !important;
+}
+.border-purple-500\/20 {
+  border-color: rgba(136, 57, 239, 0.2) !important;
+}
+.recharts-cartesian-grid line,
+.recharts-cartesian-axis line,
+.recharts-cartesian-axis-tick line {
+  stroke: #bcc0cc !important;
+}
+.recharts-text,
+.recharts-cartesian-axis-tick-value {
+  fill: #6c6f85 !important;
+}
+.recharts-line-curve,
+.recharts-area-curve {
+  stroke: #1e66f5 !important;
+}
+.recharts-line-dot,
+.recharts-dot {
+  fill: #1e66f5 !important;
+  stroke: #eff1f5 !important;
+}
+.recharts-default-tooltip,
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background-color: #ccd0da !important;
+  border-color: #bcc0cc !important;
+  color: #4c4f69 !important;
+}
+.recharts-tooltip-label,
+.recharts-tooltip-item {
+  color: #4c4f69 !important;
+}
+.recharts-legend-item-text {
+  color: #6c6f85 !important;
+}
+html {
+  scrollbar-color: #acb0be #dce0e8 !important;
+}
+::-webkit-scrollbar {
+  background-color: #dce0e8 !important;
+}
+::-webkit-scrollbar-corner {
+  background-color: #dce0e8 !important;
+}
+:root,
+html,
+body,
+body * {
+  --radius: 0px !important;
+}
+:root:root,
+:root:root *,
+:root:root *::before,
+:root:root *::after {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+:root:root::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-corner,
+:root:root *::-webkit-slider-thumb,
+:root:root *::-webkit-slider-runnable-track,
+:root:root *::-webkit-progress-bar,
+:root:root *::-webkit-progress-value,
+:root:root *::-moz-range-thumb,
+:root:root *::-moz-range-track,
+:root:root *::-moz-progress-bar,
+:root:root *::file-selector-button {
+  border-radius: 0 !important;
+}
+code,
+pre,
+kbd,
+samp,
+pre [contenteditable],
+code [contenteditable],
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="tel"],
+input[type="number"] {
+  font-family: "Maple Mono NF CN", "Maple Mono NF", "Maple Mono CN", "Maple Mono", "Maple Mono NL", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC", "Sarasa Mono SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Malgun Gothic", monospace !important;
+}
