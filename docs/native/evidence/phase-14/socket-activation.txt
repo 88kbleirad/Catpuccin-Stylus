@@ -12,7 +12,7 @@ Command: node native/exp/verify-socket-activation.mjs
 
 2. the first client activates it
   ok the daemon knows it inherited the socket             true
-  ok …and reports the address the unit gave it            /data/tmp/catp-exp-act-1dKsJO/run/catpuccin-stylus/control.sock
+  ok …and reports the address the unit gave it            /data/tmp/catp-exp-act-d6vFGC/run/catpuccin-stylus/control.sock
   ok exactly one daemon serves the socket                 1
 
 3. a theme is chosen while no browser runs
@@ -28,7 +28,7 @@ Command: node native/exp/verify-socket-activation.mjs
 5. the next client gets a fresh daemon and the same state
   ok a new daemon answers                                 1
   ok …with the flavour chosen while it was gone           latte
-  ok …and the same generation                             417a3d39d3a1baa4
+  ok …and the same generation                             8b7e166c06b52378
   ok exactly one daemon again                             1
 
 6. cleanup

@@ -14,6 +14,102 @@ export const POC_HOST = join(ROOT, "native", "host", "catpuccin-stylus-host.mjs"
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// A gate that fails must not leave a daemon listening in a temporary sandbox or a
+// transient systemd unit active in the user's session. Every child spawned through
+// this module and every hook registered with onExit is cleaned up when the process
+// exits, however it exits — including an assertion that throws.
+const spawned = new Set();
+const exitHooks = [];
+let cleanupInstalled = false;
+const installCleanup = () => {
+  if (cleanupInstalled) return;
+  cleanupInstalled = true;
+  process.on("exit", () => {
+    for (const hook of exitHooks.splice(0)) {
+      try {
+        hook();
+      } catch {
+        /* an exit handler must not throw */
+      }
+    }
+    for (const child of spawned) {
+      try {
+        child.kill("SIGKILL");
+      } catch {
+        /* already gone */
+      }
+    }
+  });
+};
+installCleanup();
+
+export function onExit(hook) {
+  exitHooks.push(hook);
+}
+
+export const track = (child) => {
+  spawned.add(child);
+  return child;
+};
+
+export const QUIET = { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] };
+export const systemctl = (...args) => execFileSync("systemctl", ["--user", ...args], QUIET).trim();
+export const trySystemctl = (...args) => {
+  try {
+    return systemctl(...args);
+  } catch (error) {
+    return `error: ${String(error.stderr ?? error.message).trim().split("\n")[0]}`;
+  }
+};
+// `is-active` exits non-zero for an inactive unit; `show --value` always answers, and
+// answers "gone" once --collect has garbage-collected the transient unit.
+export const unitProperty = (property, name) => {
+  const value = trySystemctl("show", "-p", property, "--value", name);
+  return /^error/.test(value) || value === "" || value === "not-found" ? "gone" : value;
+};
+export const daemonCount = (binary) => {
+  try {
+    return Number(execFileSync("pgrep", ["-cf", `^${binary}( |$)`], QUIET).trim());
+  } catch {
+    return 0; // pgrep exits 1 when nothing matches
+  }
+};
+
+// A transient socket+service pair, created the way the shipped units will be: the
+// socket is the unit's, the mode is the unit's, and stopping it removes the node.
+export function startTransientUnit({ binary, box, unit, idleMs = 500 }) {
+  execFileSync(
+    "systemd-run",
+    [
+      "--user",
+      "--unit",
+      unit,
+      "--collect",
+      `--socket-property=ListenStream=${box.socket}`,
+      "--socket-property=SocketMode=0600",
+      "--socket-property=DirectoryMode=0700",
+      // Without this the file node survives the unit, which the security boundary in
+      // docs/native/security.md does not want; the gate asserts the difference.
+      "--socket-property=RemoveOnStop=yes",
+      `--property=Environment=XDG_STATE_HOME=${box.state}`,
+      binary,
+      "daemon",
+      "--flavors",
+      FLAVORS,
+      "--exit-idle-ms",
+      String(idleMs),
+    ],
+    QUIET,
+  );
+  const stop = () => {
+    if (unitProperty("LoadState", `${unit}.socket`) === "gone") return;
+    trySystemctl("stop", `${unit}.socket`);
+    trySystemctl("reset-failed", `${unit}.service`);
+  };
+  onExit(stop);
+  return stop;
+}
+
 let checks = 0;
 export const expect = (label, actual, expected) => {
   if (String(actual) !== String(expected)) throw new Error(`${label}: got ${actual}, expected ${expected}`);
@@ -87,7 +183,7 @@ export function spawnDaemon(binary, box, { args = [], env = {} } = {}) {
   const logs = [];
   child.stderr.on("data", (chunk) => logs.push(chunk.toString()));
   child.stdout.on("data", (chunk) => logs.push(chunk.toString()));
-  return { child, logs: () => logs.join("") };
+  return { child: track(child), logs: () => logs.join("") };
 }
 
 // Waiting for the socket *node* is not the same as connecting to it: a connection
@@ -120,6 +216,7 @@ export async function waitForSocket(path, timeoutMs = 5000) {
 }
 
 export async function stop(child, signal = "SIGTERM") {
+  spawned.delete(child);
   if (child.exitCode !== null || child.signalCode !== null) return;
   const ended = new Promise((resolve) => child.once("exit", resolve));
   child.kill(signal);

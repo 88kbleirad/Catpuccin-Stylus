@@ -14,9 +14,9 @@
 // from spawn to the moment the socket accepts a connection, so both numbers are
 // reproducible on any Linux box without instrumentation.
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { POC_HOST, ROOT, buildDaemon, openClient, sandbox, sleep, spawnDaemon, stop, waitFor, waitForSocket } from "./lib/harness.mjs";
+import { POC_HOST, ROOT, buildDaemon, openClient, sandbox, spawnDaemon, stop, track, waitForSocket } from "./lib/harness.mjs";
 
 const markdown = process.argv.includes("--markdown");
 const rssOf = (pid) => {
@@ -63,10 +63,12 @@ async function measureNode(runs) {
     const box = sandbox("catp-exp-node-");
     const socket = join(box.root, "bridge.sock");
     const started = process.hrtime.bigint();
-    const child = spawn(process.execPath, [POC_HOST, "--socket", socket, "--css-dir", join(ROOT, "native", "generated")], {
-      stdio: ["pipe", "pipe", "pipe"],
-      env: { ...process.env, XDG_RUNTIME_DIR: box.runtime, CATPPUCCIN_STYLUS_SOCKET: socket },
-    });
+    const child = track(
+      spawn(process.execPath, [POC_HOST, "--socket", socket, "--css-dir", join(ROOT, "native", "generated")], {
+        stdio: ["pipe", "pipe", "pipe"],
+        env: { ...process.env, XDG_RUNTIME_DIR: box.runtime, CATPPUCCIN_STYLUS_SOCKET: socket },
+      }),
+    );
     child.stderr.resume();
     await waitForSocket(socket);
     const latency = process.hrtime.bigint() - started;

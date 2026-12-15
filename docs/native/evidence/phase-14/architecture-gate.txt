@@ -4,7 +4,7 @@ Command: node native/exp/verify-architecture.mjs
 Host: Linux 6.18.60-instabox x86_64 · Node v22.23.3 · Go go1.27.1 · systemd 257
 
 ```
-built /data/tmp/catp-exp-bin-zhmzTF/catpuccin-stylusd (3640 KiB)
+built /data/tmp/catp-exp-bin-synBxj/catpuccin-stylusd (3640 KiB)
 
 1. paths, permissions, handshake
   ok socket is where the XDG spec puts it                 true
@@ -21,7 +21,7 @@ built /data/tmp/catp-exp-bin-zhmzTF/catpuccin-stylusd (3640 KiB)
   ok squareUI defaults on                                 true
   ok typography defaults on                               true
   ok no exclusion by default                              0
-  ok state carries a generation                           b81f09f722034df2
+  ok state carries a generation                           f1e5e82724eb5c02
 
 2. request validation
   ok a newer protocol version is refused                  false
@@ -55,7 +55,7 @@ built /data/tmp/catp-exp-bin-zhmzTF/catpuccin-stylusd (3640 KiB)
   ok the write landed on disk before the ack              latte
   ok disk revision matches the ack                        1
   ok the daemon records who changed it                    test
-  ok the write is timestamped                             2026-12-15T03:18:41Z
+  ok the write is timestamped                             2026-12-15T03:42:15Z
   ok switches move in the same revision                   2
   ok squareUI persisted                                   false
   ok typography persisted                                 false
@@ -71,7 +71,7 @@ built /data/tmp/catp-exp-bin-zhmzTF/catpuccin-stylusd (3640 KiB)
   ok subscriber B is at the same revision                 4
   ok the event carries the whole state                    frappe
   ok the event names the source                           test
-  ok the generation does not change on a mutation         b81f09f722034df2
+  ok the generation does not change on a mutation         f1e5e82724eb5c02
   ok since=current needs no resync                        false
   ok since=stale asks for a resync                        true
   ok 20 rapid switches reach the subscriber               true
@@ -92,12 +92,12 @@ built /data/tmp/catp-exp-bin-zhmzTF/catpuccin-stylusd (3640 KiB)
   ok each got its own revision (no lost update)           100
   ok the daemon is at base+100                            128
   ok the file is at that revision too                     128
-  ok the reader never saw a damaged or stale file (50 reads) 0
+  ok the reader never saw a damaged or stale file (46 reads) 0
   ok no temporary file is left behind                     0
 
 7. restart and recovery
   ok the revision survives a restart                      128
-  ok the generation survives a clean restart              b81f09f722034df2
+  ok the generation survives a clean restart              f1e5e82724eb5c02
   ok the selection survives a restart                     b.example
   ok a second daemon refuses to steal the socket          true
   ok …and says why                                        another daemon already listens

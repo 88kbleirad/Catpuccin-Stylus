@@ -7,52 +7,32 @@
 //   node native/exp/verify-socket-activation.mjs
 //
 // A transient user unit pair (catpuccin-stylus-exp-<pid>.socket/.service) is created
-// with systemd-run --user --collect and stopped again at the end; no unit file is
+// with systemd-run --user --collect and stopped again at the end, including when an
+// assertion throws: the harness registers the teardown as an exit hook, so a failing
+// gate cannot leave a socket unit listening in the user's session. No unit file is
 // written and no other unit is touched. Where a user systemd manager is unavailable
 // (a bare container) the gate reports SKIPPED instead of a false result.
-import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import {
-  FLAVORS,
   buildDaemon,
   checked,
+  daemonCount,
   expect,
-  expectReject,
-  expectTrue,
   note,
   openClient,
   readState,
   sandbox,
+  startTransientUnit,
+  trySystemctl,
+  unitProperty,
   waitFor,
   waitForPath,
   mode,
 } from "./lib/harness.mjs";
 
 const section = (title) => console.log(`\n${title}`);
-const QUIET = { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] };
-const systemctl = (...args) => execFileSync("systemctl", ["--user", ...args], QUIET).trim();
-const trySystemctl = (...args) => {
-  try {
-    return systemctl(...args);
-  } catch (error) {
-    return `error: ${String(error.stderr ?? error.message).trim().split("\n")[0]}`;
-  }
-};
-// `is-active` exits non-zero for an inactive unit; `show --value` always answers,
-// and answers "gone" once --collect has garbage-collected the transient unit.
-const query = (property, name) => {
-  const value = trySystemctl("show", "-p", property, "--value", name);
-  return /^error/.test(value) || value === "" || value === "not-found" ? "gone" : value;
-};
-const activeState = (name) => query("ActiveState", name);
-const loadState = (name) => query("LoadState", name);
-const daemonCount = (binary) => {
-  try {
-    return Number(execFileSync("pgrep", ["-cf", `^${binary}( |$)`], { encoding: "utf8" }).trim());
-  } catch {
-    return 0; // pgrep exits 1 when nothing matches
-  }
-};
+const activeState = (name) => unitProperty("ActiveState", name);
+const loadState = (name) => unitProperty("LoadState", name);
 
 if (/error/.test(trySystemctl("is-system-running"))) {
   console.log("SKIPPED — no user systemd manager here; run this gate on a session with systemd --user");
@@ -62,37 +42,9 @@ if (/error/.test(trySystemctl("is-system-running"))) {
 const binary = buildDaemon();
 const box = sandbox("catp-exp-act-");
 const unit = `catpuccin-stylus-exp-${process.pid}`;
-const cleanup = () => {
-  if (loadState(`${unit}.socket`) === "gone") return;
-  trySystemctl("stop", `${unit}.socket`);
-  trySystemctl("reset-failed", `${unit}.service`);
-};
-cleanup();
 
 section("1. the socket belongs to a unit, not to the daemon");
-execFileSync(
-  "systemd-run",
-  [
-    "--user",
-    "--unit",
-    unit,
-    "--collect",
-    `--socket-property=ListenStream=${box.socket}`,
-    "--socket-property=SocketMode=0600",
-    "--socket-property=DirectoryMode=0700",
-    // Without this the file node survives the unit, which the security boundary in
-    // docs/native/security.md does not want; the gate asserts the difference.
-    "--socket-property=RemoveOnStop=yes",
-    `--property=Environment=XDG_STATE_HOME=${box.state}`,
-    binary,
-    "daemon",
-    "--flavors",
-    FLAVORS,
-    "--exit-idle-ms",
-    "500",
-  ],
-  QUIET,
-);
+startTransientUnit({ binary, box, unit });
 await waitForPath(box.socket);
 expect("the socket unit is listening", activeState(`${unit}.socket`), "active");
 expect("the unit's SocketMode reaches the socket node", mode(box.socket).toString(8), "600");
@@ -133,7 +85,7 @@ expect("exactly one daemon again", daemonCount(binary), 1);
 second.close();
 
 section("6. cleanup");
-cleanup();
+trySystemctl("stop", `${unit}.socket`);
 await waitFor("the socket unit to stop", async () => loadState(`${unit}.socket`) === "gone");
 expect("the transient unit is gone", loadState(`${unit}.socket`), "gone");
 expect("no socket node is left (RemoveOnStop=yes)", existsSync(box.socket), false);
