@@ -1,5 +1,9 @@
 // catpuccin-stylusd — the Phase 14 architecture-validation prototype.
 //
+// Superseded for production by native/go (Phase 15, docs/native/decisions/0003); this
+// copy is kept because it is what produced the assertion counts in
+// docs/native/evidence/phase-14/.
+//
 // This is not the Phase 15 daemon. It exists to make the claims in docs/native/
 // executable: one per-user state authority behind a 0600 Unix socket, reachable
 // while Firefox is closed, started by systemd socket activation or on demand,

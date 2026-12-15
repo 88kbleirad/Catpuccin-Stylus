@@ -1,5 +1,28 @@
 {
   "source": "src/lib/palette.less",
+  "order": [
+    "latte",
+    "frappe",
+    "macchiato",
+    "mocha"
+  ],
+  "accents": [
+    "rosewater",
+    "flamingo",
+    "pink",
+    "mauve",
+    "red",
+    "maroon",
+    "peach",
+    "yellow",
+    "green",
+    "teal",
+    "sky",
+    "sapphire",
+    "blue",
+    "lavender",
+    "subtext0"
+  ],
   "flavors": {
     "latte": {
       "rosewater": "#dc8a78",

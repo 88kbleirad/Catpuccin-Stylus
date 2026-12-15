@@ -2,11 +2,14 @@
 
 The contract between the three pieces that run on a user's machine: the CLI, the
 native messaging host Firefox spawns, and the daemon behind the socket unit. The
-contract is exercised end to end by `native/exp/verify-architecture.mjs`
-([evidence](evidence/phase-14/architecture-gate.txt), 90 assertions) and by
-`native/exp/verify-socket-activation.mjs`.
+contract is exercised end to end by `tools/native/verify-protocol.mjs` — 145 assertions
+against the production binary, [evidence](evidence/phase-15/protocol-gate.txt) — and, for
+the activation path, by `tools/native/verify-systemd.mjs`. The Phase 14 prototype's own
+gates under `native/exp/` produced the original version of this contract
+([evidence](evidence/phase-14/architecture-gate.txt), 90 assertions) and stay in the tree
+so that evidence remains reproducible.
 
-Scope of this document: §3 of the Phase 14 brief. State on disk is
+Scope of this document: §3 of the Phase 14 brief; §8 of the Phase 15 brief. State on disk is
 [state-management.md](state-management.md); who may talk to the socket is
 [security.md](security.md).
 
@@ -42,13 +45,21 @@ Response (daemon → client), exactly one per request, same `id`:
 Event (daemon → subscriber, no `id`, never a reply to anything):
 
 ```json
-{"v": 1, "event": "state", "source": "cli", "generation": "9f1c…", "revision": 13, "state": {"…": "…"}}
+{"v": 1, "event": "state", "source": "cli", "generation": "9f1c…", "revision": 13,
+ "state": {"…": "…"}, "policy": {"genericFallback": "opt-in", "experimentalAdapters": "allow"}}
 ```
+
+**The effective view.** Every result that carries a state (`get-state`, `set-theme`,
+`subscribe`, and every `state` event) carries the same four fields: `generation`,
+`revision`, `state` and `policy`. `state` is exactly the persisted document, byte for
+byte one shape; `policy` sits beside it because it comes from `config.json` and is never
+written into the state file. A client must apply the pair: the selection says what to
+paint, the policy says what may be painted.
 
 | field | rule |
 | --- | --- |
 | `v` | required, integer, must equal `1`. Absent or different → `unsupported-version` |
-| `id` | required, `[A-Za-z0-9_.:-]{1,64}`. A reply echoes it; a request whose `id` does not match gets `""` back |
+| `id` | required, `[A-Za-z0-9_.:-]{1,64}`. A reply echoes it whenever the envelope was readable — including a version refusal, so a client speaking another version can match the refusal to its call; an unusable `id` is replaced by `""` rather than reflected |
 | `method` | required, one of the six below |
 | `source` | optional, `cli` / `host` / `system`; recorded in the state's `updatedBy` for the change log. Anything else is stored as `unknown` and never trusted |
 | `params` | optional object; a method with no parameters ignores it, a method with parameters validates it |
@@ -66,9 +77,12 @@ Event (daemon → subscriber, no `id`, never a reply to anything):
 | `exclude-domain` | `{domain}` | `{generation, revision, exclusions}` | yes |
 | `include-domain` | `{domain}` | `{generation, revision, exclusions}` | yes |
 
-`status` answers `{daemon, version, protocol, generation, revision, updatedAt,
+`status` answers `{daemon, version, build, protocol, generation, revision, updatedAt,
 updatedBy, clients, subscribers, maxClients, uptimeMs, socket, socketActivated,
-flavors}`. It reports counts, never a URL, a profile path or page content.
+stateFile, configFile, configLoaded, logLevel, idleExitMs, flavors, accents}`. The
+socket it reports is the one it actually serves (an inherited address, not the default
+path), `idleExitMs` is the window in force, and `configLoaded` says whether a policy file
+was read. It reports counts and paths, never a URL, a profile path or page content.
 
 ### 3.1 Why `set-theme` carries the switches
 

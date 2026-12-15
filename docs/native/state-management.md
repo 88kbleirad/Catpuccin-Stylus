@@ -108,13 +108,19 @@ therefore act on an event without asking whether the change is durable.
 
 ## 5. Recovery
 
+A file the daemon **cannot read at all** — a permission error, a directory where the
+file should be — is fatal: the daemon refuses to start. Starting from defaults there
+would overwrite a selection it merely failed to read, which is the one outcome worse than
+not starting.
+
 | the file is… | behaviour | evidence |
 | --- | --- | --- |
 | missing (first run) | defaults, new generation, revision 0 | gate §1 |
 | unparseable | kept aside as `state.json.corrupt-<unix>`, defaults, **new generation**, note on stderr | gate §8 |
 | a different `schema` | defaults, note on stderr; the file is left in place for the user to inspect | designed; the schema guard is exercised only for the matching case today |
 | holding an unknown flavour/accent | that field falls back to its default and the note says so; the rest is kept | designed (the vocabulary check runs on every load) |
-| holding duplicate or unsorted exclusions | normalised on load | designed (`sortedUnique` on load and on every mutation) |
+| holding duplicate or unsorted exclusions | normalised on load | measured in the Phase 15 Go tests (`TestNormalizeDegradesFieldByField`) |
+| unreadable (EACCES, EISDIR) | the start-up fails; nothing is overwritten | measured (`TestStoreDistinguishesMissingFromUnreadable`) |
 | valid | used as is, revision continues, generation unchanged | gate §7 |
 
 The rule behind the table: **degrade the smallest unit you can**. A damaged JSON
@@ -126,6 +132,13 @@ field.
 `config.json` is optional and hand-edited; a missing file means the documented
 defaults. It is read at start-up and on `SIGHUP`, never per request, so a request can
 never be slowed down or steered by a file the user is editing.
+
+A policy file that does not parse, names an unknown field, or leaves a value out of
+range **fails the start-up** with the field named
+([decision 0003](decisions/0003-native-runtime.md)). Silently falling back to defaults
+would ignore an administrator's `experimentalAdapters: deny`, which is a decision about
+what may be painted, not a preference. A `SIGHUP` reload that fails keeps the previous
+policy and logs why.
 
 ```json
 {

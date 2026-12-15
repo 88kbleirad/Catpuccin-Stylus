@@ -3,6 +3,20 @@
 One phase at a time; each phase ends with `npm run build && npm run check` plus
 evidence, and AGENTS.md requires a Vietnamese phase report.
 
+## Phase 15 — Production Linux daemon and IPC (done)
+
+The Phase 14 architecture, implemented: one static Go binary in `native/go/` with the
+daemon, the terminal client, the IPC client library, the state store, the versioned
+protocol and the diagnostics; `native/systemd/` carries the socket and service
+templates (`SocketMode=0600`, `DirectoryMode=0700`, `RemoveOnStop=yes`, `Type=notify`,
+`Restart=no`, and the sandbox directives); logging is a journald stream with the syslog
+priority in each line. `npm run native:check` runs 47 Go tests, a 145-assertion protocol
+gate over the real binary and CLI, and a 64-assertion systemd gate that creates a
+transient unit pair instead of installing anything. The Phase 14 prototype stays frozen
+under `native/exp/` as the source of the phase-14 evidence. Decisions:
+[native 0003](native/decisions/0003-native-runtime.md); evidence:
+`docs/native/evidence/phase-15/`.
+
 ## Phase 14 — Linux native architecture (done)
 
 The production architecture behind the Phase 13 bridge: a per-user daemon behind a

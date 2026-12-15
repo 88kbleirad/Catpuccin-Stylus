@@ -1,0 +1,69 @@
+# Phase 15 — production daemon: Go unit and integration tests
+
+Command: npm run native:unit  (go -C native/go test ./...)
+Host: Linux 6.18.60-instabox x86_64 · go version go1.27.1 linux/amd64
+
+```
+--- PASS: TestWatcherRidesOutARestart (0.06s)
+PASS
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/client	0.060s
+--- PASS: TestDefaultsAreValid (0.00s)
+--- PASS: TestMissingFileMeansDefaults (0.00s)
+--- PASS: TestLoadReadsAndValidates (0.00s)
+--- PASS: TestLoadRefusesTyposAndOutOfRangeValues (0.00s)
+PASS
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/config	0.003s
+--- PASS: TestDefaultsAndNoStateFileUntilSomethingChanges (0.01s)
+--- PASS: TestSetThemePersistsBeforeItAcknowledges (0.01s)
+--- PASS: TestInvalidRequestsCannotModifyState (0.01s)
+--- PASS: TestOversizeLineIsRefused (0.01s)
+--- PASS: TestSubscribersShareOneRevisionAndNeverGoBackwards (0.01s)
+--- PASS: TestRapidChangesConvergeOnTheNewestState (0.02s)
+--- PASS: TestDisconnectedSubscriberIsForgotten (0.01s)
+--- PASS: TestConnectionCapRefusesTheNextClient (0.02s)
+--- PASS: TestExclusionsAreCanonicalAndBroadcast (0.01s)
+--- PASS: TestPolicyReloadReachesSubscribers (0.01s)
+--- PASS: TestInvalidPolicyReloadIsRefused (0.01s)
+--- PASS: TestStatusReportsTheInstallation (0.01s)
+--- PASS: TestGracefulShutdownEndsSubscriptionsAndRemovesItsSocket (0.01s)
+--- PASS: TestIdleExitKeepsNothingRunning (0.40s)
+--- PASS: TestSecondDaemonRefusesALiveSocket (0.01s)
+--- PASS: TestStaleSocketNodeIsReplaced (0.01s)
+--- PASS: TestStateSurvivesARestart (0.01s)
+PASS
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/daemon	0.571s
+--- PASS: TestParseLevel (0.00s)
+--- PASS: TestLogfmtCarriesTheSyslogPriority (0.00s)
+--- PASS: TestJSONFormatIsMachineReadable (0.00s)
+--- PASS: TestSetupRefusesAnUnknownFormat (0.00s)
+PASS
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/logging	0.003s
+--- PASS: TestValidDomain (0.00s)
+--- PASS: TestEveryRoutedDomainIsAccepted (0.00s)
+--- PASS: TestValidID (0.00s)
+--- PASS: TestParseRefusesWhatIsNotThisProtocol (0.00s)
+--- PASS: TestDecodeParamsRefusesMismatches (0.00s)
+--- PASS: TestSourceLabelsAreNotTrusted (0.00s)
+--- PASS: TestLimitsAreTheDocumentedOnes (0.00s)
+--- PASS: TestErrorCarriesAMachineReadableCode (0.00s)
+PASS
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/protocol	0.003s
+--- PASS: TestResolvePathsFollowsXDG (0.00s)
+--- PASS: TestResolvePathsFallsBackAndSaysSo (0.00s)
+--- PASS: TestStoreWritesAtomicallyAndPrivately (0.00s)
+--- PASS: TestStoreDistinguishesMissingFromUnreadable (0.00s)
+--- PASS: TestStoreQuarantinesDamageAndRestartsTheHistory (0.00s)
+--- PASS: TestStoreRejectsAnotherSchema (0.00s)
+--- PASS: TestNormalizeDegradesFieldByField (0.00s)
+--- PASS: TestCleanStaleTempOnlyTouchesItsOwnFiles (0.00s)
+--- PASS: TestEnsureDirKeepsAnExistingMode (0.00s)
+--- PASS: TestCloneKeepsAnEmptyList (0.00s)
+--- PASS: TestNewGenerationIsRandom (0.00s)
+--- PASS: TestDefaultsAreTheCollectionsDefaults (0.00s)
+PASS
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/state	0.004s
+--- PASS: TestLoadGeneratedTables (0.00s)
+--- PASS: TestRejectsBrokenDocuments (0.00s)
+PASS
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/vocabulary	0.002s
+```

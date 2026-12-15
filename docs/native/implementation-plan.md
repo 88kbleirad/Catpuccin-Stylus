@@ -61,7 +61,18 @@ give (not the case for this workload), it is a two-file change to revisit.
 
 ## 3. Phases
 
-### Phase 15 — Native core (Go)
+### Phase 15 — Native core (Go) — done
+
+Delivered as specified below: `native/go/` (`cmd/catpuccin-stylus` plus
+`internal/{client,config,daemon,logging,notify,protocol,state,vocabulary,version}`),
+`native/systemd/catpuccin-stylus.{socket,service}`, the accent-vocabulary debt paid by
+generating it, 47 Go tests and two gates (`npm run native:check` = unit + protocol +
+systemd; 209 assertions). The decisions Phase 15 had to add are in
+[decision 0003](decisions/0003-native-runtime.md); the evidence is in
+[evidence/phase-15](evidence/phase-15/protocol-gate.txt). Two deviations from the plan
+below, both deliberate: the `host` subcommand moves entirely to Phase 16, and the
+connection cap / oversize / cross-uid cases were covered by the Go tests and the
+protocol gate rather than by a new test-only surface.
 
 * Objective: the three processes of the architecture, with the protocol, the state
   file and the units, implemented and gated — no browser involved yet.

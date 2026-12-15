@@ -167,10 +167,11 @@ rather than a hand-kept list, and the host ships the compiled sheets verbatim, s
 palette or adapter change reaches the browser through the compiler Stylus would run.
 A daemon that cannot read `flavors.json` refuses to start instead of guessing.
 
-Two generated lists are the exception and are named as debt in
-[implementation-plan.md](implementation-plan.md) §2: the 15-colour accent set lives in
-`native/build/build-css.mjs` today, and the prototype asserts every name in it is a
-palette role at start-up rather than trusting the copy.
+**That debt is paid in Phase 15**: `build/build.mjs` exports the flavour and accent
+vocabularies, `native/build/build-flavors.mjs` writes them into `native/shared/flavors.json`
+(`order`, `accents`, `flavors`), and the daemon validates against nothing else —
+`native/go/internal/vocabulary` refuses to start without that file. No runtime component
+carries a flavour or accent list of its own.
 
 ## 6. What the Phase 14 experiments establish
 
@@ -218,11 +219,12 @@ JavaScript runtime for it. Rust is rejected for this stage because it buys nothi
 over Go for stdio, JSON, `AF_UNIX` and file IO, while adding a second toolchain to a
 repository whose build is npm.
 
-## 8. What Phase 14 deliberately does not do
+## 8. Where the implementation lives
 
-* No production daemon, host, installer or extension change
-  (`native/exp/go` is a prototype; `native/host` and `native/extension` are
-  untouched and still pass their Phase 13 gates).
-* No `userChrome.css`, no signing, no AMO submission — designed in
-  [implementation-plan.md](implementation-plan.md) §4, built in Phases 18–20.
-* No change to the palette, the adapters, `dist/` or `experimental/`.
+| piece | location | status |
+| --- | --- | --- |
+| daemon, CLI, client library, state, protocol | `native/go/` (Phase 15) | built; 47 Go tests and two gates, [decision 0003](decisions/0003-native-runtime.md) |
+| unit templates | `native/systemd/` (Phase 15) | shipped and verified with `systemd-analyze` plus a transient unit pair |
+| the Phase 14 prototype | `native/exp/go/` | frozen: it produced the evidence in [evidence/phase-14](evidence/phase-14/architecture-gate.txt) |
+| the Firefox-spawned host and the extension | `native/host/`, `native/extension/` | untouched since Phase 13; Phase 16 cuts over to the Go host |
+| installer, signing, `userChrome.css` | — | designed in [implementation-plan.md](implementation-plan.md) §4, minus the installer |

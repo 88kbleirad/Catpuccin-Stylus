@@ -37,7 +37,8 @@ because the daemon persists before it acknowledges.
 | situation | host behaviour | user-visible effect |
 | --- | --- | --- |
 | the socket unit starts it on demand | nothing to do | none |
-| no unit installed, no daemon (fallback mode) | the host spawns the daemon (`catpuccin-stylusd`, single-instance guarded by the socket itself) | the first switch takes one process spawn longer (27 ms measured) |
+| no unit installed, no daemon (fallback mode) | the host spawns the daemon (`catpuccin-stylus daemon`, single-instance guarded by the socket itself) | the first switch takes one process spawn longer (27 ms measured) |
+| the daemon was started with `--systemd` and inherited nothing | it refuses to start and says so, instead of binding a socket the unit did not create | the unit's socket stays the only one; measured in the Phase 15 systemd gate §7 |
 | the daemon is not reachable at all | connect fails, the host retries at 1 s, doubling to a 15 s cap (**verified** in Phase 13 §2.8: 8 s without a host, reconnected after 7 s with the stored flavour) | the terminal command says so; the browser keeps painting the cached flavour |
 | the daemon dies with clients attached | every connection closes; the state file is intact (**verified**: revision and generation survive a kill and a restart) | at most one idle window of lost liveness; the next request re-activates |
 | a second daemon is started by hand | it refuses to steal a live socket and exits non-zero (**verified**) | none |
@@ -126,8 +127,12 @@ pages, which is what a user expects.
 
 | event | behaviour |
 | --- | --- |
-| `systemctl --user stop catpuccin-stylus.socket` | the socket unit stops; the daemon is **not** signalled, and leaves on its own idle exit (**verified**) — a stop therefore never leaves an orphan, and never costs a theme change |
-| `systemctl --user restart catpuccin-stylusd` | clients see a closed connection and resubscribe; the state file is untouched |
+| the first connection | starts the daemon; with `Type=notify` the manager waits for the daemon's `READY=1` before the unit is `active` (**verified**: the unit becomes active only once the daemon is listening) |
+| `systemctl --user stop catpuccin-stylus.socket` | the socket unit stops; the daemon is **not** signalled by that stop, and leaves on its own idle exit (**verified**) — a stop never leaves an orphan, and never costs a theme change |
+| `systemctl --user stop catpuccin-stylus.service` | the daemon goes; the socket unit stays `active` and starts a fresh daemon on the next connection, with the same generation and revision (**verified**) |
+| `SIGTERM` | a clean exit: clients are closed, the state is already on disk, and a socket the daemon bound itself is removed (**verified** in both gates) |
+| `SIGHUP` | the policy file is read again and re-sent to every subscriber; an invalid file is refused and the previous policy is kept (**verified**) |
+| a crash | the manager does **not** restart the service (`Restart=no`); the socket unit still holds the listener and starts the next daemon on the next connection (designed; the socket re-activation itself is verified) |
 | session logout / `$XDG_RUNTIME_DIR` removal | the socket and the daemon go away with the runtime directory; the state file is in `$XDG_STATE_HOME` and survives (that is the point of the split) |
 | reboot | the state file survives; the first client after login activates a daemon and gets the same revision and generation |
 
@@ -141,6 +146,7 @@ day. Socket activation is what removes the need for that choice.
 | --- | --- |
 | new compiled CSS / new adapters | the installer rewrites `generated/`; the next `state` event (or the next `subscribe`) makes the host read the new files — no daemon restart needed |
 | a new binary | in flight daemons keep running the old image until they exit; the next activation or request starts the new one (Linux keeps the replaced inode alive) |
+| what the manager recorded | the daemon's log reaches the user journal with `MESSAGE`, `PRIORITY` (from the line's syslog prefix) and `_SYSTEMD_USER_UNIT`, so `journalctl --user -u catpuccin-stylus.service PRIORITY=3` works without libsystemd (**verified**) |
 | new `config.json` | `systemctl --user reload catpuccin-stylusd` (SIGHUP) re-reads policy without dropping subscribers |
 | a new extension version | normal Firefox update; the extension re-subscribes and resyncs (§4) |
 | a schema change | `schema` is bumped; an old file is kept aside and the new default is used, with a note (the recovery table in [state-management.md](state-management.md) §5) |
