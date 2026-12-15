@@ -103,8 +103,10 @@ away. The rules this implies:
 * a host therefore pushes compiled CSS for the latest revision only. Reading two
   stylesheets for two intermediate revisions would be wasted work the coalescing
   exists to avoid;
-* the extension should debounce its own per-tab work (one `insertCSS` per tab per
-  burst) rather than serialising every event, which is a Phase 17 requirement.
+* the extension should debounce its own per-tab work rather than serialising every event,
+  which is a Phase 17 requirement. Delivered as a pass per tab that absorbs the pushes
+  arriving while it runs: the bound Phase 17 measured is **at most one `insertCSS` per
+  switch**, not one per burst ([native 0005](decisions/0005-extension-mv3.md) §5).
 
 ## 8. Stale CSS removal
 

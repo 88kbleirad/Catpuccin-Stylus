@@ -16,7 +16,7 @@ not verified is listed in §3.
 
 ```
 export POC_ROOT=/tmp/catpuccin-poc FIREFOX=/path/to/firefox   # any scratch dir of your choice
-native/poc/run-firefox.sh &            # Xvfb, temporary HOME, host manifest, CSS, temporary add-on
+native/poc/run-firefox-go.sh &         # Xvfb, temporary HOME, host manifest, CSS, temporary add-on
 source "$POC_ROOT/env.sh"              # DISPLAY, HOME, XDG_RUNTIME_DIR, socket path
 node native/poc/verify-css.mjs         # websites: four flavours, generic fallback, exclusion
 node native/poc/verify-theme.mjs       # chrome: frame, toolbar, selected tab, sidebar, two windows

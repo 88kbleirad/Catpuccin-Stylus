@@ -113,7 +113,32 @@ of the *test harness* (a `web-ext` browser can outlive a stopped gate — record
 * Exit: the live switching behaviour is preserved by the gates that defined it, and the
   PoC is retired from the runtime path.
 
-### Phase 17 — Extension productionization
+### Phase 17 — Extension productionization — done
+
+Delivered as specified below, with four deviations, all in
+[decision 0005](decisions/0005-extension-mv3.md): **no `background.service_worker`** — this
+Firefox ships `extensions.backgroundServiceWorker.enabled` false *and locked*, and its
+manifest validator refuses a service worker that is the only background environment, so the
+event page is what MV3 means here (`background.scripts`, no `persistent`); the record map
+gained a **sheet identity** (`--catppuccin-stylus-sheet`, read back from the page) plus the
+host's new **`css-for`** request, because `removeCSS` is keyed by the bytes a terminated
+context no longer holds; and the Phase 13 gates' `debug-eval` **transports a file** instead
+of a code string, because MV3 refuses `eval`/`Function()` in the extension and in the
+injected sandbox. The gates run at 105 (`verify-css.mjs`) + 15 (`verify-theme.mjs`) + 32
+(`verify-rapid-switch.mjs`, new) assertions; `native/poc/run-firefox.sh`, the Manifest V2
+runner, is gone. The fourth deviation is the last one: the rapid-switch gate asserts **at
+most one `insertCSS` per switch** (measured 7 to 12 insertions for twelve switches across
+repeated runs) instead of the "one `insertCSS` per tab" this plan asked for, because a
+push that arrives after a tab's pass finished gets its own pass — the debounce bounds the
+work, it does not make a burst cost a single insertion.
+
+Two defects showed up only when the rapid-switch gate was repeated in one environment, and
+both are fixed in it: a pass that ran with **no payload** (the gap between a suspension and
+the host's re-push) used to remove the sheet it had just adopted from the page, and a
+`scripting` injection whose frame went away answers with a hole rather than a refusal. The
+harness's own leftovers — the profile copy web-ext leaves under `$TMPDIR` per browser start,
+the daemon the two-profile gate takes with it — are measured in
+[evidence/phase-17/leak-check.txt](evidence/phase-17/leak-check.txt) and stay open.
 
 * Objective: the extension becomes installable and robust, not just demonstrable.
 * Deliverables: Manifest V3 (`background.service_worker`, `scripting.insertCSS`/

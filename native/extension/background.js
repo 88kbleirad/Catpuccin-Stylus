@@ -1,19 +1,63 @@
-// Proof-of-concept background page: keeps the Catppuccin flavor in storage, holds
-// one native-messaging port to the terminal host, and repaints the browser with
-// browser.theme.update(). It never touches website content — the collection's
-// UserCSS artifacts do that through the separately tested CSS engines.
+// The collection's browser side: a Manifest V3 event page. It owns the Chrome — the
+// Catppuccin flavour of the browser UI through browser.theme.update() — and the per-tab
+// record of the one stylesheet it inserted, which the native host compiles and pushes.
+// It never compiles anything: the stylesheets come from generated/ through the host.
+//
+// Three properties this file has to keep, each of them a gate:
+//
+//   * live switching: a flavour change repaints the chrome and every open tab without a
+//     reload and without a restart (native/poc/verify-theme.mjs, verify-css.mjs);
+//   * exactly one sheet per tab: the bytes inserted are the removal key, so the record
+//     keeps them and a switch removes before it inserts (verify-css.mjs asserts that a
+//     removal returns the page to its own paint after four switches);
+//   * a background context that lost its memory recovers instead of stacking: an event
+//     page can be suspended, so the sheet carries its own identity in a custom property
+//     and the extension reads it back from the page when its record is gone
+//     (verify-rapid-switch.mjs, through the debug-restart hook).
 
 const HOST = "catpuccin_stylus";
 const DEFAULTS = { flavor: "mocha", accent: "mauve", exclusions: [] };
+// The burst window: a terminal command and a page that finishes loading within 120 ms are
+// one repaint. A pass belongs to a tab, so the pushes that arrive while one is running are
+// absorbed with no insertion at all, while a push that arrives after that pass finished gets
+// its own pass and its own insertCSS. A burst therefore converges on the last push and costs
+// at most one insertCSS per switch — never one per tab, which is what the comment here
+// claimed until the gate measured twelve switches at 7 to 12 insertions
+// (native/poc/verify-rapid-switch.mjs prints the count).
+const BURST_MS = 120;
+// A round trip to the host that loses its answer must not hold a tab's pass open.
+const CALL_TIMEOUT_MS = 5000;
+// The custom property the sheet stamps itself with. `:root` in a user-origin sheet wins
+// over any author rule, including an inline style, so the value read back is ours.
+const MARKER = "--catppuccin-stylus-sheet";
 
-// One adapter per tab at a time, and the exact code string that was inserted, so
-// a switch can remove precisely what it added instead of stacking stylesheets.
-const injected = new Map();
+// --- session memory -----------------------------------------------------------
+// A background context does not survive a suspension, and inserted CSS does. Everything
+// below is therefore a cache: records is what this context inserted, and recovering says
+// that a tab without a record has to be asked what it carries before anything is inserted.
 let push = null;
+const records = new Map();
+const inserts = new Map();
+const pendingTabs = new Map();
+// Bounded: 32 lines are enough for a gate to see what a burst did, and the extension is not a
+// log sink.
+const insertLog = [];
+const logInsert = (entry) => {
+  insertLog.push({ at: new Date().toISOString(), ...entry });
+  if (insertLog.length > 32) insertLog.shift();
+};
+let recovering = true;
 
 let port = null;
 let reconnectDelay = 1000;
+let reconnects = 0;
 let state = { ...DEFAULTS };
+let lastError = null;
+
+const pendingCalls = new Map();
+let requestSeq = 0;
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const load = async () => {
   const stored = await browser.storage.local.get(DEFAULTS);
@@ -27,6 +71,48 @@ const persist = async (patch) => {
   return state;
 };
 
+// --- the visible error surface ------------------------------------------------
+// A silent stderr is what the proof of concept had; a user gets a badge and a status page
+// (`catppuccin-stylus@local/status.html`, opened from the toolbar button).
+const note = (error, context) => {
+  lastError = { at: new Date().toISOString(), context, reason: String(error?.message ?? error) };
+  browser.action.setBadgeText({ text: "!" }).catch(() => {});
+  browser.action.setBadgeBackgroundColor({ color: CATPPUCCIN_FLAVORS[state.flavor]?.red ?? CATPPUCCIN_FLAVORS.mocha.red }).catch(() => {});
+  browser.action.setTitle({ title: `Catppuccin Stylus: ${context} — ${lastError.reason}` }).catch(() => {});
+  return lastError;
+};
+
+const clearError = () => {
+  if (!lastError) return;
+  lastError = null;
+  browser.action.setBadgeText({ text: "" }).catch(() => {});
+  browser.action.setTitle({ title: "Catppuccin Stylus" }).catch(() => {});
+};
+
+const statusReport = async () => ({
+  host: HOST,
+  flavor: state.flavor,
+  accent: state.accent,
+  exclusions: state.exclusions,
+  connected: Boolean(port),
+  reconnects,
+  recovered: !recovering,
+  generation: push?.generation ?? null,
+  revision: push?.revision ?? null,
+  policy: push?.policy ?? null,
+  styles: push?.adapters?.length ?? 0,
+  generic: Boolean(push?.generic),
+  lastError,
+  tabs: [...records.entries()].map(([tabId, record]) => ({
+    tabId,
+    flavor: record.flavor,
+    slug: record.slug,
+    bytes: record.code?.length ?? 0,
+    inserted: Boolean(record.code),
+    inserts: inserts.get(tabId) ?? 0,
+  })),
+});
+
 const appliedProbe = async () => {
   // getCurrent is per window; asking the focused window is what makes the
   // read-back match the pixels a screenshot shows.
@@ -35,52 +121,203 @@ const appliedProbe = async () => {
   return Object.fromEntries(CATPPUCCIN_PROBE_KEYS.map((key) => [key, current?.colors?.[key] ?? null]));
 };
 
+// --- the sheet and its identity ------------------------------------------------
+const hashes = new Map();
+
+const digest = async (text) => {
+  const cached = hashes.get(text);
+  if (cached) return cached;
+  const bytes = new TextEncoder().encode(text);
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  const value = [...new Uint8Array(hash).slice(0, 4)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  // Bounded: only the sheets of the last few pushes are ever asked for again.
+  if (hashes.size >= 16) hashes.delete(hashes.keys().next().value);
+  hashes.set(text, value);
+  return value;
+};
+
+// The bytes are the removal key, so the marker is a deterministic function of the sheet:
+// the same flavour and slug produce the same identity, and the host can rebuild the same
+// bytes from generated/ when the context that inserted them is gone.
+const sheetWanted = async (flavor, slug, css) => {
+  const identity = `${flavor}/${slug}/${await digest(css)}`;
+  return { flavor, slug, identity, code: `${css}\n:root{${MARKER}:${identity}}\n` };
+};
+
+const markerOf = async (tabId) => {
+  const [injected] = await browser.scripting
+    .executeScript({
+      target: { tabId },
+      func: (name) => getComputedStyle(document.documentElement).getPropertyValue(name),
+      args: [MARKER],
+    })
+    .catch(() => []);
+  const identity = String(injected?.result ?? "").trim();
+  const [flavor, slug, hash] = identity.split("/");
+  if (!flavor || !slug || !hash) return null;
+  return { flavor, slug, identity };
+};
+
+const callHost = (message) =>
+  new Promise((resolve) => {
+    if (!port) return resolve(null);
+    const request = `bg${++requestSeq}`;
+    const timer = setTimeout(() => {
+      pendingCalls.delete(request);
+      resolve(null);
+    }, CALL_TIMEOUT_MS);
+    pendingCalls.set(request, (reply) => {
+      clearTimeout(timer);
+      resolve(reply);
+    });
+    port.postMessage({ ...message, request });
+  });
+
+// --- the per-tab decision -------------------------------------------------------
 const hostMatches = (domains, host) => (domains ?? []).some((domain) => host === domain || host.endsWith(`.${domain}`));
 
-const codeFor = (tab) => {
+// The host filters the payload by the daemon's policy; the extension refuses as well, so
+// a payload that reached it out of policy cannot paint anything.
+const adapterAllowed = (entry) => !(push.policy?.experimentalAdapters === "deny" && entry.status === "experimental");
+
+const codeFor = async (tab) => {
   if (!push) return { reason: "no styles pushed yet" };
+  if (!/^https?:/.test(tab.url ?? "")) return { reason: "not an http(s) tab" };
   let host;
   try {
     host = new URL(tab.url).hostname;
   } catch {
     return { reason: "not an http(s) tab" };
   }
-  if (!/^https?:/.test(tab.url)) return { reason: "not an http(s) tab" };
   if (hostMatches(state.exclusions, host)) return { reason: "excluded" };
-  const adapter = push.adapters.find((entry) => hostMatches(entry.domains, host));
-  if (adapter) return { slug: adapter.slug, code: adapter.css, flavor: push.flavor };
-  if (push.generic && hostMatches(push.generic.domains, host)) return { slug: "generic", code: push.generic.css, flavor: push.flavor, generic: true };
-  return { reason: "no adapter and no generic fallback for this host" };
+  const adapter = (push.adapters ?? []).find((entry) => hostMatches(entry.domains, host));
+  if (adapter) {
+    if (!adapterAllowed(adapter)) return { reason: `the policy keeps ${adapter.slug} out` };
+    return sheetWanted(push.flavor, adapter.slug, adapter.css);
+  }
+  if (!push.generic) return { reason: "no adapter and no generic fallback for this host" };
+  if (push.policy?.genericFallback === "off") return { reason: "the policy keeps the generic fallback out" };
+  if (!hostMatches(push.generic.domains, host)) return { reason: "no adapter and no generic fallback for this host" };
+  // The fallback is for the domains no adapter claims, and the routing table decides that,
+  // not the payload: an experimental adapter the policy kept out still claims its domain.
+  if (hostMatches(push.covered ?? [], host)) return { reason: `a dedicated adapter covers ${host}, so the generic fallback is refused` };
+  return sheetWanted(push.flavor, "generic", push.generic.css);
 };
 
-const clearTab = async (tabId) => {
-  const current = injected.get(tabId);
-  if (!current) return;
-  injected.delete(tabId);
-  await browser.tabs.removeCSS(tabId, { code: current.code, cssOrigin: "user" }).catch(() => {});
+// removeCSS is keyed by the exact bytes that were inserted and cannot be asked "what did
+// I put here". A record without its bytes is therefore rebuilt from the host's compiled
+// sheet — and only used when its identity still matches what the page carries.
+const dropSheet = async (tabId, record) => {
+  if (!record) return { removed: false };
+  let code = record.code;
+  let orphan = false;
+  if (!code) {
+    const reply = await callHost({ type: "css-for", flavor: record.flavor, slug: record.slug });
+    const css = reply?.type === "css" ? reply.css : null;
+    if (css) {
+      const identity = `${record.flavor}/${record.slug}/${await digest(css)}`;
+      if (identity === record.identity) code = `${css}\n:root{${MARKER}:${identity}}\n`;
+      else orphan = true;
+    } else {
+      orphan = true;
+    }
+  }
+  if (code) {
+    await browser.scripting
+      .removeCSS({ target: { tabId }, css: code, origin: "USER" })
+      .catch((error) => note(error, `removing ${record.flavor}/${record.slug} from tab ${tabId}`));
+  }
+  return { removed: Boolean(code), orphan };
 };
 
 const applyToTab = async (tab) => {
-  if (!tab.id) return { url: tab.url, reason: "tab has no id" };
-  const wanted = codeFor(tab);
-  const current = injected.get(tab.id);
-  if (!wanted.code) {
-    await clearTab(tab.id);
-    return { url: tab.url, applied: null, reason: wanted.reason };
+  if (!tab?.id) return { url: tab?.url, reason: "tab has no id" };
+  // A pass with no payload knows nothing about what a tab should carry. It must not act on
+  // that ignorance: a suspension clears `push` and the records together, and a pass that ran
+  // in the gap before the host re-pushed would remove the sheet the page is still showing
+  // (measured: it did, and the re-push then had to insert what was never gone).
+  if (!push) return { url: tab.url, reason: "no styles pushed yet" };
+  const wanted = await codeFor(tab);
+  let record = records.get(tab.id) ?? null;
+  // A tab without a record after a suspension may still carry a sheet this context inserted
+  // before it lost its memory, and that sheet's identity is in the page.
+  let adoption = null;
+  if (!record && recovering && tab.url) {
+    const live = await markerOf(tab.id);
+    // The marker is the page's own account of what is in it: recording it as adopted is what
+    // keeps a context that lost its memory from inserting a second copy.
+    if (live) {
+      record = { ...live, code: undefined, adopted: true };
+      adoption = `the page reported ${live.identity}`;
+    } else {
+      adoption = "the page reported no identity";
+    }
+  } else if (!record) {
+    adoption = "not recovering and no record";
   }
-  if (current && current.code === wanted.code) return { url: tab.url, applied: wanted.slug, flavor: wanted.flavor, reason: "already current" };
-  // Replace: remove the previous sheet first so a site never carries two flavours.
-  await clearTab(tab.id);
-  await browser.tabs.insertCSS(tab.id, { code: wanted.code, cssOrigin: "user" });
-  injected.set(tab.id, { slug: wanted.slug, code: wanted.code, flavor: wanted.flavor });
-  return { url: tab.url, applied: wanted.slug, flavor: wanted.flavor, reloaded: false };
+
+  if (!wanted.code) {
+    const dropped = await dropSheet(tab.id, record);
+    records.delete(tab.id);
+    if (dropped.orphan) note("the sheet on this tab came from a collection build that is no longer installed", `tab ${tab.id}`);
+    return { url: tab.url, applied: null, reason: wanted.reason, removed: dropped.removed };
+  }
+  if (record && record.identity === wanted.identity) {
+    // Adopted without bytes or inserted by this context: either way the page already
+    // carries the sheet, and recording the bytes now makes the next removal exact.
+    records.set(tab.id, { flavor: wanted.flavor, slug: wanted.slug, identity: wanted.identity, code: wanted.code, adopted: Boolean(record.adopted) });
+    return { url: tab.url, applied: wanted.slug, flavor: wanted.flavor, reason: "already current", inserted: false, adopted: Boolean(record.adopted) };
+  }
+
+  const dropped = await dropSheet(tab.id, record);
+  await browser.scripting.insertCSS({ target: { tabId: tab.id }, css: wanted.code, origin: "USER" });
+  records.set(tab.id, { flavor: wanted.flavor, slug: wanted.slug, identity: wanted.identity, code: wanted.code, adopted: false });
+  inserts.set(tab.id, (inserts.get(tab.id) ?? 0) + 1);
+  // One line per insertCSS, with what it replaced and why the page's own marker did not spare
+  // it: this is what the rapid-switch gate reads to tell "the sheet was already there" apart
+  // from "the sheet had to be replaced", and `adoption` is the reason a recovery inserted
+  // where it should have adopted.
+  logInsert({
+    tabId: tab.id,
+    identity: wanted.identity,
+    replaced: record?.identity ?? null,
+    adopted: Boolean(record?.adopted),
+    removed: dropped.removed,
+    recovering,
+    adoption,
+  });
+  if (dropped.orphan) note("the sheet on this tab came from a collection build that is no longer installed", `tab ${tab.id}`);
+  return { url: tab.url, applied: wanted.slug, flavor: wanted.flavor, reloaded: false, replaced: dropped.removed, inserted: true };
+};
+
+// A pass belongs to a tab, not to a push: a tab already being repainted joins that pass,
+// which then reads the *current* state, so a burst ends on the last push and the pushes it
+// absorbed cost no insertion.
+const schedule = (tabId) => {
+  const running = pendingTabs.get(tabId);
+  if (running) return running;
+  const pass = (async () => {
+    await sleep(BURST_MS);
+    // `push` can be replaced or dropped while a pass sleeps; applyToTab reads it again, and a
+    // pass that wakes up without one returns without touching a record.
+    const tab = await browser.tabs.get(tabId).catch(() => null);
+    if (!tab) {
+      records.delete(tabId);
+      return { tabId, reason: "the tab is gone" };
+    }
+    return applyToTab(tab);
+  })().finally(() => pendingTabs.delete(tabId));
+  pendingTabs.set(tabId, pass);
+  return pass;
 };
 
 const applyAllTabs = async () => {
   const tabs = await browser.tabs.query({});
-  const report = [];
-  for (const tab of tabs) report.push(await applyToTab(tab));
-  return report;
+  const reports = await Promise.all(tabs.map((tab) => schedule(tab.id)));
+  // The sweep above asked every tab that could carry a sheet, so a tab opened from now on
+  // starts from a document that has none.
+  recovering = false;
+  return reports;
 };
 
 const applyTheme = async (flavor) => {
@@ -90,6 +327,7 @@ const applyTheme = async (flavor) => {
   return { ok: true, theme };
 };
 
+// --- the two protocols: messages from the host, replies to our own calls --------
 // A live theme switch must not restart Firefox and must not reload a page, so the
 // theme is applied from the running background page and acked with what the
 // browser reports afterwards.
@@ -117,53 +355,39 @@ const handle = async (message) => {
         flavor: state.flavor,
         accent: state.accent,
         exclusions: state.exclusions,
+        generation: push?.generation ?? null,
+        revision: push?.revision ?? null,
         colors: await appliedProbe(),
       };
-    // Test hooks, not used by the CLI: read the exact object the browser reports and
-    // paint a supplied colour set to identify which surface each key controls.
-    // The terminal side compiles the collection's adapters and pushes the result
-    // here; the extension owns the per-tab decision and the removal bookkeeping.
+    // The terminal side compiles the collection's adapters and pushes the result here;
+    // the extension owns the per-tab decision and the removal bookkeeping.
     case "inject-css": {
-      push = { flavor: message.flavor, adapters: message.adapters ?? [], generic: message.generic ?? null };
-      return { type: "ack", request: message.request ?? null, flavor: message.flavor, tabs: await applyAllTabs(), styles: push.adapters.length, generic: !!push.generic };
-    }
-    case "debug-open-tab": {
-      const tab = await browser.tabs.create({ url: message.url, active: false });
-      return { type: "debug", request: message.request ?? null, tabId: tab.id, url: tab.url };
-    }
-    case "debug-activate-tab": {
-      await browser.tabs.update(message.tabId, { active: true });
-      return { type: "debug", request: message.request ?? null, tabId: message.tabId };
-    }
-    case "debug-eval": {
-      const result = await browser.tabs.executeScript(message.tabId, { code: message.code });
-      return { type: "debug", request: message.request ?? null, result };
-    }
-    case "debug-tab-state": {
-      const tabs = await browser.tabs.query({});
-      return {
-        type: "debug",
-        request: message.request ?? null,
-        injected: [...injected.entries()].map(([tabId, value]) => ({ tabId, slug: value.slug, flavor: value.flavor, bytes: value.code.length })),
-        tabs: tabs.map((tab) => ({ id: tab.id, url: tab.url })),
-        exclusions: state.exclusions,
-        granted: await browser.permissions.getAll(),
-        declared: browser.runtime.getManifest().permissions,
+      push = {
+        flavor: message.flavor,
+        adapters: message.adapters ?? [],
+        generic: message.generic ?? null,
+        covered: message.covered ?? [],
+        policy: message.policy ?? null,
+        generation: message.generation ?? null,
+        revision: message.revision ?? null,
+        resynced: Boolean(message.resynced),
       };
-    }
-    case "debug-state": {
-      const window = await browser.windows.getLastFocused();
+      // The daemon's history was lost or the host just met this context: what is in the
+      // tabs cannot be assumed to match the records, so every pass asks the page again.
+      if (push.resynced) recovering = true;
+      const tabs = await applyAllTabs();
+      // The push reached the tabs, which is what clears the badge: an error the user saw
+      // was about an earlier state.
+      clearError();
       return {
-        type: "debug",
+        type: "ack",
         request: message.request ?? null,
-        focused: browser.theme.getCurrent(window.id) ?? null,
-        all: browser.theme.getCurrent() ?? null,
+        flavor: message.flavor,
+        tabs,
+        styles: push.adapters.length,
+        generic: Boolean(push.generic),
+        resynced: push.resynced,
       };
-    }
-    case "debug-apply": {
-      const colors = message.colors ?? {};
-      await browser.theme.update({ colors });
-      return { type: "ack", request: message.request ?? null, colors: await appliedProbe() };
     }
     case "set-exclusion": {
       const domain = String(message.domain ?? "").toLowerCase();
@@ -177,6 +401,108 @@ const handle = async (message) => {
       await persist({ exclusions });
       return { type: "ack", request: message.request ?? null, exclusions, tabs: await applyAllTabs() };
     }
+    // Test hooks, not used by the CLI: read the exact object the browser reports and
+    // paint a supplied colour set to identify which surface each key controls.
+    case "debug-open-tab": {
+      const tab = await browser.tabs.create({ url: message.url, active: false });
+      return { type: "debug", request: message.request ?? null, tabId: tab.id, url: tab.url };
+    }
+    case "debug-activate-tab": {
+      await browser.tabs.update(message.tabId, { active: true });
+      return { type: "debug", request: message.request ?? null, tabId: message.tabId };
+    }
+    // Manifest V3 refuses eval and Function() in the extension *and* in the injected
+    // sandbox ("call to Function() blocked by CSP"), so a probe the gates want evaluated
+    // cannot travel as a string. It travels as a file instead: the browser compiles an
+    // injected file as a content script, which is the same privilege an eval'd string had
+    // in the Manifest V2 proof of concept, and returns the file's completion value.
+    case "debug-eval": {
+      if (!message.file) {
+        return { type: "error", request: message.request ?? null, reason: "debug-eval needs a file inside the extension (Manifest V3 refuses eval)" };
+      }
+      const results = await browser.scripting.executeScript({ target: { tabId: message.tabId }, files: [message.file] });
+      // A frame that went away between the request and the injection comes back as an empty
+      // entry, not as a refusal, so the search tolerates a missing one.
+      const failed = results.find((entry) => entry?.error);
+      if (failed) return { type: "error", request: message.request ?? null, reason: `the probe failed in the page: ${failed.error?.message ?? "unknown error"}` };
+      return { type: "debug", request: message.request ?? null, result: results.map((entry) => entry?.result) };
+    }
+    case "debug-tab-state": {
+      const tabs = await browser.tabs.query({});
+      return {
+        type: "debug",
+        request: message.request ?? null,
+        injected: [...records.entries()].map(([tabId, record]) => ({
+          tabId,
+          slug: record.slug,
+          flavor: record.flavor,
+          identity: record.identity,
+          bytes: record.code?.length ?? 0,
+          inserts: inserts.get(tabId) ?? 0,
+          adopted: Boolean(record.adopted),
+        })),
+        insertLog: [...insertLog],
+        pending: pendingTabs.size,
+        tabs: tabs.map((tab) => ({ id: tab.id, url: tab.url, title: tab.title })),
+        exclusions: state.exclusions,
+        recovering,
+        port: Boolean(port),
+        reconnects,
+        badge: await browser.action.getBadgeText({}),
+        error: lastError,
+        generation: push?.generation ?? null,
+        revision: push?.revision ?? null,
+        policy: push?.policy ?? null,
+        covered: push?.covered ?? [],
+        granted: await browser.permissions.getAll(),
+        declared: browser.runtime.getManifest().permissions,
+        hosts: browser.runtime.getManifest().host_permissions,
+        statusUrl: browser.runtime.getURL("status.html"),
+        manifest: { version: browser.runtime.getManifest().manifest_version, background: browser.runtime.getManifest().background },
+      };
+    }
+    case "debug-state": {
+      const window = await browser.windows.getLastFocused();
+      return { type: "debug", request: message.request ?? null, focused: browser.theme.getCurrent(window.id) ?? null, all: browser.theme.getCurrent() ?? null };
+    }
+    case "debug-apply": {
+      const colors = message.colors ?? {};
+      await browser.theme.update({ colors });
+      return { type: "ack", request: message.request ?? null, colors: await appliedProbe() };
+    }
+    // The payload the host would send, applied through the same handler. The host filters the
+    // policy out of the payload before it gets here, so a gate that has to put a policy the
+    // host would have caught in front of the extension needs this hook.
+    case "debug-push":
+      return handle({ ...message, type: "inject-css" });
+    // An event page can be suspended without a chance to run anything: the sheets stay in
+    // the tabs while this context's memory goes away. The hook does exactly what a
+    // suspension does — drop the memory and reconnect — so the gate can watch recovery.
+    case "debug-restart": {
+      records.clear();
+      inserts.clear();
+      insertLog.length = 0;
+      pendingTabs.clear();
+      push = null;
+      recovering = true;
+      hashes.clear();
+      // The answer to this hook has to leave before the port does, so the port is dropped a
+      // moment later — and then the module's own start-up path runs again, which is what a
+      // suspension does: the host dies with the port, Firefox spawns the next one, the hello
+      // gets the state back and the tabs are re-derived from their markers.
+      setTimeout(() => {
+        try {
+          port?.disconnect();
+        } catch {
+          // A port that is already gone is the state this hook is simulating.
+        }
+        port = null;
+        connect();
+      }, 250);
+      return { type: "debug", request: message.request ?? null, restarted: true, records: records.size };
+    }
+    case "status":
+      return { type: "status", request: message.request ?? null, report: await statusReport() };
     default:
       return { type: "error", request: message.request ?? null, reason: `unknown message type ${String(message.type)}` };
   }
@@ -196,9 +522,27 @@ const connect = () => {
   }
   port.onMessage.addListener((message) => {
     reconnectDelay = 1000;
+    // The host answers a css-for on the same port, so a reply to our own call is settled
+    // here and never echoed back.
+    if (message?.request && pendingCalls.has(message.request)) {
+      const settle = pendingCalls.get(message.request);
+      pendingCalls.delete(message.request);
+      settle(message);
+      return;
+    }
+    // The host marks every request with its own id, and a reply it did not ask for is read as
+    // an unsolicited message — which would make two processes answer each other's answers. So
+    // a message without a request id is recorded and never answered.
+    if (!message?.request) {
+      note(`unsolicited message of type ${String(message?.type)}`, "the native host");
+      return;
+    }
     Promise.resolve(handle(message))
       .then((reply) => port?.postMessage(reply))
-      .catch((error) => port?.postMessage({ type: "error", reason: String(error?.message ?? error), request: message?.request ?? null }));
+      .catch((error) => {
+        note(error, `handling ${String(message?.type)}`);
+        port?.postMessage({ type: "error", reason: String(error?.message ?? error), request: message?.request ?? null });
+      });
   });
   // The host answers a hello with the compiled stylesheets, so a browser restart
   // restores the websites too, not only the browser colours.
@@ -212,15 +556,42 @@ const connect = () => {
   });
 };
 
-// Navigation and new tabs: a tab that finishes loading after the push still gets
-// the current flavour, without the terminal side having to know it exists.
-browser.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
+// --- lifecycle -----------------------------------------------------------------
+// A document that is loading is a document whose sheet is gone with the old one, so the
+// record goes with it; the pass itself is debounced, which is what keeps a page that
+// loads in one burst from being walked twice.
+browser.tabs.onUpdated.addListener((tabId, changeInfo) => {
   if (!push || changeInfo.status !== "complete") return;
-  await clearTab(tabId).catch(() => {});
-  await applyToTab(tab).catch(() => {});
+  records.delete(tabId);
+  schedule(tabId).catch((error) => note(error, `tab ${tabId} after a navigation`));
 });
 browser.tabs.onRemoved.addListener((tabId) => {
-  injected.delete(tabId);
+  records.delete(tabId);
+  inserts.delete(tabId);
+});
+
+// Firefox keeps a non-persistent background alive while a native messaging port is open
+// (ext-backgroundPage.js, reason "nativeapp"), but it can still be suspended: an update,
+// a disable/enable, a crash. Either event means this context's records describe a page
+// state it did not create, so it re-derives them from the tabs.
+browser.runtime.onStartup.addListener(() => {
+  records.clear();
+  recovering = true;
+});
+browser.runtime.onInstalled.addListener(() => {
+  records.clear();
+  recovering = true;
+});
+
+browser.action.onClicked.addListener(() => {
+  browser.tabs.create({ url: browser.runtime.getURL("status.html") }).catch((error) => note(error, "opening the status page"));
+});
+
+// The status page asks the background for the same report the debug hook returns; it is
+// an extension page, so it never travels the native port.
+browser.runtime.onMessage.addListener((message) => {
+  if (message?.type !== "status") return undefined;
+  return statusReport().then((report) => ({ type: "status", request: null, report }));
 });
 
 // Persistent state: reopening Firefox keeps the last flavor without a new command.

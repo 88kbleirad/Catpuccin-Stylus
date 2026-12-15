@@ -16,6 +16,41 @@ longer reach the release artifact and each set updates from its own path. The
 logged-out shell measured, which leaves its signed-in app — like every other
 unverified surface here — named as unmeasured in its `statusNote`.
 
+### Changed
+
+- **The browser side is Manifest V3** (Phase 17,
+  [decision 0005](docs/native/decisions/0005-extension-mv3.md)): the background is the
+  event page this Firefox runs (its `extensions.backgroundServiceWorker.enabled` is false
+  and locked, and the manifest validator refuses a service worker on its own),
+  `tabs.insertCSS`/`executescript` became `scripting.insertCSS`/`removeCSS` with
+  `origin: "USER"` — so a page's own `!important` rule still loses — and the host
+  permissions moved to `host_permissions` next to the API permissions.
+- A stylesheet now carries its own identity in a `:root` custom property
+  (`--catppuccin-stylus-sheet: <flavour>/<slug>/<hash8>`), so a background context that was
+  suspended **adopts** what the pages already carry instead of inserting a second copy, and
+  removes a sheet it did not insert by asking the host for the compiled bytes
+  (`css-for`; the host echoes request ids on its replies). A burst of switches is debounced
+  per tab — a push that arrives while a tab's repaint is running joins it and costs no
+  insertion, and a push that arrives after that pass finished costs its own — so a burst
+  ends on the last state and costs at most one `insertCSS` per switch (twelve switches
+  measured 7 to 12 insertions per tab across repeated runs of the same burst).
+- A pass that runs before the host has re-pushed after a suspension is a **no-op** instead
+  of an untheming: it used to read "no payload" as "nothing belongs here", drop the sheet
+  it had just adopted from the page through `css-for`, and leave the tab blank until the
+  re-push inserted a sheet that had never been gone (measured in the rapid-switch gate: one
+  run in ten on a browser that had accumulated fifty tabs, and one sweep inserted for all
+  fifty).
+- A failure is visible instead of silent: a `browser.action` badge (the flavour's own red)
+  and a status page (`status.html`, opened from the toolbar button) showing the flavour,
+  the host state, the generation and revision, the policy, the exclusions, the per-tab
+  records and the last error. The payload's policy (`experimentalAdapters`,
+  `genericFallback`) is enforced in the extension as well as in the host, including the
+  rule that refuses the generic fallback on any domain the routing table covers.
+- `native/poc/run-firefox.sh` (the Manifest V2 runner) is removed; a new gate,
+  `native/poc/verify-rapid-switch.mjs` (32 assertions), covers the burst, the suspension
+  recovery, the policy and the error surface, and `npm run native:firefox` runs it with the
+  two Phase 13 gates (105 + 15 assertions, unchanged in what they assert).
+
 ### Added
 
 - `npm run verify:repo-identity` — the repository's coordinates live in one place

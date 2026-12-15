@@ -3,7 +3,7 @@
 // native bridge: no reload, no stacked stylesheets, all four flavours, the generic
 // fallback and a per-domain exclusion.
 //
-//   source "$POC_ROOT/env.sh"       # written by native/poc/run-firefox.sh
+//   source "$POC_ROOT/env.sh"       # written by native/poc/run-firefox-go.sh
 //   node native/poc/verify-css.mjs
 //
 // Firefox inserts `cssOrigin: "user"` CSS as a user-origin sheet, which page
@@ -15,12 +15,13 @@
 // paint. The cascade assertion pins the reason for the user origin: a page's own
 // `!important` rule loses to it.
 import { createRequire } from "node:module";
+import { createHash } from "node:crypto";
 import { connect } from "node:net";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { mkdirSync } from "node:fs";
-import { readFile } from "node:fs/promises";
+import { mkdirSync, rmSync } from "node:fs";
+import { readFile, writeFile } from "node:fs/promises";
 
 const require = createRequire(import.meta.url);
 const { flavors } = require("../shared/flavors.json");
@@ -50,8 +51,27 @@ const send = (request) =>
     client.on("error", reject);
   });
 
+// Manifest V3 refuses eval in the extension and in the injected sandbox, so a probe cannot
+// travel as a string: it travels as a file that the browser compiles as a content script,
+// and the file's completion value is what an eval would have returned. The name is the
+// digest of the probe, because Firefox caches a compiled script by URL — two probes in one
+// file would be the first probe twice. Dot-prefixed, so `web-ext build` never packages one.
+const EXTENSION = join(import.meta.dirname, "..", "extension");
+const PROBES = new Map();
+process.on("exit", () => {
+  for (const probe of PROBES.values()) rmSync(probe.path, { force: true });
+});
+
 const evaluate = async (tabId, code) => {
-  const reply = await send({ type: "debug-eval", tabId, code });
+  let probe = PROBES.get(code);
+  if (!probe) {
+    const file = `.probe-${createHash("sha1").update(code).digest("hex").slice(0, 12)}.js`;
+    const path = join(EXTENSION, file);
+    await writeFile(path, `${code}\n`);
+    probe = { file, path };
+    PROBES.set(code, probe);
+  }
+  const reply = await send({ type: "debug-eval", tabId, file: probe.file });
   if (reply.type === "error") throw new Error(reply.reason);
   return reply.result?.[0];
 };
@@ -61,23 +81,50 @@ const rgb = (hex) => `rgb(${parseInt(hex.slice(1, 3), 16)}, ${parseInt(hex.slice
 
 const waitFor = async (tabId, condition, timeout = 150000) => {
   const started = Date.now();
+  let last = null;
   while (Date.now() - started < timeout) {
-    // A tab that is still navigating has no host permission yet; keep polling.
-    if (await evaluate(tabId, condition).catch(() => false)) return true;
+    // A tab that is still navigating has no host permission yet; keep polling, but keep
+    // the last refusal: a gate that times out has to say why.
+    try {
+      if (await evaluate(tabId, condition)) return true;
+    } catch (error) {
+      last = error.message;
+    }
     await sleep(500);
   }
+  if (last) console.log(`  -- ${condition.slice(0, 40)}… never held: ${last}`);
   return false;
 };
 
+// `leaked` asks the page whether any stylesheet it can see carries this extension's marker:
+// a user-origin sheet is not in document.styleSheets at all, so the answer must be false. It
+// replaces a count comparison, which a page that hydrates its own stylesheets (github.com)
+// makes look like an injection when it is not.
 const PAGE = `JSON.stringify({
   bg: getComputedStyle(document.body).backgroundColor,
   ink: getComputedStyle(document.body).color,
   root: getComputedStyle(document.documentElement).backgroundColor,
   token: getComputedStyle(document.documentElement).getPropertyValue("--bgColor-default").trim(),
   sheets: document.styleSheets.length,
+  leaked: [...document.styleSheets].some((sheet) => { try { return [...sheet.cssRules].some((rule) => rule.cssText.includes("--catppuccin-stylus-sheet")); } catch { return false; } }),
   mark: window.__pocMark ?? null,
 })`;
 const snapshot = async (tabId) => JSON.parse(await evaluate(tabId, PAGE));
+
+// github.com appends stylesheets of its own while it hydrates, so the reference is taken
+// only once the page's own count has stopped moving: a baseline captured too early would
+// make a later, unrelated sheet look like one this extension inserted.
+const settle = async (tabId, timeout = 20000) => {
+  const started = Date.now();
+  let last = null;
+  while (Date.now() - started < timeout) {
+    const page = await snapshot(tabId);
+    if (last !== null && page.sheets === last.sheets) return page;
+    last = page;
+    await sleep(400);
+  }
+  return last ?? snapshot(tabId);
+};
 
 const exclusion = async (type, domain) => {
   const reply = await send({ type, domain });
@@ -86,6 +133,25 @@ const exclusion = async (type, domain) => {
 };
 
 const bookkeeping = async () => (await send({ type: "debug-tab-state" })).injected;
+
+// The daemon owns the exclusion list; the extension converges through the push that
+// follows a change. Waiting for the record to appear or disappear is a wait for the sheet
+// itself, because the record is written after insertCSS and dropped after removeCSS.
+const waitRecord = async (tabId, present, timeout = 60000) => {
+  const started = Date.now();
+  while (Date.now() - started < timeout) {
+    const has = (await bookkeeping()).some((entry) => entry.tabId === tabId);
+    if (has === present) return true;
+    await sleep(100);
+  }
+  return false;
+};
+
+const expectRecord = async (label, tabId, present) => {
+  if (!(await waitRecord(tabId, present))) throw new Error(`${label}: the record never ${present ? "appeared" : "disappeared"}`);
+  checked += 1;
+  console.log(`  ok ${label.padEnd(38)} ${present ? "one sheet" : "none"}`);
+};
 
 // --- tabs under test: dedicated adapters and the generic fallback ----------
 const targets = [
@@ -106,13 +172,14 @@ for (const target of targets) {
   if (!(await waitFor(target.tabId, "document.readyState === 'complete'"))) throw new Error(`${target.host} did not finish loading`);
   await exclusion("set-exclusion", target.host);
 }
-await sleep(500);
+for (const target of targets) await expectRecord(`${target.host} sheet removed by the exclusion`, target.tabId, false);
 for (const target of targets) {
-  target.native = await snapshot(target.tabId);
+  target.native = await settle(target.tabId);
   await exclusion("remove-exclusion", target.host);
   await evaluate(target.tabId, "window.__pocMark = 'kept'; undefined");
   console.log(`${target.host}: opened (own paint ${target.native.bg}, ${target.native.sheets} sheets)`);
 }
+for (const target of targets) await expectRecord(`${target.host} restyled after re-inclusion`, target.tabId, true);
 
 // --- what the page can and cannot see of an injected user-origin sheet ----
 {
@@ -147,8 +214,9 @@ for (const flavor of NAMES) {
     checked += 1;
     console.log(`  ok ${(target.host + " canvas").padEnd(38)} ${page.bg}`);
     expect(`${target.host} not reloaded`, page.mark, "kept");
-    // A user-origin sheet is invisible to page script: the count must not move.
-    expect(`${target.host} sheet count`, page.sheets, target.native.sheets);
+    // A user-origin sheet is invisible to page script: the page's own list must not gain it.
+    expect(`${target.host} sheet is not a page stylesheet`, page.leaked, false);
+    console.log(`  -- ${target.host} page stylesheets        ${page.sheets}`);
     // The adapter names the flavour's `base` as the canvas; github.com reaches it
     // through its own token, which is the adapter's declaration, not a coincidence.
     // The custom property comes back as the authored token, so compare the hex.
@@ -191,10 +259,10 @@ for (const flavor of NAMES) {
   if (!stack) throw new Error("src/lib/typography.less declares no @font-stack");
   const measure = async () => JSON.parse(await evaluate(target.tabId, mono));
   await exclusion("set-exclusion", target.host);
-  await sleep(500);
+  await expectRecord(`${target.host} sheet off`, target.tabId, false);
   const off = await measure();
   await exclusion("remove-exclusion", target.host);
-  await sleep(500);
+  await expectRecord(`${target.host} sheet back on`, target.tabId, true);
   const on = await measure();
   console.log(`switches (${target.host})`);
   console.log(`  ${"rounded elements off -> on".padEnd(38)} ${off.round} -> ${on.round}`);
@@ -228,6 +296,7 @@ for (const flavor of NAMES) {
 // --- exclusion stops the stylesheet on one domain only ---------------------
 {
   await exclusion("set-exclusion", "senglish.net");
+  await expectRecord("senglish.net sheet removed", targets[2].tabId, false);
   const [github, example, senglish] = await Promise.all(targets.map((target) => snapshot(target.tabId)));
   console.log("exclusion");
   expect("senglish.net returns to its own paint", senglish.bg, targets[2].native.bg);
@@ -240,7 +309,7 @@ for (const flavor of NAMES) {
 // paint until the current one goes away; this is what makes the leak visible.
 {
   for (const target of targets) await exclusion("set-exclusion", target.host);
-  await sleep(500);
+  for (const target of targets) await expectRecord(`${target.host} sheet removed`, target.tabId, false);
   console.log("accumulation after four flavours");
   for (const target of targets) {
     const page = await snapshot(target.tabId);
@@ -248,10 +317,10 @@ for (const flavor of NAMES) {
     expect(`${target.host} carries no adapter record`, (await bookkeeping()).filter((entry) => entry.tabId === target.tabId).length, 0);
   }
   for (const target of targets) await exclusion("remove-exclusion", target.host);
-  await sleep(500);
+  for (const target of targets) await expectRecord(`${target.host} one sheet back`, target.tabId, true);
   for (const target of targets) {
     const page = await snapshot(target.tabId);
-    expect(`${target.host} restyled after re-inclusion`, page.bg !== target.native.bg, true);
+    expect(`${target.host} repainted after re-inclusion`, page.bg !== target.native.bg, true);
   }
 }
 

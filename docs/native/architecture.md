@@ -226,5 +226,6 @@ repository whose build is npm.
 | daemon, CLI, client library, state, protocol | `native/go/` (Phase 15) | built; 47 Go tests and two gates, [decision 0003](decisions/0003-native-runtime.md) |
 | unit templates | `native/systemd/` (Phase 15) | shipped and verified with `systemd-analyze` plus a transient unit pair |
 | the Phase 14 prototype | `native/exp/go/` | frozen: it produced the evidence in [evidence/phase-14](evidence/phase-14/architecture-gate.txt) |
-| the Firefox-spawned host | `native/go` (the `host` subcommand, dispatched by `argv[0]`) | built and verified against Firefox 162.0 in Phase 16 ([decision 0004](decisions/0004-native-host.md)); `native/host/` stays as the PoC's reference |
+| the Firefox-spawned host | `native/go` (the `host` subcommand, dispatched by `argv[0]`) | built and verified against Firefox 162.0 in Phase 16 ([decision 0004](decisions/0004-native-host.md)); `native/host/` is the Phase 14 footprint baseline only |
+| the extension | `native/extension/` | Manifest V3 in Phase 17 ([decision 0005](decisions/0005-extension-mv3.md)): an event page, `scripting.insertCSS` with the user origin, the sheet's own identity in the page, a per-tab debounce, the payload policy enforced here too, and a badge plus `status.html` as the visible surface |
 | installer, signing, `userChrome.css` | — | designed in [implementation-plan.md](implementation-plan.md) §4, minus the installer |

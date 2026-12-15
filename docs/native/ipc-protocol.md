@@ -171,6 +171,32 @@ the translator:
 | `get-state` | `get-state` | `state` |
 | `set-exclusion {domain}` | `exclude-domain {domain}` | the `state` event drives a re-push |
 | `remove-exclusion {domain}` | `include-domain {domain}` | same |
+| `css-for {flavor, slug}` | — (reads `generated/`) | `css {flavor, slug, css}` |
+
+`css-for` is Phase 17's one addition, and the only request that travels extension → host:
+`scripting.removeCSS` is keyed by the exact bytes that were inserted, and a background
+context that was terminated no longer holds them, so the extension asks for the compiled
+sheet by name and checks its hash against the identity the page reports. The host reads
+`generated/<flavor>/<slug>.css` and holds no state for it.
+
+**Every reply echoes the `request` it answers**, in both directions. The extension makes
+that request, so a reply it cannot pair is a reply it would read as an unsolicited message.
+
+**The push carries what the extension needs to decide, not only the sheets**:
+
+```json
+{"type": "inject-css", "flavor": "mocha", "generation": "9f1c…", "revision": 12,
+ "resynced": false, "covered": ["github.com", "…"],
+ "policy": {"genericFallback": "opt-in", "experimentalAdapters": "allow"},
+ "adapters": [{"slug": "github.com", "domains": ["github.com"], "status": "supported", "css": "…"}],
+ "generic": {"domains": ["example.com"], "css": "…"}}
+```
+
+`status` lets the extension refuse an experimental adapter a denying policy should not have
+sent; `covered` names every domain the routing table carries, **including the adapters the
+policy filtered out**, which is how the generic fallback is refused where a dedicated
+adapter exists; `resynced` says the extension has to re-derive what the tabs carry instead
+of trusting its own bookkeeping (Phase 17, [decision 0005](decisions/0005-extension-mv3.md)).
 
 The daemon never carries a stylesheet: `inject-css` is built by the host from
 `native/generated/<flavor>/…`, exactly as the PoC did, so the browser still never

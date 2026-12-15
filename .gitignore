@@ -5,3 +5,4 @@ node_modules/
 # install gate's screenshots for that channel, which the docs and the evidence
 # upload reference.
 /experimental/
+native/extension/.probe-*.js

@@ -3,6 +3,37 @@
 One phase at a time; each phase ends with `npm run build && npm run check` plus
 evidence, and AGENTS.md requires a Vietnamese phase report.
 
+## Phase 17 — Extension productionization (done)
+
+The browser side is Manifest V3: the background is the **event page** Firefox actually
+runs (`extensions.backgroundServiceWorker.enabled` is false and locked in this build, and
+the manifest validator refuses a service worker on its own —
+[decision 0005](native/decisions/0005-extension-mv3.md)), `tabs.insertCSS`/`executeScript`
+became `scripting.insertCSS`/`removeCSS`/`executeScript` with `origin: "USER"` (the user
+origin is what keeps a page's own `!important` rule losing — the assertion the Phase 13
+gate was written around), and the host permissions moved to `host_permissions`.
+
+Because an event page can be terminated while its stylesheets stay in the pages, the sheet
+now carries its own identity in a `:root` custom property and the extension reads it back
+after a restart: it **adopts** what the page has instead of inserting a second copy, and it
+removes a sheet it did not insert by asking the host for the compiled bytes (`css-for`,
+which made the host echo request ids on its replies). A burst of switches is debounced per
+tab; a pass that runs with no payload at all — the gap between a suspension and the host's
+re-push — does nothing rather than untheming the page; a push that arrives while a tab's
+repaint is running joins it, so a burst ends on the
+last state and costs at most one `insertCSS` per switch — twelve switches measured 7 to 12
+insertions per tab across repeated runs of the same burst; the payload's policy
+(`experimentalAdapters`, `genericFallback`) is enforced in the extension as well as in the
+host, including the rule that refuses the generic fallback on a domain the routing table
+covers; and a failure is visible — a badge with the flavour's own red, and a status page
+(`status.html`, opened from the toolbar) that renders the whole report.
+
+Gates: `native/poc/verify-css.mjs` 105, `verify-theme.mjs` 15, the new
+`native/poc/verify-rapid-switch.mjs` 32 (a twelve-switch burst, a simulated suspension,
+the policy probes, the error surface), `tools/native/verify-profiles.mjs` 24, plus
+`npm run native:check` (45 assertions in the host gate). Evidence:
+`docs/native/evidence/phase-17/`.
+
 ## Phase 16 — Native messaging host parity and cutover (done)
 
 The Firefox-spawned host is now the same Go binary, dispatched by its own name

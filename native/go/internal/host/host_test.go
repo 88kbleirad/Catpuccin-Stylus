@@ -11,6 +11,7 @@ import (
 	"net"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -625,8 +626,13 @@ func TestDebugBridgeForwardsWhenEnabled(t *testing.T) {
 
 func TestInjectPayloadHonoursThePolicy(t *testing.T) {
 	host := &Host{options: withDefaults(Options{DataDir: stageData(t), Logger: quiet()}), logger: quiet()}
+	allow := protocol.StateView{
+		Generation: "g1",
+		Revision:   4,
+		Policy:     &config.Policy{GenericFallback: config.FallbackOptIn, ExperimentalAdapters: config.ExperimentalAllow},
+	}
 
-	payload, err := host.injectPayload("mocha", &config.Policy{GenericFallback: config.FallbackOptIn, ExperimentalAdapters: config.ExperimentalAllow})
+	payload, err := host.injectPayload("mocha", allow, false)
 	if err != nil {
 		t.Fatalf("payload: %v", err)
 	}
@@ -637,7 +643,9 @@ func TestInjectPayloadHonoursThePolicy(t *testing.T) {
 		t.Fatal("the generic sheet is allowed by default")
 	}
 
-	payload, err = host.injectPayload("mocha", &config.Policy{GenericFallback: config.FallbackOff, ExperimentalAdapters: config.ExperimentalDeny})
+	deny := allow
+	deny.Policy = &config.Policy{GenericFallback: config.FallbackOff, ExperimentalAdapters: config.ExperimentalDeny}
+	payload, err = host.injectPayload("mocha", deny, false)
 	if err != nil {
 		t.Fatalf("payload: %v", err)
 	}
@@ -649,8 +657,122 @@ func TestInjectPayloadHonoursThePolicy(t *testing.T) {
 		t.Fatal("genericFallback=off must remove the generic sheet")
 	}
 
-	if _, err := host.injectPayload("nord", nil); err == nil {
+	if _, err := host.injectPayload("nord", protocol.StateView{}, false); err == nil {
 		t.Fatal("a flavour with no compiled sheet must be an error")
+	}
+}
+
+// The extension decides per tab, so the payload has to carry what the routing table knows
+// and the policy decided: the status that makes an adapter experimental, the domains every
+// adapter covers, the policy itself, and the (generation, revision) the sheets belong to.
+func TestInjectPayloadCarriesTheExtensionsDecisionInputs(t *testing.T) {
+	host := &Host{options: withDefaults(Options{DataDir: stageData(t), Logger: quiet()}), logger: quiet()}
+	view := protocol.StateView{
+		Generation: "5f2a",
+		Revision:   11,
+		Policy:     &config.Policy{GenericFallback: config.FallbackOptIn, ExperimentalAdapters: config.ExperimentalDeny},
+	}
+
+	payload, err := host.injectPayload("mocha", view, true)
+	if err != nil {
+		t.Fatalf("payload: %v", err)
+	}
+	if payload["generation"] != "5f2a" || payload["revision"] != uint64(11) || payload["resynced"] != true {
+		t.Fatalf("the payload must name the state it paints: %v", payload)
+	}
+	policy, ok := payload["policy"].(message)
+	if !ok || policy["experimentalAdapters"] != config.ExperimentalDeny || policy["genericFallback"] != config.FallbackOptIn {
+		t.Fatalf("the payload must carry the policy: %v", payload["policy"])
+	}
+
+	// covered names both adapters, including the one the policy kept out of the payload:
+	// that is how the extension refuses a generic fallback where an adapter exists.
+	covered := payload["covered"].([]string)
+	if len(covered) != 2 || !slices.Contains(covered, "experimental.example") {
+		t.Fatalf("covered must name every routing-table domain, got %v", covered)
+	}
+	adapters := payload["adapters"].([]message)
+	if len(adapters) != 1 || adapters[0]["status"] != "supported" {
+		t.Fatalf("every pushed adapter must name its status, got %v", adapters)
+	}
+}
+
+// css-for rebuilds one sheet by name, which is what lets the extension remove bytes it
+// inserted before its background context was suspended.
+func TestCSSForRebuildsOneSheet(t *testing.T) {
+	dataDir := stageData(t)
+	host := &Host{options: withDefaults(Options{DataDir: dataDir, Logger: quiet()}), logger: quiet()}
+
+	css, err := host.sheetFor("frappe", "supported.example")
+	if err != nil {
+		t.Fatalf("sheetFor: %v", err)
+	}
+	want, err := os.ReadFile(filepath.Join(dataDir, "generated", "frappe", "supported.example.css"))
+	if err != nil {
+		t.Fatalf("read: %v", err)
+	}
+	if css != string(want) {
+		t.Fatalf("css-for must answer with the compiled sheet, got %q", css)
+	}
+	if _, err := host.sheetFor("nord", "supported.example"); err == nil {
+		t.Fatal("a flavour with no compiled sheet must be an error")
+	}
+	if _, err := host.sheetFor("mocha", "absent.example"); err == nil {
+		t.Fatal("a slug with no compiled sheet must be an error")
+	}
+	for _, attempt := range []struct{ flavor, slug string }{
+		{"mocha", "../../../etc/passwd"},
+		{"..", "supported.example"},
+		{"mocha", ""},
+		{"", "supported.example"},
+	} {
+		if _, err := host.sheetFor(attempt.flavor, attempt.slug); err == nil {
+			t.Fatalf("css-for accepted %q/%q", attempt.flavor, attempt.slug)
+		}
+	}
+}
+
+// The extension pairs the answer with the call it made by the request id, so the host has to
+// echo it: without that, a css-for answer is indistinguishable from an unsolicited message.
+func TestCSSForEchoesTheRequestIdOverTheWire(t *testing.T) {
+	paths, stopDaemon := startDaemon(t)
+	defer stopDaemon()
+	extension, _ := startHost(t, paths.Socket, stageData(t))
+	if err := extension.send(message{"type": MessageHello}); err != nil {
+		t.Fatalf("hello: %v", err)
+	}
+	extension.waitFor(t, MessageInjectCSS, 5*time.Second)
+
+	if err := extension.send(message{"type": MessageCSSFor, "flavor": "mocha", "slug": "supported.example", "request": "bg7"}); err != nil {
+		t.Fatalf("css-for: %v", err)
+	}
+	reply := extension.waitFor(t, MessageCSS, 5*time.Second)
+	if reply["request"] != "bg7" {
+		t.Fatalf("the reply must echo the request it answers: %v", reply)
+	}
+	if !strings.Contains(fmt.Sprint(reply["css"]), "supported.example") {
+		t.Fatalf("the answer must be the compiled sheet: %v", reply["css"])
+	}
+}
+
+// css-for is the only request that travels the other way, so the arm that answers it is
+// tested the way the extension reaches it: through dispatch.
+func TestCSSForIsAnsweredThroughDispatch(t *testing.T) {
+	host := &Host{options: withDefaults(Options{DataDir: stageData(t), Logger: quiet()}), logger: quiet()}
+
+	var reply message
+	host.dispatch(message{"type": MessageCSSFor, "flavor": "latte", "slug": "generic", "request": "r1"}, func(out message) { reply = out })
+	if reply["type"] != MessageCSS || reply["flavor"] != "latte" || reply["slug"] != "generic" {
+		t.Fatalf("css-for must answer with the sheet it names, got %v", reply)
+	}
+	if !strings.Contains(fmt.Sprint(reply["css"]), "latte generic") {
+		t.Fatalf("the answer must be the compiled sheet, got %v", reply["css"])
+	}
+
+	reply = nil
+	host.dispatch(message{"type": MessageCSSFor, "flavor": "mocha", "slug": "absent.example"}, func(out message) { reply = out })
+	if reply["type"] != MessageError || !strings.Contains(fmt.Sprint(reply["reason"]), "absent.example") {
+		t.Fatalf("an uncompiled slug must be refused with a reason, got %v", reply)
 	}
 }
 

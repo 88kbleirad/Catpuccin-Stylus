@@ -46,7 +46,7 @@
     "native:systemd": "node tools/native/verify-systemd.mjs",
     "native:exp": "node native/exp/verify-architecture.mjs && node native/exp/verify-socket-activation.mjs",
     "native:host": "node tools/native/verify-host.mjs",
-    "native:firefox": "node native/poc/verify-css.mjs && node native/poc/verify-theme.mjs",
+    "native:firefox": "node native/poc/verify-css.mjs && node native/poc/verify-theme.mjs && node native/poc/verify-rapid-switch.mjs",
     "native:profiles": "node tools/native/verify-profiles.mjs",
     "native:exp:footprint": "node native/exp/measure-footprint.mjs",
     "port:baseline": "node tools/port-baseline.mjs",

@@ -107,4 +107,8 @@ measurement says that costs nothing to change and 4.8 MiB to keep
   preserved the verified behaviour.
 * **The PoC is not deleted.** `native/host/*.mjs` and `native/poc/` stay as the
   reference implementation and as the live gates' driver until Phase 16 reaches parity,
-  then move to history with the gates still calling the new host.
+  then move to history with the gates still calling the new host. Phase 17 retired what
+  could no longer run: the Manifest V2 extension and `native/poc/run-firefox.sh` are gone
+  ([decision 0005](0005-extension-mv3.md)), and `native/host/catpuccin-stylus-host.mjs` is
+  kept only because `native/exp/measure-footprint.mjs` measures it as the Phase 14
+  baseline.

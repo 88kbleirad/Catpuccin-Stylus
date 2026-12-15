@@ -9,6 +9,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -203,8 +204,20 @@ func (h *Host) handle(payload []byte, respond func(message)) {
 		respond(errorMessage(err.Error()))
 		return
 	}
-	if request, ok := incoming["request"]; ok && h.settle(request, incoming) {
-		return
+	if request, ok := incoming["request"]; ok {
+		// Every reply echoes the request it answers. The extension matches a reply to the call
+		// it made with that id — css-for is the one request that travels the other way — and a
+		// reply without it would be read as an unsolicited message instead.
+		answer := respond
+		respond = func(out message) {
+			if _, set := out["request"]; !set {
+				out["request"] = request
+			}
+			answer(out)
+		}
+		if h.settle(request, incoming) {
+			return
+		}
 	}
 	select {
 	case h.work <- func() { h.dispatch(incoming, respond) }:
@@ -225,7 +238,7 @@ func (h *Host) dispatch(incoming message, respond func(message)) {
 			// The extension was reloaded while the host kept its subscription: repaint from
 			// the state we already hold.
 			go func() {
-				if err := h.pushState(h.current(), true); err != nil {
+				if err := h.pushState(h.current(), true, true); err != nil {
 					h.logger.Error("cannot repaint after the extension restarted", "error", err)
 				}
 			}()
@@ -285,13 +298,21 @@ func (h *Host) dispatch(incoming message, respond func(message)) {
 		respond(message{"type": MessageAck, "exclusions": result.Exclusions, "revision": result.Revision})
 
 	case "push-css":
-		flavor, _ := stringField(incoming, "flavor")
-		if flavor == "" {
-			if view := h.current(); view.State != nil {
-				flavor = view.State.Theme.Flavor
+		// The debug hook the Phase 13 gates speak, kept faithful to the real path: a push
+		// reconciles the exclusions the extension holds and only then offers the sheets, so
+		// a gate never measures a page against a decision the extension has not heard yet.
+		view := h.current()
+		if view.State != nil {
+			if err := h.syncExclusions(view.State.Exclusions); err != nil {
+				respond(errorMessage(err.Error()))
+				return
 			}
 		}
-		payload, err := h.injectPayload(flavor, h.current().Policy)
+		flavor, _ := stringField(incoming, "flavor")
+		if flavor == "" && view.State != nil {
+			flavor = view.State.Theme.Flavor
+		}
+		payload, err := h.injectPayload(flavor, view, false)
 		if err != nil {
 			respond(errorMessage(err.Error()))
 			return
@@ -302,6 +323,20 @@ func (h *Host) dispatch(incoming message, respond func(message)) {
 			return
 		}
 		respond(reply)
+
+	case MessageCSSFor:
+		// The extension asks for one compiled sheet to remove a stylesheet it inserted
+		// before its background context went away: the sheet is a pure function of the
+		// installed collection, so the host rebuilds it from disk rather than keeping a
+		// history it would have to police.
+		flavor, _ := stringField(incoming, "flavor")
+		slug, _ := stringField(incoming, "slug")
+		css, err := h.sheetFor(flavor, slug)
+		if err != nil {
+			respond(errorMessage(err.Error()))
+			return
+		}
+		respond(message{"type": MessageCSS, "flavor": flavor, "slug": slug, "css": css})
 
 	default:
 		if strings.HasPrefix(kind, DebugPrefix) {
@@ -425,15 +460,17 @@ func (h *Host) apply(view protocol.StateView, resynced bool, source string) {
 	case <-h.ctx.Done():
 		return
 	}
-	if err := h.pushState(view, false); err != nil {
+	if err := h.pushState(view, resynced, false); err != nil {
 		h.logger.Error("cannot push the state to the extension", "error", err, "revision", view.Revision, "resynced", resynced)
 	}
 }
 
 // pushState is the one path that paints: exclusions, then the stylesheets, then the
 // chrome. It is idempotent — the extension skips a sheet it already has — so a resync
-// after a daemon restart costs one no-op round trip per step.
-func (h *Host) pushState(view protocol.StateView, force bool) error {
+// after a daemon restart costs one no-op round trip per step. resynced is passed on to
+// the extension, which must re-derive what each tab carries instead of trusting its
+// own bookkeeping.
+func (h *Host) pushState(view protocol.StateView, resynced bool, force bool) error {
 	if view.State == nil {
 		return nil
 	}
@@ -453,7 +490,7 @@ func (h *Host) pushState(view protocol.StateView, force bool) error {
 	if err := h.syncExclusions(state.Exclusions); err != nil {
 		return err
 	}
-	payload, err := h.injectPayload(state.Theme.Flavor, view.Policy)
+	payload, err := h.injectPayload(state.Theme.Flavor, view, resynced)
 	if err != nil {
 		return err
 	}
@@ -515,7 +552,12 @@ func (h *Host) syncExclusions(wanted []string) error {
 
 // injectPayload compiles nothing: it hands the extension the stylesheets the build
 // produced, filtered by the policy the daemon broadcast.
-func (h *Host) injectPayload(flavor string, policy *config.Policy) (message, error) {
+//
+// It also hands over what the extension cannot see: which adapters are experimental, the
+// domains every adapter in the routing table covers (so the generic fallback can be
+// refused where a dedicated adapter exists even when the policy kept that adapter out of
+// the payload), and the (generation, revision) pair the sheets belong to.
+func (h *Host) injectPayload(flavor string, view protocol.StateView, resynced bool) (message, error) {
 	if flavor == "" {
 		return nil, errors.New("no flavour to inject")
 	}
@@ -534,12 +576,17 @@ func (h *Host) injectPayload(flavor string, policy *config.Policy) (message, err
 		return nil, fmt.Errorf("the routing table is not valid JSON: %w", err)
 	}
 
+	policy := view.Policy
 	experimentalAllowed := policy == nil || policy.ExperimentalAdapters != config.ExperimentalDeny
 	genericAllowed := policy == nil || policy.GenericFallback != config.FallbackOff
 
 	adapters := make([]message, 0, len(routing.Adapters))
+	// covered is every domain the routing table names, whatever the policy did with the
+	// adapter: it is what tells the extension that a generic fallback must not apply.
+	covered := make([]string, 0, len(routing.Adapters))
 	skipped := 0
 	for _, entry := range routing.Adapters {
+		covered = append(covered, entry.Domains...)
 		if entry.Status == "experimental" && !experimentalAllowed {
 			skipped++
 			continue
@@ -550,13 +597,27 @@ func (h *Host) injectPayload(flavor string, policy *config.Policy) (message, err
 			// the same rule the PoC used.
 			continue
 		}
-		adapters = append(adapters, message{"slug": entry.Slug, "domains": entry.Domains, "css": string(css)})
+		adapters = append(adapters, message{"slug": entry.Slug, "domains": entry.Domains, "status": entry.Status, "css": string(css)})
 	}
 	if skipped > 0 && policy != nil {
 		h.logger.Info("the policy keeps experimental adapters out", "skipped", skipped, "policy", policy.ExperimentalAdapters)
 	}
 
-	payload := message{"type": MessageInjectCSS, "flavor": flavor, "adapters": adapters}
+	payload := message{
+		"type":       MessageInjectCSS,
+		"flavor":     flavor,
+		"generation": view.Generation,
+		"revision":   view.Revision,
+		"resynced":   resynced,
+		"adapters":   adapters,
+		"covered":    covered,
+	}
+	if policy != nil {
+		payload["policy"] = message{
+			"genericFallback":      policy.GenericFallback,
+			"experimentalAdapters": policy.ExperimentalAdapters,
+		}
+	}
 	if genericAllowed {
 		if css, err := os.ReadFile(filepath.Join(h.options.DataDir, "generated", flavor, "generic.css")); err == nil {
 			domains := []string{}
@@ -578,6 +639,27 @@ func (h *Host) injectPayload(flavor string, policy *config.Policy) (message, err
 	}
 	return payload, nil
 }
+
+// sheetFor reads one compiled stylesheet off disk. It serves the extension's css-for
+// request, which exists because a sheet is inserted by exact bytes and removed by exact
+// bytes: a background context that was suspended no longer holds the bytes it inserted,
+// while the file it came from is still on disk under the same name.
+func (h *Host) sheetFor(flavor, slug string) (string, error) {
+	for _, part := range []string{flavor, slug} {
+		if !sheetName.MatchString(part) {
+			return "", fmt.Errorf("not a sheet name: %q", part)
+		}
+	}
+	css, err := os.ReadFile(filepath.Join(h.options.DataDir, "generated", flavor, slug+".css"))
+	if err != nil {
+		return "", fmt.Errorf("no compiled stylesheet %s.css for flavour %q in %s", slug, flavor, h.options.DataDir)
+	}
+	return string(css), nil
+}
+
+// sheetName is the shape of a flavour or a slug the build produces: a lowercase DNS-ish
+// name. It is what keeps a css-for request from naming a file outside generated/.
+var sheetName = regexp.MustCompile(`^[a-z0-9][a-z0-9.-]*$`)
 
 // --- helpers ------------------------------------------------------------------
 

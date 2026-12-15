@@ -11,7 +11,7 @@
 //
 // It needs no browser and no daemon: with the daemon unreachable the host still has to
 // behave, which is the case a user hits when the socket unit is not enabled yet.
-import { mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -157,6 +157,62 @@ section("5. the vocabulary the host reads is the repository's own");
   expectTrue("every adapter has a status", routing.adapters.every((entry) => typeof entry.status === "string"), "status drives the policy filter");
   const flavors = JSON.parse(readFileSync(FLAVORS, "utf8"));
   expect("the flavour order still comes from the generator", flavors.order.join(","), "latte,frappe,macchiato,mocha");
+}
+
+section("6. css-for rebuilds a sheet from disk, without a daemon");
+{
+  // The one request the extension makes of the host. It needs no state, which is the point:
+  // a background context that was suspended can ask for the bytes it inserted earlier.
+  const data = mkdtempSync(join(tmpdir(), "catp17-data-"));
+  writeFileSync(join(data, "routing.json"), JSON.stringify({ adapters: [{ slug: "site.example", domains: ["site.example"], status: "supported" }] }));
+  mkdirSync(join(data, "generated", "mocha"), { recursive: true });
+  writeFileSync(join(data, "generated", "mocha", "site.example.css"), "body { color: red }\n");
+
+  const result = await runHost(["--socket", join(hostDir, "absent.sock"), "--data", data], {
+    input: [
+      { type: "css-for", flavor: "mocha", slug: "site.example", request: "r1" },
+      { type: "css-for", flavor: "mocha", slug: "absent", request: "r2" },
+      { type: "css-for", flavor: "..", slug: "site.example", request: "r3" },
+    ],
+  });
+  const { frames } = readFrames(result.stdout);
+  const sheet = frames.find((entry) => entry.type === "css");
+  expect("the compiled sheet comes back", sheet?.css, "body { color: red }\n");
+  expect("…under the request that asked for it", sheet?.request, "r1");
+  const refused = frames.filter((entry) => entry.type === "error");
+  expect("an uncompiled slug is refused", refused.length, 2);
+  expectMatch("…naming the sheet", JSON.stringify(refused[0]), /absent/);
+  expectMatch("…and a flavour is a name, not a path", JSON.stringify(refused[1]), /not a sheet name/);
+}
+
+section("7. the extension is Manifest V3, with the background Firefox actually runs");
+{
+  const manifest = JSON.parse(readFileSync(join(REPO, "native", "extension", "manifest.json"), "utf8"));
+  expect("the manifest is version 3", manifest.manifest_version, 3);
+  // Firefox 162 ships `extensions.backgroundServiceWorker.enabled = false, locked`, and
+  // Schemas.sys.mjs refuses a manifest whose only background is a service worker, so the
+  // event page is the background this browser runs.
+  expect("the background is the event page", manifest.background.scripts.join(","), "flavors.js,theme-map.js,background.js");
+  expectTrue("no service worker is declared", manifest.background.service_worker === undefined, "the pref is locked off in this build");
+  expectTrue("the background is not persistent", manifest.background.persistent === undefined, "MV3 has no persistent background");
+  expect("host permissions are their own list", manifest.host_permissions.length, 6);
+  expectTrue("api permissions carry scripting", manifest.permissions.includes("scripting"), "insertCSS needs it in MV3");
+  expectTrue("api permissions carry no origin", manifest.permissions.every((entry) => !entry.includes("://")), "MV3 moved them out");
+  expect("the toolbar surface exists", manifest.action.default_title, "Catppuccin Stylus");
+  expect("the extension id is the one the host manifest allows", manifest.browser_specific_settings.gecko.id, "catpuccin-stylus@local");
+}
+
+section("8. the status page is the surface the badge promised");
+{
+  const html = readFileSync(join(REPO, "native", "extension", "status.html"), "utf8");
+  const script = readFileSync(join(REPO, "native", "extension", "status.js"), "utf8");
+  expectMatch("the page loads its script as a file", html, /<script src="status\.js"><\/script>/);
+  expectTrue("…and carries no inline script", !/<script(?![^>]*src=)/.test(html), "MV3 forbids one");
+  for (const id of ["report", "tabs", "error"]) expectTrue(`the page has the ${id} container`, html.includes(`id="${id}"`), `#${id}`);
+  expectMatch("the script asks the background for its report", script, /type: "status"/);
+  for (const key of ["flavor", "revision", "lastError", "tabs"]) expectTrue(`…and renders ${key}`, script.includes(key), key);
+  const background = readFileSync(join(REPO, "native", "extension", "background.js"), "utf8");
+  expectMatch("the background answers it without the native port", background, /runtime\.onMessage\.addListener/);
 }
 
 console.log(`\nverify-host OK — ${checked()} assertion(s)`);

@@ -6,7 +6,7 @@
 //   node native/poc/verify-theme.mjs
 //
 // Needs DISPLAY, XDG_RUNTIME_DIR and a running Firefox started by
-// native/poc/run-firefox.sh. The window is expected at 0,0 sized 1280x1000.
+// native/poc/run-firefox-go.sh. The window is expected at 0,0 sized 1280x1000.
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { connect } from "node:net";

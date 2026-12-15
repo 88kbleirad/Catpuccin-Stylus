@@ -25,7 +25,10 @@ Split the work three ways:
 1. **The WebExtension** (`native/extension/`) owns everything the browser can do:
    `theme.update()` for the chrome and `tabs.insertCSS`/`removeCSS` for the tabs, one
    per-tab record of the code string it inserted, and `storage.local` for the flavour,
-   the accent and the exclusions.
+   the accent and the exclusions. *Phase 17 superseded the API halves of this line*: the
+   extension is Manifest V3, so the tabs are painted with `scripting.insertCSS` and the
+   inserted sheet carries its own identity in the page
+   ([decision 0005](0005-extension-mv3.md)).
 2. **The native messaging host** (`native/host/`) is started by Firefox through
    `runtime.connectNative`, holds one port to the extension, owns a `0600` Unix
    socket in `$XDG_RUNTIME_DIR`, and validates every request before it reaches the
