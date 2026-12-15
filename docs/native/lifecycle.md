@@ -12,6 +12,7 @@ requirements for Phases 15–17.
 | step | actor | outcome |
 | --- | --- | --- |
 | 1 | Firefox loads the extension's background page | the cached flavour is applied immediately so the chrome is never unthemed (`storage.local` is a cache — [state-management.md](state-management.md) §1) |
+| 0 | Firefox reads the native messaging manifest and spawns the host | **verified**: the Go host starts as `catpuccin-stylus-host`, opens its debug socket only when asked, and reports `hello` on stderr |
 | 2 | extension calls `runtime.connectNative("catpuccin_stylus")` | Firefox spawns `catpuccin-stylus-host`; only Firefox can do this, which is why the host stays Firefox-spawned ([architecture.md](architecture.md) §2) |
 | 3 | host connects to `control.sock` and sends `subscribe {role: host, profile, since}` | the socket unit starts the daemon if it is not running (**verified**: no daemon existed before the first connect) |
 | 4 | daemon replies with the current state | host reads `generated/<flavor>/…` and posts `inject-css`; the extension repaints chrome and tabs |
@@ -25,7 +26,7 @@ connecting to the *daemon* on its own schedule (§4).
 | step | actor | outcome |
 | --- | --- | --- |
 | 1 | Firefox closes the native messaging port | the host's stdin ends |
-| 2 | host exits | **verified** in Phase 13: the PoC exited on stdin end, and the daemon treats a closed subscriber as a closed client |
+| 2 | host answers what it already read, then exits | **verified** in Phase 16: an EOF drains the queue first (`verify-host.mjs`), and a cancelled context returns at once |
 | 3 | daemon counts one fewer client | with `idleExitMs > 0` and no clients left, it exits after that window (**verified**: process count 0, socket unit still `active`) |
 | 4 | the socket stays | the unit keeps it; the next client activates a fresh daemon (**verified**) |
 

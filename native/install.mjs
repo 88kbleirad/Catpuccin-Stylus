@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 // Registers the PoC's native messaging host with a Firefox profile owner.
 //
-//   node native/install.mjs [--home <dir>] [--uninstall]
+//   node native/install.mjs [--home <dir>] [--host-path <file>] [--uninstall]
 //
 // Firefox only reads per-user host manifests from <home>/.mozilla/native-messaging-hosts/,
 // so --home exists to keep the proof of concept and its tests inside a temporary
-// HOME instead of the real one. Nothing here needs root.
+// HOME instead of the real one. --host-path registers a different executable (the Go
+// host of Phase 16, or a symlink named catpuccin-stylus-host); without it the Node
+// proof-of-concept host is registered, which is what Phase 13's runner expects.
+// Nothing here needs root.
 import { mkdir, rm, writeFile, readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
@@ -20,7 +23,7 @@ const argOf = (name, fallback) => {
 const home = resolve(argOf("--home", homedir()));
 const uninstall = args.includes("--uninstall");
 const manifestPath = join(home, ".mozilla", "native-messaging-hosts", `${HOST_NAME}.json`);
-const hostPath = join(import.meta.dirname, "host", "catpuccin-stylus-host.mjs");
+const hostPath = resolve(argOf("--host-path", join(import.meta.dirname, "host", "catpuccin-stylus-host.mjs")));
 
 if (uninstall) {
   await rm(manifestPath, { force: true });

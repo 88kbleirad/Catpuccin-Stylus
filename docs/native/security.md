@@ -29,6 +29,9 @@ row is what Phase 15 must implement and what its gate must assert.
 | boundary | how it is established | evidence |
 | --- | --- | --- |
 | no root, ever | the daemon runs in the user's session, the socket unit is `--user`, nothing is written outside XDG paths | §1–§9 of the architecture gate run as an unprivileged user; `systemd-run --user` in the socket gate |
+| exactly one extension may talk to the host | `allowed_extensions` names one id, and the extension manifest declares the same id | `tools/native/verify-host.mjs` §4 reads both files back and compares them |
+| the host's debug surface is off unless asked for | `debug-*` messages are refused with `debug messages are disabled`; the bridge socket exists only under `--allow-debug`/`CATPPUCCIN_STYLUS_DEBUG=1`, is 0600, and is a test surface the shipped unit never enables | `verify-host.mjs` §3 (refusal) and the Phase 13 gates' runner, which is the only thing that turns it on |
+| a process that cannot speak the protocol gets no state | an unparseable frame, a message with no `type`, and an unknown type are each answered with `error` and the stream stays aligned | `verify-host.mjs` §1; the Go tests in `internal/host` cover the same paths in-process |
 | one socket, 0600 | the *unit* owns the node and its mode | socket gate §1: `SocketMode=0600` reaches the node as `0600` |
 | one directory, 0700 | created by the unit (`DirectoryMode=0700`) or by a fallback daemon that creates it itself | socket gate §1 (unit), architecture gate §1 (fallback daemon, `700`) |
 | no state file another user can read | written 0600, temp sibling 0600 | architecture gate §3 |

@@ -1,0 +1,34 @@
+# Phase 16 — process and unit cleanliness
+
+The gates run against a supervised environment (one daemon, one browser) because the
+Phase 13 gates need a live browser. What follows is measured, not assumed.
+
+```
+stage                                        hosts  browsers  bridges  units  daemons
+supervised environment, idle                    1       1        1      0      1
+immediately after verify-profiles               2       2        1      0      1
+after stopping the browser service              1       1        1      0      1
+after the explicit tree kill (host → parent)    0       0        0      0      0
+```
+
+`browsers` counts Firefox main processes (`-start-debugger-server`), `hosts` counts
+`catpuccin-stylus-host`, `bridges` counts `*.sock` under the runtime directory, `units`
+counts transient `catpuccin-stylus-exp-*` units.
+
+## The finding
+
+The profiles gate starts a second browser through `web-ext run` and stops it again. It
+asserts that no host naming its bridge is left (§3 and §5 of
+`tools/native/verify-profiles.mjs`), and that assertion passes. A Firefox process can
+still outlive the stop: the browser respawns a host when its extension reconnects, and
+that new host binds the socket of the *first* browser (`bridge.sock`), not the second
+one's. The gate therefore proves the bridge is gone, not that the browser is.
+
+The explicit `host → parent` kill — the same rule the runner's `trap` uses — removes the
+last tree, which is what the last row measures.
+
+Phase 17 must own the browser lifecycle explicitly (a wrapper that records the Firefox
+pid, or `web-ext` invoked in a way that lets the parent be signalled) instead of deriving
+it from the host. The supervised runner already does this for the browser it starts: its
+`trap` escalates `TERM` to `KILL` on the host's parent, and stopping the service took the
+browser from 2 to 1 in this run.

@@ -226,5 +226,5 @@ repository whose build is npm.
 | daemon, CLI, client library, state, protocol | `native/go/` (Phase 15) | built; 47 Go tests and two gates, [decision 0003](decisions/0003-native-runtime.md) |
 | unit templates | `native/systemd/` (Phase 15) | shipped and verified with `systemd-analyze` plus a transient unit pair |
 | the Phase 14 prototype | `native/exp/go/` | frozen: it produced the evidence in [evidence/phase-14](evidence/phase-14/architecture-gate.txt) |
-| the Firefox-spawned host and the extension | `native/host/`, `native/extension/` | untouched since Phase 13; Phase 16 cuts over to the Go host |
+| the Firefox-spawned host | `native/go` (the `host` subcommand, dispatched by `argv[0]`) | built and verified against Firefox 162.0 in Phase 16 ([decision 0004](decisions/0004-native-host.md)); `native/host/` stays as the PoC's reference |
 | installer, signing, `userChrome.css` | — | designed in [implementation-plan.md](implementation-plan.md) §4, minus the installer |

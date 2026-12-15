@@ -281,7 +281,21 @@ export const exists = (path) => existsSync(path);
 
 // --- systemd ------------------------------------------------------------------
 
-export const QUIET = { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] };
+// The user manager is reached through $XDG_RUNTIME_DIR/bus, so a shell that sourced the
+// Firefox runner's environment (which points XDG_RUNTIME_DIR at a temporary sandbox)
+// would make every systemctl call fail — and this gate would report SKIPPED instead of
+// testing anything. Ask the standard per-uid directory when the inherited one has no bus.
+const USER_RUNTIME = (() => {
+  const standard = `/run/user/${typeof process.getuid === "function" ? process.getuid() : 1000}`;
+  const inherited = process.env.XDG_RUNTIME_DIR;
+  if (inherited && existsSync(join(inherited, "bus"))) return inherited;
+  if (existsSync(join(standard, "bus"))) return standard;
+  return inherited ?? standard;
+})();
+// Exported so a gate can run another systemd tool (systemd-analyze) with the same sane
+// environment.
+export const USER_ENV = { ...process.env, XDG_RUNTIME_DIR: USER_RUNTIME };
+export const QUIET = { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: USER_ENV };
 export const systemctl = (...args) => execFileSync("systemctl", ["--user", ...args], QUIET).trim();
 export const trySystemctl = (...args) => {
   try {

@@ -1,0 +1,44 @@
+# Phase 16 — two Firefox profiles, one daemon
+
+Command: node tools/native/verify-profiles.mjs
+
+```
+
+1. a second profile joins the same daemon
+  ok the daemon is the one the first browser uses           true
+  -- profile A: mocha at revision 0, generation d65a75c6dd3233a4
+  ok both profiles report the same revision                 0
+  ok both report the same generation                        d65a75c6dd3233a4
+  ok both report the same flavour                           mocha
+  ok the daemon counts two subscribers                      true
+
+2. one change reaches both
+  ok profile A carries the committed revision               1
+  ok profile B carries it too                               1
+  ok profile A paints latte                                 latte
+  ok profile B paints latte                                 latte
+  -- both hosts were pushed by the daemon, not polled by the gate
+
+3. closing one profile leaves the other alone
+  ok the surviving profile still answers                    latte
+  ok …at the same revision                                  1
+  ok a change made with one profile closed still reaches the survivor frappe
+
+4. a daemon restart preserves the state
+  ok the revision survived the restart                      2
+  ok the generation survived too                            d65a75c6dd3233a4
+  ok the selection survived the restart                     frappe
+  ok the surviving profile converged on the same revision   2
+  ok …and the same generation                               d65a75c6dd3233a4
+
+5. a relaunched profile converges too
+  ok the relaunched profile reports the committed revision  2
+  ok …and the same flavour                                  frappe
+  ok profile A is at the newest revision                    3
+  ok profile B is at the newest revision                    3
+  ok both paint macchiato                                   macchiato/macchiato
+  ok closing the second browser left no host                0
+  ok …and no bridge socket                                  true
+  -- the second browser is stopped; the environment (daemon + first browser) is left as the runner started it
+
+verify-profiles OK — 24 assertion(s)

@@ -185,6 +185,10 @@ Rules the implementation follows, and the prototype already does:
 * created directories get 0700 and are never re-chmodded if they already exist;
 * the socket is 0600, the state file 0600, and the state file's temporary sibling is
   created with 0600 by `mkstemp` semantics;
+* the daemon's socket override is `CATPPUCCIN_STYLUS_DAEMON_SOCKET`, **not**
+  `CATPPUCCIN_STYLUS_SOCKET`: Phase 13 used the latter for the *host's* socket and the
+  gates still do, so a production process that read it would dial a browser's debug
+  bridge ([decision 0004](decisions/0004-native-host.md));
 * nothing is written outside the four rows above except the Firefox locations the
   installer manages ([implementation-plan.md](implementation-plan.md) §4);
 * `catpuccin-stylus paths` prints the resolved paths, so a bug report can be answered

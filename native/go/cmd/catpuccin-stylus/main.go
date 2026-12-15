@@ -23,6 +23,7 @@ import (
 	"log/slog"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"strings"
 	"syscall"
 	"time"
@@ -30,6 +31,7 @@ import (
 	"github.com/88kbleirad/Catpuccin-Stylus/native/internal/client"
 	"github.com/88kbleirad/Catpuccin-Stylus/native/internal/config"
 	"github.com/88kbleirad/Catpuccin-Stylus/native/internal/daemon"
+	"github.com/88kbleirad/Catpuccin-Stylus/native/internal/host"
 	"github.com/88kbleirad/Catpuccin-Stylus/native/internal/logging"
 	"github.com/88kbleirad/Catpuccin-Stylus/native/internal/protocol"
 	"github.com/88kbleirad/Catpuccin-Stylus/native/internal/state"
@@ -44,6 +46,12 @@ const (
 )
 
 func main() {
+	// Firefox names the executable in the native messaging manifest, so the name is the
+	// only signal that this is a host start rather than a terminal command: the same
+	// binary serves both, and one of the two has strict rules about its stdout.
+	if filepath.Base(os.Args[0]) == "catpuccin-stylus-host" {
+		os.Exit(runHost(os.Args[1:], os.Stdout, os.Stderr))
+	}
 	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
 }
 
@@ -54,6 +62,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 	switch args[0] {
 	case "daemon":
 		return runDaemon(args[1:], stdout, stderr)
+	case "host":
+		return runHost(args[1:], stdout, stderr)
 	case "set", "theme":
 		return runSet(args[1:], stdout, stderr)
 	case "get", "status":
@@ -95,6 +105,7 @@ func usage(w io.Writer) {
   catpuccin-stylus paths                print the resolved XDG locations
   catpuccin-stylus doctor               check this machine's installation
   catpuccin-stylus daemon               run the state authority (usually by systemd)
+  catpuccin-stylus host                 the native messaging host Firefox starts
 
 Common flags: --socket, --state, --config, --data, --json, --verbose
 
@@ -282,6 +293,56 @@ func parsePositionals(fs *flag.FlagSet, args []string) ([]string, error) {
 		return nil, err
 	}
 	return append([]string{rest[0]}, fs.Args()...), nil
+}
+
+// runHost is the native messaging host. Firefox starts this process, writes frames on
+// its stdin and reads frames from its stdout, so stdout carries frames and nothing else
+// and every diagnostic goes to stderr.
+func runHost(args []string, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("host", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	flags := newCommonFlags(fs)
+	allowDebug := fs.Bool("allow-debug", false, "enable the test-only debug bridge (same as CATPPUCCIN_STYLUS_DEBUG=1)")
+	debugSocket := fs.String("debug-socket", "", "socket for the test-only debug bridge (same as CATPPUCCIN_STYLUS_HOST_SOCKET)")
+	if err := fs.Parse(args); err != nil {
+		return exitUsage
+	}
+	paths := flags.paths()
+
+	debug := *allowDebug || os.Getenv("CATPPUCCIN_STYLUS_DEBUG") == "1"
+	socket := *debugSocket
+	if socket == "" {
+		socket = os.Getenv("CATPPUCCIN_STYLUS_HOST_SOCKET")
+	}
+	if socket == "" {
+		socket = filepath.Join(paths.RuntimeDir, "bridge.sock")
+	}
+	level := slog.LevelWarn
+	if flags.verbose {
+		level = slog.LevelDebug
+	}
+	logger, err := logging.Setup(stderr, level, "logfmt")
+	if err != nil {
+		logger = slog.New(slog.NewTextHandler(stderr, nil))
+	}
+
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
+	defer stop()
+	logger.Info("host starting", "daemon", paths.Socket, "data", paths.Data, "debug", debug, "profile", os.Getenv("CATPPUCCIN_STYLUS_HOST_PROFILE"))
+	if err := host.Run(ctx, host.Options{
+		DaemonSocket: paths.Socket,
+		DataDir:      paths.Data,
+		Logger:       logger,
+		Debug:        debug,
+		DebugSocket:  socket,
+		Profile:      os.Getenv("CATPPUCCIN_STYLUS_HOST_PROFILE"),
+		In:           os.Stdin,
+		Out:          stdout,
+	}); err != nil {
+		logger.Error("host stopped with an error", "error", err)
+		return exitError
+	}
+	return exitOK
 }
 
 // resolveVocabulary finds the generated tables: an explicit flag, then the environment,

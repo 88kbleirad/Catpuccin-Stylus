@@ -85,7 +85,12 @@ func ResolvePaths(o Overrides) (Paths, []string) {
 	if value := os.Getenv("CATPPUCCIN_STYLUS_DATA"); value != "" {
 		paths.Data = value
 	}
-	if value := os.Getenv("CATPPUCCIN_STYLUS_SOCKET"); value != "" {
+	// The daemon socket has its own variable on purpose. Phase 13's host owned a socket
+	// named by CATPPUCCIN_STYLUS_SOCKET, and the Phase 13 gates still set that variable to
+	// mean "the socket I talk to"; if the daemon and the host also read it, a browser
+	// started from a shell that sources the gates' environment makes its own host dial
+	// itself. The legacy name therefore means nothing to a production process.
+	if value := os.Getenv("CATPPUCCIN_STYLUS_DAEMON_SOCKET"); value != "" {
 		paths.Socket = value
 	}
 	if o.Config != "" {

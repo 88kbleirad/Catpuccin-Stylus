@@ -159,7 +159,10 @@ Retry schedule (host side, inherited from the verified Phase 13 behaviour): star
 The host↔extension channel keeps the Phase 13 message set
 (`hello`, `set-theme`, `get-state`, `inject-css`, `set-exclusion`, `remove-exclusion`
 and the `debug-*` hooks), because that is the part the gates proved on a live browser.
-The host is the translator:
+Since Phase 16 that host is the Go binary (`catpuccin-stylus-host`, a name-dispatched
+symlink to the same executable — [decision 0004](decisions/0004-native-host.md)); it holds
+no state and refuses `debug-*` unless it was started with `--allow-debug`. The host is
+the translator:
 
 | extension message | daemon call | back to the extension |
 | --- | --- | --- |

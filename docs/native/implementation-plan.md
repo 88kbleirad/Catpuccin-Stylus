@@ -89,7 +89,18 @@ protocol gate rather than by a new test-only surface.
 * Exit: no assertion in the Phase 14 experiment is lost; the socket mode and
   `RemoveOnStop` come from the shipped unit files.
 
-### Phase 16 — Parity and cutover
+### Phase 16 — Parity and cutover — done
+
+Delivered: the host is the same Go binary dispatched by its name
+([decision 0004](decisions/0004-native-host.md)); the Phase 13 gates (`verify-css.mjs`,
+`verify-theme.mjs`) pass **unchanged** against Firefox 162.0 with the Go host (15 + 90
+assertions), two Firefox profiles share one revision and converge after a daemon restart
+(24 assertions, `tools/native/verify-profiles.mjs`), and the host's stdout discipline is
+its own gate (20 assertions, `tools/native/verify-host.mjs`). `native/host/*.mjs` and the
+Phase 13 runner were left in place; `native/poc/run-firefox-go.sh` is the new runner and
+`install.mjs --host-path` registers either host. Open for Phase 17: the browser lifecycle
+of the *test harness* (a `web-ext` browser can outlive a stopped gate — recorded in
+[evidence/phase-16/leak-check.txt](evidence/phase-16/leak-check.txt)).
 
 * Objective: the Go host replaces the Node one behind the *same* extension, and the
   Phase 13 live gates pass unchanged.

@@ -26,7 +26,9 @@ import {
   ROOT,
   buildBinary,
   checked,
+  USER_ENV,
   daemonCount,
+  envFor,
   expect,
   expectMatch,
   expectTrue,
@@ -118,6 +120,7 @@ section("1. the shipped unit templates");
   );
   const verify = spawnSync("systemd-analyze", ["--user", "verify", join(staging, "catpuccin-stylus.socket"), join(staging, "catpuccin-stylus.service")], {
     encoding: "utf8",
+    env: USER_ENV,
   });
   const noise = `${verify.stdout}${verify.stderr}`
     .split("\n")
@@ -207,7 +210,7 @@ section("7. the unit owns the socket");
   const refusedBox = sandbox("catp15-nosock-");
   const refused = spawnSync(binary, ["daemon", "--systemd", "--flavors", FLAVORS], {
     encoding: "utf8",
-    env: { ...process.env, XDG_RUNTIME_DIR: refusedBox.run, XDG_STATE_HOME: refusedBox.state, XDG_CONFIG_HOME: refusedBox.config, XDG_DATA_HOME: refusedBox.data },
+    env: envFor(refusedBox),
     timeout: 10000,
   });
   expectTrue("--systemd without an inherited socket fails instead of binding", refused.status !== 0, `exit ${refused.status}`);

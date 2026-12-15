@@ -37,6 +37,18 @@ func loadVocabulary() *vocabulary.Vocabulary {
 
 func quietLogger() *slog.Logger { return slog.New(slog.NewTextHandler(io.Discard, nil)) }
 
+// shortTempDir keeps the socket path under the kernel's 108-byte limit: t.TempDir() is
+// as long as the test's name, and a Unix socket path that long cannot be bound at all.
+func shortTempDir(t *testing.T) string {
+	t.Helper()
+	dir, err := os.MkdirTemp("/tmp", "catp-")
+	if err != nil {
+		return t.TempDir()
+	}
+	t.Cleanup(func() { os.RemoveAll(dir) })
+	return dir
+}
+
 // instance is one daemon in one temporary sandbox, started the way the unit starts it
 // and stopped the way a signal stops it.
 type instance struct {
@@ -50,7 +62,7 @@ type instance struct {
 
 func start(t *testing.T, tweak ...func(*daemon.Options)) *instance {
 	t.Helper()
-	dir := t.TempDir()
+	dir := shortTempDir(t)
 	paths, _ := state.ResolvePaths(state.Overrides{
 		Config: filepath.Join(dir, "config", "config.json"),
 		State:  filepath.Join(dir, "state", "state.json"),
@@ -499,9 +511,9 @@ func TestConnectionCapRefusesTheNextClient(t *testing.T) {
 	subject := start(t, func(options *daemon.Options) { options.Config.MaxClients = 2 })
 	first := subject.connect()
 	second := subject.connect()
-	if status := mustStatus(t, first); status.Clients != 2 {
-		t.Fatalf("two clients must be connected before the cap is tested, got %d", status.Clients)
-	}
+	eventually(t, "both clients to be counted", func() bool {
+		return mustStatus(t, first).Clients == 2
+	})
 	third := subject.raw()
 	if _, err := third.Write([]byte(`{"v":1,"id":"cap","method":"status"}` + "\n")); err != nil {
 		t.Fatalf("write: %v", err)

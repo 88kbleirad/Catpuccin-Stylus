@@ -3,6 +3,19 @@
 One phase at a time; each phase ends with `npm run build && npm run check` plus
 evidence, and AGENTS.md requires a Vietnamese phase report.
 
+## Phase 16 — Native messaging host parity and cutover (done)
+
+The Firefox-spawned host is now the same Go binary, dispatched by its own name
+(`catpuccin-stylus-host`), with stdout reserved for frames, an ordered work queue so the
+reader can always deliver the reply a command is waiting for, and a drain on EOF. It owns
+nothing: the extension's `set-theme`/exclusion messages become daemon calls, the daemon's
+events drive the pushes (exclusions, then the compiled stylesheets, then the chrome), and
+the broadcast policy filters `experimental` adapters and the generic fallback here rather
+than in the browser. The Phase 13 gates run unchanged against Firefox 162.0 — 15 painted
+chrome surfaces and 90 website assertions — and two profiles share one revision, survive a
+daemon restart and converge (`docs/native/evidence/phase-16/`). Decisions:
+[native 0004](native/decisions/0004-native-host.md).
+
 ## Phase 15 — Production Linux daemon and IPC (done)
 
 The Phase 14 architecture, implemented: one static Go binary in `native/go/` with the
