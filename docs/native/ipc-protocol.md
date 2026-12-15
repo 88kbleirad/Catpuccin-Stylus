@@ -1,0 +1,179 @@
+# IPC contract, v1
+
+The contract between the three pieces that run on a user's machine: the CLI, the
+native messaging host Firefox spawns, and the daemon behind the socket unit. The
+contract is exercised end to end by `native/exp/verify-architecture.mjs`
+([evidence](evidence/phase-14/architecture-gate.txt), 90 assertions) and by
+`native/exp/verify-socket-activation.mjs`.
+
+Scope of this document: §3 of the Phase 14 brief. State on disk is
+[state-management.md](state-management.md); who may talk to the socket is
+[security.md](security.md).
+
+## 1. Transport
+
+| | |
+| --- | --- |
+| endpoint | `AF_UNIX`, `SOCK_STREAM`, one socket, path `$XDG_RUNTIME_DIR/catpuccin-stylus/control.sock` |
+| ownership | the systemd *socket* unit (`catpuccin-stylus.socket`); a fallback daemon binds it itself when there is no user manager |
+| mode | socket `0600`, directory `0700` — a property of the unit, asserted in the socket-activation gate |
+| framing | newline-delimited JSON: one UTF-8 JSON object per line, `\n`-terminated |
+| line cap | 64 KiB per request; longer lines are refused with `bad-request` and the connection is closed |
+| concurrency | one request may be in flight per connection; requests are handled in arrival order and mutations are serialised by the daemon |
+| peers | every connection is checked against `SO_PEERCRED`; a uid other than the daemon's own is refused |
+
+No TCP listener exists, in either process. Nothing about this contract needs root.
+
+## 2. Envelope
+
+Request (client → daemon):
+
+```json
+{"v": 1, "id": "c1", "method": "set-theme", "source": "cli", "params": {"flavor": "latte"}}
+```
+
+Response (daemon → client), exactly one per request, same `id`:
+
+```json
+{"v": 1, "id": "c1", "ok": true, "result": {"generation": "9f1c…", "revision": 12, "state": {"…": "…"}}}
+{"v": 1, "id": "c1", "ok": false, "error": {"code": "unknown-flavor", "message": "unknown flavor \"nord\"; expected one of frappe, latte, macchiato, mocha"}}
+```
+
+Event (daemon → subscriber, no `id`, never a reply to anything):
+
+```json
+{"v": 1, "event": "state", "source": "cli", "generation": "9f1c…", "revision": 13, "state": {"…": "…"}}
+```
+
+| field | rule |
+| --- | --- |
+| `v` | required, integer, must equal `1`. Absent or different → `unsupported-version` |
+| `id` | required, `[A-Za-z0-9_.:-]{1,64}`. A reply echoes it; a request whose `id` does not match gets `""` back |
+| `method` | required, one of the six below |
+| `source` | optional, `cli` / `host` / `system`; recorded in the state's `updatedBy` for the change log. Anything else is stored as `unknown` and never trusted |
+| `params` | optional object; a method with no parameters ignores it, a method with parameters validates it |
+
+`error.code` is the contract; `error.message` is for humans and may change.
+
+## 3. Methods
+
+| method | params | result | mutates |
+| --- | --- | --- | --- |
+| `get-state` | — | `{generation, revision, state}` | no |
+| `status` | — | daemon-level facts (below) | no |
+| `set-theme` | `{flavor?, accent?, squareUI?, typography?}` — at least one | `{generation, revision, state}` | yes |
+| `subscribe` | `{since?, role?, profile?}` | `{generation, revision, resynced, role, state}` then events | optionally `role`/`profile` on the connection |
+| `exclude-domain` | `{domain}` | `{generation, revision, exclusions}` | yes |
+| `include-domain` | `{domain}` | `{generation, revision, exclusions}` | yes |
+
+`status` answers `{daemon, version, protocol, generation, revision, updatedAt,
+updatedBy, clients, subscribers, maxClients, uptimeMs, socket, socketActivated,
+flavors}`. It reports counts, never a URL, a profile path or page content.
+
+### 3.1 Why `set-theme` carries the switches
+
+The brief fixes six methods and puts the flavour, the accent, the square-UI switch and
+the typography switch in the same state. They are one user decision ("how should the
+collection look"), they move in the same revision, and splitting them into a
+`set-options` method would create two ways to change one state file. `set-theme` is
+therefore a patch over the *appearance group*: absent fields are left alone, and a
+patch with no field at all is `invalid-params`. A future release may add methods; the
+version field is what makes that safe.
+
+### 3.2 Idempotence
+
+Every accepted mutation advances the revision, including one that sets a value it
+already had. That keeps revisions a strict record of what clients were told, and it
+makes a repeated command harmless: the client re-applies the state it receives either
+way. A client that wants to avoid the write can compare `get-state` first; the daemon
+does not do that comparison on its behalf, because "the same value" is a judgement the
+caller owns.
+
+## 4. Errors
+
+| code | when |
+| --- | --- |
+| `bad-request` | the line is not JSON, is not an object, the `id` is missing or malformed, or the line exceeds 64 KiB |
+| `unsupported-version` | `v` is absent or is not this daemon's version |
+| `unknown-method` | `method` is not one of the six |
+| `invalid-params` | `params` do not match the method's schema (a wrong type, an empty patch) |
+| `unknown-flavor` | `flavor` is not one of the four the generated palette defines |
+| `unknown-accent` | `accent` is not one of the 15 accent colours |
+| `not-a-domain` | `domain` is not a lowercase DNS name of at most 253 bytes with 63-byte labels and at least one dot |
+| `too-many-clients` | the connection cap (16) is reached; the socket is closed right after |
+| `internal` | the state could not be persisted, or the exclusion cap (2048) is reached |
+
+A refused request changes nothing: validation runs before any write, and the gate
+asserts that the 18 refused requests of its §2 leave the revision at 0.
+
+## 5. Subscription, resync and coalescing
+
+`subscribe` is how a native messaging host follows the state.
+
+1. The reply carries the **current** state, so a client never has to ask twice. It is
+   the "hello" of the new architecture: the Phase 13 host sent
+   `{type: "hello", flavor, exclusions}` and got the compiled sheets back; the
+   production host sends `subscribe {role: "host", profile, since}` and gets the state
+   plus the address to push it to.
+2. `resynced` is `true` when the caller must re-apply everything: no `since`, or a
+   `since` that is not the current revision. A client that is already at that revision
+   may skip the repaint.
+3. Afterwards every accepted mutation produces one `state` event per subscriber, with
+   a strictly increasing `revision` on that connection. **Intermediate revisions may be
+   coalesced away**: the daemon keeps at most one unsent event per client, so a burst
+   of 20 switches can arrive as 3 events and the last one is always newest. A client
+   must apply the last event it receives and must not assume it saw every intermediate
+   state. The gate asserts the ordering and the coalescing explicitly.
+4. `generation` changes only when the history was lost (a damaged file, a first run).
+   A client compares `(generation, revision)`: a different generation means resync
+   unconditionally, even if the revision looks newer.
+
+## 6. Reconnection
+
+| situation | behaviour |
+| --- | --- |
+| the daemon is not up (no socket) | the client connects, the socket unit starts it; the CLI reports `no running bridge at …` only if there is no unit and no fallback |
+| the daemon dies with clients attached | every connection is closed; each client reconnects with a capped backoff and resyncs through `subscribe` |
+| the host is up before the daemon | the host retries with the same capped backoff (Phase 13 measured 1 s → 15 s), then resyncs |
+| the socket file is stale | a fallback daemon that binds removes a node nobody listens on; the gate covers a SIGKILL left-over |
+
+Retry schedule (host side, inherited from the verified Phase 13 behaviour): start at
+1 s, double, cap at 15 s, reset to 1 s on a successful message.
+
+## 7. The two protocols are not the same protocol
+
+The host↔extension channel keeps the Phase 13 message set
+(`hello`, `set-theme`, `get-state`, `inject-css`, `set-exclusion`, `remove-exclusion`
+and the `debug-*` hooks), because that is the part the gates proved on a live browser.
+The host is the translator:
+
+| extension message | daemon call | back to the extension |
+| --- | --- | --- |
+| `hello {flavor, exclusions}` | `subscribe {role: "host", profile, since}` | on the reply: `inject-css` for the current flavour |
+| `set-theme {flavor}` | `set-theme {flavor, source: "host"}` | `ack` with `windows`; the CSS follows as a `state` event |
+| `get-state` | `get-state` | `state` |
+| `set-exclusion {domain}` | `exclude-domain {domain}` | the `state` event drives a re-push |
+| `remove-exclusion {domain}` | `include-domain {domain}` | same |
+
+The daemon never carries a stylesheet: `inject-css` is built by the host from
+`native/generated/<flavor>/…`, exactly as the PoC did, so the browser still never
+re-implements the compiler. The `debug-*` hooks stay behind
+`CATPPUCCIN_STYLUS_DEBUG=1` and are never reachable from the daemon.
+
+## 8. A client state machine
+
+```mermaid
+stateDiagram-v2
+  [*] --> connecting
+  connecting --> live: connect / subscribe
+  connecting --> backingOff: error
+  backingOff --> connecting: after backoff
+  live --> live: state event / apply + ack
+  live --> resyncNeeded: reply says resynced
+  resyncNeeded --> live: re-apply everything
+  live --> backingOff: connection closed
+```
+
+The CLI is a two-state subset: connect, one request, print, exit. It never
+subscribes unless the user asks for a live view, which keeps `catpuccin-stylus`
+usable from a script and from a shell prompt with the same latency.

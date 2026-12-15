@@ -40,6 +40,14 @@ native messaging host  ──►  uint32-length frames on stdin/stdout
 
 ## Decision
 
-Option A, with the theme and the injected stylesheets driven by one terminal command.
-Details, verification and what remains unproven are in
+Phase 13: option A, with the theme and the injected stylesheets driven by one terminal
+command. Details, verification and what remains unproven are in
 [decisions/0001-native-bridge.md](decisions/0001-native-bridge.md).
+
+**Phase 14 supersedes this choice for production**: the same verified browser path,
+with the socket and the state moved behind a `systemd --user` socket unit and a
+per-user daemon, and the native messaging host reduced to a stateless translator. The
+comparison of all three options against the nine axes of that brief, and the reason the
+host must stay Firefox-spawned while the daemon must not, are in
+[architecture.md](architecture.md) and
+[decisions/0002-native-architecture.md](decisions/0002-native-architecture.md).

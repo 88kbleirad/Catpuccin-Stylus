@@ -1,0 +1,118 @@
+# Phase 14 — architecture validation experiments
+
+Command: node native/exp/verify-architecture.mjs
+Host: Linux 6.18.60-instabox x86_64 · Node v22.23.3 · Go go1.27.1 · systemd 257
+
+```
+built /data/tmp/catp-exp-bin-zhmzTF/catpuccin-stylusd (3640 KiB)
+
+1. paths, permissions, handshake
+  ok socket is where the XDG spec puts it                 true
+  ok runtime directory mode                               700
+  ok socket mode                                          600
+  ok protocol version                                     1
+  ok daemon reports its own version                       0.1.0-phase14
+  ok starts unactivated when it binds the socket itself   false
+  ok initial revision                                     0
+  ok flavours come from the generated palette             frappe,latte,macchiato,mocha
+  ok client cap is reported                               16
+  ok default flavour is mocha                             mocha
+  ok default accent is mauve                              mauve
+  ok squareUI defaults on                                 true
+  ok typography defaults on                               true
+  ok no exclusion by default                              0
+  ok state carries a generation                           b81f09f722034df2
+
+2. request validation
+  ok a newer protocol version is refused                  false
+  ok …with a machine-readable code                        unsupported-version
+  ok a missing version is refused                         unsupported-version
+  ok non-JSON is refused                                  bad-request
+  ok an id outside the charset is refused                 bad-request
+  ok a request without a usable id gets no id back        
+  ok an unknown method is refused                         unknown-method
+  ok set-theme with no field is refused                   invalid-params
+  ok an unknown flavour is refused                        unknown-flavor
+  ok an unknown accent is refused                         unknown-accent
+  ok a wrongly typed field is refused                     invalid-params
+  ok no refusal changed the revision                      0
+  ok domain "Example.com" is refused                      not-a-domain
+  ok domain "example" is refused                          not-a-domain
+  ok domain "" is refused                                 not-a-domain
+  ok domain "https://example.com/x" is refused            not-a-domain
+  ok domain "-bad.com" is refused                         not-a-domain
+  ok domain "a..b" is refused                             not-a-domain
+  ok domain "255.255.255.255" is refused                  not-a-domain
+  ok domain "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com" is refused not-a-domain
+  ok a refused domain changed nothing                     0
+  ok a 60 KiB request is served                           true
+  ok a 70 KiB request is refused                          bad-request
+
+3. mutation, persistence, revision
+  ok set-theme is acknowledged with a new revision        1
+  ok the acknowledgement carries the new state            latte
+  ok state file mode                                      600
+  ok the write landed on disk before the ack              latte
+  ok disk revision matches the ack                        1
+  ok the daemon records who changed it                    test
+  ok the write is timestamped                             2026-12-15T03:18:41Z
+  ok switches move in the same revision                   2
+  ok squareUI persisted                                   false
+  ok typography persisted                                 false
+  ok a no-change patch still advances the revision        3
+  ok get-state agrees with the file                       3
+
+4. several subscribers, one revision
+  ok a subscriber gets the state it must apply            latte
+  ok …and is told it had to resync                        true
+  ok the connection is labelled host                      host
+  ok status counts the subscribers                        2
+  ok subscriber A is at the new revision                  4
+  ok subscriber B is at the same revision                 4
+  ok the event carries the whole state                    frappe
+  ok the event names the source                           test
+  ok the generation does not change on a mutation         b81f09f722034df2
+  ok since=current needs no resync                        false
+  ok since=stale asks for a resync                        true
+  ok 20 rapid switches reach the subscriber               true
+  ok no event arrives out of order                        true
+  ok the last event is the newest revision                24
+  ok B ends on the same revision                          24
+
+5. exclusions
+  ok exclude-domain is acknowledged                       b.example
+  ok a repeat keeps one entry                             a.example,b.example
+  ok …and advances the revision                           27
+  ok the exclusion is broadcast with the state            a.example,b.example
+  ok include-domain removes one                           b.example
+  ok the state file follows                               b.example
+
+6. atomic persistence under concurrent writers
+  ok 100 concurrent mutations all succeeded               100
+  ok each got its own revision (no lost update)           100
+  ok the daemon is at base+100                            128
+  ok the file is at that revision too                     128
+  ok the reader never saw a damaged or stale file (50 reads) 0
+  ok no temporary file is left behind                     0
+
+7. restart and recovery
+  ok the revision survives a restart                      128
+  ok the generation survives a clean restart              b81f09f722034df2
+  ok the selection survives a restart                     b.example
+  ok a second daemon refuses to steal the socket          true
+  ok …and says why                                        another daemon already listens
+  ok a stale socket file does not block a new daemon      128
+
+8. a damaged state file
+  ok the daemon starts from defaults                      0
+  ok …with a new generation                               false
+  ok …and it says so on stderr                            true
+  ok the damaged file is kept aside                       1
+
+9. idle exit
+  ok the daemon answers before going idle                 1
+  ok a daemon with no client exits                        0
+  ok …and says so on stderr                               no client for 300ms; exiting
+  -- the socket directory is left in place for the next activation
+
+verify-architecture OK — 90 assertion(s), 0 damaged snapshot(s)

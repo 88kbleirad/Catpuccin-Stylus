@@ -3,6 +3,21 @@
 One phase at a time; each phase ends with `npm run build && npm run check` plus
 evidence, and AGENTS.md requires a Vietnamese phase report.
 
+## Phase 14 — Linux native architecture (done)
+
+The production architecture behind the Phase 13 bridge: a per-user daemon behind a
+systemd user *socket* unit (`catpuccin-stylus.socket`) owns the state file and the
+fan-out, a thin Firefox-spawned host translates native-messaging frames, and the
+extension keeps the chrome and per-tab work it proved. `docs/native/architecture.md`
+holds the option comparison, `ipc-protocol.md` the versioned contract,
+`state-management.md` the single source of truth and its atomic write, `security.md`
+the boundaries, `lifecycle.md` every start/stop/reconnect path,
+[decision 0002](native/decisions/0002-native-architecture.md) the decision, and
+[native/implementation-plan.md](native/implementation-plan.md) the plan for Phases
+15–21 plus the distribution design. Three experiments under `native/exp/` (109
+assertions, `npm run native:check`) establish the claims; the CSS engine, the
+adapters and the Phase 13 browser gates are untouched.
+
 ## Phase 0 — baseline audit (done)
 
 `docs/audit/baseline.md`, `style-inventory.json`, `risk-register.md`,

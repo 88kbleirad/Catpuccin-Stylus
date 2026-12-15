@@ -13,7 +13,7 @@ without Stylus and without reloading pages or restarting the browser.
 | R3 | Independent WebExtension, no Stylus | `native/extension/` uses `theme`, `nativeMessaging`, `storage`, `tabs` |
 | R4 | Terminal command `catpuccin-stylus` | `native/cli/catpuccin-stylus.mjs` |
 | R5 | Interactive choice of Latte, Frappé, Macchiato, Mocha | `catpuccin-stylus` with no argument |
-| R6 | systemd user service | not built, and not needed for this flow: the host must be launched by Firefox to hold a native-messaging port, so a unit could own the socket but could not reach the extension while the browser is closed (`feasibility.md` §3) |
+| R6 | systemd user service | not built in Phase 13; **Phase 14 supersedes the conclusion** — the host must still be launched by Firefox, but a `systemd --user` *socket* unit can own the socket and a daemon behind it can serve the terminal while the browser is closed (`architecture.md`, `decisions/0002-native-architecture.md`) |
 | R7 | Persistent theme state | `browser.storage.local`, re-applied on every browser start |
 | R8 | Live switching, no reload, no restart | verified: four flavours switched while pages stayed open |
 | R9 | Browser UI and website colours in sync | verified: one command drives `theme.update` and the injected stylesheets; the browser's own read-back is empty in Firefox 162.0 here, so the evidence is screenshot pixels (`feasibility.md` §2.2, §2.3) |

@@ -182,11 +182,13 @@ in this environment (three faces in `fc-list`), and the collection ships no webf
   needs a static `userChrome.css`, which cannot follow a flavour chosen at runtime
   and needs the one restart the brief allows. Backup/rollback of an existing
   `userChrome.css` is therefore untested.
-* **`systemd --user` unit (R6)** — not built, and the investigation says it adds
+* **`systemd --user` unit (R6)** — not built here, and this phase concluded it adds
   nothing to the demonstrated flow: the host must be started by Firefox to hold a
   native-messaging port, so a unit could own the socket but could not reach the
-  extension while the browser is closed. It would only matter if the terminal had to
-  queue a request for a browser that is not running.
+  extension while the browser was closed. **Phase 14 corrects that conclusion**: a unit
+  cannot reach the *extension*, but a daemon behind the unit can own the state and
+  serve the terminal while no browser runs — which is the requirement, not the port
+  ([architecture.md](architecture.md), [decisions/0002](decisions/0002-native-architecture.md)).
 * **Signing and permanent installation** — the PoC uses `web-ext run`'s temporary
   add-on, which needs no signature. A permanent install on a release Firefox needs a
   signed XPI, and the native host manifest path plus `allowed_extensions` are a
@@ -206,7 +208,14 @@ WebExtension that owns the Theme API and the per-tab stylesheet decision, a nati
 messaging host that owns the socket and validates the terminal's requests, and a
 terminal CLI that compiles the collection's adapters with the repository's own build.
 The decision record is
-[decisions/0001-native-bridge.md](decisions/0001-native-bridge.md). Next steps, in
+[decisions/0001-native-bridge.md](decisions/0001-native-bridge.md).
+
+**Superseded for production by Phase 14** ([architecture.md](architecture.md),
+[decisions/0002](decisions/0002-native-architecture.md)): the browser-side mechanics
+above stay exactly as verified, and the socket and the state move behind a
+`systemd --user` socket unit and a per-user daemon, so the terminal can read and change
+the theme while the browser is closed and several profiles agree on one revision. The
+plan that gets there is [implementation-plan.md](implementation-plan.md). Next steps, in
 order of what they unblock: a signed XPI and a real installer; the `userChrome.css`
 experiment behind a backup/rollback switch; square/typography pixel assertions on a
 live website; the remaining fifteen adapters behind the same routing table.
