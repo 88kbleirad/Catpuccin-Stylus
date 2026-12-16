@@ -201,7 +201,13 @@ func (h *Host) handle(payload []byte, respond func(message)) {
 	incoming, err := decodeMessage(payload)
 	if err != nil {
 		h.logger.Warn("refused a message from the extension", "error", err)
-		respond(errorMessage(err.Error()))
+		// Even a refusal must use the worker: writing here can block on stdout
+		// while the extension is sending an acknowledgement on stdin. The reader
+		// must stay free to settle that acknowledgement and release the writer.
+		select {
+		case h.work <- func() { respond(errorMessage(err.Error())) }:
+		case <-h.ctx.Done():
+		}
 		return
 	}
 	if request, ok := incoming["request"]; ok {

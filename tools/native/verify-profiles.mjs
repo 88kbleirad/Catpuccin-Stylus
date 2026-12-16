@@ -266,10 +266,16 @@ section("1. a second profile joins the same daemon");
 
   const browserB = startBrowser(profileB, hostB, "profile-b");
   await waitForBridge(hostB, browserB);
+  await waitFor("both profiles to reach the daemon's current revision", async () => {
+    const current = daemonStatus();
+    const [left, right] = await Promise.all([stateOf(hostA), stateOf(hostB)]);
+    return left.revision === current.revision && right.revision === current.revision;
+  }, 20000);
+  const joined = await stateOf(hostA);
   const second = await stateOf(hostB);
-  expect("both profiles report the same revision", second.revision, first.revision);
-  expect("both report the same generation", second.generation, first.generation);
-  expect("both report the same flavour", second.flavor, first.flavor);
+  expect("both profiles report the same revision", second.revision, joined.revision);
+  expect("both report the same generation", second.generation, joined.generation);
+  expect("both report the same flavour", second.flavor, joined.flavor);
   await waitFor("two subscribed hosts", async () => daemonStatus().subscribers >= 2, 20000, 200);
   expectTrue("the daemon counts two subscribers", daemonStatus().subscribers >= 2, `${daemonStatus().subscribers}`);
 
@@ -286,6 +292,16 @@ section("1. a second profile joins the same daemon");
   expect("profile A paints latte", a.flavor, "latte");
   expect("profile B paints latte", b.flavor, "latte");
   note("both hosts were pushed by the daemon, not polled by the gate");
+  for (const flavor of ["mocha", "macchiato", "frappe", "latte"]) {
+    runCli(["set", flavor]);
+    const committed = daemonStatus().revision;
+    await waitFor(`${flavor} in both profiles`, async () => {
+      const [left, right] = await Promise.all([stateOf(hostA), stateOf(hostB)]);
+      return left.revision === committed && right.revision === committed && left.flavor === flavor && right.flavor === flavor;
+    }, 20000);
+    expect(`both profiles paint ${flavor}`, `${(await stateOf(hostA)).flavor}/${(await stateOf(hostB)).flavor}`, `${flavor}/${flavor}`);
+  }
+  const settledRevision = daemonStatus().revision;
 
   section("3. closing one profile leaves the other alone");
   await stopBrowser(browserB.child, hostB, "profile B");
@@ -293,7 +309,7 @@ section("1. a second profile joins the same daemon");
   await waitFor("one subscriber left", async () => daemonStatus().subscribers <= 1, 20000, 200);
   const survivor = await stateOf(hostA);
   expect("the surviving profile still answers", survivor.flavor, "latte");
-  expect("…at the same revision", survivor.revision, revision);
+  expect("…at the same revision", survivor.revision, settledRevision);
   runCli(["set", "frappe"]);
   await waitFor("the survivor to follow the daemon", async () => (await stateOf(hostA)).flavor === "frappe", 20000);
   expect("a change made with one profile closed still reaches the survivor", (await stateOf(hostA)).flavor, "frappe");

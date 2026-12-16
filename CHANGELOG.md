@@ -18,6 +18,15 @@ unverified surface here — named as unmeasured in its `statusNote`.
 
 ### Changed
 
+- The native Firefox extension now requests HTTPS access for the collection's own
+  adapter and fallback domains, with broader access available only by explicit opt-in.
+  Experimental adapters are disabled by default. Existing tabs recover their exact CSS
+  removal bytes after a background restart even when the installed stylesheet changed;
+  an unrecoverable legacy sheet keeps a visible reload request and blocks another insertion.
+  Firefox 128 popup corners are squared, and uninstall restores the effective Firefox
+  stylesheet preference even after Firefox persisted it in `prefs.js`. See
+  [Phase 20 coverage](docs/native/coverage.md) and
+  [verification results](docs/native/evidence/phase-20/report.md).
 - **The native side is an installation rather than a checkout** (Phase 19,
   [decision 0007](docs/native/decisions/0007-installation.md)): `catpuccin-stylus install`
   resolves the XDG layout with the daemon's own resolution (`state.ResolvePaths` plus

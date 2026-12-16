@@ -1,0 +1,974 @@
+
+:root,
+html {
+  color-scheme: light !important;
+}
+/* 01 — The 26-colour palette copy the baseline carried (--ctp-*) is dropped:
+     every value comes from src/lib/palette.less, and color-scheme follows the
+     flavor through #lib.scheme(), so one flavor variable reaches the whole port. */
+:root {
+  color-scheme: dark;
+}
+/* 02 — YouTube's own token layer (--yt-sys-color-baseline--*, --yt-ref-*,
+     --yt-deprecated-*, --yt-emoji-*, --yt-live-chat-*, --yt-pdg-*). The baseline
+     read the real dark values out of the live stylesheets and mapped each one to a
+     Mocha step by relative lightness, alpha and colour family. Declared on html
+     with !important, which also outranks the html[dark] branch. */
+html,
+html[dark] {
+  --yt-deprecated-general-background-a: #dce0e8 !important;
+  --yt-deprecated-general-background-b: #dce0e8 !important;
+  --yt-deprecated-general-background-c: #dce0e8 !important;
+  --yt-deprecated-paper-tab-ink: rgba(205, 214, 244, 0.3) !important;
+  --yt-emoji-picker-base-with-variants-border: rgba(205, 214, 244, 0.25) !important;
+  --yt-emoji-picker-category-background-color: rgba(30, 30, 46, 0.8) !important;
+  --yt-emoji-picker-category-button-color: #bcc0cc !important;
+  --yt-emoji-picker-category-color: rgba(205, 214, 244, 0.7) !important;
+  --yt-emoji-picker-search-background-color: #eff1f5 !important;
+  --yt-emoji-picker-search-color: #4c4f69 !important;
+  --yt-emoji-picker-search-placeholder-color: #8c8fa1 !important;
+  --yt-emoji-picker-variant-selector-bg-color: #eff1f5 !important;
+  --yt-live-chat-action-panel-background-color: #dce0e8 !important;
+  --yt-live-chat-action-panel-background-color-transparent: rgba(30, 30, 46, 0.8) !important;
+  --yt-live-chat-action-panel-gradient-scrim: linear-gradient(0deg,rgba(30, 30, 46, 0.95),transparent) !important;
+  --yt-live-chat-action-panel-renderer-fallback-background-color: #e6e9ef !important;
+  --yt-live-chat-additional-inline-action-button-background-color: rgba(88, 91, 112, 0.8) !important;
+  --yt-live-chat-additional-inline-action-button-background-color-hover: #acb0be !important;
+  --yt-live-chat-additional-inline-action-button-color: #4c4f69 !important;
+  --yt-live-chat-additive-background-inverse: rgba(17, 17, 27, 0.05) !important;
+  --yt-live-chat-author-chip-owner-text-color: #8c8fa1 !important;
+  --yt-live-chat-author-chip-verified-background-color: #ccd0da !important;
+  --yt-live-chat-author-chip-verified-text-color: #5c5f77 !important;
+  --yt-live-chat-automod-button-background-color: rgba(69, 71, 90, 0.4) !important;
+  --yt-live-chat-automod-button-background-color-hover: rgba(88, 91, 112, 0.5) !important;
+  --yt-live-chat-background-color: #dce0e8 !important;
+  --yt-live-chat-banner-border-color: rgba(205, 214, 244, 0.2) !important;
+  --yt-live-chat-banner-gradient-scrim: linear-gradient(rgba(30, 30, 46, 0.95),transparent) !important;
+  --yt-live-chat-count-color-error: #d20f39 !important;
+  --yt-live-chat-deleted-message-bar-color: rgba(205, 214, 244, 0.5) !important;
+  --yt-live-chat-deleted-message-color: rgba(205, 214, 244, 0.5) !important;
+  --yt-live-chat-dialog-background-color: #eff1f5 !important;
+  --yt-live-chat-dialog-text-color: #4c4f69 !important;
+  --yt-live-chat-disabled-button-background-color: #eff1f5 !important;
+  --yt-live-chat-disabled-button-text-color: rgba(205, 214, 244, 0.7) !important;
+  --yt-live-chat-disabled-icon-button-color: rgba(205, 214, 244, 0.3) !important;
+  --yt-live-chat-enabled-send-button-color: #4c4f69 !important;
+  --yt-live-chat-error-message-color: #d20f39 !important;
+  --yt-live-chat-header-background-color: #dce0e8 !important;
+  --yt-live-chat-header-button-color: rgba(205, 214, 244, 0.7) !important;
+  --yt-live-chat-icon-button-color: #4c4f69 !important;
+  --yt-live-chat-mention-pill-background-color: rgba(250, 179, 135, 0.22) !important;
+  --yt-live-chat-mention-pill-text-color: #6c6f85 !important;
+  --yt-live-chat-mode-change-background-color: #eff1f5 !important;
+  --yt-live-chat-moderation-mode-hover-background-color: rgba(88, 91, 112, 0.3) !important;
+  --yt-live-chat-ninja-message-background-color: #dce0e8 !important;
+  --yt-live-chat-overlay-color: rgba(17, 17, 27, 0.5) !important;
+  --yt-live-chat-owner-color: #df8e1d !important;
+  --yt-live-chat-picker-button-active-color: #4c4f69 !important;
+  --yt-live-chat-picker-button-color: rgba(205, 214, 244, 0.54) !important;
+  --yt-live-chat-picker-button-disabled-color: rgba(205, 214, 244, 0.3) !important;
+  --yt-live-chat-picker-button-hover-color: rgba(205, 214, 244, 0.74) !important;
+  --yt-live-chat-poll-banner-border-highlight-color: #e6e9ef !important;
+  --yt-live-chat-poll-choice-additive-background-color: rgba(88, 91, 112, 0.2) !important;
+  --yt-live-chat-poll-choice-additive-background-color-inverse: rgba(17, 17, 27, 0.1) !important;
+  --yt-live-chat-poll-choice-text-color: #8c8fa1 !important;
+  --yt-live-chat-poll-choice-vote-bar-color: #eff1f5 !important;
+  --yt-live-chat-poll-editor-panel-header-border-color: rgba(205, 214, 244, 0.2) !important;
+  --yt-live-chat-poll-editor-start-button-background-color: rgba(137, 180, 250, 0.3) !important;
+  --yt-live-chat-poll-editor-start-button-background-color-disabled: #acb0be !important;
+  --yt-live-chat-poll-primary-text-color: #8c8fa1 !important;
+  --yt-live-chat-poll-secondary-text-color: #8c8fa1 !important;
+  --yt-live-chat-primary-text-color: #4c4f69 !important;
+  --yt-live-chat-product-picker-disabled-icon-color: rgba(205, 214, 244, 0.3) !important;
+  --yt-live-chat-product-picker-hover-color: #eff1f5 !important;
+  --yt-live-chat-product-picker-icon-color: rgba(205, 214, 244, 0.5) !important;
+  --yt-live-chat-qna-panel-start-button-color: #dce0e8 !important;
+  --yt-live-chat-reconnect-message-color: #4c4f69 !important;
+  --yt-live-chat-secondary-background-color: #eff1f5 !important;
+  --yt-live-chat-secondary-text-color: rgba(205, 214, 244, 0.7) !important;
+  --yt-live-chat-secondary-text-color-inverse: #8c8fa1 !important;
+  --yt-live-chat-shimmer-background-color: rgba(17, 17, 27, 0.4) !important;
+  --yt-live-chat-shimmer-linear-gradient: linear-gradient(0deg,rgba(17, 17, 27, 0.1) 40%,rgba(49, 50, 68, 0.3) 50%,rgba(17, 17, 27, 0.1) 60%) !important;
+  --yt-live-chat-slider-container-color: #ccd0da !important;
+  --yt-live-chat-slider-markers-color: #4c4f69 !important;
+  --yt-live-chat-tertiary-text-color: rgba(205, 214, 244, 0.54) !important;
+  --yt-live-chat-tertiary-text-color-inverse: rgba(127, 132, 156, 0.3) !important;
+  --yt-live-chat-text-input-field-inactive-underline-color: #8c8fa1 !important;
+  --yt-live-chat-text-input-field-placeholder-color: rgba(205, 214, 244, 0.7) !important;
+  --yt-live-chat-text-input-field-suggestion-background-color: #eff1f5 !important;
+  --yt-live-chat-text-input-field-suggestion-background-color-hover: #eff1f5 !important;
+  --yt-live-chat-text-input-field-suggestion-text-color: #4c4f69 !important;
+  --yt-live-chat-text-input-field-suggestion-text-color-hover: #4c4f69 !important;
+  --yt-live-chat-ticker-arrow-background: #dce0e8 !important;
+  --yt-live-chat-toast-background-color: #eff1f5 !important;
+  --yt-live-chat-vem-background-color: #eff1f5 !important;
+  --yt-pdg-paid-stickers-tab-selection-bar-color: #1e66f5 !important;
+  --yt-sys-color-baseline--add-on-green-base-background: rgba(249, 226, 175, 0.22) !important;
+  --yt-sys-color-baseline--add-on-green-primary: rgba(249, 226, 175, 0.22) !important;
+  --yt-sys-color-baseline--add-on-green-text-primary: #4c4f69 !important;
+  --yt-sys-color-baseline--add-on-magenta-base-background: rgba(243, 139, 168, 0.22) !important;
+  --yt-sys-color-baseline--add-on-magenta-primary: #d20f39 !important;
+  --yt-sys-color-baseline--add-on-magenta-text-primary: #d20f39 !important;
+  --yt-sys-color-baseline--add-on-orange-base-background: rgba(250, 179, 135, 0.22) !important;
+  --yt-sys-color-baseline--add-on-orange-primary: #fe640b !important;
+  --yt-sys-color-baseline--add-on-orange-text-primary: #6c6f85 !important;
+  --yt-sys-color-baseline--add-on-purple-base-background: rgba(203, 166, 247, 0.22) !important;
+  --yt-sys-color-baseline--add-on-purple-primary: #8839ef !important;
+  --yt-sys-color-baseline--add-on-purple-text-primary: #8839ef !important;
+  --yt-sys-color-baseline--add-on-red-base-background: rgba(243, 139, 168, 0.22) !important;
+  --yt-sys-color-baseline--add-on-red-primary: #d20f39 !important;
+  --yt-sys-color-baseline--add-on-red-text-primary: #d20f39 !important;
+  --yt-sys-color-baseline--add-on-teal-base-background: rgba(148, 226, 213, 0.22) !important;
+  --yt-sys-color-baseline--add-on-teal-primary: rgba(148, 226, 213, 0.22) !important;
+  --yt-sys-color-baseline--add-on-teal-text-primary: #4c4f69 !important;
+  --yt-sys-color-baseline--additive-background: rgba(88, 91, 112, 0.1) !important;
+  --yt-sys-color-baseline--additive-background-inverse: rgba(17, 17, 27, 0.05) !important;
+  --yt-sys-color-baseline--assistive-feed-themed-gradient-1: rgba(148, 226, 213, 0.22) !important;
+  --yt-sys-color-baseline--assistive-feed-themed-gradient-2: #dce0e8 !important;
+  --yt-sys-color-baseline--assistive-feed-themed-gradient-3: rgba(243, 139, 168, 0.22) !important;
+  --yt-sys-color-baseline--background-complete: rgba(30, 30, 46, 0.6) !important;
+  --yt-sys-color-baseline--background-warning: rgba(250, 179, 135, 0.22) !important;
+  --yt-sys-color-baseline--base-background: #dce0e8 !important;
+  --yt-sys-color-baseline--blue-1: rgba(180, 190, 254, 0.22) !important;
+  --yt-sys-color-baseline--blue-2: rgba(180, 190, 254, 0.22) !important;
+  --yt-sys-color-baseline--blue-3: rgba(180, 190, 254, 0.22) !important;
+  --yt-sys-color-baseline--blue-5: #7287fd !important;
+  --yt-sys-color-baseline--blue-6: #7287fd !important;
+  --yt-sys-color-baseline--blue-7: #8c8fa1 !important;
+  --yt-sys-color-baseline--brand-red-contrast: #d20f39 !important;
+  --yt-sys-color-baseline--button-chip-background-hover: rgba(88, 91, 112, 0.2) !important;
+  --yt-sys-color-baseline--call-to-action: #1e66f5 !important;
+  --yt-sys-color-baseline--call-to-action-hover: #1e66f5 !important;
+  --yt-sys-color-baseline--call-to-action-inverse: rgba(137, 180, 250, 0.22) !important;
+  --yt-sys-color-baseline--error-indicator: #d20f39 !important;
+  --yt-sys-color-baseline--error-indicator-inverse: rgba(243, 139, 168, 0.22) !important;
+  --yt-sys-color-baseline--filled-hover-light: #5c5f77 !important;
+  --yt-sys-color-baseline--filled-state-layer: #8c8fa1 !important;
+  --yt-sys-color-baseline--filled-touch-light: #4c4f69 !important;
+  --yt-sys-color-baseline--frost-container-heavy: rgba(17, 17, 27, 0.85) !important;
+  --yt-sys-color-baseline--frost-container-medium: rgba(17, 17, 27, 0.6) !important;
+  --yt-sys-color-baseline--frost-container-semi-heavy: rgba(17, 17, 27, 0.75) !important;
+  --yt-sys-color-baseline--frosted-glass-desktop: rgba(17, 17, 27, 0.8) !important;
+  --yt-sys-color-baseline--frosted-glass-mobile: rgba(17, 17, 27, 0.7) !important;
+  --yt-sys-color-baseline--genai-1-additive: rgba(148, 226, 213, 0.22) !important;
+  --yt-sys-color-baseline--genai-2-additive: rgba(245, 194, 231, 0.22) !important;
+  --yt-sys-color-baseline--genai-3-additive: rgba(245, 194, 231, 0.22) !important;
+  --yt-sys-color-baseline--genai-4-additive: rgba(243, 139, 168, 0.3) !important;
+  --yt-sys-color-baseline--green-6: #df8e1d !important;
+  --yt-sys-color-baseline--grey-6: #5c5f77 !important;
+  --yt-sys-color-baseline--icon-warning: #df8e1d !important;
+  --yt-sys-color-baseline--inverted-background: #acb0be !important;
+  --yt-sys-color-baseline--inverted-background-hover: #acb0be !important;
+  --yt-sys-color-baseline--keyboard-background: #e6e9ef !important;
+  --yt-sys-color-baseline--keyboard-background-action: #acb0be !important;
+  --yt-sys-color-baseline--keyboard-background-bar: #eff1f5 !important;
+  --yt-sys-color-baseline--keyboard-background-emoji: #e6e9ef !important;
+  --yt-sys-color-baseline--keyboard-background-key: #eff1f5 !important;
+  --yt-sys-color-baseline--keyboard-background-key-alt: #ccd0da !important;
+  --yt-sys-color-baseline--keyboard-background-switch: #acb0be !important;
+  --yt-sys-color-baseline--keyboard-divider: #eff1f5 !important;
+  --yt-sys-color-baseline--keyboard-text-character: #5c5f77 !important;
+  --yt-sys-color-baseline--keyboard-text-chevron: #4c4f69 !important;
+  --yt-sys-color-baseline--keyboard-text-icon: #4c4f69 !important;
+  --yt-sys-color-baseline--keyboard-text-symbol: #8c8fa1 !important;
+  --yt-sys-color-baseline--menu-background: #eff1f5 !important;
+  --yt-sys-color-baseline--mono-filled-hover: #6c6f85 !important;
+  --yt-sys-color-baseline--mono-filled-hover-inverse: #e6e9ef !important;
+  --yt-sys-color-baseline--mono-tonal-hover: rgba(205, 214, 244, 0.2) !important;
+  --yt-sys-color-baseline--mono-tonal-hover-inverse: rgba(17, 17, 27, 0.1) !important;
+  --yt-sys-color-baseline--outline: rgba(205, 214, 244, 0.2) !important;
+  --yt-sys-color-baseline--outline-inverse: rgba(17, 17, 27, 0.1) !important;
+  --yt-sys-color-baseline--outline-inverse-opaque: #5c5f77 !important;
+  --yt-sys-color-baseline--outline-opaque: #eff1f5 !important;
+  --yt-sys-color-baseline--outline-rim: rgba(205, 214, 244, 0.15) !important;
+  --yt-sys-color-baseline--outline-rim-inverse: rgba(205, 214, 244, 0.3) !important;
+  --yt-sys-color-baseline--purple-6: #8839ef !important;
+  --yt-sys-color-baseline--raised-background: #e6e9ef !important;
+  --yt-sys-color-baseline--red-3: rgba(243, 139, 168, 0.22) !important;
+  --yt-sys-color-baseline--scrim-background-gradient-1: rgba(17, 17, 27, 0) !important;
+  --yt-sys-color-baseline--scrim-background-gradient-2: rgba(17, 17, 27, 0.3) !important;
+  --yt-sys-color-baseline--scrim-background-gradient-3: rgba(17, 17, 27, 0.6) !important;
+  --yt-sys-color-baseline--scrim-background-gradient-4: rgba(17, 17, 27, 0.9) !important;
+  --yt-sys-color-baseline--scrim-background-gradient-5: #dce0e8 !important;
+  --yt-sys-color-baseline--solid-background: #acb0be !important;
+  --yt-sys-color-baseline--solid-background-inverse: #dce0e8 !important;
+  --yt-sys-color-baseline--solid-wash: rgba(88, 91, 112, 0.3) !important;
+  --yt-sys-color-baseline--solid-wash-inverse: rgba(88, 91, 112, 0.15) !important;
+  --yt-sys-color-baseline--state-mono-filled-hovered: rgba(17, 17, 27, 0.05) !important;
+  --yt-sys-color-baseline--state-mono-filled-pressed: rgba(17, 17, 27, 0.1) !important;
+  --yt-sys-color-baseline--state-mono-standard-hovered: rgba(205, 214, 244, 0.05) !important;
+  --yt-sys-color-baseline--state-mono-standard-pressed: rgba(205, 214, 244, 0.1) !important;
+  --yt-sys-color-baseline--status-bar: #4c4f69 !important;
+  --yt-sys-color-baseline--suggested-action: #eff1f5 !important;
+  --yt-sys-color-baseline--suggested-action-hover: #ccd0da !important;
+  --yt-sys-color-baseline--suggested-action-inverse: #5c5f77 !important;
+  --yt-sys-color-baseline--surface-container: #e6e9ef !important;
+  --yt-sys-color-baseline--system-bar: #4c4f69 !important;
+  --yt-sys-color-baseline--text-complete: #40a02b !important;
+  --yt-sys-color-baseline--text-disabled: #8c8fa1 !important;
+  --yt-sys-color-baseline--text-disabled-inverse: #8c8fa1 !important;
+  --yt-sys-color-baseline--text-error: #d20f39 !important;
+  --yt-sys-color-baseline--text-primary: #5c5f77 !important;
+  --yt-sys-color-baseline--text-primary-inverse: #8c8fa1 !important;
+  --yt-sys-color-baseline--text-secondary: #8c8fa1 !important;
+  --yt-sys-color-baseline--text-secondary-inverse: #8c8fa1 !important;
+  --yt-sys-color-baseline--text-warning: #fe640b !important;
+  --yt-sys-color-baseline--themed-green: #40a02b !important;
+  --yt-sys-color-baseline--themed-green-inverse: rgba(166, 227, 161, 0.22) !important;
+  --yt-sys-color-baseline--themed-overlay-background: rgba(17, 17, 27, 0.8) !important;
+  --yt-sys-color-baseline--tonal-background: rgba(88, 91, 112, 0.1) !important;
+  --yt-sys-color-baseline--tonal-background-inverse: rgba(17, 17, 27, 0.1) !important;
+  --yt-sys-color-baseline--tonal-hover-light: rgba(186, 194, 222, 0.15) !important;
+  --yt-sys-color-baseline--tonal-rim: rgba(205, 214, 244, 0.1) !important;
+  --yt-sys-color-baseline--tonal-rim-inverse: rgba(17, 17, 27, 0.05) !important;
+  --yt-sys-color-baseline--tonal-state-layer: rgba(205, 214, 244, 0.1) !important;
+  --yt-sys-color-baseline--tonal-touch-light: rgba(186, 194, 222, 0.25) !important;
+  --yt-sys-color-baseline--tonal-wash: rgba(88, 91, 112, 0.05) !important;
+  --yt-sys-color-baseline--tonal-wash-inverse: rgba(88, 91, 112, 0.2) !important;
+  --yt-sys-color-baseline--touch-response: #4c4f69 !important;
+  --yt-sys-color-baseline--touch-response-inverse: #dce0e8 !important;
+  --yt-sys-color-baseline--wordmark-text: #4c4f69 !important;
+  --yt-sys-color-baseline--text-secondary: #6c6f85 !important;
+  --yt-sys-color-baseline--keyboard-text-symbol: #6c6f85 !important;
+  --yt-emoji-picker-search-placeholder-color: #6c6f85 !important;
+  --yt-live-chat-poll-choice-text-color: #6c6f85 !important;
+  --yt-live-chat-poll-primary-text-color: #6c6f85 !important;
+  --yt-live-chat-poll-secondary-text-color: #6c6f85 !important;
+  --yt-live-chat-text-input-field-inactive-underline-color: #6c6f85 !important;
+  --yt-live-chat-background-color: #eff1f5 !important;
+  --yt-live-chat-header-background-color: #e6e9ef !important;
+  --yt-live-chat-action-panel-background-color: #e6e9ef !important;
+  --yt-live-chat-ninja-message-background-color: #eff1f5 !important;
+  --yt-live-chat-text-input-field-placeholder-color: #6c6f85 !important;
+  --yt-live-chat-author-chip-owner-text-color: #df8e1d !important;
+  --yt-live-chat-moderator-color: #1e66f5 !important;
+  --yt-live-chat-new-moderator-color: #1e66f5 !important;
+  --yt-live-chat-sponsor-color: #40a02b !important;
+  --yt-live-chat-secondary-text-color: #6c6f85 !important;
+  --yt-live-chat-secondary-background-color: #ccd0da !important;
+}
+/* 03 — The hashed --t<hex> layer (136 variables) is the new UI's colour layer:
+     ytd-app, the frosted masthead, touch feedback, duration badges, scrollbars.
+     If YouTube rotates a hash the line becomes inert (the element falls back to its
+     own colour) instead of breaking the layout; re-scan --t[0-9a-f]{8,} in the
+     page's own stylesheets to refresh the list. The touch-feedback hash is
+     overridden under this block: YouTube leaves it #fff in dark mode, which flashed
+     a bright patch on every video-card hover. */
+html,
+html[dark] {
+  --t02c0a2c868c14ce8: #5c5f77 !important;
+  --t08a7c6c176cbc5c2: #eff1f5 !important;
+  --t0a1249f7c9e82b5e: rgba(17, 17, 27, 0.1) !important;
+  --t0aeda4b8dc32d2ba: #5c5f77 !important;
+  --t0ccd1ace000d5e93: rgba(17, 17, 27, 0.8) !important;
+  --t0f59291ce5504543: #dce0e8 !important;
+  --t124b7dafe9bc366d: rgba(148, 226, 213, 0.22) !important;
+  --t1405e70a39276293: #5c5f77 !important;
+  --t1aab759cd9ddbe39: rgba(205, 214, 244, 0.05) !important;
+  --t1f1729a8e756e8bf: #8839ef !important;
+  --t20480717de80f555: rgba(205, 214, 244, 0.2) !important;
+  --t206f3fa2e01af22d: #7287fd !important;
+  --t21af08fdbf6a1406: #4c4f69 !important;
+  --t231ac42975008fa5: #40a02b !important;
+  --t25a42c37f53e50e0: rgba(17, 17, 27, 0.75) !important;
+  --t264e2c9cb87891f9: #7287fd !important;
+  --t296c7f81dd09a9c3: #4c4f69 !important;
+  --t2986df03ecf88759: rgba(250, 179, 135, 0.22) !important;
+  --t2c3bbff6c15a3eb2: rgba(166, 227, 161, 0.22) !important;
+  --t2c3e55cb638348df: rgba(17, 17, 27, 0.1) !important;
+  --t2d807bb79e75606d: #1e66f5 !important;
+  --t331d13276596b01e: rgba(148, 226, 213, 0.22) !important;
+  --t3410c91649e5eb8a: #eff1f5 !important;
+  --t34f46f0f2c13d328: #8c8fa1 !important;
+  --t374de7a0f7f6b6a4: #1e66f5 !important;
+  --t3a480c2f814ef19c: rgba(249, 226, 175, 0.22) !important;
+  --t3e41d7b17b187f69: #eff1f5 !important;
+  --t3f3bdb4140d3ead7: #fe640b !important;
+  --t411713ca69f5bc16: #8c8fa1 !important;
+  --t416e5931fc464589: rgba(205, 214, 244, 0.2) !important;
+  --t42381e7a43d9caf4: #4c4f69 !important;
+  --t432fbdbd7f2f3f71: rgba(17, 17, 27, 0.05) !important;
+  --t441a0e44e495381a: #5c5f77 !important;
+  --t45b2a38314924357: #5c5f77 !important;
+  --t4726c68ef6d7b08f: rgba(30, 30, 46, 0.6) !important;
+  --t4a6da19e16bf221a: rgba(166, 173, 200, 0.6) !important;
+  --t4aeaa857de8a786b: #ccd0da !important;
+  --t4d4f132f4712716a: rgba(148, 226, 213, 0.22) !important;
+  --t4d7776c28db21122: #40a02b !important;
+  --t4e6df9b2b6b97e00: rgba(245, 194, 231, 0.22) !important;
+  --t4f0922e5a3d0c20f: #df8e1d !important;
+  --t5088a11581fecd14: rgba(148, 226, 213, 0.22) !important;
+  --t518e925f61bdcb91: #e6e9ef !important;
+  --t5208fd177a788cfa: #d20f39 !important;
+  --t5355e7dcd3a33a2f: rgba(17, 17, 27, 0.85) !important;
+  --t53991d599b1488f5: rgba(243, 139, 168, 0.22) !important;
+  --t53c1a9d86136aded: rgba(243, 139, 168, 0.22) !important;
+  --t53dda9125e8d1324: rgba(205, 214, 244, 0.15) !important;
+  --t544e31714f63d53c: rgba(205, 214, 244, 0.3) !important;
+  --t5884672004d56120: #d20f39 !important;
+  --t5978da8d584b8fe9: rgba(17, 17, 27, 0.7) !important;
+  --t617db776af0de196: #1e66f5 !important;
+  --t6216186c28b3834b: #5c5f77 !important;
+  --t6931aa1826b373b2: rgba(205, 214, 244, 0.3) !important;
+  --t735e435a8b7ad67c: #4c4f69 !important;
+  --t77e217518bcd986b: rgba(249, 226, 175, 0.22) !important;
+  --t7a2234c5eadde886: rgba(243, 139, 168, 0.22) !important;
+  --t7c4965c11f8537c0: rgba(205, 214, 244, 0.1) !important;
+  --t7d8b8e5ee291aec0: rgba(17, 17, 27, 0.05) !important;
+  --t7dfa6f84c9346edf: #5c5f77 !important;
+  --t7e34d5baa4ea6277: #bcc0cc !important;
+  --t7f006a3165d45f92: rgba(205, 214, 244, 0.1) !important;
+  --t7f4f2c6d54836ce0: rgba(205, 214, 244, 0.1) !important;
+  --t7f9b7e1603e20b94: #4c4f69 !important;
+  --t832f22ce6618e99e: #5c5f77 !important;
+  --t8533f30445e4a126: #d20f39 !important;
+  --t854c79338d8ca8a7: #d20f39 !important;
+  --t858b809f8044e962: #dce0e8 !important;
+  --t86c44655e6eba63b: #4c4f69 !important;
+  --t87eabf113a15ac96: #5c5f77 !important;
+  --t8cdc9846a76caf1f: #6c6f85 !important;
+  --t904a88c623ca27ab: #40a02b !important;
+  --t933d7922f3158dc5: rgba(180, 190, 254, 0.22) !important;
+  --t93a9a9c8ff5bfbfc: #5c5f77 !important;
+  --t965644ecdbe4b7b8: #eff1f5 !important;
+  --t99f774684cbb9703: rgba(245, 194, 231, 0.22) !important;
+  --t9bc0b740242da017: #ccd0da !important;
+  --t9d7bdcaefc975d44: rgba(205, 214, 244, 0.2) !important;
+  --ta057e2d872f2a0d4: rgba(17, 17, 27, 0.05) !important;
+  --ta08e036410c14538: #dce0e8 !important;
+  --ta564d8212bccb16a: rgba(245, 194, 231, 0.22) !important;
+  --ta5930fb3c4c7209c: #8839ef !important;
+  --ta7d628facfe84d18: #9ca0b0 !important;
+  --ta889dfda9605a358: rgba(24, 24, 37, 0.8) !important;
+  --ta9b56aa666d71f06: rgba(186, 194, 222, 0.15) !important;
+  --tab8059236063cadb: #5c5f77 !important;
+  --tad8443faed66c111: #6c6f85 !important;
+  --taf1bdd961423c15f: rgba(205, 214, 244, 0.05) !important;
+  --taf7bd2f2e5a02772: #1e66f5 !important;
+  --tb13ff8797829e79e: #eff1f5 !important;
+  --tb14a10c3b43a15a3: #e6e9ef !important;
+  --tb315d8832c2ef6ef: #8c8fa1 !important;
+  --tb628117fc164ad87: rgba(137, 180, 250, 0.22) !important;
+  --tb7d74bb3291c951d: rgba(17, 17, 27, 0.1) !important;
+  --tb8b31ac562fbe9b5: rgba(245, 194, 231, 0.22) !important;
+  --tb927f5c0149004c6: rgba(243, 139, 168, 0.22) !important;
+  --tbdeaf5bc17152abc: #e6e9ef !important;
+  --tbe42269534655e67: #eff1f5 !important;
+  --tc04ba3e73561953c: rgba(17, 17, 27, 0.1) !important;
+  --tc2512a21369bd447: #d20f39 !important;
+  --tc4b26042d4cb141f: #9ca0b0 !important;
+  --tc54fd20dab7048eb: rgba(17, 17, 27, 0.6) !important;
+  --tc5e0863356bf5767: #4c4f69 !important;
+  --tc604113d09fee05d: #8c8fa1 !important;
+  --tc87f6a7f05e65fc4: rgba(205, 214, 244, 0.1) !important;
+  --tc980c5478124c8c7: #6c6f85 !important;
+  --td340014d093b0821: #d20f39 !important;
+  --td545df04e2c659d7: #d20f39 !important;
+  --td8562cdc203bc683: #eff1f5 !important;
+  --td9c19f4f8cecd56e: #ccd0da !important;
+  --tdbe50d27d51f5093: rgba(148, 226, 213, 0.22) !important;
+  --tdc8af6750f0dad0d: #dce0e8 !important;
+  --tde41338fc2bd4ba5: #4c4f69 !important;
+  --te0c856964146535b: #fe640b !important;
+  --te1b64e6971040396: #e6e9ef !important;
+  --te2867b13d771d055: rgba(180, 190, 254, 0.22) !important;
+  --te5668e6111aba0ed: #ccd0da !important;
+  --te6d2b428de68554a: #e6e9ef !important;
+  --te9b0b5b330fb2a7b: #4c4f69 !important;
+  --tecbdf924b63b27fc: #df8e1d !important;
+  --ted4236536899e4b3: rgba(205, 214, 244, 0.15) !important;
+  --tef70ca245445b52b: rgba(243, 139, 168, 0.3) !important;
+  --tf0a0d1154827847f: rgba(250, 179, 135, 0.22) !important;
+  --tf3fc031aaa66f63b: rgba(186, 194, 222, 0.25) !important;
+  --tf3fc855af2285f5f: rgba(17, 17, 27, 0.2) !important;
+  --tf4689f158df519fa: #5c5f77 !important;
+  --tf5f050c65aebead5: rgba(205, 214, 244, 0.1) !important;
+  --tf630d2cff7da8057: #6c6f85 !important;
+  --tf69032263d26c015: rgba(203, 166, 247, 0.22) !important;
+  --tf8c80baf678711b8: #d20f39 !important;
+  --tfa3475c508f5dfef: #eff1f5 !important;
+  --tfaae96692cc182e4: #8839ef !important;
+  --tfd295fd3f8d41cf1: #df8e1d !important;
+  --tff65993384bb4560: rgba(180, 190, 254, 0.22) !important;
+  --tffc2fd3a644f6275: #5c5f77 !important;
+  /* The touch-feedback overlay: YouTube leaves this hash at #fff in dark mode, so
+       @text would flash a bright patch on every video-card hover. The translucent
+       tint keeps the hover feedback without a bright band. This is the only
+       declaration of that property; the solid one the baseline also carried was
+       dead, so it is not repeated here. */
+  --t4fb0f67b251e1a42: rgba(205, 214, 244, 0.12) !important;
+}
+/* 04 — The thumbnail-driven layer: YouTube takes a palette from the thumbnail
+     image and writes it inline (style="") on the elements carrying
+     [use-custom-colors]; measured --yt-lightsource-section2-color:
+     rgba(241,241,248) on ytd-expandable-metadata-renderer. An !important
+     declaration in the stylesheet beats the inline style, so re-setting these
+     eight variables neutralises the dynamic theme without touching a thumbnail, an
+     image or the video. */
+[use-custom-colors],
+[use-custom-colors] * {
+  --yt-lightsource-section1-color: #e6e9ef !important;
+  --yt-lightsource-section2-color: #eff1f5 !important;
+  --yt-lightsource-section3-color: #ccd0da !important;
+  --yt-lightsource-section4-color: #bcc0cc !important;
+  --yt-lightsource-primary-title-color: #4c4f69 !important;
+  --yt-lightsource-secondary-title-color: #6c6f85 !important;
+  --yt-lightsource-icon-activated-color: #1e66f5 !important;
+  --yt-lightsource-icon-inactive-color: #6c6f85 !important;
+}
+/* 05 — Page and frame backgrounds: the canvas is @base, the secondary frames
+     (masthead, guide, miniplayer) are @mantle. Background and text colour only: no
+     width, padding or display. */
+html,
+body,
+ytd-app,
+#page-manager,
+ytd-browse,
+ytd-search,
+ytd-watch-flexy,
+ytd-channel-renderer,
+ytd-two-column-browse-results-renderer,
+ytd-shorts {
+  background-color: #eff1f5 !important;
+  color: #4c4f69 !important;
+}
+ytd-masthead,
+#masthead-container,
+ytd-mini-guide-renderer,
+ytd-guide-renderer,
+#guide-content,
+#guide-inner-content,
+tp-yt-app-drawer #contentContainer,
+ytd-miniplayer {
+  background-color: #e6e9ef !important;
+  color: #4c4f69 !important;
+}
+#background.ytd-masthead {
+  background-color: #e6e9ef !important;
+  background-image: none !important;
+}
+ytd-masthead {
+  box-shadow: inset 0 -1px 0 0 #ccd0da !important;
+}
+ytd-guide-entry-renderer[active] > a,
+ytd-guide-entry-renderer a[aria-current="page"],
+ytd-mini-guide-entry-renderer[active],
+ytd-guide-collapsible-section-entry-renderer[active] {
+  background-color: #ccd0da !important;
+  color: #4c4f69 !important;
+}
+ytd-guide-entry-renderer:hover > a,
+ytd-mini-guide-entry-renderer:hover {
+  background-color: #bcc0cc !important;
+}
+#guide-section-title,
+ytd-guide-entry-renderer #endpoint,
+ytd-mini-guide-entry-renderer #title {
+  color: #4c4f69 !important;
+}
+ytd-guide-renderer #footer,
+ytd-guide-renderer #footer a {
+  color: #6c6f85 !important;
+}
+ytd-mini-guide-entry-renderer[active] .guide-icon,
+ytd-guide-entry-renderer[active] yt-icon {
+  color: #1e66f5 !important;
+}
+/* 06 — Search box, its button and the suggestion panel, measured on the live DOM
+     (.ytSearchboxComponentInputBox, input.ytSearchboxComponentInput,
+     .ytSearchboxComponentSuggestionsContainer). Colour and border colour only: no
+     width/height/padding/overflow, so the box keeps collapsing the way YouTube
+     collapses it in a narrow window. */
+yt-searchbox,
+yt-searchbox #container,
+.ytSearchboxComponentInputContainer {
+  background-color: transparent !important;
+}
+.ytSearchboxComponentInputBox,
+.ytSearchboxComponentInputBoxHasFocus {
+  background-color: #ccd0da !important;
+  border-color: #bcc0cc !important;
+  box-shadow: none !important;
+  color: #4c4f69 !important;
+}
+.ytSearchboxComponentInputBoxHasFocus,
+.ytSearchboxComponentInputContainerIsFocused .ytSearchboxComponentInputBox {
+  border-color: #7287fd !important;
+}
+input.ytSearchboxComponentInput,
+yt-searchbox input {
+  background-color: transparent !important;
+  color: #4c4f69 !important;
+  caret-color: #1e66f5 !important;
+}
+input.ytSearchboxComponentInput::placeholder,
+yt-searchbox input::placeholder {
+  color: #6c6f85 !important;
+  opacity: 1 !important;
+}
+.ytSearchboxComponentSearchButton,
+yt-searchbox button[class*="SearchButton"] {
+  background-color: #bcc0cc !important;
+  color: #4c4f69 !important;
+}
+.ytSearchboxComponentSuggestionsContainer {
+  background-color: #e6e9ef !important;
+  color: #4c4f69 !important;
+  box-shadow: 0 4px 18px rgba(17, 17, 27, 0.65) !important;
+}
+.ytSuggestionComponentSuggestion:hover,
+.ytSuggestionComponentSuggestion[aria-selected="true"],
+.ytSuggestionComponentSuggestion:focus {
+  background-color: #ccd0da !important;
+}
+/* 07 — Chips, tabs, buttons, menus, tooltips, dialogs, toasts. The current
+     controls are button[class*="ytSpecButtonShapeNext"]; the tonal, flat and filled
+     shapes each get a surface, and the primary action (Subscribe) keeps the accent
+     with @crust ink. The "Mono/Filled" pair measured white on white (1:1) in the
+     baseline, so it becomes tonal @surface1 with @text ink. The permission-role bar
+     and the guide footer measured two light hashes as well (1.92:1 for the footer)
+     and take the muted roles. Ambient mode (#cinematics-container / #cinematics)
+     draws a blurred copy of the frame as a glow whose colours come from the video —
+     outside the theme and changing per video — so the two decorative layers are
+     hidden; the video, its controls and its captions are untouched. */
+yt-chip-cloud-chip-renderer,
+[class*="ytChipShapeInactive"] {
+  background-color: #ccd0da !important;
+  color: #4c4f69 !important;
+  border-color: #bcc0cc !important;
+}
+yt-chip-cloud-chip-renderer:hover,
+[class*="ytChipShapeInactive"]:hover {
+  background-color: #bcc0cc !important;
+  color: #4c4f69 !important;
+}
+yt-chip-cloud-chip-renderer[selected],
+[class*="ytChipShapeActive"] {
+  background-color: #1e66f5 !important;
+  color: #dce0e8 !important;
+}
+yt-chip-cloud-chip-renderer[selected] *,
+[class*="ytChipShapeActive"] * {
+  color: #dce0e8 !important;
+}
+button[class*="ytSpecButtonShapeNext"] {
+  color: #4c4f69 !important;
+}
+button[class*="ytSpecButtonShapeNext"]:hover {
+  background-color: #bcc0cc !important;
+}
+[class*="ytSpecButtonShapeNextMono"],
+[class*="ytSpecButtonShapeNextFilled"] {
+  background-color: #bcc0cc !important;
+  color: #4c4f69 !important;
+}
+ytd-subscribe-button-renderer [class*="ytSpecButtonShapeNext"],
+#subscribe-button [class*="ytSpecButtonShapeNext"] {
+  background-color: #1e66f5 !important;
+  color: #dce0e8 !important;
+}
+[class*="ytAttributedStringLinkInheritColor"] {
+  color: inherit !important;
+}
+ytd-subscribe-button-renderer button,
+#subscribe-button button,
+ytd-button-renderer[type="filled"] button,
+button[class*="ytSpecButtonShapeNext"][class*="Filled"] {
+  background-color: #1e66f5 !important;
+  color: #dce0e8 !important;
+}
+ytd-toggle-button-renderer button[aria-pressed="true"] {
+  background-color: #bcc0cc !important;
+  color: #4c4f69 !important;
+}
+tp-yt-iron-dropdown #contentWrapper,
+ytd-multi-page-menu-renderer,
+yt-multi-page-menu-section-renderer,
+ytd-compact-link-renderer,
+tp-yt-paper-dialog,
+yt-dialog-view-model,
+yt-confirm-dialog-renderer,
+yt-sheet-view-model,
+yt-contextual-sheet-layout,
+ytd-miniplayer #player-container,
+ytd-notification-renderer {
+  background-color: #e6e9ef !important;
+  color: #4c4f69 !important;
+}
+ytd-compact-link-renderer:hover,
+tp-yt-paper-item:hover,
+ytd-compact-link-renderer[active],
+ytd-menu-service-item-renderer:hover,
+yt-list-item-view-model:hover {
+  background-color: #ccd0da !important;
+}
+tp-yt-paper-tooltip,
+yt-tooltip,
+.yt-spec-tooltip-shape {
+  background-color: #bcc0cc !important;
+  color: #4c4f69 !important;
+}
+tp-yt-paper-toast,
+ytd-toast {
+  background-color: #ccd0da !important;
+  color: #4c4f69 !important;
+}
+ytd-permission-role-bottom-bar-renderer {
+  background-color: #ccd0da !important;
+  color: #4c4f69 !important;
+}
+ytd-guide-renderer #footer,
+ytd-guide-renderer #footer *,
+ytd-guide-renderer #copyright,
+ytd-guide-renderer #copyright * {
+  color: #6c6f85 !important;
+}
+#cinematics-container,
+#cinematics,
+ytd-watch-flexy .ytp-cinematics,
+.ytp-cinematics {
+  display: none !important;
+}
+/* 08 — Video cards, titles and channel metadata (yt-lockup-view-model,
+     ytd-rich-item-renderer, ytd-video-renderer, yt-content-metadata-view-model).
+     Text colours only: the card background stays YouTube's own token, hover
+     surfaces are forced transparent so no bright patch appears, and no thumbnail is
+     touched. */
+#video-title,
+a#video-title-link,
+#video-title yt-formatted-string,
+.ytLockupMetadataViewModelTitle {
+  color: #4c4f69 !important;
+}
+#video-title:hover,
+a#video-title-link:hover,
+ytd-channel-name a:hover,
+#author-text:hover {
+  color: #7287fd !important;
+}
+ytd-channel-name a,
+#channel-name a,
+ytd-channel-name #text {
+  color: #5c5f77 !important;
+}
+#metadata-line,
+#metadata-line span,
+ytd-video-meta-block,
+yt-content-metadata-view-model,
+.ytContentMetadataViewModelMetadataRow {
+  color: #6c6f85 !important;
+}
+yt-lockup-view-model:hover,
+ytd-rich-item-renderer:hover {
+  background-color: transparent !important;
+}
+/* 09 — Watch page: title, owner, description, chapters, transcript, comments
+     panel and the "saturated" palette YouTube tints from the video. The chapter
+     chips of a search-result excerpt live in a closed shadow root whose colour
+     JavaScript writes directly: re-setting the inheritable
+     --ytd-macro-markers-list-item-* variables cut them from 52 to 38, and the
+     remaining 38 no selector can reach (section 15). */
+ytd-watch-metadata,
+ytd-watch-metadata #title,
+ytd-watch-metadata #owner,
+ytd-watch-flexy #below,
+ytd-video-primary-info-renderer,
+ytd-video-secondary-info-renderer,
+ytd-watch-next-secondary-results-renderer {
+  color: #4c4f69 !important;
+}
+ytd-watch-metadata {
+  --yt-saturated-base-background: #eff1f5 !important;
+  --yt-saturated-raised-background: #ccd0da !important;
+  --yt-saturated-text-primary: #4c4f69 !important;
+  --yt-saturated-text-secondary: #6c6f85 !important;
+  --yt-saturated-outline: #bcc0cc !important;
+}
+ytd-watch-metadata #description,
+ytd-text-inline-expander,
+ytd-expandable-video-description-body-renderer,
+ytd-structured-description-content-renderer,
+#description-inline-expander {
+  background-color: transparent !important;
+  color: #4c4f69 !important;
+}
+ytd-watch-metadata #description a,
+ytd-text-inline-expander a,
+ytd-structured-description-content-renderer a,
+ytd-watch-metadata a[href^="/hashtag/"] {
+  color: #1e66f5 !important;
+}
+ytd-engagement-panel-section-list-renderer,
+ytd-transcript-renderer,
+ytd-transcript-search-panel-renderer {
+  background-color: #eff1f5 !important;
+  color: #4c4f69 !important;
+}
+ytd-engagement-panel-section-list-renderer #header,
+ytd-macro-markers-list-item-renderer:hover,
+ytd-transcript-segment-renderer:hover,
+ytd-transcript-segment-renderer[active] {
+  background-color: #ccd0da !important;
+}
+ytd-macro-markers-list-item-renderer {
+  --ytd-macro-markers-list-item-background-color: #ccd0da !important;
+  --ytd-macro-markers-list-item-title-color: #4c4f69 !important;
+  --ytd-macro-markers-list-item-secondary-color: #6c6f85 !important;
+  --ytd-macro-markers-list-item-timestamp-color: #4c4f69 !important;
+  --ytd-macro-markers-list-item-timestamp-background-color: rgba(17, 17, 27, 0.8) !important;
+}
+/* 10 — Comments and the comment box. Comment cards get no padding, border or
+     radius (the older baseline added 12–13px and moved the layout). The composer is
+     ytd-comment-simplebox-renderer > #placeholder-area, which becomes
+     [contenteditable] once it is focused: both shapes stay transparent so no nested
+     background appears, and only text, placeholder, caret, border and focus colours
+     change. */
+ytd-comments,
+ytd-comments-header-renderer,
+ytd-item-section-renderer[section-identifier="comment-item-section"],
+ytd-comment-thread-renderer,
+ytd-comment-view-model,
+ytd-comment-replies-renderer,
+ytd-comment-simplebox-renderer {
+  background-color: transparent !important;
+  color: #4c4f69 !important;
+}
+ytd-comment-view-model #content-text,
+ytd-comment-view-model yt-attributed-string,
+ytd-comments-header-renderer #title {
+  color: #4c4f69 !important;
+}
+ytd-comment-view-model #author-text,
+ytd-comment-view-model #header-author a {
+  color: #7287fd !important;
+}
+ytd-comment-view-model #published-time-text,
+ytd-comment-view-model #vote-count-middle,
+ytd-comment-view-model #reply-button-end button {
+  color: #6c6f85 !important;
+}
+ytd-comment-view-model #content-text a,
+ytd-comment-view-model a[href*="/watch"] {
+  color: #1e66f5 !important;
+}
+#placeholder-area {
+  background-color: transparent !important;
+  color: #6c6f85 !important;
+}
+ytd-comment-simplebox-renderer,
+ytd-comment-simplebox-renderer * {
+  background-color: transparent !important;
+}
+[contenteditable],
+#contenteditable-root,
+#contenteditable-textarea,
+yt-formatted-string[contenteditable] {
+  background-color: transparent !important;
+  color: #4c4f69 !important;
+  caret-color: #1e66f5 !important;
+  border-color: #bcc0cc !important;
+}
+[contenteditable]:focus,
+#contenteditable-root:focus {
+  border-color: #7287fd !important;
+}
+ytd-comment-simplebox-renderer #placeholder-area::before,
+ytd-comment-simplebox-renderer #placeholder-area * {
+  background-color: transparent !important;
+  color: #6c6f85 !important;
+}
+/* 11 — Shorts, the Shorts shelf, live chat and the emoji picker. The Shorts
+     selectors were measured on a real /shorts/<id> page. Live chat is an <iframe>
+     loading its own document (https://www.youtube.com/live_chat?continuation=…;
+     replay: /live_chat_replay?…): CSS of the parent document cannot select into it,
+     so these rules only apply because the adapter's scope covers the chat document's
+     URL too (meta.json > match). Message rows stay transparent so one
+     message is not painted as a band; ticker, header and author roles keep their own
+     Mocha colours (owner @yellow, moderator @blue, member @green); and Super Chat /
+     Super Sticker keep YouTube's price-tier background on purpose — only their text
+     colour is set. */
+ytd-shorts,
+ytd-reel-video-renderer,
+yt-reel-metapanel-view-model,
+yt-reel-channel-bar-view-model,
+yt-shorts-video-title-view-model,
+yt-reel-carousel-view-model,
+reel-action-bar-view-model,
+ytd-reel-shelf-renderer,
+ytm-shorts-lockup-view-model-v2 {
+  color: #4c4f69 !important;
+}
+yt-reel-metapanel-view-model,
+ytd-reel-shelf-renderer {
+  background-color: #e6e9ef !important;
+}
+ytm-shorts-lockup-view-model-v2:hover {
+  background-color: transparent !important;
+}
+yt-live-chat-app,
+yt-live-chat-renderer {
+  background-color: #eff1f5 !important;
+  color: #4c4f69 !important;
+}
+yt-live-chat-header-renderer {
+  background-color: #e6e9ef !important;
+  color: #4c4f69 !important;
+  box-shadow: inset 0 -1px 0 0 #ccd0da !important;
+}
+yt-live-chat-item-list-renderer,
+yt-live-chat-item-list-renderer #item-scroller,
+yt-live-chat-item-list-renderer #items,
+yt-live-chat-text-message-renderer,
+yt-live-chat-message-renderer,
+yt-live-chat-message-subtext-renderer,
+yt-live-chat-viewer-engagement-message-renderer {
+  background-color: transparent !important;
+  color: #4c4f69 !important;
+}
+yt-live-chat-text-message-renderer:hover {
+  background-color: rgba(205, 214, 244, 0.06) !important;
+}
+yt-live-chat-ticker-renderer,
+yt-live-chat-pinned-message-renderer {
+  background-color: #e6e9ef !important;
+  color: #4c4f69 !important;
+}
+yt-live-chat-toast-renderer,
+yt-live-chat-banner-manager {
+  background-color: #ccd0da !important;
+  color: #4c4f69 !important;
+}
+yt-live-chat-participant-list-renderer {
+  background-color: #eff1f5 !important;
+  color: #4c4f69 !important;
+}
+yt-live-chat-message-input-renderer,
+yt-live-chat-message-input-renderer #input-panel {
+  background-color: #eff1f5 !important;
+  color: #4c4f69 !important;
+}
+yt-live-chat-text-input-field-renderer,
+yt-live-chat-text-input-field-renderer #input {
+  background-color: transparent !important;
+  color: #4c4f69 !important;
+  caret-color: #1e66f5 !important;
+}
+yt-live-chat-text-input-field-renderer ::placeholder {
+  color: #6c6f85 !important;
+}
+yt-live-chat-author-chip[is-owner] #author-name,
+yt-live-chat-author-chip[is-owner] yt-formatted-string {
+  color: #df8e1d !important;
+}
+yt-live-chat-author-chip[is-moderator] #author-name {
+  color: #1e66f5 !important;
+}
+yt-live-chat-author-chip[is-member] #author-name {
+  color: #40a02b !important;
+}
+yt-live-chat-author-badge-renderer,
+yt-live-chat-author-chip #chip-badges {
+  color: #6c6f85 !important;
+}
+yt-live-chat-paid-message-renderer,
+yt-live-chat-paid-sticker-renderer,
+yt-live-chat-membership-item-renderer {
+  color: #4c4f69 !important;
+}
+/* 12 — States: the keyboard focus ring, disabled text and link colours.
+     Disabled controls only lose text contrast, never opacity. */
+:where(button, input, textarea, select, [contenteditable], a, [role="button"]):focus-visible {
+  outline: 2px solid #7287fd !important;
+  outline-offset: 2px !important;
+}
+[disabled],
+[aria-disabled="true"],
+button:disabled {
+  color: #9ca0b0 !important;
+}
+a {
+  color: #1e66f5;
+}
+a:visited {
+  color: #8839ef;
+}
+html {
+  scrollbar-color: #acb0be #dce0e8 !important;
+}
+/* 13 — Scrollbars and selection. No width or height on ::-webkit-scrollbar
+     (setting it changes the content width of every scroll container and breaks
+     YouTube's virtualised lists) — colour only. */
+::-webkit-scrollbar {
+  background-color: #dce0e8 !important;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #acb0be !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #bcc0cc !important;
+}
+::selection {
+  background-color: rgba(137, 180, 250, 0.35) !important;
+  color: #4c4f69 !important;
+}
+/* 14 — Square UI. The baseline zeroed every radius on :root:root-escalated
+     selectors to outrank YouTube's own !important radius rules; the shared engine
+     emits the same reset and stays switchable (docs/design/square-ui.md). */
+:root:root,
+:root:root *,
+:root:root *::before,
+:root:root *::after {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+:root:root::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-corner,
+:root:root *::-webkit-slider-thumb,
+:root:root *::-webkit-slider-runnable-track,
+:root:root *::-webkit-progress-bar,
+:root:root *::-webkit-progress-value,
+:root:root *::-moz-range-thumb,
+:root:root *::-moz-range-track,
+:root:root *::-moz-progress-bar,
+:root:root *::file-selector-button {
+  border-radius: 0 !important;
+}
+/* The checked state stays legible without a radius: it is carried by the accent
+     colour and the position of the knob. */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #1e66f5;
+}
+/* 15 — Preserved on purpose. No `*` rule sets font-family, line-height, height,
+     padding or display; no rule overrides fill/stroke/mask/clip-path/content of a
+     pseudo-element (YouTube's SVG icons paint with currentColor and keep their
+     geometry); no filter, opacity or background-image touches an image, video,
+     thumbnail, avatar, emoji, poster or logo; the --ytp-* player palette and every
+     #movie_player / .html5-video-player rule are untouched, so the progress bar,
+     volume, settings menu and the text and buttons over the video keep YouTube's
+     colours on any frame; --yt-caption-* is untouched, so user-configured captions
+     are unchanged. Measured after applying (Chromium, 100% and 130% zoom, a 700px
+     window, YouTube in both light and dark): 0 elements moved, 0 radii left, and 0
+     text below 4.5:1 outside the player — except the ~38 chapter chips above (closed
+     shadow root) and YouTube's own loading skeleton, which disappears once the page
+     hydrates. */
+code,
+pre,
+kbd,
+samp,
+pre [contenteditable],
+code [contenteditable],
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="tel"],
+input[type="number"] {
+  font-family: "Maple Mono NF CN", "Maple Mono NF", "Maple Mono CN", "Maple Mono", "Maple Mono NL", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC", "Sarasa Mono SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Malgun Gothic", monospace !important;
+}

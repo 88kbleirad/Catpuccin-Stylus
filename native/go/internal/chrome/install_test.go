@@ -180,6 +180,75 @@ func TestRollbackRestoresTheOriginalByteForByte(t *testing.T) {
 	}
 }
 
+func TestRollbackRestoresPreferenceAfterFirefoxPersistsIt(t *testing.T) {
+	for _, original := range []string{"", "user_pref(\"" + Pref + "\", false);\n"} {
+		t.Run(original, func(t *testing.T) {
+			dir := newProfile(t)
+			prefsPath := filepath.Join(dir, "prefs.js")
+			const unrelated = "// Firefox preferences\nuser_pref(\"browser.tabs.warnOnClose\", false);\n"
+			if err := os.WriteFile(prefsPath, []byte(unrelated+original), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			before := "\n\t\n"
+			if err := os.WriteFile(layoutFor(dir).userJS, []byte(before), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := Install(dir, at(0)); err != nil {
+				t.Fatal(err)
+			}
+			persisted := unrelated + "user_pref(\"" + Pref + "\", true);\n"
+			if err := os.WriteFile(prefsPath, []byte(persisted), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := Install(dir, at(60)); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := Rollback(dir, at(120)); err != nil {
+				t.Fatal(err)
+			}
+			if got := read(t, prefsPath); got != unrelated+original {
+				t.Fatalf("persisted preference was not restored: %q", got)
+			}
+			if got := read(t, layoutFor(dir).userJS); got != before {
+				t.Fatalf("original user.js changed: %q", got)
+			}
+			state, err := Inspect(dir)
+			if err != nil || state.PrefEnabled {
+				t.Fatalf("rollback left an enabled effective preference: %+v, %v", state, err)
+			}
+		})
+	}
+}
+
+func TestRollbackKeepsLaterUserPreferenceAndUnrelatedEdits(t *testing.T) {
+	dir := newProfile(t)
+	if _, err := Install(dir, at(0)); err != nil {
+		t.Fatal(err)
+	}
+	const prefs = "user_pref(\"toolkit.legacyUserProfileCustomizations.stylesheets\", false);\nuser_pref(\"browser.startup.page\", 3);\n"
+	if err := os.WriteFile(filepath.Join(dir, "prefs.js"), []byte(prefs), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	f, err := os.OpenFile(layoutFor(dir).userJS, os.O_APPEND|os.O_WRONLY, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = f.WriteString("user_pref(\"browser.tabs.warnOnClose\", false);\n")
+	f.Close()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Rollback(dir, at(60)); err != nil {
+		t.Fatal(err)
+	}
+	if got := read(t, filepath.Join(dir, "prefs.js")); got != prefs {
+		t.Fatalf("user's later prefs.js edit changed: %q", got)
+	}
+	if got := read(t, layoutFor(dir).userJS); !strings.Contains(got, "browser.tabs.warnOnClose") || strings.Contains(got, Pref) {
+		t.Fatalf("user.js edit lost or managed preference left behind: %q", got)
+	}
+}
+
 func TestRollbackKeepsWhatTheUserWroteInUserJS(t *testing.T) {
 	dir := newProfile(t)
 	layout := layoutFor(dir)

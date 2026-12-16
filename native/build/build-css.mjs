@@ -21,8 +21,6 @@ import { compileArtifact, selectionsFromArtifact, unwrapDocument } from "../../t
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const SITES = join(ROOT, "src", "sites");
-const OUT = join(ROOT, "native", "generated");
-const ROUTING = join(ROOT, "native", "shared", "routing.json");
 const FLAVORS = ["latte", "frappe", "macchiato", "mocha"];
 const ACCENTS = ["rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach", "yellow", "green", "teal", "sky", "sapphire", "blue", "lavender", "subtext0"];
 
@@ -35,7 +33,9 @@ const argOf = (name, fallback) => {
 const allSlugs = (await readdir(SITES, { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
 const requested = args.flatMap((value, index) => (value === "--adapter" ? [args[index + 1]] : [])).filter(Boolean);
 const targets = args.includes("--all") ? allSlugs : requested;
-const flavor = argOf("--flavor", "mocha");
+const dataDir = argOf("--data-dir", "");
+const OUT = join(dataDir || join(ROOT, "native"), "generated");
+const ROUTING = join(dataDir || join(ROOT, "native", "shared"), "routing.json");
 const accent = argOf("--accent", "");
 if (!targets[0]) {
   console.error("usage: node native/build/build-css.mjs --all | --adapter <slug> [--flavor mocha] [--accent blue]");
@@ -53,7 +53,7 @@ for (const slug of allSlugs) {
   routing.adapters.push({ slug, domains: domainsOf(meta), status: meta.status, flavor: meta.defaultFlavor, accent: meta.defaultAccent });
 }
 routing.adapters.sort((a, b) => a.slug.localeCompare(b.slug));
-await mkdir(join(ROOT, "native", "shared"), { recursive: true });
+await mkdir(dataDir || join(ROOT, "native", "shared"), { recursive: true });
 await writeFile(ROUTING, `${JSON.stringify(routing, null, 2)}\n`);
 
 // --- compiled CSS per adapter and flavor ------------------------------------
@@ -77,9 +77,11 @@ for (const slug of targets) {
 // The generic fallback is the collection's own experimental artifact: build it for
 // the PoC's fallback domain, then compile the same flavours from its metadata.
 const genericDomain = argOf("--generic", "");
-if (genericDomain) {
-  const artifact = join(work, "generic.user.css");
-  await buildGeneric({ domains: [genericDomain], accent: "mauve", out: artifact, sidecar: join(work, "generic.meta.json") });
+{
+  const artifact = genericDomain ? join(work, "generic.user.css") : join(ROOT, "experimental", "generic.user.css");
+  const sidecar = genericDomain ? join(work, "generic.meta.json") : join(ROOT, "experimental", "generic.meta.json");
+  if (genericDomain) await buildGeneric({ domains: [genericDomain], accent: "mauve", out: artifact, sidecar });
+  if (dataDir) await writeFile(join(dataDir, "generic.json"), await readFile(sidecar));
   const text = await readFile(artifact, "utf8");
   const defaults = selectionsFromArtifact(text);
   for (const targetFlavor of FLAVORS) {
@@ -93,5 +95,5 @@ if (genericDomain) {
 await rm(work, { recursive: true, force: true });
 
 console.log(`build-css: routing.json carries ${routing.adapters.length} adapter(s), ${new Set(routing.adapters.flatMap((a) => a.domains)).size} domain(s)`);
-console.log(`build-css: ${listing.length} compiled file(s) for ${targets.length} adapter(s) under native/generated/<flavor>/`);
+console.log(`build-css: ${listing.length} compiled file(s) for ${targets.length} adapter(s) under ${OUT}/<flavor>/`);
 for (const entry of listing) console.log(`  ${entry.flavor}/${entry.slug}.css ${entry.bytes} bytes (accent ${entry.accent})`);

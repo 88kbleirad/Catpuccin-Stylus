@@ -21,16 +21,20 @@
  */
 
 :root {
-  /* The radius tokens Firefox 162 declares, one per component family (the whole
-   * `*radius*` inventory of the chrome, minus the two circles above). */
+  /* Radius tokens used from Firefox 128 through 162, one per component family
+   * (the chrome's inventory, minus the two circles above). Older versions call
+   * panels arrowpanels and derive an icon radius by subtracting from the URL bar. */
   --tab-border-radius: 0 !important;
   --toolbarbutton-border-radius: 0 !important;
   --panel-border-radius: 0 !important;
   --popup-border-radius: 0 !important;
   --panel-menuitem-border-radius: 0 !important;
+  --arrowpanel-border-radius: 0 !important;
+  --arrowpanel-menuitem-border-radius: 0 !important;
   --menuitem-border-radius: 0 !important;
   --urlbar-border-radius: 0 !important;
   --urlbar-inner-border-radius: 0 !important;
+  --urlbar-icon-border-radius: 0 !important;
   --urlbar-background-border-radius: 0 !important;
   --urlbar-background-border-top-radius-open: 0 !important;
   --urlbarview-border-radius: 0 !important;
@@ -55,6 +59,14 @@
   --sidebar-box-start-end-radius: 0 !important;
   --tab-group-label-highlight-radius: 0 !important;
   --window-border-radius: 0 !important;
+}
+
+/* Firefox 128 declares this token on the popup itself. An inherited root token
+ * cannot override that component declaration, including the menu items that use
+ * half its radius. */
+menupopup,
+panel {
+  --panel-border-radius: 0 !important;
 }
 
 /* Text surfaces of the chrome. `font-family` only — weight, size, line-height and

@@ -70,8 +70,16 @@ file exists to satisfy, and R13 is the permission for it.
    the user may have authored themselves. The installer therefore writes
    `// >>> catppuccin-stylus (managed) >>> … user_pref("toolkit.legacy…", true); …` and a
    rollback removes exactly that block — including the `user.js` this tool created when it
-   had nothing else in it. The record says whether the file was created and whether the
-   block was added, so the undo is exact rather than heuristic. A profile whose
+   had nothing else in it. Firefox also saves the enabled value into `prefs.js` on shutdown;
+   removing `user.js` alone therefore does not disable it. The record keeps the original
+   boolean value (or its absence) from `prefs.js`, plus the original `user.js` bytes.
+   With Firefox stopped, rollback restores that recorded preference if the current saved
+   value is still the managed `true`, preserving other preferences and a later explicit
+   `false`. An unchanged original `user.js`, including an empty file, comes back byte for
+   byte; unrelated edits made after installation survive removal of the managed block.
+   Older schema-1 records without a snapshot can remove the managed saved value but cannot
+   distinguish an originally explicit false from an absent preference; both remain
+   effectively disabled. A profile whose
    preference is already true (in `user.js` or `prefs.js`) gets no `user.js` at all, and a
    user who set the preference **false** in their own `user.js` is a refusal, not an
    overwrite.
@@ -124,9 +132,10 @@ file exists to satisfy, and R13 is the permission for it.
   afterwards.
 * **Firefox only.** Chromium-family browsers have no equivalent profile sheet, so this
   surface does not exist there. The sheet is a Firefox file by design, not by omission.
-* **A user's own `user.js` is shared.** Deleting the managed block by hand turns the
-  preference off at the next start, and Firefox then ignores the sheet — the sheet stays
-  on disk. `chrome status` reports the preference source (`user.js (managed)`, `user.js`,
+* **A user's own `user.js` is shared.** Deleting the managed block by hand can leave the
+  preference enabled in `prefs.js` after Firefox has saved it. Use `chrome rollback` with
+  Firefox stopped to restore the effective preference as well as the sheet.
+  `chrome status` reports the preference source (`user.js (managed)`, `user.js`,
   `prefs.js`, `default`) so this is visible.
 * **Snap and Flatpak roots are read but not exercised here.** The gate drives
   `~/.mozilla/firefox` under a temporary `HOME`; the two relocated roots are covered by

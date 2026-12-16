@@ -47,11 +47,16 @@ type Config struct {
 }
 
 // Default is what a machine with no config.json uses.
+//
+// Experimental adapters are denied by default: the collection's own classification says
+// those six adapters are not yet trustworthy enough to paint without the user asking, and a
+// default is the strongest thing a tool can say. `experimentalAdapters: "allow"` in
+// config.json is the explicit opt-in (docs/native/state-management.md §policy).
 func Default() Config {
 	return Config{
 		Schema:               Schema,
 		GenericFallback:      FallbackOptIn,
-		ExperimentalAdapters: ExperimentalAllow,
+		ExperimentalAdapters: ExperimentalDeny,
 		IdleExitMs:           0,
 		MaxClients:           16,
 		LogLevel:             "info",

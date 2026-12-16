@@ -544,6 +544,74 @@ func TestUnknownAndMalformedMessagesAreRefusedWithoutBreakingTheStream(t *testin
 	extension.waitFor(t, MessageInjectCSS, 5*time.Second)
 }
 
+// firstWrite reports when a push holds the output lock, before it is read.
+type firstWrite struct {
+	io.Writer
+	started chan struct{}
+	once    sync.Once
+}
+
+func (w *firstWrite) Write(raw []byte) (int, error) {
+	w.once.Do(func() { close(w.started) })
+	return w.Writer.Write(raw)
+}
+
+func TestMalformedMessageDoesNotBlockReadingPushAcknowledgement(t *testing.T) {
+	paths, stopDaemon := startDaemon(t)
+	defer stopDaemon()
+	extension := newFakeExtension()
+	output := &firstWrite{Writer: extension.hostOut, started: make(chan struct{})}
+	data := stageData(t)
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan error, 1)
+	go func() {
+		done <- Run(ctx, Options{DaemonSocket: paths.Socket, DataDir: data, Logger: quiet(),
+			In: extension.hostIn, Out: output, PushTimeout: 3 * time.Second})
+	}()
+	t.Cleanup(func() {
+		cancel()
+		extension.out.Close()
+		extension.in.Close()
+		select {
+		case <-done:
+		case <-time.After(time.Second):
+			t.Error("host did not stop")
+		}
+	})
+	if err := extension.send(message{"type": MessageHello}); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-output.started:
+	case <-time.After(time.Second):
+		t.Fatal("host did not start its push")
+	}
+	if err := extension.sendRaw([]byte(`{not json`)); err != nil {
+		t.Fatal(err)
+	}
+	payload, err := ReadFrame(extension.out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var push message
+	if err := json.Unmarshal(payload, &push); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := push["request"]; !ok {
+		t.Fatalf("expected a push request, got %v", push)
+	}
+	acknowledged := make(chan error, 1)
+	go func() { acknowledged <- extension.send(extension.answer(push, push["request"])) }()
+	select {
+	case err := <-acknowledged:
+		if err != nil {
+			t.Fatal(err)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("malformed refusal blocked reading the push acknowledgement")
+	}
+}
+
 func TestOversizedFrameIsFatal(t *testing.T) {
 	paths, stopDaemon := startDaemon(t)
 	defer stopDaemon()

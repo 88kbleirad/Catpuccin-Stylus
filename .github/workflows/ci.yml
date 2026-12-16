@@ -78,6 +78,67 @@ jobs:
             exit 1
           fi
 
+  native:
+    name: native runtime and Firefox
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: native/go/go.mod
+          cache-dependency-path: native/go/go.mod
+      - name: dependencies
+        run: |
+          npm ci
+          sudo apt-get update
+          sudo apt-get install -y xvfb scrot xdotool fonts-dejavu-core fontconfig unzip
+          bash tools/install-typography-fonts.sh
+      - name: Firefox
+        uses: browser-actions/setup-firefox@v1
+        id: firefox
+        with:
+          firefox-version: latest
+      - name: compile native styles
+        run: npm run native:build
+      - name: coverage and routing
+        run: |
+          npm run native:coverage
+          npm run native:routing
+      - name: native protocol and installation contracts
+        run: |
+          npm run native:unit
+          npm run native:protocol
+          npm run native:host
+          npm run native:install
+      - name: installed runtime lifecycle
+        env:
+          FIREFOX: ${{ steps.firefox.outputs.firefox-path }}
+          NATIVE_EVIDENCE_DIR: ${{ runner.temp }}/native-evidence
+        run: |
+          set +e
+          npm run native:installed
+          result=$?
+          if [ "$result" -eq 2 ]; then
+            echo "::warning::Installed systemd integration BLOCKED; see installed.json evidence"
+          elif [ "$result" -ne 0 ]; then
+            exit "$result"
+          fi
+      - name: live Firefox gates
+        env:
+          FIREFOX: ${{ steps.firefox.outputs.firefox-path }}
+          NATIVE_EVIDENCE_DIR: ${{ runner.temp }}/native-evidence
+        run: npm run native:browser
+      - name: upload native evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-evidence
+          path: ${{ runner.temp }}/native-evidence/
+
   browser:
     name: browser gates
     needs: static

@@ -47,6 +47,16 @@ for tool in Xvfb scrot xdotool node go; do
   command -v "$tool" > /dev/null || { echo "$tool is required" >&2; exit 2; }
 done
 
+XVFB_PID=
+DAEMON_PID=
+WEBEXT_PID=
+cleanup_children() {
+  for child in "$WEBEXT_PID" "$DAEMON_PID" "$XVFB_PID"; do
+    [[ -z "$child" ]] || kill -TERM "$child" 2>/dev/null || true
+  done
+}
+trap cleanup_children EXIT
+trap 'exit 0' TERM INT
 mkdir -p "$POC_ROOT/home" "$POC_ROOT/run" "$POC_ROOT/shots" "$POC_ROOT/bin" "$POC_ROOT/data/catpuccin-stylus"
 chmod 700 "$POC_ROOT/run"
 rm -rf "$POC_ROOT/profile"
@@ -59,6 +69,7 @@ ln -sf "$POC_ROOT/bin/catpuccin-stylus" "$POC_ROOT/bin/catpuccin-stylus-host"
 # A private display per POC_ROOT: a second run must not repaint the first one's window.
 if ! DISPLAY="$DISPLAY_NAME" xdpyinfo > /dev/null 2>&1; then
   Xvfb "$DISPLAY_NAME" -screen 0 1280x1000x24 -nolisten tcp &
+  XVFB_PID=$!
   for _ in $(seq 1 50); do
     DISPLAY="$DISPLAY_NAME" xdpyinfo > /dev/null 2>&1 && break
     sleep 0.2
@@ -90,12 +101,8 @@ node "$ROOT/native/install.mjs" --home "$HOME" --host-path "$POC_ROOT/bin/catpuc
 
 # The compiled stylesheets the host ships to the browser, and the tables it needs to
 # decide which one belongs to which domain.
-node "$ROOT/native/build/build-css.mjs" --adapter github.com --adapter senglish.net --generic example.com
-cp "$ROOT/native/shared/routing.json" "$DATA_DIR/routing.json"
+node "$ROOT/native/build/build-css.mjs" --all --data-dir "$DATA_DIR"
 cp "$ROOT/native/shared/flavors.json" "$DATA_DIR/flavors.json"
-cp "$ROOT/experimental/generic.meta.json" "$DATA_DIR/generic.json"
-rm -rf "$DATA_DIR/generated"
-cp -r "$ROOT/native/generated" "$DATA_DIR/generated"
 
 # The state authority: one daemon for every browser this environment starts.
 rm -f "$XDG_RUNTIME_DIR/catpuccin-stylus/control.sock"
@@ -118,6 +125,8 @@ export XDG_DATA_HOME=$XDG_DATA_HOME
 export POC_ROOT=$POC_ROOT
 export FIREFOX=$FIREFOX
 export FIREFOX_VERSION='$FIREFOX_VERSION'
+export FONTCONFIG_FILE='${FONTCONFIG_FILE:-}'
+export FONTCONFIG_PATH='${FONTCONFIG_PATH:-}'
 export CATPPUCCIN_STYLUS_DEBUG=1
 export CATPPUCCIN_STYLUS_HOST_SOCKET=$CATPPUCCIN_STYLUS_HOST_SOCKET
 export CATPPUCCIN_STYLUS_HOST_PROFILE=$CATPPUCCIN_STYLUS_HOST_PROFILE
@@ -160,13 +169,14 @@ stop_browser() {
         kill -TERM "$parent" 2>/dev/null
         # Firefox ignores a polite SIGTERM on this build; a browser that outlives this
         # script would keep a host (and a socket) behind it.
-        for _ in $(seq 1 20); do kill -0 "$parent" 2>/dev/null || break; sleep 0.1; done
-        kill -0 "$parent" 2>/dev/null && kill -KILL "$parent" 2>/dev/null
+        timeout 2 pidwait -p "$parent" 2>/dev/null || kill -KILL "$parent" 2>/dev/null || true
       fi
     fi
   done
+  cleanup_children
 }
-trap stop_browser TERM INT EXIT
+trap stop_browser EXIT
+trap 'exit 0' TERM INT
 
 npm exec --yes web-ext -- run \
   --source-dir "$ROOT/native/extension" \

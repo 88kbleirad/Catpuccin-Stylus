@@ -1,0 +1,155 @@
+
+:root,
+html {
+  color-scheme: dark !important;
+}
+html,
+body {
+  background-color: #24273a !important;
+  color: #cad3f5 !important;
+}
+#hnmain {
+  background-color: #24273a !important;
+}
+#hnmain > tbody > tr:first-child > td {
+  background-color: #363a4f !important;
+}
+body,
+td,
+.default,
+.title,
+.comment,
+.commtext,
+.toptext,
+.pagetop {
+  color: #cad3f5 !important;
+}
+.subtext,
+.subtext td,
+.comhead,
+.sitebit,
+.sitestr,
+.age,
+.rank,
+.score,
+.hnmore,
+.morelink,
+.yclinks {
+  color: #a5adcb !important;
+}
+a:link,
+a:visited,
+.titleline > a:link,
+.titleline > a:visited {
+  color: #c6a0f6 !important;
+}
+a:visited {
+  color: #c6a0f6 !important;
+}
+.subtext a:link,
+.subtext a:visited,
+.comhead a:link,
+.comhead a:visited,
+.sitestr a:link,
+.sitestr a:visited,
+.yclinks a:link,
+.yclinks a:visited,
+.hnmore a:link,
+.morelink:link,
+.morelink:visited {
+  color: #a5adcb !important;
+}
+.c00 {
+  color: #cad3f5 !important;
+}
+.c5a {
+  color: #b8c0e0 !important;
+}
+.c73 {
+  color: #a5adcb !important;
+}
+.c82 {
+  color: #a5adcb !important;
+}
+.c88 {
+  color: #939ab7 !important;
+}
+.c9c {
+  color: #939ab7 !important;
+}
+.cae {
+  color: #8087a2 !important;
+}
+.cbe {
+  color: #8087a2 !important;
+}
+.cce {
+  color: #6e738d !important;
+}
+.cdd {
+  color: #6e738d !important;
+}
+.pagetop,
+.pagetop a:link,
+.pagetop a:visited {
+  color: #cad3f5 !important;
+}
+.topsel a:link,
+.topsel a:visited {
+  color: #cad3f5 !important;
+}
+input,
+textarea {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+  border-color: #494d64 !important;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #939ab7 !important;
+}
+pre {
+  background-color: #1e2030 !important;
+  color: #cad3f5 !important;
+}
+::selection {
+  background-color: rgba(198, 160, 246, 0.35) !important;
+  color: #cad3f5 !important;
+}
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-corner,
+::-webkit-slider-thumb,
+::-webkit-slider-runnable-track,
+::-webkit-progress-bar,
+::-webkit-progress-value,
+::-moz-range-thumb,
+::-moz-range-track,
+::-moz-progress-bar,
+::file-selector-button {
+  border-radius: 0 !important;
+}
+code,
+pre,
+kbd,
+samp,
+pre [contenteditable],
+code [contenteditable],
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="tel"],
+input[type="number"] {
+  font-family: "Maple Mono NF CN", "Maple Mono NF", "Maple Mono CN", "Maple Mono", "Maple Mono NL", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC", "Sarasa Mono SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Malgun Gothic", monospace !important;
+}

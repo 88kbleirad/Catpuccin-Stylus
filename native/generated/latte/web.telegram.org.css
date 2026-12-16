@@ -1,0 +1,298 @@
+
+:root,
+html,
+html.theme-dark,
+html.theme-light,
+.component-theme-dark,
+.component-theme-light {
+  --color-background: #eff1f5 !important;
+  --color-background-secondary: #dce0e8 !important;
+  --color-background-secondary-accent: #e6e9ef !important;
+  --color-background-sidebar: #dce0e8 !important;
+  --color-background-compact-menu: rgba(239, 241, 245, 0.8667) !important;
+  --color-background-compact-menu-reactions: rgba(239, 241, 245, 0.8667) !important;
+  --color-background-compact-menu-hover: rgba(220, 224, 232, 0.4) !important;
+  --color-background-menu-separator: rgba(76, 79, 105, 0.102) !important;
+  --color-background-selected: #ccd0da !important;
+  --color-chat-hover: #ccd0da !important;
+  --color-item-hover: #ccd0da !important;
+  --color-item-active: #e3e6ec !important;
+  --color-reply-hover: #e6e8ee !important;
+  --color-reply-active: #ccd0da !important;
+  --color-toast-background: rgba(220, 224, 232, 0.8) !important;
+  --color-webpage-initial-background: #e6e9ef !important;
+  --color-forum-unread-topic-hover: #ccd0da !important;
+  --color-forum-hover-unread-topic-hover: #d2d5dd !important;
+}
+:root,
+html,
+html.theme-dark,
+html.theme-light,
+.component-theme-dark,
+.component-theme-light {
+  --color-text: #4c4f69 !important;
+  --color-text-rgb: 76, 79, 105 !important;
+  --color-text-secondary: #6c6f85 !important;
+  --color-text-secondary-rgb: 108, 111, 133 !important;
+  --color-text-secondary-apple: #5c5f77 !important;
+  --color-icon-secondary: #6c6f85 !important;
+  --color-text-meta: #8c8fa1 !important;
+  --color-text-meta-rgb: 140, 143, 161 !important;
+  --color-text-meta-colored: #7287fd !important;
+  --color-text-green: #40a02b !important;
+  --color-text-green-rgb: 64, 160, 43 !important;
+  --color-gray: #9ca0b0 !important;
+  --color-list-icon: #8c8fa1 !important;
+  --color-placeholders: #9ca0b0 !important;
+  --color-chat-username: #5c5f77 !important;
+  --color-composer-button: #5c5f77 !important;
+}
+:root,
+html,
+html.theme-dark,
+html.theme-light,
+.component-theme-dark,
+.component-theme-light {
+  --color-borders: #ccd0da !important;
+  --color-borders-input: #bcc0cc !important;
+  --color-borders-alternate: rgba(76, 79, 105, 0.102) !important;
+  --color-dividers: #ccd0da !important;
+  --color-dividers-android: #dce0e8 !important;
+  --color-default-shadow: rgba(220, 224, 232, 0.6118) !important;
+  --color-light-shadow: rgba(220, 224, 232, 0.251) !important;
+}
+:root,
+html,
+html.theme-dark,
+html.theme-light,
+.component-theme-dark,
+.component-theme-light {
+  --color-primary: #b182f1 !important;
+  --color-primary-shade: #bb95f2 !important;
+  --color-primary-shade-darker: #c6a8f3 !important;
+  --color-primary-shade-rgb: 187.294, 148.632, 241.988 !important;
+  --color-links: #1e66f5 !important;
+  --color-active: #8839ef !important;
+  --color-active-darker: #934fee !important;
+  --color-success: #40a02b !important;
+  --color-green: #40a02b !important;
+  --color-green-darker: #60ad51 !important;
+  --color-green-rgb: 64, 160, 43 !important;
+  --color-error: #d20f39 !important;
+  --color-error-shade: #d32b50 !important;
+  --color-error-rgb: 210, 15, 57 !important;
+  --color-warning: #fe640b !important;
+  --color-yellow: #df8e1d !important;
+  --color-marked: rgba(223, 142, 29, 0.502) !important;
+  --color-orange: #fe640b !important;
+  --color-light-coral: rgba(254, 100, 11, 0.2) !important;
+  --color-code: #ea76cb !important;
+  --color-code-bg: rgba(220, 224, 232, 0.502) !important;
+}
+:root,
+html,
+html.theme-dark,
+html.theme-light,
+.component-theme-dark,
+.component-theme-light {
+  --color-background-own: #bb95f2 !important;
+  --color-background-own-apple: #bb95f2 !important;
+  --color-background-own-selected: #b182f1 !important;
+  --color-chat-active: #bb95f2 !important;
+  --color-chat-active-greyed: #a4b1f7 !important;
+  --color-reply-own-hover: #b182f1 !important;
+  --color-reply-own-hover-apple: #b182f1 !important;
+  --color-reply-own-active: #a770f1 !important;
+  --color-reply-own-active-apple: #a770f1 !important;
+  --color-accent-own: #4c4f69 !important;
+  --color-accent-own-rgb: 76, 79, 105 !important;
+  --color-message-meta-own: rgba(76, 79, 105, 0.5333) !important;
+  --color-own-links: #4c4f69 !important;
+  --color-code-own: #4c4f69 !important;
+  --color-code-own-bg: rgba(220, 224, 232, 0.3137) !important;
+  --color-message-reaction: #dfe2e9 !important;
+  --color-message-reaction-hover: #ccd0da !important;
+  --color-message-reaction-own: #c6a8f3 !important;
+  --color-message-reaction-hover-own: #be99f2 !important;
+  --color-message-reaction-chosen-hover: #b182f1 !important;
+  --color-message-reaction-chosen-hover-own: #4c4f69 !important;
+  --color-message-non-contact: #c9dfc9 !important;
+  --color-voice-transcribe-button: #dfe2e9 !important;
+  --color-voice-transcribe-button-own: #b182f1 !important;
+}
+:root,
+html,
+html.theme-dark,
+html.theme-light,
+.component-theme-dark,
+.component-theme-light {
+  --color-topic-blue: #179299 !important;
+  --color-topic-yellow: #df8e1d !important;
+  --color-topic-violet: #8839ef !important;
+  --color-topic-green: #40a02b !important;
+  --color-topic-rose: #ea76cb !important;
+  --color-topic-red: #d20f39 !important;
+  --color-topic-grey: #8c8fa1 !important;
+}
+:root .participant-menu,
+html .participant-menu,
+html.theme-dark .participant-menu,
+html.theme-light .participant-menu,
+.component-theme-dark .participant-menu,
+.component-theme-light .participant-menu {
+  --color-text: #4c4f69 !important;
+  --color-background: rgba(239, 241, 245, 0.8667) !important;
+  --color-background-compact-menu: rgba(239, 241, 245, 0.8667) !important;
+  --color-background-compact-menu-hover: rgba(220, 224, 232, 0.4) !important;
+  --color-item-active: rgba(220, 224, 232, 0.4) !important;
+}
+:root,
+html,
+html.theme-dark,
+html.theme-light,
+.component-theme-dark,
+.component-theme-light {
+  --color-peer-0: #d20f39 !important;
+  --color-peer-bg-0: rgba(210, 15, 57, 0.102) !important;
+  --color-peer-bg-active-0: rgba(210, 15, 57, 0.1686) !important;
+  --color-peer-1: #fe640b !important;
+  --color-peer-bg-1: rgba(254, 100, 11, 0.102) !important;
+  --color-peer-bg-active-1: rgba(254, 100, 11, 0.1686) !important;
+  --color-peer-2: #8839ef !important;
+  --color-peer-bg-2: rgba(136, 57, 239, 0.102) !important;
+  --color-peer-bg-active-2: rgba(136, 57, 239, 0.1686) !important;
+  --color-peer-3: #40a02b !important;
+  --color-peer-bg-3: rgba(64, 160, 43, 0.102) !important;
+  --color-peer-bg-active-3: rgba(64, 160, 43, 0.1686) !important;
+  --color-peer-4: #04a5e5 !important;
+  --color-peer-bg-4: rgba(4, 165, 229, 0.102) !important;
+  --color-peer-bg-active-4: rgba(4, 165, 229, 0.1686) !important;
+  --color-peer-5: #1e66f5 !important;
+  --color-peer-bg-5: rgba(30, 102, 245, 0.102) !important;
+  --color-peer-bg-active-5: rgba(30, 102, 245, 0.1686) !important;
+  --color-peer-6: #ea76cb !important;
+  --color-peer-bg-6: rgba(234, 118, 203, 0.102) !important;
+  --color-peer-bg-active-6: rgba(234, 118, 203, 0.1686) !important;
+  --color-peer-7: #dd7878 !important;
+  --color-peer-bg-7: rgba(221, 120, 120, 0.102) !important;
+  --color-peer-bg-active-7: rgba(221, 120, 120, 0.1686) !important;
+  --color-peer-gradient-7: repeating-linear-gradient(-45deg, #dd7878 0px, #dd7878 5px, #e64553 5px, #e64553 10px) !important;
+  --color-peer-8: #df8e1d !important;
+  --color-peer-bg-8: rgba(223, 142, 29, 0.102) !important;
+  --color-peer-bg-active-8: rgba(223, 142, 29, 0.1686) !important;
+  --color-peer-gradient-8: repeating-linear-gradient(-45deg, #df8e1d 0px, #df8e1d 5px, #fe640b 5px, #fe640b 10px) !important;
+  --color-peer-9: #7287fd !important;
+  --color-peer-bg-9: rgba(114, 135, 253, 0.102) !important;
+  --color-peer-bg-active-9: rgba(114, 135, 253, 0.1686) !important;
+  --color-peer-gradient-9: repeating-linear-gradient(-45deg, #7287fd 0px, #7287fd 5px, #8839ef 5px, #8839ef 10px) !important;
+  --color-peer-10: #40a02b !important;
+  --color-peer-bg-10: rgba(64, 160, 43, 0.102) !important;
+  --color-peer-bg-active-10: rgba(64, 160, 43, 0.1686) !important;
+  --color-peer-gradient-10: repeating-linear-gradient(-45deg, #40a02b 0px, #40a02b 5px, #179299 5px, #179299 10px) !important;
+  --color-peer-11: #179299 !important;
+  --color-peer-bg-11: rgba(23, 146, 153, 0.102) !important;
+  --color-peer-bg-active-11: rgba(23, 146, 153, 0.1686) !important;
+  --color-peer-gradient-11: repeating-linear-gradient(-45deg, #179299 0px, #179299 5px, #209fb5 5px, #209fb5 10px) !important;
+  --color-peer-12: #209fb5 !important;
+  --color-peer-bg-12: rgba(32, 159, 181, 0.102) !important;
+  --color-peer-bg-active-12: rgba(32, 159, 181, 0.1686) !important;
+  --color-peer-gradient-12: repeating-linear-gradient(-45deg, #209fb5 0px, #209fb5 5px, #1e66f5 5px, #1e66f5 10px) !important;
+  --color-peer-13: #e64553 !important;
+  --color-peer-bg-13: rgba(230, 69, 83, 0.102) !important;
+  --color-peer-bg-active-13: rgba(230, 69, 83, 0.1686) !important;
+  --color-peer-gradient-13: repeating-linear-gradient(-45deg, #e64553 0px, #e64553 5px, #ea76cb 5px, #ea76cb 10px) !important;
+  --color-peer-14: #1e66f5 !important;
+  --color-peer-bg-14: rgba(30, 102, 245, 0.102) !important;
+  --color-peer-bg-active-14: rgba(30, 102, 245, 0.1686) !important;
+  --color-peer-gradient-14: repeating-linear-gradient(-45deg, #1e66f5 0px, #1e66f5 5px, #d20f39 5px, #d20f39 10px, #4c4f69 10px, #4c4f69 15px) !important;
+  --color-peer-15: #fe640b !important;
+  --color-peer-bg-15: rgba(254, 100, 11, 0.102) !important;
+  --color-peer-bg-active-15: rgba(254, 100, 11, 0.1686) !important;
+  --color-peer-gradient-15: repeating-linear-gradient(-45deg, #fe640b 0px, #fe640b 5px, #40a02b 5px, #40a02b 10px, #4c4f69 10px, #4c4f69 15px) !important;
+  --color-peer-16: #40a02b !important;
+  --color-peer-bg-16: rgba(64, 160, 43, 0.102) !important;
+  --color-peer-bg-active-16: rgba(64, 160, 43, 0.1686) !important;
+  --color-peer-gradient-16: repeating-linear-gradient(-45deg, #40a02b 0px, #40a02b 5px, #d20f39 5px, #d20f39 10px, #4c4f69 10px, #4c4f69 15px) !important;
+  --color-peer-17: #179299 !important;
+  --color-peer-bg-17: rgba(23, 146, 153, 0.102) !important;
+  --color-peer-bg-active-17: rgba(23, 146, 153, 0.1686) !important;
+  --color-peer-gradient-17: repeating-linear-gradient(-45deg, #179299 0px, #179299 5px, #40a02b 5px, #40a02b 10px, #4c4f69 10px, #4c4f69 15px) !important;
+  --color-peer-18: #04a5e5 !important;
+  --color-peer-bg-18: rgba(4, 165, 229, 0.102) !important;
+  --color-peer-bg-active-18: rgba(4, 165, 229, 0.1686) !important;
+  --color-peer-gradient-18: repeating-linear-gradient(-45deg, #04a5e5 0px, #04a5e5 5px, #fe640b 5px, #fe640b 10px, #df8e1d 10px, #df8e1d 15px) !important;
+  --color-peer-19: #7287fd !important;
+  --color-peer-bg-19: rgba(114, 135, 253, 0.102) !important;
+  --color-peer-bg-active-19: rgba(114, 135, 253, 0.1686) !important;
+  --color-peer-gradient-19: repeating-linear-gradient(-45deg, #7287fd 0px, #7287fd 5px, #fe640b 5px, #fe640b 10px, #df8e1d 10px, #df8e1d 15px) !important;
+  --color-peer-20: #1e66f5 !important;
+  --color-peer-bg-20: rgba(30, 102, 245, 0.102) !important;
+  --color-peer-bg-active-20: rgba(30, 102, 245, 0.1686) !important;
+  --color-peer-gradient-20: repeating-linear-gradient(-45deg, #1e66f5 0px, #1e66f5 5px, #df8e1d 5px, #df8e1d 10px, #4c4f69 10px, #4c4f69 15px) !important;
+}
+:root,
+html {
+  color-scheme: light !important;
+}
+html,
+body {
+  background-color: #eff1f5 !important;
+  color: #4c4f69 !important;
+}
+:root,
+html,
+body,
+body * {
+  --border-radius-default: 0px !important;
+  --border-radius-default-small: 0px !important;
+  --border-radius-default-tiny: 0px !important;
+  --border-radius-forum-avatar: 0px !important;
+  --border-radius-island: 0px !important;
+  --border-radius-list-item: 0px !important;
+  --border-radius-menu: 0px !important;
+  --border-radius-messages: 0px !important;
+  --border-radius-messages-small: 0px !important;
+  --border-radius-modal: 0px !important;
+  --border-radius-pane: 0px !important;
+  --custom-emoji-border-radius: 0px !important;
+  --spoiler-morph-radius: 0px !important;
+}
+:root:root,
+:root:root *,
+:root:root *::before,
+:root:root *::after {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+:root:root::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-corner,
+:root:root *::-webkit-slider-thumb,
+:root:root *::-webkit-slider-runnable-track,
+:root:root *::-webkit-progress-bar,
+:root:root *::-webkit-progress-value,
+:root:root *::-moz-range-thumb,
+:root:root *::-moz-range-track,
+:root:root *::-moz-progress-bar,
+:root:root *::file-selector-button {
+  border-radius: 0 !important;
+}
+code,
+pre,
+kbd,
+samp,
+pre [contenteditable],
+code [contenteditable],
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="tel"],
+input[type="number"] {
+  font-family: "Maple Mono NF CN", "Maple Mono NF", "Maple Mono CN", "Maple Mono", "Maple Mono NL", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC", "Sarasa Mono SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Malgun Gothic", monospace !important;
+}

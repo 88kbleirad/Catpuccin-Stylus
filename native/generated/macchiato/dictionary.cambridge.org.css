@@ -1,0 +1,356 @@
+
+:root,
+html {
+  color-scheme: dark !important;
+}
+/* Cambridge Dictionary — Catppuccin Mocha / Mauve / Square UI
+   * Applies to dictionary.cambridge.org via Stylus domain scope.
+   * Built from the site's CDO class vocabulary and selected AMP elements.
+   * This is an appearance-only stylesheet. No native Firefox video-control CSS.
+   */
+/* 01 — Catppuccin Mocha color tokens */
+:root {
+  --ced-raised: #252537;
+  color-scheme: dark;
+}
+/* 02 — The page shell, typography and scrollbars */
+html,
+body {
+  background: #24273a !important;
+  color: #cad3f5 !important;
+}
+body,
+main,
+article,
+section,
+.content,
+#main,
+#main-content,
+.cdo-content {
+  color: #cad3f5;
+}
+body {
+  scrollbar-color: #494d64 #24273a;
+}
+::selection {
+  background: #5b6078;
+  color: #cad3f5;
+}
+:is(h1, h2, h3, h4, h5, h6, dt, strong),
+:is(.tc-d, .tc-bd, .tc-black, .tc-d a, .tc-bd a, .tc-black a),
+:is(.ddef_d, .def, .ddef_b, .ddef_block, .daccord, .dpos-h, .di-body) {
+  color: #cad3f5 !important;
+}
+:is(.tc-g, .tc-bl, .tc-bi, .tc-bia, .tc-g a, .tc-bl a, .tc-bi a, .tc-bia a),
+:is(figcaption, .dimg_c, .dlab, .dgram, .ddomain, .dpron, .dv, .dipa) {
+  color: #a5adcb !important;
+}
+a,
+a.tc-a,
+a.tc-b,
+a.tc-bd,
+a.tc-bia,
+a.tc-bl,
+a.tc-d,
+.tc-a a,
+.tc-b a {
+  color: #b7bdf8 !important;
+}
+a:hover,
+a:focus-visible {
+  color: #c6a0f6 !important;
+}
+hr,
+td,
+th,
+blockquote {
+  border-color: #494d64 !important;
+}
+blockquote {
+  background: #1e2030;
+  color: #b8c0e0;
+  border-left: 3px solid #c6a0f6 !important;
+}
+/* 03 — Existing Cambridge CDO background utility classes
+     Do not recolor images, videos, CEFR level tags, or audio media. */
+:is(.bh, .bs, .bhb, .bbt) {
+  background-color: #1e2030 !important;
+  color: #cad3f5 !important;
+}
+:is(.bw, .bg, .bgl, .bi, .mem, .o, .m, .ma, .blc) {
+  background-color: #24273a !important;
+  color: #cad3f5 !important;
+}
+:is(.bp, .bb, .obp, .centerBlock, .shopBook, .txt-block) {
+  background-color: var(--ced-raised) !important;
+  color: #cad3f5 !important;
+  border-color: #363a4f !important;
+}
+:is(.o, .obp)::before,
+:is(.o, .obp)::after {
+  background-color: #24273a !important;
+}
+:is(.c_h, .c_not, .headerSideShop) {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+}
+:is(.c_hh, .author) {
+  color: #a5adcb !important;
+}
+/* 04 — Dictionary entries, examples and translations */
+:is(.di, .di-body, .entry-body, .pos-body, .ddef_block, .ddef_b,
+      .dsense_b, .di-info, .didiom-body, .dpos-h, .dpos-g,
+      .daccord, .def, .examp, .eg) {
+  background-color: transparent !important;
+}
+.dsense {
+  border-top-color: #494d64 !important;
+}
+:is(.dsense_h, .dsense_h a, .dsense_gw, .dpos-h .pos,
+      .dpos-g .dpos, .dpos-h_hw, .headword, .hw) {
+  color: #c6a0f6 !important;
+}
+:is(.ddef_d, .def, .ddef_b, .eg, .deg, .examp, .didiom-body) {
+  color: #cad3f5 !important;
+}
+:is(.dtrans, .dtranszh, .dtrans-egzh) {
+  color: #8aadf4 !important;
+}
+.ddef_blockzh::before {
+  color: #c6a0f6 !important;
+}
+.dwl {
+  border-top-color: #c6a0f6 !important;
+}
+.dwla {
+  background: #c6a0f6 !important;
+  color: #181926 !important;
+}
+:is(.dthesButton.synonym, .dthesButton.seeAlso, .dthesButton.compare) {
+  background-color: #363a4f !important;
+  color: #b7bdf8 !important;
+}
+.dthesButton.opposite {
+  background-color: #363a4f !important;
+  color: #ed8796 !important;
+}
+:is(.dipa, .ipa, .dpron) {
+  color: #b8c0e0 !important;
+}
+:is(.i-volume-up, .dpron-info .i, .dpron .i, .speaker) {
+  color: #c6a0f6 !important;
+}
+/* 05 — Search, keyboard, form fields and translation tool */
+:is(input:not([type="checkbox"]):not([type="radio"]), textarea, select, .ft, .fpa, .translate-tool__from__input, .translate-tool__output, .translate-tool__from__keyboard-trig, .translate-tool__select-trig, .dropdown__box, .with-el, .virtualKeyboard) {
+  background-color: #1e2030 !important;
+  color: #cad3f5 !important;
+  border-color: #494d64 !important;
+  box-shadow: none !important;
+}
+:is(input, textarea, select)::placeholder {
+  color: #a5adcb !important;
+  opacity: 1;
+}
+:is(input, textarea, select):focus-visible,
+:where([role="search"] input):focus-visible {
+  outline: 2px solid #c6a0f6 !important;
+  outline-offset: 1px;
+}
+:is(input[type="checkbox"], input[type="radio"], progress) {
+  accent-color: #c6a0f6;
+}
+:is(.dropdown__box, .translate-tool__output, .translate-tool__header,
+      .translate-tool__result, .centerBlock, #translate-popup #translate-popup-pannel) {
+  background-color: #1e2030 !important;
+  color: #cad3f5 !important;
+  border-color: #363a4f !important;
+}
+.dropdown__box a {
+  color: #cad3f5 !important;
+}
+:is(.dropdown__box a:hover, .dropdown__box a.on,
+      .virtualKeyboard .data a:hover, .virtualKeyboard .selector a:hover) {
+  background: #363a4f !important;
+  color: #c6a0f6 !important;
+}
+.virtualKeyboard .data a {
+  background: #363a4f !important;
+  color: #cad3f5 !important;
+}
+.virtualKeyboard .selector a {
+  background: #494d64 !important;
+  color: #cad3f5 !important;
+}
+/* 06 — Buttons, pills, hover and overlays */
+:is(.btn, button:not([class*="play"]):not([class*="play-"]):not([class*="audio"]), input[type="submit"], input[type="button"], .bo, .boa) {
+  border-color: #494d64;
+}
+:is(.btn, .btnWhite, .translate-tool__button-translate) {
+  background: #c6a0f6 !important;
+  color: #181926 !important;
+  border: 1px solid #c6a0f6 !important;
+}
+:is(.btn:hover, .btnWhite:hover, .translate-tool__button-translate:hover) {
+  background: #b7bdf8 !important;
+  border-color: #b7bdf8 !important;
+  color: #181926 !important;
+}
+:is(.tile, .quiz-box, .wlAddShowResult, .level) {
+  background-color: #1e2030 !important;
+  color: #cad3f5 !important;
+  border-color: #363a4f !important;
+  box-shadow: none !important;
+}
+:is(.level, .code-pre, .t-oe tr:nth-child(even) td) {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+}
+:is(.js-plus-wordlists-filter-level label span,
+      .js-plus-wordlists-filter-type label span,
+      .js-plus-wordlists-filter-lang label span) {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+  border-color: #494d64 !important;
+}
+:is(.js-plus-wordlists-filter-level input:checked + span,
+      .js-plus-wordlists-filter-type input:checked + span,
+      .js-plus-wordlists-filter-lang input:checked + span) {
+  background-color: #c6a0f6 !important;
+  color: #181926 !important;
+}
+/* 07 — Cambridge +Plus, dialogs and cookie consent */
+:is(#onetrust-banner-sdk, #onetrust-pc-sdk, #ot-sync-ntfy,
+      .wlAddShowResult, .quiz-box, [role="dialog"],
+      .modal, .modal-content, .dialog) {
+  background-color: #1e2030 !important;
+  color: #cad3f5 !important;
+  border-color: #494d64 !important;
+}
+:is(#onetrust-banner-sdk, #onetrust-pc-sdk, #ot-sync-ntfy) :is(p, li, label, h2, h3, h4, span) {
+  color: #cad3f5;
+}
+:is(#onetrust-banner-sdk, #onetrust-pc-sdk, #ot-sync-ntfy) a {
+  color: #b7bdf8 !important;
+}
+:where([role="dialog"] input, [role="dialog"] textarea) {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+}
+/* 08 — Selected AMP components from the provided stylesheet.
+     Scoped to the Cambridge domain; not the Firefox UA media/PIp shadow DOM. */
+.i-amphtml-loader-background,
+.i-amphtml-list-load-more-button,
+amp-sidebar,
+.i-amphtml-accordion-header,
+.i-amphtml-validation-bubble,
+amp-user-notification {
+  background-color: #1e2030 !important;
+  color: #cad3f5 !important;
+  border-color: #494d64 !important;
+}
+.i-amphtml-new-loader {
+  color: #c6a0f6 !important;
+}
+.i-amphtml-new-loader-shim {
+  background-color: rgba(17, 17, 27, 0.85) !important;
+}
+.i-amphtml-list-load-more-button {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+}
+.i-amphtml-list-load-more-button:hover {
+  background-color: #494d64 !important;
+}
+.i-amphtml-validation-bubble::after {
+  border-top-color: #1e2030 !important;
+}
+.i-amphtml-new-loader-ad-label {
+  color: #a5adcb !important;
+}
+/* 09 — Keep accessibility and meaningful visuals intact */
+:is(a, button, input, textarea, select, [role="button"]):focus-visible {
+  outline-color: #c6a0f6 !important;
+}
+/* Intentional omissions: image/video filters, ::cue, Mozilla videocontrols,
+     AMP animation timing, CEFR level colors, custom icon-font overrides. */
+/* 10 — Cambridge top navigation: Catppuccin readable text.
+     The site's #topNavBar * {color:black} clashes with dark Mocha surfaces.
+     Deliberately keep contrasting dark text on the yellow AI Assistant button. */
+#topNavBar,
+header .bh {
+  color: #cad3f5 !important;
+}
+/* Navigation labels, menu symbols, social icons, account and language links. */
+#topNavBar :not(.ai-header-button):not(.ai-header-button *) {
+  color: #cad3f5 !important;
+}
+/* Make hover visibly distinct without changing the menu background. */
+#topNavBar :is(a, button, [role="button"]):not(.ai-header-button):not(.ai-header-button *):hover,
+#topNavBar :is(a, button, [role="button"]):not(.ai-header-button):not(.ai-header-button *):focus-visible {
+  color: #c6a0f6 !important;
+}
+/* Selected/current navigation entry. */
+#topNavBar :is([aria-current="page"], [aria-selected="true"], .active, .selected):not(.ai-header-button):not(.ai-header-button *) {
+  color: #b7bdf8 !important;
+}
+/* Hamburger bars have explicit black background in Cambridge's CSS. */
+#topNavBar .cb i,
+#topNavBar .cb i::before,
+#topNavBar .cb i::after,
+header .cb i,
+header .cb i::before,
+header .cb i::after {
+  background-color: #cad3f5 !important;
+}
+/* The after pseudo-element on certain icons is also forced black. */
+#topNavBar span.ibw::after {
+  color: #cad3f5 !important;
+}
+/* Yellow primary navigation CTA must remain high-contrast. */
+#topNavBar .ai-header-button,
+#topNavBar .ai-header-button *,
+#topNavBar .ai-button-text {
+  color: #181926 !important;
+}
+/* Keyboard navigation and link focus. */
+#topNavBar :is(a, button, [role="button"]):focus-visible {
+  outline: 2px solid #c6a0f6 !important;
+  outline-offset: 2px;
+}
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-corner,
+::-webkit-slider-thumb,
+::-webkit-slider-runnable-track,
+::-webkit-progress-bar,
+::-webkit-progress-value,
+::-moz-range-thumb,
+::-moz-range-track,
+::-moz-progress-bar,
+::file-selector-button {
+  border-radius: 0 !important;
+}
+code,
+pre,
+kbd,
+samp,
+pre [contenteditable],
+code [contenteditable],
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="tel"],
+input[type="number"] {
+  font-family: "Maple Mono NF CN", "Maple Mono NF", "Maple Mono CN", "Maple Mono", "Maple Mono NL", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC", "Sarasa Mono SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Malgun Gothic", monospace !important;
+}

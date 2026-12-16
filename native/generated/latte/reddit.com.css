@@ -1,0 +1,658 @@
+
+:root,
+html {
+  color-scheme: light !important;
+}
+html,
+body {
+  background-color: #eff1f5 !important;
+  color: #4c4f69 !important;
+}
+:root,
+html,
+body,
+body *,
+.theme-rpl,
+.theme-beta,
+.theme-dark,
+.theme-light,
+shreddit-app {
+  --button-color-background-activated: #acb0be !important;
+  --button-color-background-default: #ccd0da !important;
+  --button-color-background-disabled: rgba(76, 79, 105, 0.06) !important;
+  --button-color-background-focus: #bcc0cc !important;
+  --button-color-background-hover: #bcc0cc !important;
+  --button-color-text-activated: #4c4f69 !important;
+  --button-color-text-default: #4c4f69 !important;
+  --button-color-text-disabled: #9ca0b0 !important;
+  --color-a-default: #1e66f5 !important;
+  --color-a-hover: #7287fd !important;
+  --color-a-visited: #8839ef !important;
+  --color-action-downvote: #1e66f5 !important;
+  --color-action-downvote-hover: #1e66f5 !important;
+  --color-action-primary: #1e66f5 !important;
+  --color-action-secondary: #4c4f69 !important;
+  --color-action-upvote: #fe640b !important;
+  --color-action-upvote-hover: #fe640b !important;
+  --color-ads-plat-info-background-highlighted: #e6e9ef !important;
+  --color-ads-plat-info-plain: #04a5e5 !important;
+  --color-ads-plat-info-plain-weaker: rgba(4, 165, 229, 0.22) !important;
+  --color-adsplat-accent-background-highlighted: rgba(114, 135, 253, 0.22) !important;
+  --color-adsplat-accent-plain: #8839ef !important;
+  --color-adsplat-accent-plain-weaker: rgba(114, 135, 253, 0.22) !important;
+  --color-ai-background-weaker: #eff1f5 !important;
+  --color-ai-plain: #179299 !important;
+  --color-ai-plain-hover: #179299 !important;
+  --color-alert-caution: rgba(223, 142, 29, 0.22) !important;
+  --color-alert-negative: #fe640b !important;
+  --color-alert-positive: #40a02b !important;
+  --color-banner-brand: rgba(254, 100, 11, 0.22) !important;
+  --color-banner-brand-text: #4c4f69 !important;
+  --color-banner-caution: #df8e1d !important;
+  --color-banner-caution-hover: #df8e1d !important;
+  --color-banner-caution-text: #7c7f93 !important;
+  --color-banner-error: rgba(210, 15, 57, 0.22) !important;
+  --color-banner-error-text: #4c4f69 !important;
+  --color-banner-plain: #7c7f93 !important;
+  --color-banner-plain-inverted: #5c5f77 !important;
+  --color-banner-plain-inverted-text: #7c7f93 !important;
+  --color-banner-plain-text: #7c7f93 !important;
+  --color-banner-success: rgba(64, 160, 43, 0.22) !important;
+  --color-banner-success-text: #4c4f69 !important;
+  --color-bordered-onBackground: #acb0be !important;
+  --color-brand-background: rgba(254, 100, 11, 0.22) !important;
+  --color-brand-background-hover: rgba(254, 100, 11, 0.22) !important;
+  --color-brand-onBackground: #acb0be !important;
+  --color-button-caution-background: #df8e1d !important;
+  --color-button-caution-background-disabled: #acb0be !important;
+  --color-button-caution-background-hover: #df8e1d !important;
+  --color-button-caution-text: #7c7f93 !important;
+  --color-button-favorite-text: #df8e1d !important;
+  --color-button-media-border-color-activated: #4c4f69 !important;
+  --color-button-plain-background-activated: #ccd0da !important;
+  --color-button-plain-background-hover: #eff1f5 !important;
+  --color-button-plain-border-active: #7c7f93 !important;
+  --color-button-plain-border-hover: #7c7f93 !important;
+  --color-button-plain-inverted-activated-text: #7c7f93 !important;
+  --color-button-plain-inverted-background-activated: #acb0be !important;
+  --color-button-plain-inverted-text-activated: #7c7f93 !important;
+  --color-button-plain-text: #6c6f85 !important;
+  --color-button-plain-text-activated: #4c4f69 !important;
+  --color-button-plain-text-disabled: #9ca0b0 !important;
+  --color-button-plain-text-hover: #4c4f69 !important;
+  --color-button-plain-text-weak: #7c7f93 !important;
+  --color-button-primary-background-activated: rgba(30, 102, 245, 0.3) !important;
+  --color-button-primary-background-disabled: #acb0be !important;
+  --color-button-primary-background-hover: #acb0be !important;
+  --color-button-primary-border-active: #4c4f69 !important;
+  --color-button-primary-border-hover: #5c5f77 !important;
+  --color-button-primary-text-activated: #7c7f93 !important;
+  --color-button-primary-text-disabled: #9ca0b0 !important;
+  --color-button-secondary-background: #eff1f5 !important;
+  --color-button-secondary-background-activated: #ccd0da !important;
+  --color-button-secondary-background-disabled: #acb0be !important;
+  --color-button-secondary-background-focus: #eff1f5 !important;
+  --color-button-secondary-background-hover: #eff1f5 !important;
+  --color-button-secondary-border-active: #eff1f5 !important;
+  --color-button-secondary-border-hover: #eff1f5 !important;
+  --color-button-secondary-text: #4c4f69 !important;
+  --color-button-secondary-text-activated: #4c4f69 !important;
+  --color-button-secondary-text-disabled: #9ca0b0 !important;
+  --color-button-tertiary-background-activated: #acb0be !important;
+  --color-button-tertiary-background-hover: #eff1f5 !important;
+  --color-button-tertiary-border-active: #eff1f5 !important;
+  --color-button-tertiary-border-hover: #eff1f5 !important;
+  --color-button-tertiary-text: #5c5f77 !important;
+  --color-button-tertiary-text-activated: #7c7f93 !important;
+  --color-button-tertiary-text-disabled: #9ca0b0 !important;
+  --color-category-live: rgba(254, 100, 11, 0.22) !important;
+  --color-category-nsfw: rgba(234, 118, 203, 0.22) !important;
+  --color-category-spoiler: #4c4f69 !important;
+  --color-caution-background: #df8e1d !important;
+  --color-caution-background-highlighted: #e6e9ef !important;
+  --color-caution-background-hover: #df8e1d !important;
+  --color-caution-onBackground: #dce0e8 !important;
+  --color-caution-plain: #df8e1d !important;
+  --color-caution-plain-hover: #df8e1d !important;
+  --color-danger-background: rgba(210, 15, 57, 0.22) !important;
+  --color-danger-background-disabled: #e6e9ef !important;
+  --color-danger-background-highlighted: #e6e9ef !important;
+  --color-danger-background-hover: rgba(210, 15, 57, 0.22) !important;
+  --color-danger-background-weaker: rgba(210, 15, 57, 0.22) !important;
+  --color-danger-content: #fe640b !important;
+  --color-danger-content-default: #4c4f69 !important;
+  --color-danger-content-hover: #fe640b !important;
+  --color-danger-onBackground: #acb0be !important;
+  --color-danger-plain: #fe640b !important;
+  --color-danger-plain-hover: #fe640b !important;
+  --color-divider-default: #4c4f69 !important;
+  --color-downvote-background: rgba(114, 135, 253, 0.22) !important;
+  --color-downvote-background-disabled: rgba(114, 135, 253, 0.22) !important;
+  --color-downvote-background-hover: rgba(114, 135, 253, 0.22) !important;
+  --color-downvote-content: #8839ef !important;
+  --color-downvote-content-weak: rgba(114, 135, 253, 0.22) !important;
+  --color-downvote-disabled: #8839ef !important;
+  --color-downvote-onBackground: #acb0be !important;
+  --color-downvote-onStrongScrim: #8839ef !important;
+  --color-downvote-onStrongScrim-disabled: rgba(136, 57, 239, 0.3) !important;
+  --color-downvote-onStrongScrim-weaker: #8839ef !important;
+  --color-downvote-plain: #8839ef !important;
+  --color-downvote-plain-disabled: #9ca0b0 !important;
+  --color-downvote-plain-weaker: rgba(114, 135, 253, 0.22) !important;
+  --color-elevation-large1: #dce0e8 !important;
+  --color-elevation-large2: #dce0e8 !important;
+  --color-elevation-medium1: #dce0e8 !important;
+  --color-elevation-medium2: #dce0e8 !important;
+  --color-elevation-small: #dce0e8 !important;
+  --color-elevation-xsmall: #dce0e8 !important;
+  --color-favorite: #df8e1d !important;
+  --color-global-admin: rgba(254, 100, 11, 0.22) !important;
+  --color-global-admin-content: #fe640b !important;
+  --color-global-alienblue: rgba(30, 102, 245, 0.22) !important;
+  --color-global-black: #dce0e8 !important;
+  --color-global-brand-orangered: rgba(254, 100, 11, 0.22) !important;
+  --color-global-darkblue: #eff1f5 !important;
+  --color-global-gold: #df8e1d !important;
+  --color-global-incognito: #179299 !important;
+  --color-global-moderator: rgba(64, 160, 43, 0.22) !important;
+  --color-global-moderator-content: #40a02b !important;
+  --color-global-nsfw: rgba(234, 118, 203, 0.22) !important;
+  --color-global-nsfw-content: #ea76cb !important;
+  --color-global-offline: #bcc0cc !important;
+  --color-global-online: #40a02b !important;
+  --color-global-orangered: rgba(254, 100, 11, 0.22) !important;
+  --color-global-stars: #df8e1d !important;
+  --color-global-white: #4c4f69 !important;
+  --color-identity-admin: rgba(254, 100, 11, 0.22) !important;
+  --color-identity-coins: #df8e1d !important;
+  --color-identity-moderator: rgba(64, 160, 43, 0.22) !important;
+  --color-identity-self: rgba(23, 146, 153, 0.22) !important;
+  --color-input-bordered-hover: #e6e9ef !important;
+  --color-input-bordered-text: #6c6f85 !important;
+  --color-input-default: #dce0e8 !important;
+  --color-input-helper-text: #7c7f93 !important;
+  --color-input-hover: #4c4f69 !important;
+  --color-input-pressed: #4c4f69 !important;
+  --color-input-radio: #9ca0b0 !important;
+  --color-input-radio-hover: #6c6f85 !important;
+  --color-input-search-yellow-gradient: #df8e1d !important;
+  --color-input-secondary: #eff1f5 !important;
+  --color-input-secondary-hover: #eff1f5 !important;
+  --color-input-secondary-text: #4c4f69 !important;
+  --color-input-text: #4c4f69 !important;
+  --color-interactive-android-focused: rgba(76, 79, 105, 0.12) !important;
+  --color-interactive-android-hover: rgba(76, 79, 105, 0.04) !important;
+  --color-interactive-background-disabled: #acb0be !important;
+  --color-interactive-content-disabled: #9ca0b0 !important;
+  --color-interactive-focused: #04a5e5 !important;
+  --color-interactive-pressed: #4c4f69 !important;
+  --color-inverted-interactive-background-disabled: #dce0e8 !important;
+  --color-inverted-interactive-content-disabled: #9ca0b0 !important;
+  --color-inverted-interactive-pressed: #dce0e8 !important;
+  --color-inverted-neutral-background: #acb0be !important;
+  --color-inverted-neutral-background-hover: #acb0be !important;
+  --color-inverted-neutral-border: #dce0e8 !important;
+  --color-inverted-neutral-content: #7c7f93 !important;
+  --color-inverted-neutral-content-strong: #7c7f93 !important;
+  --color-inverted-secondary-background: #acb0be !important;
+  --color-inverted-secondary-background-hover: #acb0be !important;
+  --color-inverted-secondary-background-selected: #acb0be !important;
+  --color-inverted-secondary-onBackground: #dce0e8 !important;
+  --color-inverted-secondary-plain: #7c7f93 !important;
+  --color-inverted-secondary-plain-hover: #7c7f93 !important;
+  --color-label-default: #9ca0b0 !important;
+  --color-media-background: #dce0e8 !important;
+  --color-media-background-hover: #dce0e8 !important;
+  --color-media-background-selected: #dce0e8 !important;
+  --color-media-border-selected: #4c4f69 !important;
+  --color-media-border-weak: #4c4f69 !important;
+  --color-media-onBackground: #acb0be !important;
+  --color-media-onBackground-disabled: #acb0be !important;
+  --color-media-onBackground-weak: #acb0be !important;
+  --color-media-onbackground: #acb0be !important;
+  --color-media-onbackground-disabled: #acb0be !important;
+  --color-media-onbackground-weak: #acb0be !important;
+  --color-neutral-background: #eff1f5 !important;
+  --color-neutral-background-canvas: #e6e9ef !important;
+  --color-neutral-background-container: #e6e9ef !important;
+  --color-neutral-background-container-hover: #e6e9ef !important;
+  --color-neutral-background-container-strong: #e6e9ef !important;
+  --color-neutral-background-container-strong-hover: #eff1f5 !important;
+  --color-neutral-background-gilded: #e6e9ef !important;
+  --color-neutral-background-gilded-hover: #e6e9ef !important;
+  --color-neutral-background-highlighted: #e6e9ef !important;
+  --color-neutral-background-highlighted-strong: #eff1f5 !important;
+  --color-neutral-background-hover: #ccd0da !important;
+  --color-neutral-background-medium: #ccd0da !important;
+  --color-neutral-background-pinned: #dce0e8 !important;
+  --color-neutral-background-selected: #ccd0da !important;
+  --color-neutral-background-strong: #dce0e8 !important;
+  --color-neutral-background-strong-hover: #e6e9ef !important;
+  --color-neutral-background-weak: #e6e9ef !important;
+  --color-neutral-background-weak-hover: #ccd0da !important;
+  --color-neutral-border: #bcc0cc !important;
+  --color-neutral-border-divider: #eff1f5 !important;
+  --color-neutral-border-medium: #bcc0cc !important;
+  --color-neutral-border-strong: #acb0be !important;
+  --color-neutral-border-weak: #ccd0da !important;
+  --color-neutral-content: #4c4f69 !important;
+  --color-neutral-content-disabled: #9ca0b0 !important;
+  --color-neutral-content-strong: #4c4f69 !important;
+  --color-neutral-content-weak: #6c6f85 !important;
+  --color-offline: #bcc0cc !important;
+  --color-online: #40a02b !important;
+  --color-opacity-08: #dce0e8 !important;
+  --color-opacity-50: #4c4f69 !important;
+  --color-pizzaRed: #d20f39 !important;
+  --color-plain-inverted-onBackground: #dce0e8 !important;
+  --color-plain-onBackground: #acb0be !important;
+  --color-primary: #1e66f5 !important;
+  --color-primary-background: #eff1f5 !important;
+  --color-primary-background-highlighted: #e6e9ef !important;
+  --color-primary-background-hover: #acb0be !important;
+  --color-primary-background-selected: rgba(30, 102, 245, 0.3) !important;
+  --color-primary-border: #bcc0cc !important;
+  --color-primary-border-hover: #4c4f69 !important;
+  --color-primary-hover: #7287fd !important;
+  --color-primary-onBackground: #dce0e8 !important;
+  --color-primary-onBackground-selected: #dce0e8 !important;
+  --color-primary-plain: #4c4f69 !important;
+  --color-primary-plain-hover: #4c4f69 !important;
+  --color-primary-plain-selected: #6c6f85 !important;
+  --color-primary-plain-visited: #8839ef !important;
+  --color-primary-switchBackground: #ccd0da !important;
+  --color-primary-switchBackground-hover: #ccd0da !important;
+  --color-primary-switchBackground-selected: #acb0be !important;
+  --color-primary-switchBackground-selected-hover: #acb0be !important;
+  --color-primary-visited: #8839ef !important;
+  --color-primarynext-background: #acb0be !important;
+  --color-primarynext-background-hover: #acb0be !important;
+  --color-primarynext-border: #4c4f69 !important;
+  --color-primarynext-border-hover: #4c4f69 !important;
+  --color-primarynext-onBackground: #dce0e8 !important;
+  --color-primarynext-plain: #1e66f5 !important;
+  --color-primarynext-plain-hover: #7287fd !important;
+  --color-primarynext-plain-selected: #6c6f85 !important;
+  --color-primarynext-plain-visited: #8839ef !important;
+  --color-scrim: #dce0e8 !important;
+  --color-scrim-background: #dce0e8 !important;
+  --color-scrim-background-strong: #dce0e8 !important;
+  --color-scrim-strong: #dce0e8 !important;
+  --color-secondary: #6c6f85 !important;
+  --color-secondary-background: #ccd0da !important;
+  --color-secondary-background-hover: #bcc0cc !important;
+  --color-secondary-background-selected: #ccd0da !important;
+  --color-secondary-border: #ccd0da !important;
+  --color-secondary-hover: #4c4f69 !important;
+  --color-secondary-onBackground: #acb0be !important;
+  --color-secondary-plain: #5c5f77 !important;
+  --color-secondary-plain-hover: #4c4f69 !important;
+  --color-secondary-plain-weak: #7c7f93 !important;
+  --color-secondary-weak: #9ca0b0 !important;
+  --color-shimmer-background: #acb0be !important;
+  --color-success-background: rgba(64, 160, 43, 0.22) !important;
+  --color-success-background-highlighted: #e6e9ef !important;
+  --color-success-background-hover: rgba(64, 160, 43, 0.22) !important;
+  --color-success-content: #40a02b !important;
+  --color-success-hover: #40a02b !important;
+  --color-success-onBackground: #acb0be !important;
+  --color-success-plain: #40a02b !important;
+  --color-success-plain-hover: #40a02b !important;
+  --color-switch-input-background-checked: #acb0be !important;
+  --color-switch-input-background-checked-disabled: #acb0be !important;
+  --color-switch-input-background-checked-hover: #acb0be !important;
+  --color-switch-input-background-default: #ccd0da !important;
+  --color-switch-input-background-default-disabled: #acb0be !important;
+  --color-switch-input-background-default-hover: #ccd0da !important;
+  --color-switch-input-background-disabled: #dce0e8 !important;
+  --color-switch-input-background-handle: #acb0be !important;
+  --color-switch-input-background-handle-disabled: #eff1f5 !important;
+  --color-switch-input-background-hover: #eff1f5 !important;
+  --color-switch-input-background-pressed-scrim: #acb0be !important;
+  --color-tags-admin-background: rgba(254, 100, 11, 0.22) !important;
+  --color-tags-admin-content: #fe640b !important;
+  --color-tags-admin-content-weaker: #fe640b !important;
+  --color-tags-app-background: #eff1f5 !important;
+  --color-tags-app-content: #7c7f93 !important;
+  --color-tags-app-content-weaker: #7c7f93 !important;
+  --color-tags-author-background: rgba(30, 102, 245, 0.22) !important;
+  --color-tags-author-content: #7287fd !important;
+  --color-tags-author-content-weaker: #7287fd !important;
+  --color-tags-author-media-content-weaker: #7287fd !important;
+  --color-tags-brand-background: rgba(254, 100, 11, 0.22) !important;
+  --color-tags-brand-content: #fe640b !important;
+  --color-tags-brand-content-weaker: #fe640b !important;
+  --color-tags-brand-media-content-weaker: #fe640b !important;
+  --color-tags-caution-background: #eff1f5 !important;
+  --color-tags-caution-content: #df8e1d !important;
+  --color-tags-caution-content-weaker: #df8e1d !important;
+  --color-tags-caution-media-content-weaker: #df8e1d !important;
+  --color-tags-danger-background: rgba(210, 15, 57, 0.22) !important;
+  --color-tags-danger-content: #fe640b !important;
+  --color-tags-danger-content-weaker: #fe640b !important;
+  --color-tags-danger-media-content-weaker: #fe640b !important;
+  --color-tags-moderator-background: #eff1f5 !important;
+  --color-tags-moderator-content: #40a02b !important;
+  --color-tags-moderator-content-weaker: #40a02b !important;
+  --color-tags-moderator-media-content-weaker: #40a02b !important;
+  --color-tags-neutral-background: #eff1f5 !important;
+  --color-tags-neutral-content: #7c7f93 !important;
+  --color-tags-neutral-content-weaker: #7c7f93 !important;
+  --color-tags-nsfw-background: rgba(234, 118, 203, 0.22) !important;
+  --color-tags-nsfw-content: #ea76cb !important;
+  --color-tags-nsfw-content-weaker: #ea76cb !important;
+  --color-tags-nsfw-media-content-weaker: #ea76cb !important;
+  --color-tags-success-background: #eff1f5 !important;
+  --color-tags-success-content: #40a02b !important;
+  --color-tags-success-content-weaker: #40a02b !important;
+  --color-tags-success-media-content-weaker: #40a02b !important;
+  --color-tags-verified-background: #eff1f5 !important;
+  --color-tags-verified-content: #7c7f93 !important;
+  --color-tags-verified-content-weaker: #7c7f93 !important;
+  --color-tone-1: #4c4f69 !important;
+  --color-tone-2: #6c6f85 !important;
+  --color-tone-3: #8c8fa1 !important;
+  --color-tone-4: #bcc0cc !important;
+  --color-tone-5: #ccd0da !important;
+  --color-tone-6: #e6e9ef !important;
+  --color-tone-7: #eff1f5 !important;
+  --color-tooltip-bg-inverted: #8c8fa1 !important;
+  --color-tooltip-bg-neutral: #e6e9ef !important;
+  --color-tooltip-bg-primary: #5c5f77 !important;
+  --color-tooltip-text-inverted: #7c7f93 !important;
+  --color-tooltip-text-neutral: #7c7f93 !important;
+  --color-tooltip-text-primary: #7c7f93 !important;
+  --color-transparent-background-hover: #bcc0cc !important;
+  --color-ui-canvas: #dce0e8 !important;
+  --color-ui-modalbackground: #e6e9ef !important;
+  --color-upvote-background: rgba(254, 100, 11, 0.22) !important;
+  --color-upvote-background-disabled: rgba(254, 100, 11, 0.22) !important;
+  --color-upvote-background-hover: rgba(254, 100, 11, 0.22) !important;
+  --color-upvote-content: rgba(254, 100, 11, 0.22) !important;
+  --color-upvote-content-weak: rgba(254, 100, 11, 0.22) !important;
+  --color-upvote-disabled: rgba(254, 100, 11, 0.22) !important;
+  --color-upvote-onBackground: #acb0be !important;
+  --color-upvote-onStrongScrim: #fe640b !important;
+  --color-upvote-onStrongScrim-disabled: rgba(254, 100, 11, 0.3) !important;
+  --color-upvote-onStrongScrim-weaker: rgba(254, 100, 11, 0.22) !important;
+  --color-upvote-plain: #fe640b !important;
+  --color-upvote-plain-disabled: #9ca0b0 !important;
+  --color-upvote-plain-weaker: rgba(254, 100, 11, 0.22) !important;
+  --color-warning-background: rgba(223, 142, 29, 0.3) !important;
+  --color-warning-background-hover: #df8e1d !important;
+  --color-warning-content: #df8e1d !important;
+  --color-warning-content-hover: #df8e1d !important;
+  --color-warning-onBackground: #dce0e8 !important;
+  --posts-wide-width: 100%;
+  --header-community-width: 100%;
+  --width-right-sidebar: 316px;
+  --segment-comments-color: #ffffff0d;
+  --count-posts-size: 2rem;
+  --header-height-factor: 0px;
+  --color-avatar-gradient: #1e66f5 !important;
+  --color-global-focus: #bcc0cc !important;
+  --shreddit-color-wordmark: #1e66f5 !important;
+  --shreddit-content-background: #eff1f5 !important;
+  --shreddit-content-background-selected: #ccd0da !important;
+}
+:root {
+  --posts-wide-width: 100%;
+  --header-community-width: 100%;
+  --width-right-sidebar: 316px;
+  --segment-comments-color: #ffffff0d;
+  --count-posts-size: 2rem;
+}
+.community-banner {
+  --header-height-factor: 0px;
+}
+:root,
+html,
+body,
+body * {
+  --radius-5: 0px !important;
+  --radius-md: 0px !important;
+  --radius-full: 0px !important;
+}
+:root:root,
+:root:root *,
+:root:root *::before,
+:root:root *::after {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+:root:root::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-corner,
+:root:root *::-webkit-slider-thumb,
+:root:root *::-webkit-slider-runnable-track,
+:root:root *::-webkit-progress-bar,
+:root:root *::-webkit-progress-value,
+:root:root *::-moz-range-thumb,
+:root:root *::-moz-range-track,
+:root:root *::-moz-progress-bar,
+:root:root *::file-selector-button {
+  border-radius: 0 !important;
+}
+faceplate-text-input,
+faceplate-form,
+faceplate-dropdown-menu,
+auth-flow-modal,
+shreddit-async-loader {
+  background-color: transparent !important;
+  color: #4c4f69 !important;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+textarea,
+[contenteditable]:not([contenteditable="false"]) {
+  background-color: transparent !important;
+  color: #4c4f69 !important;
+  caret-color: #1e66f5 !important;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #6c6f85 !important;
+  opacity: 1 !important;
+}
+:where(a, button, [role="button"], input, textarea, [contenteditable], [tabindex]):focus-visible {
+  outline: 2px solid #7287fd !important;
+  outline-offset: 1px !important;
+}
+html,
+body,
+shreddit-app,
+:is(#main-content, .main-container, .subgrid-container, .sidebar-grid, #left-sidebar-container, #right-sidebar-container, .right-sidebar-container) {
+  background-color: #eff1f5 !important;
+  color: #4c4f69 !important;
+}
+:is(reddit-header-large, reddit-header-small, .masthead, #reddit-header, [data-testid="reddit-header"], shreddit-app > header) {
+  background-color: #e6e9ef !important;
+  color: #4c4f69 !important;
+  border-color: #ccd0da !important;
+}
+:is(reddit-sidebar-nav, #left-sidebar-container, .left-sidebar-container, [data-testid="left-sidebar"], nav[aria-label="Primary"]) {
+  background-color: #e6e9ef !important;
+  color: #4c4f69 !important;
+  border-color: #ccd0da !important;
+}
+:is(#right-sidebar-container, .right-sidebar-container, .right-sidebar) {
+  background-color: #eff1f5 !important;
+  border-color: #ccd0da !important;
+}
+:is(#right-sidebar-container, .right-sidebar-container) :is(section, .bg-neutral-background, .bg-neutral-background-weak, faceplate-card) {
+  background-color: #ccd0da !important;
+  color: #4c4f69 !important;
+  border-color: #bcc0cc !important;
+}
+:is(nav, reddit-sidebar-nav, [role="navigation"]) :is(a, button, [role="menuitem"]):hover {
+  background-color: #ccd0da !important;
+  color: #7287fd !important;
+  border-radius: 0 !important;
+}
+:is(nav, reddit-sidebar-nav, [role="navigation"]) :is([aria-current="page"], [aria-selected="true"], [data-selected="true"]) {
+  color: #8839ef !important;
+  background-color: #ccd0da !important;
+  border-radius: 0 !important;
+}
+:is(shreddit-post, article:has(> shreddit-post), post-consume-tracker, shreddit-feed, community-highlight-carousel, faceplate-card) {
+  color: #4c4f69 !important;
+  border-color: #ccd0da !important;
+}
+:is(shreddit-post, article:has(> shreddit-post), .feed-card, [data-testid="post-container"]) {
+  background-color: #eff1f5 !important;
+  border-color: #ccd0da !important;
+}
+:is(shreddit-post, [data-testid="post-container"]):hover {
+  background-color: #e6e9ef !important;
+}
+:is(shreddit-post, article, shreddit-comment) :is(a[href*="/r/"], a[href*="/user/"], a[href*="/u/"]) {
+  color: #7287fd !important;
+  background: transparent !important;
+}
+:is(shreddit-post, article, shreddit-comment) :is(a[href*="/r/"], a[href*="/user/"], a[href*="/u/"]):hover {
+  color: #8839ef !important;
+  background: transparent !important;
+}
+:is(shreddit-post, post-consume-tracker) :is(h1, h2, h3, [slot="title"]) {
+  color: #4c4f69 !important;
+}
+:is(.community-banner, .community-header, [data-testid="community-banner"]) {
+  border-color: #ccd0da !important;
+}
+:is(#comment-tree, shreddit-comment-tree, shreddit-comment, .comment-tree, [data-testid="comment-tree"], [id="comments"], .comment-section) {
+  --color-neutral-background: #e6e9ef !important;
+  --shreddit-content-background: #e6e9ef !important;
+  --segment-comments-color: #ffffff0d !important;
+  background-color: #e6e9ef !important;
+  border-color: #ccd0da !important;
+  color: #4c4f69 !important;
+}
+:is(shreddit-comment, .comment, [data-testid="comment"]) {
+  background-color: #e6e9ef !important;
+  color: #4c4f69 !important;
+  border-color: #ccd0da !important;
+}
+:is(shreddit-comment, .comment, [data-testid="comment"]):hover {
+  background-color: #ccd0da !important;
+  border-radius: 0 !important;
+}
+:is(shreddit-comment, .comment, [data-testid="comment"]) :is(a[href*="/user/"], a[href*="/u/"], [slot="authorName"], [slot="author-name"], [data-testid*="author"], .author, .comment-author, [data-testid="comment-author"]) {
+  color: #4c4f69 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+:is(shreddit-comment, .comment, [data-testid="comment"]) :is(a[href*="/user/"], a[href*="/u/"], [slot="authorName"], [slot="author-name"], [data-testid*="author"], .author, .comment-author, [data-testid="comment-author"]):hover {
+  color: #7287fd !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+:is(shreddit-comment, .comment, [data-testid="comment"]) :is(time, [data-testid*="timestamp"], [slot="timestamp"], .comment-meta) {
+  color: #6c6f85 !important;
+}
+:is(shreddit-comment-tree, shreddit-comment, .comment-tree) :is([data-testid*="thread-line"], .threadline, .comment-threadline, .comment-branch, [class*="border-l"]) {
+  border-color: #bcc0cc !important;
+}
+:is(reddit-search-bar, #reddit-search-bar, #search-input, [role="searchbox"], [role="textbox"], shreddit-composer, shreddit-comment-composer, comment-composer-host) {
+  color: #4c4f69 !important;
+  background-color: #ccd0da !important;
+  border-color: #bcc0cc !important;
+  border-radius: 0 !important;
+  caret-color: #8839ef !important;
+}
+:is([role="menu"], [role="listbox"], [role="dialog"], [role="alertdialog"], [role="tooltip"], faceplate-menu, faceplate-dialog, faceplate-dropdown-menu, shreddit-async-loader[loading="lazy"] + [role="dialog"], [data-testid="search-dropdown"]) {
+  background-color: #ccd0da !important;
+  color: #4c4f69 !important;
+  border: 1px solid #bcc0cc !important;
+  border-radius: 0 !important;
+}
+:is([role="menuitem"], [role="option"], [role="tab"], [data-testid*="menu-item"]):hover,
+:is([role="menuitem"], [role="option"], [role="tab"])[aria-selected="true"] {
+  background-color: #bcc0cc !important;
+  color: #4c4f69 !important;
+  border-radius: 0 !important;
+}
+:is([data-testid*="notification-count"], [data-testid*="unread-count"], .notification-badge, [class*="notification-count"]) {
+  color: #ffffff !important;
+}
+:where(hr, [role="separator"]) {
+  border-color: #ccd0da !important;
+}
+#reddit-logo circle[fill="#FF4500"] {
+  fill: #1e66f5 !important;
+}
+#reddit-logo path[fill="#FFF"] {
+  fill: #dce0e8 !important;
+}
+reddit-header-large reddit-search-large::before,
+reddit-header-large reddit-search-large::after {
+  background: linear-gradient(#eff1f5, #eff1f5) padding-box, linear-gradient(90deg, #1e66f5, #1e66f5) border-box !important;
+}
+shreddit-gallery-carousel .text-primary-onBackground {
+  color: #4c4f69 !important;
+}
+shreddit-gallery-carousel .text-coolgray-350 {
+  color: #5c5f77 !important;
+}
+html {
+  scrollbar-color: #acb0be #dce0e8 !important;
+}
+::-webkit-scrollbar {
+  background-color: #dce0e8 !important;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #acb0be !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #bcc0cc !important;
+}
+code,
+kbd,
+samp,
+pre {
+  background-color: #dce0e8 !important;
+  color: #179299 !important;
+  box-shadow: inset 0 0 0 1px #ccd0da !important;
+}
+table,
+thead,
+tbody,
+tr,
+th,
+td {
+  border-color: #bcc0cc !important;
+}
+th {
+  background-color: #e6e9ef !important;
+  color: #4c4f69 !important;
+}
+blockquote {
+  border-color: #bcc0cc !important;
+  color: #5c5f77 !important;
+}
+hr {
+  border-color: #ccd0da !important;
+}
+::selection {
+  background-color: rgba(30, 102, 245, 0.35) !important;
+  color: #4c4f69 !important;
+}
+code,
+pre,
+kbd,
+samp,
+pre [contenteditable],
+code [contenteditable],
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="tel"],
+input[type="number"] {
+  font-family: "Maple Mono NF CN", "Maple Mono NF", "Maple Mono CN", "Maple Mono", "Maple Mono NL", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC", "Sarasa Mono SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Malgun Gothic", monospace !important;
+}

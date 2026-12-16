@@ -9,21 +9,33 @@
       "strict_min_version": "128.0"
     }
   },
-  "permissions": [
-    "theme",
-    "nativeMessaging",
-    "storage",
-    "tabs",
-    "scripting"
-  ],
+  "permissions": ["theme", "nativeMessaging", "storage", "scripting"],
   "host_permissions": [
-    "https://github.com/*",
+    "https://*.chat.google.com/*",
+    "https://*.chatgpt.com/*",
+    "https://*.claude.ai/*",
+    "https://*.claude.com/*",
+    "https://*.dictionary.cambridge.org/*",
+    "https://*.facebook.com/*",
+    "https://*.gemini.google.com/*",
     "https://*.github.com/*",
-    "https://senglish.net/*",
+    "https://*.gmail.google.com/*",
+    "https://*.mail.google.com/*",
+    "https://*.meet.google.com/*",
+    "https://*.messenger.com/*",
+    "https://*.news.ycombinator.com/*",
+    "https://*.reddit.com/*",
     "https://*.senglish.net/*",
-    "https://example.com/*",
-    "https://*.example.com/*"
+    "https://*.tiktok.com/*",
+    "https://*.twitter.com/*",
+    "https://*.vietnamlinuxfamily.net/*",
+    "https://*.web.telegram.org/*",
+    "https://*.x.com/*",
+    "https://*.youtube.com/*",
+    "https://*.example.com/*",
+    "https://*.lite.cnn.com/*"
   ],
+  "optional_host_permissions": ["https://*/*"],
   "background": {
     "scripts": ["flavors.js", "theme-map.js", "background.js"]
   },

@@ -23,10 +23,11 @@
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
-import { connect, createServer } from "node:net";
+import { createServer } from "node:net";
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { checked, expect, expectTrue, note, onExit, ROOT, section, sleep, tempTree, track, waitFor } from "../../tools/native/lib/harness.mjs";
+import { checked, expect, expectTrue, note, onExit, ROOT, section, tempTree, track, waitFor } from "../../tools/native/lib/harness.mjs";
+import { CHROME_READY, chromeScript, marionette } from "../../tools/native/lib/marionette.mjs";
 
 const require = createRequire(import.meta.url);
 const { flavors } = require("../shared/flavors.json");
@@ -204,12 +205,18 @@ section("the sheet is the collection's own");
 // The measurement reads computed styles in the chrome context. `#urlbar` and its
 // children exist only once the address bar has been upgraded, which focusing it does —
 // the same thing a user does.
-const MEASURE = `return (() => {
+const MEASURE = `${CHROME_READY}
+return await (async () => {
   const w = Services.wm.getMostRecentWindow("navigator:browser");
   const d = w.document;
   const cs = (el) => (el ? getComputedStyle(el) : null);
   const rad = (el) => { const s = cs(el); return s ? s.borderRadius : "missing"; };
   const fam = (el) => { const s = cs(el); return s ? s.fontFamily : "missing"; };
+  const rendered = (el) => {
+    const range = d.createRange();
+    range.selectNodeContents(el);
+    return Array.from(InspectorUtils.getUsedFontFaces(range), face => ({ name: face.name, family: face.CSSFamilyName }));
+  };
   const rect = (el) => { if (!el) return "missing"; const r = el.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; };
   const pick = (...sels) => { for (const s of sels) { const el = d.querySelector(s); if (el) return el; } return null; };
   d.getElementById("urlbar").focus();
@@ -223,6 +230,8 @@ const MEASURE = `return (() => {
     for (const el of d.querySelectorAll(sel)) if (el.scrollWidth > el.clientWidth + 1) clipped.push(sel);
   }
   const result = {
+    version: Services.appinfo.version,
+    rendered: { tabLabel: rendered(tab.querySelector(".tab-label")) },
     tokens,
     radii: {
       tabBackground: rad(tab.querySelector(".tab-background")),
@@ -263,59 +272,20 @@ const MEASURE = `return (() => {
   // menupopup's own box is 0px while its items carry 4px, so the items are what rounds a
   // menu here, and they are what --menuitem-border-radius moves.
   const menu = d.getElementById("tabContextMenu");
+  const shown = new Promise(resolve => menu.addEventListener("popupshown", resolve, { once: true }));
+  menu.openPopup(tab, "after_start");
+  const openingState = menu.state;
+  await shown;
   try {
-    menu.openPopup(tab, "after_start");
     const item = menu.querySelector("menuitem");
-    result.menus = { state: menu.state, popup: rad(menu), item: rad(item), itemFont: fam(item) };
+    result.menus = { openingState, state: menu.state, popup: rad(menu), item: rad(item), itemFont: fam(item) };
+  } finally {
+    const hidden = new Promise(resolve => menu.addEventListener("popuphidden", resolve, { once: true }));
     menu.hidePopup();
-  } catch (error) {
-    result.menus = { state: "unavailable: " + error.message };
+    await hidden;
   }
   return JSON.stringify(result);
 })()`;
-
-function marionette(port, timeout) {
-  return new Promise((resolve, reject) => {
-    const deadline = Date.now() + timeout;
-    let buffer = "";
-    const waiters = [];
-    const attempt = () => {
-      const socket = connect(port, "127.0.0.1");
-      socket.once("error", () => {
-        if (Date.now() > deadline) return reject(new Error(`no Marionette on ${port}`));
-        setTimeout(attempt, 300);
-      });
-      socket.once("connect", () => {
-        socket.on("data", (chunk) => {
-          buffer += chunk;
-          for (;;) {
-            const colon = buffer.indexOf(":");
-            if (colon < 0) return;
-            const length = Number(buffer.slice(0, colon));
-            if (buffer.length < colon + 1 + length) return;
-            const body = JSON.parse(buffer.slice(colon + 1, colon + 1 + length));
-            buffer = buffer.slice(colon + 1 + length);
-            waiters.shift()?.(body);
-          }
-        });
-        const read = () => new Promise((done) => waiters.push(done));
-        let id = 0;
-        const call = async (name, params) => {
-          const frame = JSON.stringify([0, ++id, name, params]);
-          socket.write(`${frame.length}:${frame}`);
-          const [, , error, result] = await read();
-          if (error) throw new Error(`${name}: ${error.message ?? JSON.stringify(error)}`);
-          return result;
-        };
-        read().then(async () => {
-          await call("WebDriver:NewSession", { capabilities: {} });
-          resolve({ call, close: () => socket.end() });
-        });
-      });
-    };
-    attempt();
-  });
-}
 
 // A measurement the browser never answers must fail the gate, not hang it: a browser
 // under memory pressure can leave a chrome-context script without a reply.
@@ -328,13 +298,7 @@ const withDeadline = (promise, ms, what) => {
   return Promise.race([promise, deadline]).finally(() => clearTimeout(timeout));
 };
 
-async function evaluate(client, script, ms = 30000) {
-  const measurement = (async () => {
-    await client.call("Marionette:SetContext", { value: "chrome" });
-    return parse((await client.call("WebDriver:ExecuteScript", { script: script, args: [] })).value);
-  })();
-  return withDeadline(measurement, ms, "the chrome measurement");
-}
+const evaluate = chromeScript;
 
 // `firefox` is a wrapper script, so the process this file spawns is not the browser: a
 // launch that is interrupted must be killed as a *group*, or the real browser stays
@@ -388,7 +352,6 @@ async function launch(name, port, prepare) {
   client.close();
   browserGroup(child);
   browsers.splice(browsers.indexOf(child), 1);
-  await sleep(400);
   return measured;
 }
 
@@ -399,6 +362,8 @@ const after = await launch("sheet", ports[1], (profile) => {
   const result = run("chrome", "install", "--profile", profile);
   if (result.code !== 0) throw new Error(`the installer refused its own profile: ${result.stderr}`);
 });
+note(`measured baseline: ${JSON.stringify(baseline)}`);
+note(`measured installed sheet: ${JSON.stringify(after)}`);
 note(`baseline sheet absent, after installed by \`catpuccin-stylus chrome install\``);
 
 {
@@ -408,18 +373,18 @@ note(`baseline sheet absent, after installed by \`catpuccin-stylus chrome instal
   expectTrue("the baseline is a round chrome", stillRound.length > 0, `${stillRound.length} non-zero radius token(s)`);
   const round = Object.entries(after.tokens).filter(([name, value]) => !squared(value) && !circles.includes(name));
   expect(`every radius token is squared (${round.length} left)`, round.map(([name, value]) => `${name}: ${value}`).join(", "), "");
-  for (const circle of circles) {
-    expect(`${circle} stays a circle`, after.tokens[circle], "9999px");
+  for (const circle of circles.filter(name => name in baseline.tokens)) {
+    expect(`${circle} stays a circle`, after.tokens[circle], baseline.tokens[circle]);
   }
 }
 
 {
-  const moved = [];
   for (const surface of ["tabBackground", "backIcon", "newTabIcon", "urlbarBackground", "urlbarInput", "sidebarBox"]) {
-    expectTrue(`${surface} was round before the install`, baseline.radii[surface] !== "0px", baseline.radii[surface]);
+    expectTrue(`${surface} exists before the install`, baseline.radii[surface] !== "missing", baseline.radii[surface]);
     expect(`${surface} is square after it`, after.radii[surface], "0px");
   }
-  expect("the menu opens for the measurement", baseline.menus.state, "showing");
+  expect("the menu is fully open for the measurement", baseline.menus.state, "open");
+  expect("the installed menu is fully open too", after.menus.state, "open");
   expect("in this build the menupopup box is already square", baseline.menus.popup, "0px");
   expectTrue("the menu items are what rounds a menu", baseline.menus.item !== "0px", baseline.menus.item);
   expect("the menu item is square after it", after.menus.item, "0px");
@@ -444,6 +409,11 @@ note(`baseline sheet absent, after installed by \`catpuccin-stylus chrome instal
     expectTrue(`chrome font ${surface} is the Maple stack`, after.fonts[surface].startsWith('"Maple Mono NF CN"') || after.fonts[surface].startsWith("Maple Mono NF CN"), after.fonts[surface].slice(0, 40));
   }
   expectTrue("the menu item takes the Maple stack too", after.menus.itemFont.includes("Maple Mono NF CN"), after.menus.itemFont.slice(0, 40));
+  note(`browser version: ${after.version}`);
+  for (const [surface, faces] of Object.entries(after.rendered)) {
+    expectTrue(`chrome ${surface} actually renders Maple`, faces.some(face => face.family === "Maple Mono NF CN"), JSON.stringify(faces));
+    note(`rendered ${surface}: ${JSON.stringify(faces)}`);
+  }
 }
 
 // --- 3b. the same declarations without `!important` ---------------------------
@@ -499,13 +469,17 @@ section("the live browser: the sheet and the Theme API together");
 
 const live = await marionette(MARIONETTE_PORT, 30000);
 
-const LIVE_MEASURE = `return (() => {
+const LIVE_MEASURE = `${CHROME_READY}
+return (() => {
   const w = Services.wm.getMostRecentWindow("navigator:browser");
   const d = w.document;
   const cs = (el) => (el ? getComputedStyle(el) : null);
   const pick = (...sels) => { for (const s of sels) { const el = d.querySelector(s); if (el) return el; } return null; };
   d.getElementById("urlbar").focus();
+  const range = d.createRange();
+  range.selectNodeContents(w.gBrowser.selectedTab.querySelector(".tab-label"));
   return JSON.stringify({
+    rendered: Array.from(InspectorUtils.getUsedFontFaces(range), face => ({ name: face.name, family: face.CSSFamilyName })),
     painted: {
       toolbar: cs(pick("#nav-bar")) ? cs(pick("#nav-bar")).backgroundColor : "missing",
       tab: cs(pick(".tab-background")) ? cs(pick(".tab-background")).backgroundColor : "missing",
@@ -533,12 +507,13 @@ for (const flavor of NAMES) {
   const palette = flavors[flavor];
   const switched = run("set", flavor, "--socket", daemonSocket);
   if (switched.code !== 0) throw new Error(`set ${flavor}: ${switched.stderr}`);
+  const started = performance.now();
   const want = { toolbar: palette.base, tab: palette.surface0, sidebar: palette.mantle };
   const seen = await waitFor(
     `the chrome to paint ${flavor}`,
     async () => {
       const measured = await evaluate(live, LIVE_MEASURE);
-      return measured.painted.toolbar === paint(want.toolbar) ? measured : null;
+      return Object.entries(want).every(([surface, hex]) => measured.painted[surface] === paint(hex)) ? measured : null;
     },
     4000,
     150,
@@ -549,7 +524,8 @@ for (const flavor of NAMES) {
   const square = Object.entries(seen.radii).filter(([, value]) => value !== "0px");
   expect(`${flavor} chrome still square after the switch`, square.map(([name, value]) => `${name}: ${value}`).join(", "), "");
   expectTrue(`${flavor} chrome still on the Maple stack`, seen.font.includes("Maple Mono NF CN"), seen.font.slice(0, 40));
-  note(`${flavor}: no restart, revision switched live`);
+  expectTrue(`${flavor} live tab actually renders Maple`, seen.rendered.some(face => face.family === "Maple Mono NF CN"), JSON.stringify(seen.rendered));
+  note(`${flavor}: no restart, all three chrome surfaces converged in ${(performance.now() - started).toFixed(1)}ms after CLI acknowledgement`);
 }
 
 {
@@ -559,7 +535,9 @@ for (const flavor of NAMES) {
     "the chrome to paint mocha again",
     async () => {
       const measured = await evaluate(live, LIVE_MEASURE);
-      return measured.painted.toolbar === paint(flavors.mocha.base) ? measured : null;
+      return measured.painted.toolbar === paint(flavors.mocha.base) &&
+        measured.painted.tab === paint(flavors.mocha.surface0) &&
+        measured.painted.sidebar === paint(flavors.mocha.mantle) ? measured : null;
     },
     4000,
     150,

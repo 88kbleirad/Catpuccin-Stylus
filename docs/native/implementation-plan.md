@@ -202,7 +202,16 @@ because the daemon counts subscribers but cannot see which process a subscriber 
 * Exit: install → use → uninstall is one gate, and nothing outside the documented paths
   is touched.
 
-### Phase 20 — Distribution
+### Phase 20 — Production coverage and installed integration
+
+The product checkpoint requested before signing. See [coverage.md](coverage.md) and
+[evidence/phase-20/report.md](evidence/phase-20/report.md). It covers the 17 adapters,
+production host permissions, deterministic routing, live switching/recovery, installation
+rollback and Firefox 128/162 compatibility. Full installed-unit activation requires a
+real isolated user manager; a blocked environment is recorded as BLOCKED, never PASS.
+Signing and distribution remain deferred until this checkpoint is accepted.
+
+### Distribution — deferred
 
 * Objective: a user can install the signed extension and the native side without a
   checkout of this repository.
@@ -241,7 +250,8 @@ because the daemon counts subscribers but cannot see which process a subscriber 
 * **An add-on id is mandatory**: `browser_specific_settings.gecko.id`. It must be the
   same string the host manifest lists in `allowed_extensions`, and it must never change
   after release (a different id is a different add-on). The PoC uses
-  `catpuccin-stylus@local`; Phase 20 decides the permanent id and freezes it.
+  `catpuccin-stylus@local`; the deferred distribution phase decides the permanent id
+  and freezes it.
 * Consequence for the carry: the extension's `strict_min_version` and the `theme` /
   `scripting` API surface must be checked against the oldest Firefox the project
   supports, which is a Phase 17 deliverable, not an assumption.
@@ -319,7 +329,7 @@ authored. `state.json` is the user's file, and `config.json` doubly so.
 
 | risk | mitigation |
 | --- | --- |
-| a signed XPI is a human step (AMO account, review) and can block Phase 20 | the Phase 20 gate uses the self-distribution (unlisted) channel, which needs no review to produce a signed XPI; a public listing is optional |
+| a signed XPI requires an AMO account and signing service | signing is deferred beyond the production coverage checkpoint; distribution will evaluate the unlisted channel, with a public listing optional |
 | MV3 migration changes `insertCSS` semantics (`scripting` instead of `tabs`) | Phase 17 runs the Phase 13 gates again; the user-origin property is re-measured, not assumed |
 | `userChrome.css` is unsupported by Mozilla and can break between releases | flavour-agnostic, radii/font-only, backed up, and rolled back by one command |
 | per-user state is a behaviour change for per-profile users | documented in `CHANGELOG.md` and [state-management.md](state-management.md) §8; a profile is not a state boundary in this design |

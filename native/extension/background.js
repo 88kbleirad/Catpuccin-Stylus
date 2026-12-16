@@ -30,6 +30,9 @@ const CALL_TIMEOUT_MS = 5000;
 // The custom property the sheet stamps itself with. `:root` in a user-origin sheet wins
 // over any author rule, including an inline style, so the value read back is ours.
 const MARKER = "--catppuccin-stylus-sheet";
+// Session storage survives an event-page suspension and extension reload, while tab ids
+// remain valid. Keep only the current sheet per tab, never URLs or page content.
+const sheetKey = (tabId) => `sheet:${tabId}`;
 
 // --- session memory -----------------------------------------------------------
 // A background context does not survive a suspension, and inserted CSS does. Everything
@@ -94,6 +97,11 @@ const statusReport = async () => ({
   flavor: state.flavor,
   accent: state.accent,
   exclusions: state.exclusions,
+  permissions: {
+    declared: browser.runtime.getManifest().host_permissions ?? [],
+    optional: browser.runtime.getManifest().optional_host_permissions ?? [],
+    granted: (await browser.permissions.getAll()).origins ?? [],
+  },
   connected: Boolean(port),
   reconnects,
   recovered: !recovering,
@@ -176,13 +184,28 @@ const callHost = (message) =>
 // --- the per-tab decision -------------------------------------------------------
 const hostMatches = (domains, host) => (domains ?? []).some((domain) => host === domain || host.endsWith(`.${domain}`));
 
+// The extension may only paint a tab it holds a host permission for: a declared pattern is
+// an intent, and the browser is the authority on whether this profile granted it. The
+// production model is the collection's own adapters plus the generic sheet's domains; every
+// other site is an explicit opt-in (`optional_host_permissions`), so a tab outside it is a
+// stated refusal rather than an insertCSS that fails and is recorded as an error.
+// Cached per host because the answer changes only when a permission is granted or revoked,
+// and `permissions.contains` accepts a narrower pattern than the granted one.
+const permissionCache = new Map();
+const permitted = async (host) => {
+  if (permissionCache.has(host)) return permissionCache.get(host);
+  const granted = await browser.permissions.contains({ origins: [`https://${host}/*`] }).catch(() => false);
+  permissionCache.set(host, granted);
+  return granted;
+};
+
 // The host filters the payload by the daemon's policy; the extension refuses as well, so
 // a payload that reached it out of policy cannot paint anything.
 const adapterAllowed = (entry) => !(push.policy?.experimentalAdapters === "deny" && entry.status === "experimental");
 
 const codeFor = async (tab) => {
   if (!push) return { reason: "no styles pushed yet" };
-  if (!/^https?:/.test(tab.url ?? "")) return { reason: "not an http(s) tab" };
+  if (!/^https:/.test(tab.url ?? "")) return { reason: "not a permitted https tab" };
   let host;
   try {
     host = new URL(tab.url).hostname;
@@ -190,6 +213,7 @@ const codeFor = async (tab) => {
     return { reason: "not an http(s) tab" };
   }
   if (hostMatches(state.exclusions, host)) return { reason: "excluded" };
+  if (!(await permitted(host))) return { reason: `no host permission for ${host}` };
   const adapter = (push.adapters ?? []).find((entry) => hostMatches(entry.domains, host));
   if (adapter) {
     if (!adapterAllowed(adapter)) return { reason: `the policy keeps ${adapter.slug} out` };
@@ -223,9 +247,7 @@ const dropSheet = async (tabId, record) => {
     }
   }
   if (code) {
-    await browser.scripting
-      .removeCSS({ target: { tabId }, css: code, origin: "USER" })
-      .catch((error) => note(error, `removing ${record.flavor}/${record.slug} from tab ${tabId}`));
+    await browser.scripting.removeCSS({ target: { tabId }, css: code, origin: "USER" });
   }
   return { removed: Boolean(code), orphan };
 };
@@ -247,7 +269,8 @@ const applyToTab = async (tab) => {
     // The marker is the page's own account of what is in it: recording it as adopted is what
     // keeps a context that lost its memory from inserting a second copy.
     if (live) {
-      record = { ...live, code: undefined, adopted: true };
+      const saved = (await browser.storage.session.get(sheetKey(tab.id)))[sheetKey(tab.id)];
+      record = { ...live, code: saved?.identity === live.identity ? saved.code : undefined, adopted: true };
       adoption = `the page reported ${live.identity}`;
     } else {
       adoption = "the page reported no identity";
@@ -258,18 +281,32 @@ const applyToTab = async (tab) => {
 
   if (!wanted.code) {
     const dropped = await dropSheet(tab.id, record);
+    if (dropped.orphan) {
+      records.set(tab.id, record);
+      note("the old stylesheet cannot be removed; reload this tab to recover", `tab ${tab.id}`);
+      return { url: tab.url, applied: null, reason: "orphan stylesheet; reload required", removed: false };
+    }
     records.delete(tab.id);
-    if (dropped.orphan) note("the sheet on this tab came from a collection build that is no longer installed", `tab ${tab.id}`);
+    await browser.storage.session.remove(sheetKey(tab.id));
     return { url: tab.url, applied: null, reason: wanted.reason, removed: dropped.removed };
   }
   if (record && record.identity === wanted.identity) {
     // Adopted without bytes or inserted by this context: either way the page already
     // carries the sheet, and recording the bytes now makes the next removal exact.
     records.set(tab.id, { flavor: wanted.flavor, slug: wanted.slug, identity: wanted.identity, code: wanted.code, adopted: Boolean(record.adopted) });
+    if (record.adopted) await browser.storage.session.set({ [sheetKey(tab.id)]: { identity: wanted.identity, code: wanted.code } });
     return { url: tab.url, applied: wanted.slug, flavor: wanted.flavor, reason: "already current", inserted: false, adopted: Boolean(record.adopted) };
   }
 
   const dropped = await dropSheet(tab.id, record);
+  if (dropped.orphan) {
+    records.set(tab.id, record);
+    note("the old stylesheet cannot be removed; reload this tab to recover", `tab ${tab.id}`);
+    return { url: tab.url, applied: null, reason: "orphan stylesheet; reload required", inserted: false };
+  }
+  // Journal before inserting: a suspended context can recover the exact removal bytes
+  // even when generated CSS has changed since the host last pushed it.
+  await browser.storage.session.set({ [sheetKey(tab.id)]: { identity: wanted.identity, code: wanted.code } });
   await browser.scripting.insertCSS({ target: { tabId: tab.id }, css: wanted.code, origin: "USER" });
   records.set(tab.id, { flavor: wanted.flavor, slug: wanted.slug, identity: wanted.identity, code: wanted.code, adopted: false });
   inserts.set(tab.id, (inserts.get(tab.id) ?? 0) + 1);
@@ -286,7 +323,6 @@ const applyToTab = async (tab) => {
     recovering,
     adoption,
   });
-  if (dropped.orphan) note("the sheet on this tab came from a collection build that is no longer installed", `tab ${tab.id}`);
   return { url: tab.url, applied: wanted.slug, flavor: wanted.flavor, reloaded: false, replaced: dropped.removed, inserted: true };
 };
 
@@ -300,12 +336,18 @@ const schedule = (tabId) => {
     await sleep(BURST_MS);
     // `push` can be replaced or dropped while a pass sleeps; applyToTab reads it again, and a
     // pass that wakes up without one returns without touching a record.
-    const tab = await browser.tabs.get(tabId).catch(() => null);
-    if (!tab) {
-      records.delete(tabId);
-      return { tabId, reason: "the tab is gone" };
-    }
-    return applyToTab(tab);
+    let report;
+    let appliedPush;
+    do {
+      appliedPush = push;
+      const tab = await browser.tabs.get(tabId).catch(() => null);
+      if (!tab) {
+        records.delete(tabId);
+        return { tabId, reason: "the tab is gone" };
+      }
+      report = await applyToTab(tab);
+    } while (push !== appliedPush);
+    return report;
   })().finally(() => pendingTabs.delete(tabId));
   pendingTabs.set(tabId, pass);
   return pass;
@@ -375,10 +417,9 @@ const handle = async (message) => {
       // The daemon's history was lost or the host just met this context: what is in the
       // tabs cannot be assumed to match the records, so every pass asks the page again.
       if (push.resynced) recovering = true;
-      const tabs = await applyAllTabs();
-      // The push reached the tabs, which is what clears the badge: an error the user saw
-      // was about an earlier state.
+      // Clear earlier errors first, so an orphan found by this sweep stays visible.
       clearError();
+      const tabs = await applyAllTabs();
       return {
         type: "ack",
         request: message.request ?? null,
@@ -406,6 +447,18 @@ const handle = async (message) => {
     case "debug-open-tab": {
       const tab = await browser.tabs.create({ url: message.url, active: false });
       return { type: "debug", request: message.request ?? null, tabId: tab.id, url: tab.url };
+    }
+    case "debug-navigate": {
+      const tab = await browser.tabs.update(message.tabId, { url: message.url });
+      return { type: "debug", request: message.request ?? null, tabId: tab.id };
+    }
+    case "debug-window": {
+      const window = await browser.windows.create({ url: message.url });
+      return { type: "debug", request: message.request ?? null, windowId: window.id, tabId: window.tabs[0].id };
+    }
+    case "debug-close-tab": {
+      await browser.tabs.remove(message.tabId);
+      return { type: "debug", request: message.request ?? null };
     }
     case "debug-activate-tab": {
       await browser.tabs.update(message.tabId, { active: true });
@@ -520,6 +573,7 @@ const connect = () => {
     reconnectDelay = Math.min(reconnectDelay * 2, 15000);
     return;
   }
+  reconnects += 1;
   port.onMessage.addListener((message) => {
     reconnectDelay = 1000;
     // The host answers a css-for on the same port, so a reply to our own call is settled
@@ -561,13 +615,17 @@ const connect = () => {
 // record goes with it; the pass itself is debounced, which is what keeps a page that
 // loads in one burst from being walked twice.
 browser.tabs.onUpdated.addListener((tabId, changeInfo) => {
+  if (changeInfo.status === "loading") {
+    records.delete(tabId);
+    browser.storage.session.remove(sheetKey(tabId)).catch((error) => note(error, "forgetting a navigated sheet"));
+  }
   if (!push || changeInfo.status !== "complete") return;
-  records.delete(tabId);
   schedule(tabId).catch((error) => note(error, `tab ${tabId} after a navigation`));
 });
 browser.tabs.onRemoved.addListener((tabId) => {
   records.delete(tabId);
   inserts.delete(tabId);
+  browser.storage.session.remove(sheetKey(tabId)).catch((error) => note(error, "forgetting a closed tab"));
 });
 
 // Firefox keeps a non-persistent background alive while a native messaging port is open
@@ -577,6 +635,16 @@ browser.tabs.onRemoved.addListener((tabId) => {
 browser.runtime.onStartup.addListener(() => {
   records.clear();
   recovering = true;
+});
+// A permission granted (the status page's opt-in) or revoked changes which tabs may be
+// painted at all, so the answer is not cached and every tab is re-decided.
+browser.permissions.onAdded.addListener(() => {
+  permissionCache.clear();
+  applyAllTabs().catch((error) => note(error, "repainting after a permission was granted"));
+});
+browser.permissions.onRemoved.addListener(() => {
+  permissionCache.clear();
+  applyAllTabs().catch((error) => note(error, "repainting after a permission was removed"));
 });
 browser.runtime.onInstalled.addListener(() => {
   records.clear();

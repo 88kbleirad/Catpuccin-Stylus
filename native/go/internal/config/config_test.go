@@ -15,7 +15,7 @@ func TestDefaultsAreValid(t *testing.T) {
 	if err := defaults.Validate(); err != nil {
 		t.Fatalf("the defaults must be valid: %v", err)
 	}
-	if defaults.MaxClients != 16 || defaults.GenericFallback != config.FallbackOptIn || defaults.ExperimentalAdapters != config.ExperimentalAllow {
+	if defaults.MaxClients != 16 || defaults.GenericFallback != config.FallbackOptIn || defaults.ExperimentalAdapters != config.ExperimentalDeny {
 		t.Fatalf("unexpected defaults: %+v", defaults)
 	}
 	if defaults.IdleExit() != 0 {

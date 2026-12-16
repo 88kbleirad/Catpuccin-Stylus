@@ -9,6 +9,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 	"time"
@@ -65,6 +66,11 @@ type Record struct {
 	CreatedUserJS  bool   `json:"createdUserJS"`
 	AddedPref      bool   `json:"addedPref"`
 	PrefWasEnabled bool   `json:"prefWasEnabled"`
+	// Firefox persists user.js values into prefs.js at shutdown. Keep the original
+	// value (nil means absent) so removing our block also undoes that persistence.
+	PrefsJSCaptured bool    `json:"prefsJSCaptured,omitempty"`
+	PrefsJSValue    *bool   `json:"prefsJSValue,omitempty"`
+	UserJSBefore    *string `json:"userJSBefore,omitempty"`
 }
 
 // State is what the installer knows about one profile, before or after a change.
@@ -179,6 +185,9 @@ func install(dir string, sheet []byte, opts Options) (Result, error) {
 		record.CreatedUserJS = state.Record.CreatedUserJS
 		record.AddedPref = state.Record.AddedPref
 		record.PrefWasEnabled = state.Record.PrefWasEnabled
+		record.PrefsJSCaptured = state.Record.PrefsJSCaptured
+		record.PrefsJSValue = state.Record.PrefsJSValue
+		record.UserJSBefore = state.Record.UserJSBefore
 	}
 
 	upToDate := state.Installed() && state.PrefEnabled && state.Record != nil && state.Record.Sheet == SheetHash()
@@ -212,6 +221,22 @@ func install(dir string, sheet []byte, opts Options) (Result, error) {
 		_, statErr := os.Stat(layout.userJS)
 		if errors.Is(statErr, fs.ErrNotExist) {
 			record.CreatedUserJS = true
+		}
+		if !record.AddedPref {
+			prefs, err := readFileOr(filepath.Join(dir, "prefs.js"), "")
+			if err != nil {
+				return Result{}, err
+			}
+			record.PrefsJSCaptured = true
+			if value, ok := prefValue(prefs, Pref); ok {
+				enabled := value == "true"
+				record.PrefsJSValue = &enabled
+			}
+			before, err := readFileOr(layout.userJS, "")
+			if err != nil {
+				return Result{}, err
+			}
+			record.UserJSBefore = &before
 		}
 		record.AddedPref = true
 		action := "update"
@@ -296,6 +321,23 @@ func rollback(dir string, opts Options) (Result, error) {
 	if state.blockPresent() {
 		result.Changes = append(result.Changes, Change{Action: "update", Path: layout.userJS, Note: "remove " + Pref})
 	}
+	prefsPath := filepath.Join(dir, "prefs.js")
+	prefs, err := readFileOr(prefsPath, "")
+	if err != nil {
+		return Result{}, err
+	}
+	restoredPrefs := prefs
+	if value, ok := prefValue(prefs, Pref); record.AddedPref && ok && value == "true" {
+		// An explicit false written since installation is already the user's choice.
+		// Older schema-1 records lack a snapshot; AddedPref still proves we enabled it.
+		restoredPrefs = withoutPref(prefs, Pref)
+		if record.PrefsJSCaptured && record.PrefsJSValue != nil {
+			restoredPrefs += fmt.Sprintf("user_pref(%q, %t);\n", Pref, *record.PrefsJSValue)
+		}
+	}
+	if restoredPrefs != prefs {
+		result.Changes = append(result.Changes, Change{Action: "update", Path: prefsPath, Note: "restore " + Pref + " before Firefox persisted the managed value"})
+	}
 	if state.Record != nil {
 		result.Changes = append(result.Changes, Change{Action: "remove", Path: layout.record})
 	}
@@ -314,7 +356,12 @@ func rollback(dir string, opts Options) (Result, error) {
 		}
 	}
 	if state.blockPresent() {
-		if err := removeBlock(layout.userJS, record.CreatedUserJS); err != nil {
+		if err := removeBlock(layout.userJS, record.CreatedUserJS, record.UserJSBefore); err != nil {
+			return Result{}, err
+		}
+	}
+	if restoredPrefs != prefs {
+		if err := os.WriteFile(prefsPath, []byte(restoredPrefs), 0o644); err != nil {
 			return Result{}, err
 		}
 	}
@@ -555,7 +602,7 @@ func writeBlock(path string) error {
 
 // removeBlock drops the managed block. A user.js this tool created and that has
 // nothing else in it goes away with the block, so a rollback leaves no file behind.
-func removeBlock(path string, created bool) error {
+func removeBlock(path string, created bool, before *string) error {
 	text, err := readFileOr(path, "")
 	if err != nil {
 		return err
@@ -564,12 +611,15 @@ func removeBlock(path string, created bool) error {
 	if block == "" {
 		return nil
 	}
+	if before != nil && strings.TrimSpace(body) == strings.TrimSpace(*before) && !created {
+		return os.WriteFile(path, []byte(*before), 0o644)
+	}
 	body = strings.TrimRight(body, "\n")
 	if body == "" {
 		if created {
 			return os.Remove(path)
 		}
-		return nil
+		return os.WriteFile(path, nil, 0o644)
 	}
 	return os.WriteFile(path, []byte(body+"\n"), 0o644)
 }
@@ -593,21 +643,21 @@ func prefState(layout layout, block, body string) (enabled bool, source string, 
 	return false, "default", false
 }
 
-// prefValue finds the last `user_pref("name", value);` for a preference.
+// prefAssignment matches only a complete assignment to this preference, never a
+// comment or a different preference whose string value happens to mention its name.
+func prefAssignment(name string) *regexp.Regexp {
+	return regexp.MustCompile(`(?m)^[\t ]*user_pref\([\t ]*"` + regexp.QuoteMeta(name) + `"[\t ]*,[\t ]*(true|false)[\t ]*\);[^\r\n]*(?:\r?\n|$)`)
+}
+
+// prefValue finds the last boolean assignment for a preference.
 func prefValue(text, name string) (string, bool) {
-	found := ""
-	ok := false
-	for _, line := range strings.Split(text, "\n") {
-		line = strings.TrimSpace(line)
-		if !strings.HasPrefix(line, "user_pref(") || !strings.Contains(line, fmt.Sprintf("%q", name)) {
-			continue
-		}
-		_, rest, has := strings.Cut(line, ",")
-		if !has {
-			continue
-		}
-		value := strings.TrimSpace(strings.TrimSuffix(strings.TrimSpace(rest), ");"))
-		found, ok = strings.Trim(value, `"`), true
+	matches := prefAssignment(name).FindAllStringSubmatch(text, -1)
+	if len(matches) == 0 {
+		return "", false
 	}
-	return found, ok
+	return matches[len(matches)-1][1], true
+}
+
+func withoutPref(text, name string) string {
+	return prefAssignment(name).ReplaceAllString(text, "")
 }

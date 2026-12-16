@@ -98,7 +98,7 @@ expect("squareUI defaults on", initial.state.ui.squareUI, true);
 expect("typography defaults on", initial.state.ui.typography, true);
 expect("no exclusion by default", initial.state.exclusions.length, 0);
 expect("the policy travels with the state", initial.policy.genericFallback, "opt-in");
-expect("…including the experimental policy", initial.policy.experimentalAdapters, "allow");
+expect("…including the experimental policy (denied unless a policy allows it)", initial.policy.experimentalAdapters, "deny");
 expectMatch("the state carries a generation", initial.state.generation, /^[0-9a-f]{16}$/);
 
 // --- 3. validation: nothing invalid may change anything ----------------------
@@ -189,7 +189,7 @@ const hostB = openClient(box.socket);
   expect("subscriber B is at the same revision", hostB.lastEvent().revision, pushed.result.revision);
   expect("the event carries the whole state", hostA.lastEvent().state.theme.flavor, "frappe");
   expect("the event names the source", hostA.lastEvent().source, "cli");
-  expect("the event carries the policy too", hostA.lastEvent().policy.experimentalAdapters, "allow");
+  expect("the event carries the policy too", hostA.lastEvent().policy.experimentalAdapters, "deny");
 
   const before = hostA.events.length;
   for (let index = 0; index < 20; index += 1) await control.request("set-theme", { flavor: index % 2 ? "macchiato" : "mocha" });

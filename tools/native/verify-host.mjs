@@ -54,8 +54,18 @@ function readFrames(buffer) {
 // tests the default behaviour.
 const cleanEnv = { ...process.env, CATPPUCCIN_STYLUS_DEBUG: "", CATPPUCCIN_STYLUS_HOST_SOCKET: "", CATPPUCCIN_STYLUS_HOST_PROFILE: "" };
 
-async function runHost(args, { input = [], expectExit = 0, script } = {}) {
+async function runHost(args, { input = [], script } = {}) {
   const child = spawn(hostLink, args, { stdio: ["pipe", "pipe", "pipe"], env: cleanEnv });
+  // Register before writing input. close waits for stdout/stderr to drain;
+  // exit alone can race the final refusal frame on a loaded CI worker.
+  const completed = new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      child.kill("SIGKILL");
+      reject(new Error(`host did not close after EOF: ${args.join(" ")}`));
+    }, 5000);
+    child.once("error", (error) => { clearTimeout(timer); reject(error); });
+    child.once("close", (code) => { clearTimeout(timer); resolve(code); });
+  });
   const out = [];
   const err = [];
   child.stdout.on("data", (chunk) => out.push(chunk));
@@ -64,7 +74,7 @@ async function runHost(args, { input = [], expectExit = 0, script } = {}) {
   if (script) await script({ child, stdoutBuffer });
   for (const payload of input) child.stdin.write(frame(payload));
   child.stdin.end();
-  const code = await new Promise((resolve) => child.once("exit", resolve));
+  const code = await completed;
   return { code, stdout: stdoutBuffer(), stderr: err.join("") };
 }
 
@@ -81,6 +91,7 @@ section("1. every byte on stdout is a frame");
         { type: "get-state" },
         { type: "nope" },
         { not: "a message" },
+        "{not json",
       ],
     },
   );
@@ -194,7 +205,13 @@ section("7. the extension is Manifest V3, with the background Firefox actually r
   expect("the background is the event page", manifest.background.scripts.join(","), "flavors.js,theme-map.js,background.js");
   expectTrue("no service worker is declared", manifest.background.service_worker === undefined, "the pref is locked off in this build");
   expectTrue("the background is not persistent", manifest.background.persistent === undefined, "MV3 has no persistent background");
-  expect("host permissions are their own list", manifest.host_permissions.length, 6);
+  const routing = JSON.parse(readFileSync(join(REPO, "native", "shared", "routing.json"), "utf8"));
+  for (const domain of new Set(routing.adapters.flatMap((entry) => entry.domains))) {
+    expectTrue(`host permissions cover ${domain}`, manifest.host_permissions.some((pattern) => {
+      const host = pattern.replace(/^https:\/\/\*\./, "").replace(/\/\*$/, "");
+      return domain === host || domain.endsWith(`.${host}`);
+    }));
+  }
   expectTrue("api permissions carry scripting", manifest.permissions.includes("scripting"), "insertCSS needs it in MV3");
   expectTrue("api permissions carry no origin", manifest.permissions.every((entry) => !entry.includes("://")), "MV3 moved them out");
   expect("the toolbar surface exists", manifest.action.default_title, "Catppuccin Stylus");

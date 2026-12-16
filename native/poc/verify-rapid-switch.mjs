@@ -336,8 +336,8 @@ await waitUntil("the sheets to come back", async () => {
   expect("no error is outstanding", (await state()).badge, "");
   // about:blank is a tab this extension can never inject into, so the refusal is a real
   // failure rather than a message the terminal side sent and forgot.
-  const blank = (await state()).tabs.find((tab) => tab.url === "about:blank");
-  expectTrue("there is a tab the extension cannot touch", Boolean(blank?.id), `tab ${blank?.id}`);
+  const blank = { id: await openTab("about:blank") };
+  expectTrue("there is a tab the extension cannot touch", Boolean(blank.id), `tab ${blank.id}`);
   const refusal = await send({ type: "debug-eval", tabId: blank.id, file: ".probe-absent.js" });
   expect("the failure is refused with a reason", refusal.type, "error");
   const failed = await state();

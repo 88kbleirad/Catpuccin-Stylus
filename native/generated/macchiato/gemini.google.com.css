@@ -1,0 +1,1856 @@
+
+:root,
+html {
+  color-scheme: dark !important;
+}
+/* csslint-disable */
+/*! csslint ignore:start */
+/* ============================================================
+       Z0. FOUNDATION
+       ============================================================ */
+/* `color-scheme: dark !important` is not carried here: #lib.scheme() emits it
+       from the flavor (`:root, html`), so Latte is light. */
+html,
+body {
+  background-color: #24273a !important;
+}
+/* ============================================================
+       A + B + B5 + B6. THE COLOUR-TOKEN STORES
+       ============================================================ */
+:root,
+body,
+body *,
+.theme-host,
+.dark-theme,
+.light-theme {
+  /* ---------- A1. SURFACES ---------- */
+  --gem-sys-color--surface: #24273a !important;
+  --gem-sys-color--surface--rgb: 36, 39, 58 !important;
+  --gem-sys-color--surface-dim: #1e2030 !important;
+  --gem-sys-color--surface-dim--rgb: 30, 32, 48 !important;
+  --gem-sys-color--surface-bright: #363a4f !important;
+  --gem-sys-color--surface-container-lowest: #181926 !important;
+  --gem-sys-color--surface-container-low: #1e2030 !important;
+  --gem-sys-color--surface-container: #1e2030 !important;
+  --gem-sys-color--surface-container-high: #363a4f !important;
+  --gem-sys-color--surface-container-highest: #363a4f !important;
+  --gem-sys-color--surface-variant: #363a4f !important;
+  /* ---------- A2. TEXT ---------- */
+  --gem-sys-color--on-surface: #cad3f5 !important;
+  --gem-sys-color--on-surface--rgb: 202, 211, 245 !important;
+  --gem-sys-color--on-surface-variant: #b8c0e0 !important;
+  --gem-sys-color--on-surface-low: #a5adcb !important;
+  /* ---------- A3. BORDERS ---------- */
+  --gem-sys-color--outline: #8087a2 !important;
+  --gem-sys-color--outline-low: #5b6078 !important;
+  --gem-sys-color--outline-variant: #494d64 !important;
+  /* ---------- A4. PRIMARY – Blue ---------- */
+  --gem-sys-color--primary: #8aadf4 !important;
+  --gem-sys-color--on-primary: #24273a !important;
+  --gem-sys-color--on-primary-emphasis-1: #24273a !important;
+  --gem-sys-color--primary-container: rgba(138, 173, 244, 0.15) !important;
+  --gem-sys-color--on-primary-container: #cad3f5 !important;
+  --gem-sys-color--on-primary-container-emphasis-1: #b7bdf8 !important;
+  --gem-sys-color--primary-container-emphasis-1: rgba(138, 173, 244, 0.25) !important;
+  --gem-sys-color--primary-container-emphasis-2: rgba(198, 160, 246, 0.25) !important;
+  --gem-sys-color--primary-emphasis-1: #b7bdf8 !important;
+  --gem-sys-color--primary-emphasis-2: #c6a0f6 !important;
+  --gem-sys-color--primary-fixed: rgba(138, 173, 244, 0.35) !important;
+  --gem-sys-color--primary-fixed-dim: rgba(138, 173, 244, 0.2) !important;
+  --gem-sys-color--on-primary-fixed: #cad3f5 !important;
+  --gem-sys-color--on-primary-fixed-variant: #cad3f5 !important;
+  /* ---------- A5. SECONDARY – Sapphire ---------- */
+  --gem-sys-color--secondary: #7dc4e4 !important;
+  --gem-sys-color--on-secondary: #24273a !important;
+  --gem-sys-color--secondary-container: rgba(125, 196, 228, 0.15) !important;
+  --gem-sys-color--on-secondary-container: #7dc4e4 !important;
+  --gem-sys-color--secondary-container-emphasis-1: rgba(125, 196, 228, 0.25) !important;
+  --gem-sys-color--secondary-container-emphasis-2: rgba(145, 215, 227, 0.25) !important;
+  --gem-sys-color--secondary-emphasis-1: #91d7e3 !important;
+  --gem-sys-color--secondary-emphasis-2: #8bd5ca !important;
+  --gem-sys-color--secondary-fixed: rgba(125, 196, 228, 0.25) !important;
+  --gem-sys-color--secondary-fixed-dim: rgba(125, 196, 228, 0.15) !important;
+  --gem-sys-color--on-secondary-fixed: #7dc4e4 !important;
+  --gem-sys-color--on-secondary-fixed-variant: #7dc4e4 !important;
+  /* ---------- A6. TERTIARY – Green ---------- */
+  --gem-sys-color--tertiary: #a6da95 !important;
+  --gem-sys-color--on-tertiary: #24273a !important;
+  --gem-sys-color--tertiary-container: rgba(166, 218, 149, 0.15) !important;
+  --gem-sys-color--on-tertiary-container: #a6da95 !important;
+  --gem-sys-color--tertiary-container-emphasis-1: rgba(166, 218, 149, 0.25) !important;
+  --gem-sys-color--tertiary-container-emphasis-2: rgba(139, 213, 202, 0.25) !important;
+  --gem-sys-color--tertiary-emphasis-1: #a6da95 !important;
+  --gem-sys-color--tertiary-emphasis-2: #8bd5ca !important;
+  --gem-sys-color--tertiary-fixed: rgba(166, 218, 149, 0.25) !important;
+  --gem-sys-color--tertiary-fixed-dim: rgba(166, 218, 149, 0.15) !important;
+  --gem-sys-color--on-tertiary-fixed: #a6da95 !important;
+  --gem-sys-color--on-tertiary-fixed-variant: #a6da95 !important;
+  /* ---------- A7. ERROR ---------- */
+  --gem-sys-color--error: #ed8796 !important;
+  --gem-sys-color--on-error: #24273a !important;
+  --gem-sys-color--error-container: rgba(237, 135, 150, 0.15) !important;
+  --gem-sys-color--on-error-container: #ed8796 !important;
+  /* ---------- A8. INVERSE ---------- */
+  --gem-sys-color--inverse-surface: #cad3f5 !important;
+  --gem-sys-color--inverse-on-surface: #181926 !important;
+  --gem-sys-color--inverse-primary: #8aadf4 !important;
+  --gem-sys-color--scrim: rgba(24, 25, 38, 0.7) !important;
+  --gem-sys-color--shadow: #181926 !important;
+  /* ---------- A9. BRAND ---------- */
+  --gem-sys-color--brand-blue: #8aadf4 !important;
+  --gem-sys-color--brand-floaty-blue: #b7bdf8 !important;
+  --gem-sys-color--brand-green: #a6da95 !important;
+  --gem-sys-color--brand-red: #ed8796 !important;
+  --gem-sys-color--brand-yellow: #eed49f !important;
+  --gem-sys-color--brand-transition-blue-1: #8aadf4 !important;
+  --gem-sys-color--brand-transition-blue-2: #7dc4e4 !important;
+  --gem-sys-color--brand-transition-orange: #f5a97f !important;
+  --gem-sys-color--brand-transition-pink: #f5bde6 !important;
+  --gem-sys-color--brand-transition-purple: #c6a0f6 !important;
+  --gem-sys-color--brand-transition-red: #ed8796 !important;
+  --gem-sys-color--brand-transition-teal: #8bd5ca !important;
+  --gem-sys-color--outline-gradient-stop-1: #f5bde6 !important;
+  --gem-sys-color--outline-gradient-stop-2: #c6a0f6 !important;
+  --gem-sys-color--outline-gradient-stop-3: #8aadf4 !important;
+  --gem-sys-color--outline-solid-1: #f5bde6 !important;
+  --gem-sys-color--outline-solid-2: #8aadf4 !important;
+  --gem-sys-color--outline-solid-3: #cad3f5 !important;
+  --gem-sys-color--mic-gradient-stop-1: #f5bde6 !important;
+  --gem-sys-color--mic-gradient-stop-2: #c6a0f6 !important;
+  --gem-sys-color--mic-gradient-stop-3: #b7bdf8 !important;
+  --gem-sys-color--soft-glow-blue-1: #8aadf4 !important;
+  --gem-sys-color--soft-glow-blue-2: #7dc4e4 !important;
+  --gem-sys-color--soft-glow-pink-1: #f5bde6 !important;
+  --gem-sys-color--soft-glow-pink-2: #ee99a0 !important;
+  --gem-sys-color--text-basic-stop-high: #8aadf4 !important;
+  --gem-sys-color--text-basic-stop-low: #b7bdf8 !important;
+  --gem-sys-color--text-advanced-stop-high: #ed8796 !important;
+  --gem-sys-color--text-advanced-stop-low: #f5bde6 !important;
+  --gem-sys-color--universal-stop: #a5adcb !important;
+  --gem-sys-color--image-stop: #363a4f !important;
+  /* ---------- A10. SECONDARY COLOUR GROUPS ---------- */
+  --gem-sys-color--blue-primary: #8aadf4 !important;
+  --gem-sys-color--blue-medium: #8aadf4 !important;
+  --gem-sys-color--blue-high: #8aadf4 !important;
+  --gem-sys-color--blue-low: rgba(138, 173, 244, 0.25) !important;
+  --gem-sys-color--green-primary: #a6da95 !important;
+  --gem-sys-color--green-medium: #a6da95 !important;
+  --gem-sys-color--green-high: #a6da95 !important;
+  --gem-sys-color--green-low: rgba(166, 218, 149, 0.25) !important;
+  --gem-sys-color--orange-primary: #f5a97f !important;
+  --gem-sys-color--orange-medium: #f5a97f !important;
+  --gem-sys-color--orange-high: #f5a97f !important;
+  --gem-sys-color--orange-low: rgba(245, 169, 127, 0.25) !important;
+  --gem-sys-color--purple-primary: #c6a0f6 !important;
+  --gem-sys-color--purple-medium: #c6a0f6 !important;
+  --gem-sys-color--purple-high: #c6a0f6 !important;
+  --gem-sys-color--purple-low: rgba(198, 160, 246, 0.25) !important;
+  --gem-sys-color--red-primary: #ed8796 !important;
+  --gem-sys-color--red-medium: #ed8796 !important;
+  --gem-sys-color--red-high: #ed8796 !important;
+  --gem-sys-color--red-low: rgba(237, 135, 150, 0.25) !important;
+  --gem-sys-color--gems-blue-high: #8aadf4 !important;
+  --gem-sys-color--gems-blue-low: rgba(138, 173, 244, 0.25) !important;
+  --gem-sys-color--gems-cyan-high: #91d7e3 !important;
+  --gem-sys-color--gems-cyan-low: rgba(145, 215, 227, 0.25) !important;
+  --gem-sys-color--gems-grey-high: #a5adcb !important;
+  --gem-sys-color--gems-grey-low: rgba(165, 173, 203, 0.25) !important;
+  --gem-sys-color--gems-orange-high: #f5a97f !important;
+  --gem-sys-color--gems-orange-low: rgba(245, 169, 127, 0.25) !important;
+  --gem-sys-color--gems-pink-high: #f5bde6 !important;
+  --gem-sys-color--gems-pink-low: rgba(245, 189, 230, 0.25) !important;
+  --gem-sys-color--gems-purple-high: #c6a0f6 !important;
+  --gem-sys-color--gems-purple-low: rgba(198, 160, 246, 0.25) !important;
+  --gem-sys-color--gems-teal-high: #8bd5ca !important;
+  --gem-sys-color--gems-teal-low: rgba(139, 213, 202, 0.25) !important;
+  --gem-sys-color--gems-violet-high: #b7bdf8 !important;
+  --gem-sys-color--gems-violet-low: rgba(183, 189, 248, 0.25) !important;
+  --gem-sys-color--gems-yellow-high: #eed49f !important;
+  --gem-sys-color--gems-yellow-low: rgba(238, 212, 159, 0.25) !important;
+  --gem-markdown-link-color: #8aadf4 !important;
+  --gem-shimmer-color: rgba(202, 211, 245, 0.08) !important;
+  /* ---------- B1. MAIN-FRAME BACKGROUND ---------- */
+  --bard-color-main-container-background: #24273a !important;
+  --bard-color-main-container-background-rgb: 36, 39, 58 !important;
+  --bard-color-window-container-background: #24273a !important;
+  --bard-color-response-container-background: #24273a !important;
+  --bard-color-response-container-background-rgb: 36, 39, 58 !important;
+  --bard-color-response-container-flipped-background: #363a4f !important;
+  --bard-color-surface-container: #1e2030 !important;
+  --bard-color-surface-container-highest: #363a4f !important;
+  --bard-color-neutral-90: #1e2030 !important;
+  --bard-color-neutral-96: #181926 !important;
+  --bard-color-surface-dim-tmp: #181926 !important;
+  --bard-color-surface-tint: #494d64 !important;
+  --bard-color-surface-3-opacity-11: rgba(138, 173, 244, 0.11) !important;
+  --bard-color-surface-5-opacity-14: rgba(138, 173, 244, 0.14) !important;
+  --bard-color-footer-background: #1e2030 !important;
+  --bard-color-inverse-on-surface: #181926 !important;
+  /* ---------- B2. SIDEBAR ---------- */
+  --bard-color-on-selected-conversation-metadata-v2: #cad3f5 !important;
+  --bard-color-onhover-conversation-metadata-button-v2: #494d64 !important;
+  --bard-color-onhover-conversation-metadata-v2: #363a4f !important;
+  --bard-color-selected-conversation-metadata-button-v2: rgba(138, 173, 244, 0.4) !important;
+  --bard-color-new-conversation-button: #363a4f !important;
+  --bard-color-on-new-conversation-button: #cad3f5 !important;
+  --bard-color-sidenav-upgrade-button: #363a4f !important;
+  --bard-color-sidenav-mobile-controls: #cad3f5 !important;
+  /* ---------- B3. INPUT + BUTTONS ---------- */
+  --bard-color-form-field-outline: #8087a2 !important;
+  --bard-color-form-field-outline-hover: #a5adcb !important;
+  --bard-color-form-field-outline-active: #8aadf4 !important;
+  --bard-color-form-field-placeholder: #a5adcb !important;
+  --bard-color-input-area-buttons-hover-background: #363a4f !important;
+  --bard-color-input-area-buttons-selected-background: rgba(138, 173, 244, 0.7) !important;
+  --bard-color-input-companion-button-hover-background: #363a4f !important;
+  --bard-color-input-companion-button-active-background: #494d64 !important;
+  --bard-color-tunable-selection-button: #1e2030 !important;
+  --bard-color-tunable-selection-button-icon: #cad3f5 !important;
+  --bard-color-tunable-selection-menu-text: #cad3f5 !important;
+  --bard-color-tunable-selection-menu-background: #1e2030 !important;
+  --bard-color-tunable-selection-textarea-background: #24273a !important;
+  --bard-color-tunable-selection-shimmer-non-advanced: #8aadf4 !important;
+  /* ---------- B4. OTHER INTERFACE ---------- */
+  --bard-color-discovery-carousel-background: #1e2030 !important;
+  --bard-color-discovery-carousel-icon: #8aadf4 !important;
+  --bard-color-example-prompt-background: #181926 !important;
+  --bard-color-bard-mode-logo-prefix: #b8c0e0 !important;
+  --bard-color-adv-marketing-basic-background: #363a4f !important;
+  --bard-color-adv-marketing-product-background: #363a4f !important;
+  --bard-color-adv-marketing-disclaimer: #a5adcb !important;
+  --bard-color-adv-marketing-check: #cad3f5 !important;
+  --bard-color-zero-state-card-selected: rgba(138, 173, 244, 0.3) !important;
+  --bard-color-zero-state-prompt-chip-background: rgba(138, 173, 244, 0.5) !important;
+  --bard-color-zero-state-prompt-chip-text: #cad3f5 !important;
+  --bard-color-regular-banner: #8aadf4 !important;
+  --bard-color-regular-banner-text: #181926 !important;
+  --bard-color-skeleton-loader-background-1-rgb: 30, 32, 48 !important;
+  --bard-color-skeleton-loader-background-2-rgb: 138, 173, 244 !important;
+  --bard-color-skeleton-loader-background-3-rgb: 138, 173, 244 !important;
+  --bard-color-brand-text-gradient-stop-1: #8aadf4 !important;
+  --bard-color-brand-text-gradient-stop-2: #7dc4e4 !important;
+  --bard-color-brand-text-gradient-stop-3: #f5a97f !important;
+  --bard-color-on-surface-opacity-38: #5b6078 !important;
+  --bard-color-on-surface-opacity-12: rgba(139, 213, 202, 0.1) !important;
+  --bard-color-draft-chip-background: #363a4f !important;
+  --bard-color-processing-animation-color-1: #494d64 !important;
+  --bard-color-processing-animation-color-2: #181926 !important;
+  --bard-color-feedback-form-container-background: #1e2030 !important;
+  --bard-color-factuality-form-background: #1e2030 !important;
+  --bard-color-fact-check-button-complete: #363a4f !important;
+  --bard-color-fact-check-button-loading: #494d64 !important;
+  --bard-color-fact-check-tooltip-entailed-highlight: rgba(166, 218, 149, 0.25) !important;
+  --bard-color-fact-check-tooltip-entailed-selected: rgba(166, 218, 149, 0.35) !important;
+  --bard-color-fact-check-tooltip-contradictory-highlight: rgba(237, 135, 150, 0.25) !important;
+  --bard-color-fact-check-tooltip-contradictory-selected: rgba(237, 135, 150, 0.4) !important;
+  --bard-color-onegooglebar-product-controls: #cad3f5 !important;
+  --bard-color-icon-container-background: #1e2030 !important;
+  --bard-color-icon-separator: #5b6078 !important;
+  --bard-color-on-tonal-container: #cad3f5 !important;
+  /* ---------- B5. --mdc-* / --mat-* BASE ---------- */
+  --mdc-switch-selected-track-color: rgba(138, 173, 244, 0.5) !important;
+  --mdc-switch-selected-hover-track-color: rgba(138, 173, 244, 0.5) !important;
+  --mdc-switch-selected-focus-track-color: rgba(138, 173, 244, 0.5) !important;
+  --mdc-switch-selected-pressed-track-color: rgba(138, 173, 244, 0.5) !important;
+  --mdc-switch-selected-handle-color: #8aadf4 !important;
+  --mdc-switch-selected-hover-handle-color: #b7bdf8 !important;
+  --mdc-switch-selected-focus-handle-color: #b7bdf8 !important;
+  --mdc-switch-selected-pressed-handle-color: #b7bdf8 !important;
+  --mdc-switch-unselected-handle-color: #a5adcb !important;
+  --mdc-switch-unselected-hover-handle-color: #b8c0e0 !important;
+  --mdc-switch-unselected-focus-handle-color: #cad3f5 !important;
+  --mdc-switch-unselected-pressed-handle-color: #cad3f5 !important;
+  --mdc-switch-unselected-track-color: #5b6078 !important;
+  --mdc-switch-unselected-hover-track-color: #5b6078 !important;
+  --mdc-switch-unselected-focus-track-color: #5b6078 !important;
+  --mdc-switch-unselected-pressed-track-color: #5b6078 !important;
+  --mdc-checkbox-selected-icon-color: #8aadf4 !important;
+  --mdc-checkbox-selected-checkmark-color: #24273a !important;
+  --mdc-checkbox-selected-hover-icon-color: #8aadf4 !important;
+  --mdc-checkbox-selected-pressed-icon-color: #8aadf4 !important;
+  --mdc-checkbox-selected-focus-icon-color: #8aadf4 !important;
+  --mdc-checkbox-selected-focus-state-layer-color: #8aadf4 !important;
+  --mdc-checkbox-selected-hover-state-layer-color: #8aadf4 !important;
+  --mdc-checkbox-unselected-icon-color: #b8c0e0 !important;
+  --mdc-checkbox-unselected-hover-icon-color: #cad3f5 !important;
+  --mdc-checkbox-unselected-focus-icon-color: #cad3f5 !important;
+  --mdc-checkbox-unselected-hover-state-layer-color: #cad3f5 !important;
+  --mdc-checkbox-unselected-focus-state-layer-color: #cad3f5 !important;
+  --mdc-checkbox-unselected-pressed-state-layer-color: #8aadf4 !important;
+  --mdc-text-button-label-text-color: #b8c0e0 !important;
+  --mdc-text-button-hover-label-text-color: #939ab7 !important;
+  --mdc-filled-button-label-text-color: #181926 !important;
+  --mdc-circular-progress-active-indicator-color: #8aadf4 !important;
+  --mdc-outlined-button-focus-outline-color: #cad3f5 !important;
+  --mdc-outlined-button-hover-label-text-color: #b8c0e0 !important;
+  --mdc-outlined-text-field-input-text-color: #cad3f5 !important;
+  --mdc-outlined-text-field-focus-outline-color: #8aadf4 !important;
+  --mdc-outlined-text-field-outline-color: #8087a2 !important;
+  --mdc-icon-button-disabled-icon-color: #5b6078 !important;
+  --mdc-list-list-item-hover-label-text-color: #cad3f5 !important;
+  --mdc-list-list-item-focus-label-text-color: #cad3f5 !important;
+  --mdc-linear-progress-active-indicator-color: #8aadf4 !important;
+  --mdc-linear-progress-track-color: rgba(138, 173, 244, 0.5) !important;
+  --mdc-plain-tooltip-container-color: #6e738d !important;
+  --mdc-plain-tooltip-supporting-text-color: #cad3f5 !important;
+  --mat-app-text-color: #cad3f5 !important;
+  --mat-menu-container-color: #24273a !important;
+  --mat-menu-item-label-text-color: #cad3f5 !important;
+  --mat-menu-item-icon-color: #cad3f5 !important;
+  --mat-menu-item-hover-state-layer-color: #363a4f !important;
+  --mat-menu-item-focus-state-layer-color: #363a4f !important;
+  --mat-sidenav-container-text-color: #cad3f5 !important;
+  --mat-checkbox-label-text-color: #cad3f5 !important;
+  --mat-divider-color: #939ab7 !important;
+  --mat-focus-indicator-border-color: #8aadf4 !important;
+  --gm-outlinedtextfield-outline-color: #a5adcb !important;
+  --gm-outlinedtextfield-outline-color--stateful: #8aadf4 !important;
+  --gm-outlinedtextfield-ink-color: #cad3f5 !important;
+  --gm3-sys-color-secondary-container: #cad3f5 !important;
+  --gm3-sys-color-on-secondary-container: #181926 !important;
+  --og-theme-color: #cad3f5 !important;
+  /* ---------- B6. TOKEN ANGULAR MATERIAL ---------- */
+  --mat-app-background-color: #24273a !important;
+  --mat-bottom-sheet-container-background-color: #24273a !important;
+  --mat-bottom-sheet-container-text-color: #cad3f5 !important;
+  --mat-button-filled-container-color: #8aadf4 !important;
+  --mat-button-filled-disabled-container-color: rgba(138, 173, 244, 0.35) !important;
+  --mat-button-filled-disabled-label-text-color: #24273a !important;
+  --mat-button-filled-disabled-state-layer-color: transparent !important;
+  --mat-button-filled-label-text-color: #24273a !important;
+  --mat-button-filled-progress-active-indicator-color: #8aadf4 !important;
+  --mat-button-filled-ripple-color: rgba(202, 211, 245, 0.1) !important;
+  --mat-button-filled-state-layer-color: transparent !important;
+  --mat-button-outlined-disabled-label-text-color: #5b6078 !important;
+  --mat-button-outlined-disabled-outline-color: #363a4f !important;
+  --mat-button-outlined-disabled-state-layer-color: #363a4f !important;
+  --mat-button-outlined-label-text-color: #a5adcb !important;
+  --mat-button-outlined-outline-color: #494d64 !important;
+  --mat-button-outlined-ripple-color: rgba(202, 211, 245, 0.1) !important;
+  --mat-button-outlined-state-layer-color: #494d64 !important;
+  --mat-button-protected-container-color: #181926 !important;
+  --mat-button-protected-disabled-container-color: #1e2030 !important;
+  --mat-button-protected-disabled-label-text-color: #5b6078 !important;
+  --mat-button-protected-disabled-state-layer-color: #1e2030 !important;
+  --mat-button-protected-label-text-color: #cad3f5 !important;
+  --mat-button-protected-ripple-color: rgba(202, 211, 245, 0.1) !important;
+  --mat-button-protected-state-layer-color: rgba(202, 211, 245, 0.08) !important;
+  --mat-button-text-disabled-label-text-color: #5b6078 !important;
+  --mat-button-text-disabled-state-layer-color: rgba(202, 211, 245, 0.08) !important;
+  --mat-button-text-label-text-color: #a5adcb !important;
+  --mat-button-text-ripple-color: rgba(202, 211, 245, 0.1) !important;
+  --mat-button-text-state-layer-color: rgba(202, 211, 245, 0.08) !important;
+  --mat-button-toggle-background-color: #1e2030 !important;
+  --mat-button-toggle-disabled-selected-state-background-color: #363a4f !important;
+  --mat-button-toggle-disabled-selected-state-text-color: #5b6078 !important;
+  --mat-button-toggle-disabled-state-background-color: #363a4f !important;
+  --mat-button-toggle-disabled-state-text-color: #5b6078 !important;
+  --mat-button-toggle-divider-color: #494d64 !important;
+  --mat-button-toggle-selected-state-background-color: #363a4f !important;
+  --mat-button-toggle-selected-state-text-color: #cad3f5 !important;
+  --mat-button-toggle-state-layer-color: rgba(202, 211, 245, 0.08) !important;
+  --mat-button-toggle-text-color: #a5adcb !important;
+  --mat-button-tonal-container-color: rgba(138, 173, 244, 0.15) !important;
+  --mat-button-tonal-disabled-container-color: #1e2030 !important;
+  --mat-button-tonal-disabled-label-text-color: #5b6078 !important;
+  --mat-button-tonal-disabled-state-layer-color: #1e2030 !important;
+  --mat-button-tonal-label-text-color: #cad3f5 !important;
+  --mat-button-tonal-ripple-color: rgba(202, 211, 245, 0.1) !important;
+  --mat-button-tonal-state-layer-color: rgba(202, 211, 245, 0.08) !important;
+  --mat-card-elevated-container-color: #181926 !important;
+  --mat-card-filled-container-color: #181926 !important;
+  --mat-card-outlined-container-color: #181926 !important;
+  --mat-card-outlined-outline-color: #494d64 !important;
+  --mat-card-subtitle-text-color: #a5adcb !important;
+  --mat-checkbox-disabled-label-color: #5b6078 !important;
+  --mat-checkbox-disabled-selected-checkmark-color: #24273a !important;
+  --mat-checkbox-disabled-selected-icon-color: #5b6078 !important;
+  --mat-checkbox-disabled-unselected-icon-color: #5b6078 !important;
+  --mat-checkbox-selected-checkmark-color: #24273a !important;
+  --mat-checkbox-selected-focus-icon-color: #8aadf4 !important;
+  --mat-checkbox-selected-focus-state-layer-color: rgba(138, 173, 244, 0.15) !important;
+  --mat-checkbox-selected-hover-icon-color: #8aadf4 !important;
+  --mat-checkbox-selected-hover-state-layer-color: rgba(138, 173, 244, 0.15) !important;
+  --mat-checkbox-selected-icon-color: #8aadf4 !important;
+  --mat-checkbox-selected-pressed-icon-color: #8aadf4 !important;
+  --mat-checkbox-selected-pressed-state-layer-color: rgba(138, 173, 244, 0.15) !important;
+  --mat-checkbox-unselected-focus-icon-color: #8aadf4 !important;
+  --mat-checkbox-unselected-focus-state-layer-color: rgba(202, 211, 245, 0.08) !important;
+  --mat-checkbox-unselected-hover-icon-color: #8aadf4 !important;
+  --mat-checkbox-unselected-hover-state-layer-color: rgba(202, 211, 245, 0.08) !important;
+  --mat-checkbox-unselected-icon-color: #b8c0e0 !important;
+  --mat-checkbox-unselected-pressed-state-layer-color: rgba(202, 211, 245, 0.08) !important;
+  --mat-chip-disabled-label-text-color: #5b6078 !important;
+  --mat-chip-disabled-outline-color: #5b6078 !important;
+  --mat-chip-elevated-container-color: #1e2030 !important;
+  --mat-chip-elevated-selected-container-color: rgba(138, 173, 244, 0.2) !important;
+  --mat-chip-flat-disabled-selected-container-color: #363a4f !important;
+  --mat-chip-focus-outline-color: #8aadf4 !important;
+  --mat-chip-focus-state-layer-color: rgba(202, 211, 245, 0.06) !important;
+  --mat-chip-hover-state-layer-color: #363a4f !important;
+  --mat-chip-label-text-color: #a5adcb !important;
+  --mat-chip-outline-color: #5b6078 !important;
+  --mat-chip-selected-disabled-trailing-icon-color: #5b6078 !important;
+  --mat-chip-selected-focus-state-layer-color: rgba(138, 173, 244, 0.15) !important;
+  --mat-chip-selected-hover-state-layer-color: rgba(138, 173, 244, 0.15) !important;
+  --mat-chip-selected-label-text-color: #cad3f5 !important;
+  --mat-chip-selected-trailing-action-state-layer-color: rgba(138, 173, 244, 0.15) !important;
+  --mat-chip-selected-trailing-icon-color: #8aadf4 !important;
+  --mat-chip-trailing-action-state-layer-color: rgba(202, 211, 245, 0.08) !important;
+  --mat-chip-with-icon-disabled-icon-color: #5b6078 !important;
+  --mat-chip-with-icon-icon-color: #a5adcb !important;
+  --mat-chip-with-icon-selected-icon-color: #8aadf4 !important;
+  --mat-chip-with-trailing-icon-disabled-trailing-icon-color: #5b6078 !important;
+  --mat-chip-with-trailing-icon-trailing-icon-color: #a5adcb !important;
+  --mat-datepicker-calendar-body-label-text-color: #a5adcb !important;
+  --mat-datepicker-calendar-container-background-color: #24273a !important;
+  --mat-datepicker-calendar-container-text-color: #cad3f5 !important;
+  --mat-datepicker-calendar-date-disabled-state-text-color: #5b6078 !important;
+  --mat-datepicker-calendar-date-focus-state-background-color: #363a4f !important;
+  --mat-datepicker-calendar-date-hover-state-background-color: #363a4f !important;
+  --mat-datepicker-calendar-date-in-comparison-range-state-background-color: rgba(138, 173, 244, 0.15) !important;
+  --mat-datepicker-calendar-date-in-overlap-range-selected-state-background-color: rgba(138, 173, 244, 0.3) !important;
+  --mat-datepicker-calendar-date-in-overlap-range-state-background-color: rgba(138, 173, 244, 0.15) !important;
+  --mat-datepicker-calendar-date-in-range-state-background-color: rgba(138, 173, 244, 0.15) !important;
+  --mat-datepicker-calendar-date-outline-color: transparent !important;
+  --mat-datepicker-calendar-date-preview-state-outline-color: #8aadf4 !important;
+  --mat-datepicker-calendar-date-selected-disabled-state-background-color: #5b6078 !important;
+  --mat-datepicker-calendar-date-selected-state-background-color: #8aadf4 !important;
+  --mat-datepicker-calendar-date-selected-state-text-color: #24273a !important;
+  --mat-datepicker-calendar-date-text-color: #cad3f5 !important;
+  --mat-datepicker-calendar-date-today-disabled-state-outline-color: #5b6078 !important;
+  --mat-datepicker-calendar-date-today-outline-color: #8aadf4 !important;
+  --mat-datepicker-calendar-date-today-selected-state-outline-color: #8aadf4 !important;
+  --mat-datepicker-calendar-header-divider-color: #494d64 !important;
+  --mat-datepicker-calendar-header-text-color: #cad3f5 !important;
+  --mat-datepicker-calendar-navigation-button-icon-color: #a5adcb !important;
+  --mat-datepicker-calendar-period-button-icon-color: #a5adcb !important;
+  --mat-datepicker-calendar-period-button-text-color: #cad3f5 !important;
+  --mat-datepicker-range-input-disabled-state-separator-color: #5b6078 !important;
+  --mat-datepicker-range-input-disabled-state-text-color: #5b6078 !important;
+  --mat-datepicker-range-input-separator-color: #5b6078 !important;
+  --mat-datepicker-toggle-active-state-icon-color: #cad3f5 !important;
+  --mat-datepicker-toggle-icon-color: #a5adcb !important;
+  --mat-dialog-container-color: #24273a !important;
+  --mat-dialog-subhead-color: #cad3f5 !important;
+  --mat-dialog-supporting-text-color: #a5adcb !important;
+  --mat-expansion-actions-divider-color: #494d64 !important;
+  --mat-expansion-container-background-color: #24273a !important;
+  --mat-expansion-container-text-color: #cad3f5 !important;
+  --mat-expansion-header-description-color: #a5adcb !important;
+  --mat-expansion-header-disabled-state-text-color: #5b6078 !important;
+  --mat-expansion-header-focus-state-layer-color: #363a4f !important;
+  --mat-expansion-header-hover-state-layer-color: #363a4f !important;
+  --mat-expansion-header-indicator-color: #cad3f5 !important;
+  --mat-expansion-header-text-color: #cad3f5 !important;
+  --mat-fab-container-color: #8aadf4 !important;
+  --mat-fab-disabled-state-container-color: rgba(138, 173, 244, 0.35) !important;
+  --mat-fab-disabled-state-foreground-color: #24273a !important;
+  --mat-fab-foreground-color: #181926 !important;
+  --mat-fab-ripple-color: rgba(202, 211, 245, 0.1) !important;
+  --mat-fab-small-container-color: #181926 !important;
+  --mat-fab-small-disabled-state-container-color: #1e2030 !important;
+  --mat-fab-small-disabled-state-foreground-color: #5b6078 !important;
+  --mat-fab-small-foreground-color: #cad3f5 !important;
+  --mat-fab-small-ripple-color: rgba(202, 211, 245, 0.1) !important;
+  --mat-fab-small-state-layer-color: rgba(202, 211, 245, 0.08) !important;
+  --mat-fab-state-layer-color: rgba(202, 211, 245, 0.08) !important;
+  --mat-form-field-disabled-input-text-placeholder-color: #5b6078 !important;
+  --mat-form-field-disabled-leading-icon-color: #5b6078 !important;
+  --mat-form-field-disabled-select-arrow-color: #5b6078 !important;
+  --mat-form-field-disabled-trailing-icon-color: #5b6078 !important;
+  --mat-form-field-enabled-select-arrow-color: #a5adcb !important;
+  --mat-form-field-error-focus-trailing-icon-color: #ed8796 !important;
+  --mat-form-field-error-hover-trailing-icon-color: #ed8796 !important;
+  --mat-form-field-error-text-color: #ed8796 !important;
+  --mat-form-field-error-trailing-icon-color: #ed8796 !important;
+  --mat-form-field-filled-active-indicator-color: #8087a2 !important;
+  --mat-form-field-filled-caret-color: #8aadf4 !important;
+  --mat-form-field-filled-container-color: #1e2030 !important;
+  --mat-form-field-filled-disabled-active-indicator-color: #363a4f !important;
+  --mat-form-field-filled-disabled-container-color: #1e2030 !important;
+  --mat-form-field-filled-disabled-input-text-color: #5b6078 !important;
+  --mat-form-field-filled-disabled-label-text-color: #5b6078 !important;
+  --mat-form-field-filled-error-active-indicator-color: #ed8796 !important;
+  --mat-form-field-filled-error-caret-color: #ed8796 !important;
+  --mat-form-field-filled-error-focus-active-indicator-color: #ed8796 !important;
+  --mat-form-field-filled-error-focus-label-text-color: #ed8796 !important;
+  --mat-form-field-filled-error-hover-active-indicator-color: #ed8796 !important;
+  --mat-form-field-filled-error-hover-label-text-color: #ed8796 !important;
+  --mat-form-field-filled-error-label-text-color: #ed8796 !important;
+  --mat-form-field-filled-focus-active-indicator-color: #8aadf4 !important;
+  --mat-form-field-filled-focus-label-text-color: #8aadf4 !important;
+  --mat-form-field-filled-hover-active-indicator-color: #a5adcb !important;
+  --mat-form-field-filled-hover-label-text-color: #cad3f5 !important;
+  --mat-form-field-filled-input-text-color: #cad3f5 !important;
+  --mat-form-field-filled-input-text-placeholder-color: #6e738d !important;
+  --mat-form-field-filled-label-text-color: #a5adcb !important;
+  --mat-form-field-focus-select-arrow-color: #a5adcb !important;
+  --mat-form-field-leading-icon-color: #a5adcb !important;
+  --mat-form-field-outlined-caret-color: #8aadf4 !important;
+  --mat-form-field-outlined-disabled-input-text-color: #5b6078 !important;
+  --mat-form-field-outlined-disabled-label-text-color: #5b6078 !important;
+  --mat-form-field-outlined-disabled-outline-color: #363a4f !important;
+  --mat-form-field-outlined-error-caret-color: #ed8796 !important;
+  --mat-form-field-outlined-error-focus-label-text-color: #ed8796 !important;
+  --mat-form-field-outlined-error-focus-outline-color: #ed8796 !important;
+  --mat-form-field-outlined-error-hover-label-text-color: #ed8796 !important;
+  --mat-form-field-outlined-error-hover-outline-color: #ed8796 !important;
+  --mat-form-field-outlined-error-label-text-color: #ed8796 !important;
+  --mat-form-field-outlined-error-outline-color: #ed8796 !important;
+  --mat-form-field-outlined-focus-label-text-color: #8aadf4 !important;
+  --mat-form-field-outlined-focus-outline-color: #8aadf4 !important;
+  --mat-form-field-outlined-hover-label-text-color: #cad3f5 !important;
+  --mat-form-field-outlined-hover-outline-color: #a5adcb !important;
+  --mat-form-field-outlined-input-text-color: #cad3f5 !important;
+  --mat-form-field-outlined-input-text-placeholder-color: #6e738d !important;
+  --mat-form-field-outlined-label-text-color: #a5adcb !important;
+  --mat-form-field-outlined-outline-color: #8087a2 !important;
+  --mat-form-field-select-disabled-option-text-color: #5b6078 !important;
+  --mat-form-field-select-option-text-color: #cad3f5 !important;
+  --mat-form-field-state-layer-color: rgba(202, 211, 245, 0.06) !important;
+  --mat-form-field-trailing-icon-color: #a5adcb !important;
+  --mat-icon-button-disabled-icon-color: #5b6078 !important;
+  --mat-icon-button-disabled-state-layer-color: #5b6078 !important;
+  --mat-icon-button-icon-color: #cad3f5 !important;
+  --mat-icon-button-ripple-color: rgba(202, 211, 245, 0.1) !important;
+  --mat-icon-button-state-layer-color: #cad3f5 !important;
+  --mat-icon-color: #cad3f5 !important;
+  --mat-list-active-indicator-color: #8aadf4 !important;
+  --mat-list-list-item-container-color: transparent !important;
+  --mat-list-list-item-disabled-label-text-color: #5b6078 !important;
+  --mat-list-list-item-disabled-leading-icon-color: #5b6078 !important;
+  --mat-list-list-item-disabled-state-layer-color: rgba(202, 211, 245, 0.06) !important;
+  --mat-list-list-item-disabled-trailing-icon-color: #5b6078 !important;
+  --mat-list-list-item-focus-label-text-color: #cad3f5 !important;
+  --mat-list-list-item-focus-state-layer-color: #494d64 !important;
+  --mat-list-list-item-hover-label-text-color: #cad3f5 !important;
+  --mat-list-list-item-hover-state-layer-color: #363a4f !important;
+  --mat-list-list-item-label-text-color: #cad3f5 !important;
+  --mat-list-list-item-leading-avatar-color: #8aadf4 !important;
+  --mat-list-list-item-leading-icon-color: #a5adcb !important;
+  --mat-list-list-item-selected-trailing-icon-color: #a5adcb !important;
+  --mat-list-list-item-supporting-text-color: #a5adcb !important;
+  --mat-list-list-item-trailing-icon-color: #a5adcb !important;
+  --mat-list-list-item-trailing-supporting-text-color: #a5adcb !important;
+  --mat-menu-divider-color: #494d64 !important;
+  --mat-optgroup-label-text-color: #a5adcb !important;
+  --mat-option-focus-state-layer-color: #363a4f !important;
+  --mat-option-hover-state-layer-color: #363a4f !important;
+  --mat-option-label-text-color: #cad3f5 !important;
+  --mat-option-selected-state-label-text-color: #8aadf4 !important;
+  --mat-option-selected-state-layer-color: rgba(138, 173, 244, 0.15) !important;
+  --mat-progress-bar-active-indicator-color: #8aadf4 !important;
+  --mat-progress-bar-track-color: rgba(138, 173, 244, 0.5) !important;
+  --mat-progress-spinner-active-indicator-color: #8aadf4 !important;
+  --mat-pseudo-checkbox-full-disabled-selected-checkmark-color: #24273a !important;
+  --mat-pseudo-checkbox-full-disabled-selected-icon-color: #5b6078 !important;
+  --mat-pseudo-checkbox-full-disabled-unselected-icon-color: #5b6078 !important;
+  --mat-pseudo-checkbox-full-selected-checkmark-color: #24273a !important;
+  --mat-pseudo-checkbox-full-selected-icon-color: #8aadf4 !important;
+  --mat-pseudo-checkbox-full-unselected-icon-color: #a5adcb !important;
+  --mat-pseudo-checkbox-minimal-disabled-selected-checkmark-color: #24273a !important;
+  --mat-pseudo-checkbox-minimal-selected-checkmark-color: #24273a !important;
+  --mat-radio-checked-ripple-color: rgba(202, 211, 245, 0.1) !important;
+  --mat-radio-disabled-label-color: #5b6078 !important;
+  --mat-radio-disabled-selected-icon-color: #5b6078 !important;
+  --mat-radio-disabled-unselected-icon-color: #5b6078 !important;
+  --mat-radio-label-text-color: #cad3f5 !important;
+  --mat-radio-ripple-color: rgba(202, 211, 245, 0.1) !important;
+  --mat-radio-selected-focus-icon-color: #cad3f5 !important;
+  --mat-radio-selected-hover-icon-color: #cad3f5 !important;
+  --mat-radio-selected-icon-color: #8aadf4 !important;
+  --mat-radio-selected-pressed-icon-color: #cad3f5 !important;
+  --mat-radio-unselected-focus-icon-color: #cad3f5 !important;
+  --mat-radio-unselected-hover-icon-color: #cad3f5 !important;
+  --mat-radio-unselected-icon-color: #a5adcb !important;
+  --mat-radio-unselected-pressed-icon-color: #cad3f5 !important;
+  --mat-ripple-color: rgba(202, 211, 245, 0.1) !important;
+  --mat-select-disabled-arrow-color: #5b6078 !important;
+  --mat-select-disabled-trigger-text-color: #5b6078 !important;
+  --mat-select-enabled-arrow-color: #a5adcb !important;
+  --mat-select-enabled-trigger-text-color: #cad3f5 !important;
+  --mat-select-focused-arrow-color: #8aadf4 !important;
+  --mat-select-invalid-arrow-color: #ed8796 !important;
+  --mat-select-panel-background-color: #24273a !important;
+  --mat-select-placeholder-text-color: #6e738d !important;
+  --mat-sidenav-container-background-color: #1e2030 !important;
+  --mat-sidenav-container-divider-color: #494d64 !important;
+  --mat-sidenav-content-background-color: #24273a !important;
+  --mat-sidenav-content-text-color: #cad3f5 !important;
+  --mat-sidenav-scrim-color: rgba(24, 25, 38, 0.7) !important;
+  --mat-slider-active-track-color: #8aadf4 !important;
+  --mat-slider-disabled-active-track-color: #363a4f !important;
+  --mat-slider-disabled-handle-color: #5b6078 !important;
+  --mat-slider-disabled-inactive-track-color: #363a4f !important;
+  --mat-slider-focus-handle-color: #b7bdf8 !important;
+  --mat-slider-focus-state-layer-color: rgba(138, 173, 244, 0.15) !important;
+  --mat-slider-handle-color: #8aadf4 !important;
+  --mat-slider-hover-handle-color: #b7bdf8 !important;
+  --mat-slider-hover-state-layer-color: rgba(138, 173, 244, 0.15) !important;
+  --mat-slider-inactive-track-color: #8aadf4 !important;
+  --mat-slider-label-container-color: #181926 !important;
+  --mat-slider-label-label-text-color: #cad3f5 !important;
+  --mat-slider-ripple-color: rgba(202, 211, 245, 0.1) !important;
+  --mat-slider-with-overlap-handle-outline-color: #24273a !important;
+  --mat-slider-with-tick-marks-active-container-color: #8aadf4 !important;
+  --mat-slider-with-tick-marks-disabled-container-color: #5b6078 !important;
+  --mat-slider-with-tick-marks-inactive-container-color: #5b6078 !important;
+  --mat-slide-toggle-disabled-label-text-color: #5b6078 !important;
+  --mat-slide-toggle-disabled-selected-handle-color: #5b6078 !important;
+  --mat-slide-toggle-disabled-selected-icon-color: #24273a !important;
+  --mat-slide-toggle-disabled-selected-track-color: rgba(138, 173, 244, 0.25) !important;
+  --mat-slide-toggle-disabled-unselected-handle-color: #494d64 !important;
+  --mat-slide-toggle-disabled-unselected-icon-color: #181926 !important;
+  --mat-slide-toggle-disabled-unselected-track-color: #363a4f !important;
+  --mat-slide-toggle-disabled-unselected-track-outline-color: #5b6078 !important;
+  --mat-slide-toggle-label-text-color: #cad3f5 !important;
+  --mat-slide-toggle-selected-focus-handle-color: #cad3f5 !important;
+  --mat-slide-toggle-selected-focus-state-layer-color: rgba(138, 173, 244, 0.15) !important;
+  --mat-slide-toggle-selected-focus-track-color: #cad3f5 !important;
+  --mat-slide-toggle-selected-handle-color: #8aadf4 !important;
+  --mat-slide-toggle-selected-hover-handle-color: #cad3f5 !important;
+  --mat-slide-toggle-selected-hover-state-layer-color: rgba(138, 173, 244, 0.15) !important;
+  --mat-slide-toggle-selected-hover-track-color: #cad3f5 !important;
+  --mat-slide-toggle-selected-icon-color: #24273a !important;
+  --mat-slide-toggle-selected-pressed-handle-color: #cad3f5 !important;
+  --mat-slide-toggle-selected-pressed-state-layer-color: rgba(138, 173, 244, 0.15) !important;
+  --mat-slide-toggle-selected-pressed-track-color: #cad3f5 !important;
+  --mat-slide-toggle-selected-track-color: rgba(138, 173, 244, 0.5) !important;
+  --mat-slide-toggle-selected-track-outline-color: rgba(138, 173, 244, 0.5) !important;
+  --mat-slide-toggle-track-outline-color: #5b6078 !important;
+  --mat-slide-toggle-unselected-focus-handle-color: #cad3f5 !important;
+  --mat-slide-toggle-unselected-focus-state-layer-color: rgba(202, 211, 245, 0.08) !important;
+  --mat-slide-toggle-unselected-focus-track-color: #cad3f5 !important;
+  --mat-slide-toggle-unselected-handle-color: #a5adcb !important;
+  --mat-slide-toggle-unselected-hover-handle-color: #cad3f5 !important;
+  --mat-slide-toggle-unselected-hover-state-layer-color: rgba(202, 211, 245, 0.08) !important;
+  --mat-slide-toggle-unselected-hover-track-color: #cad3f5 !important;
+  --mat-slide-toggle-unselected-icon-color: #181926 !important;
+  --mat-slide-toggle-unselected-pressed-handle-color: #cad3f5 !important;
+  --mat-slide-toggle-unselected-pressed-state-layer-color: rgba(202, 211, 245, 0.08) !important;
+  --mat-slide-toggle-unselected-pressed-track-color: #cad3f5 !important;
+  --mat-slide-toggle-unselected-track-color: #5b6078 !important;
+  --mat-snack-bar-button-color: #8aadf4 !important;
+  --mat-snack-bar-container-color: #181926 !important;
+  --mat-snack-bar-supporting-text-color: #cad3f5 !important;
+  --mat-tab-active-focus-indicator-color: #cad3f5 !important;
+  --mat-tab-active-focus-label-text-color: #cad3f5 !important;
+  --mat-tab-active-hover-indicator-color: #cad3f5 !important;
+  --mat-tab-active-hover-label-text-color: #cad3f5 !important;
+  --mat-tab-active-indicator-color: #8aadf4 !important;
+  --mat-tab-active-label-text-color: #cad3f5 !important;
+  --mat-tab-active-ripple-color: rgba(202, 211, 245, 0.1) !important;
+  --mat-tab-disabled-ripple-color: rgba(202, 211, 245, 0.1) !important;
+  --mat-tab-divider-color: #494d64 !important;
+  --mat-tab-inactive-focus-label-text-color: #a5adcb !important;
+  --mat-tab-inactive-hover-label-text-color: #a5adcb !important;
+  --mat-tab-inactive-label-text-color: #a5adcb !important;
+  --mat-tab-inactive-ripple-color: rgba(202, 211, 245, 0.1) !important;
+  --mat-tab-pagination-icon-color: #a5adcb !important;
+  --mat-tooltip-container-color: #6e738d !important;
+  --mat-tooltip-supporting-text-color: #cad3f5 !important;
+}
+/* ============================================================
+       G1–G4. LUMINOUS + MAT-SYS + SHAPE + BARD EXTRAS
+       ============================================================ */
+:root,
+body,
+body *,
+.theme-host,
+.dark-theme,
+.light-theme,
+chat-app,
+.lm-component-theme,
+.cdk-overlay-container {
+  /* ---------- G1. --lumi-sys-* ---------- */
+  --lumi-sys-color--surface: #24273a !important;
+  --lumi-sys-color--surface-bright: #363a4f !important;
+  --lumi-sys-color--surface-dim: #1e2030 !important;
+  --lumi-sys-color--surface-background: #24273a !important;
+  --lumi-sys-color--surface-accent: #494d64 !important;
+  --lumi-sys-color--background: #24273a !important;
+  --lumi-sys-color--on-surface: #cad3f5 !important;
+  --lumi-sys-color--on-surface-variant: #b8c0e0 !important;
+  --lumi-sys-color--on-surface-low: #6e738d !important;
+  --lumi-sys-color--primary: #8aadf4 !important;
+  --lumi-sys-color--on-primary: #181926 !important;
+  --lumi-sys-color--primary-container: #494d64 !important;
+  --lumi-sys-color--on-primary-container: #cad3f5 !important;
+  --lumi-sys-color--outline: #5b6078 !important;
+  --lumi-sys-color--outline-variant: #494d64 !important;
+  --lumi-sys-color--error: #ed8796 !important;
+  --lumi-sys-color--positive: #a6da95 !important;
+  --lumi-sys-color-acc-color--accent: #494d64 !important;
+  --lumi-sys-color-acc-color--accent-fixed: #8aadf4 !important;
+  --lumi-sys-color-acc-color--accent-container: #494d64 !important;
+  --lumi-sys-color-states--hover-on-surface: #363a4f !important;
+  --lumi-sys-color-states--focus-on-surface: #363a4f !important;
+  --lumi-sys-color-states--pressed-on-surface: #494d64 !important;
+  --lumi-sys-color--code-background: #1e2030 !important;
+  --lumi-sys-color--code-primary-text: #cad3f5 !important;
+  --lumi-sys-color--code-grey-text: #939ab7 !important;
+  --lumi-sys-color--code-blue-text: #8aadf4 !important;
+  --lumi-sys-color--code-green-text: #a6da95 !important;
+  --lumi-sys-color--code-pink-text: #f5bde6 !important;
+  --lumi-sys-color--code-purple-text: #c6a0f6 !important;
+  --lumi-sys-color--code-red-text: #ed8796 !important;
+  --lumi-sys-color--code-yellow-text: #eed49f !important;
+  /* ---------- G2. --mat-sys-* ---------- */
+  --mat-sys-surface: #24273a !important;
+  --mat-sys-surface-container: #1e2030 !important;
+  --mat-sys-surface-container-low: #1e2030 !important;
+  --mat-sys-surface-container-high: #363a4f !important;
+  --mat-sys-on-surface: #cad3f5 !important;
+  --mat-sys-on-surface-variant: #b8c0e0 !important;
+  --mat-sys-primary: #8aadf4 !important;
+  --mat-sys-on-primary: #181926 !important;
+  --mat-sys-outline: #5b6078 !important;
+  --mat-sys-outline-variant: #494d64 !important;
+  /* ---------- G3. SHAPE → SQUARE ----------
+         The 31 shape tokens of this block (--gem-sys-shape--corner-*,
+         --mat-sys-corner-*, --mat-*-container-shape, --mdc-shape-*,
+         --lumi-sys-shape--corner-*) are declared by #lib.square-tokens() in §D
+         instead, so the squareUI switch reaches the utility classes and the inline
+         `style=` radii that read them. */
+  /* ---------- G4. BARD EXTRAS ---------- */
+  --bard-color-sidenav-background-desktop: #1e2030 !important;
+  --bard-color-sidenav-background-mobile: #1e2030 !important;
+  --bard-color-sidenav-scrim: rgba(24, 25, 38, 0.6) !important;
+  --bard-color-code-chip-background: #363a4f !important;
+  --bard-color-code-chip-background-selected: #494d64 !important;
+  --bard-color-code-chip-foreground: #cad3f5 !important;
+  --bard-color-code-comment: #939ab7 !important;
+  --bard-color-code-keyword: #c6a0f6 !important;
+  --bard-color-code-string: #a6da95 !important;
+  --bard-color-code-literal: #f5a97f !important;
+  --bard-color-code-class: #eed49f !important;
+  --bard-color-code-variables: #8aadf4 !important;
+  --bard-color-code-quotes-and-meta: #f5bde6 !important;
+  --bard-color-synthetic--chat-window-surface: #24273a !important;
+  --bard-color-synthetic--chat-window-surface-container: #24273a !important;
+  --bard-color-synthetic--chat-window-surface-container-highest: #363a4f !important;
+  --bard-color-lm-glow-chat: #393249 !important;
+  --bard-color-recitation-background: #363a4f !important;
+  --boq-chrometransition-background: #24273a !important;
+  --new-model-picker-glow-bg: #24273a !important;
+  --interactive-span-hover-bg: #363a4f !important;
+  --gem-sys-color--background: #24273a !important;
+  --gem-sys-color--on-background: #cad3f5 !important;
+  --gem-sys-color--surface-tint: #8aadf4 !important;
+  --mat-list-list-item-selected-container-color: #363a4f !important;
+  --mat-list-list-item-hover-state-layer-opacity: 0.08 !important;
+  --mat-list-list-item-focus-state-layer-opacity: 0.12 !important;
+  --mat-paginator-container-text-color: #b8c0e0 !important;
+  --sidenav-button-default-text-color: #b8c0e0 !important;
+  --sidenav-button-selected-text-color: #cad3f5 !important;
+  --sidenav-button-selected-background-color: #363a4f !important;
+  --sidenav-button-hover-background-color: #363a4f !important;
+  --sidenav-button-focus-background-color: #363a4f !important;
+  --sidenav-button-pressed-background-color: #494d64 !important;
+}
+/* ============================================================
+       C. COMPONENT-LEVEL FIXES
+       ============================================================ */
+.action-icon {
+  --gem-sys-color--on-primary: #8aadf4 !important;
+  --gem-sys-color--on-surface-variant: #b8c0e0 !important;
+  /* Subtext1, not @mantle */
+  --gem-sys-color--on-surface: #cad3f5 !important;
+}
+.draft-preview-label-chip.selected {
+  color: #181926 !important;
+}
+.buttons-container-link-button {
+  color: #181926 !important;
+}
+.mdc-dialog__surface {
+  background-color: #24273a !important;
+}
+.mat-mdc-menu-panel {
+  background-color: #24273a !important;
+}
+.mdc-icon-button {
+  --mdc-icon-button-icon-color: #cad3f5 !important;
+}
+.mdc-form-field {
+  --mdc-form-field-label-text-color: #cad3f5 !important;
+}
+.gmat-mdc-chip {
+  --mdc-chip-label-text-color: #a5adcb !important;
+}
+.gmat-mdc-chip.gmat-hairline-chip {
+  --mdc-chip-outline-color: #a5adcb !important;
+}
+.gmat-mdc-chip.cdk-focused {
+  --mdc-chip-label-text-color: #cad3f5 !important;
+}
+.mat-mdc-standard-chip {
+  --mdc-chip-hover-state-layer-color: #8087a2 !important;
+  --mdc-chip-focus-state-layer-color: #939ab7 !important;
+}
+.mdc-list-item,
+.gmat-mdc-list {
+  --mdc-list-list-item-label-text-color: #cad3f5 !important;
+  --mdc-list-list-item-leading-icon-color: #cad3f5 !important;
+  --mdc-list-list-item-hover-state-layer-color: #8087a2 !important;
+  --mdc-list-list-item-focus-state-layer-color: #939ab7 !important;
+}
+.gmat-mdc-button.mat-mdc-button.mat-primary {
+  --mdc-text-button-label-text-color: #8aadf4 !important;
+  --mdc-text-button-hover-label-text-color: #b7bdf8 !important;
+  --mdc-text-button-focus-label-text-color: #b7bdf8 !important;
+}
+.gmat-mdc-button.mat-mdc-outlined-button.mat-unthemed {
+  --mdc-outlined-button-outline-color: #6e738d !important;
+  --mdc-outlined-button-label-text-color: #a5adcb !important;
+}
+.gmat-mdc-button.mat-mdc-fab:not(.mat-mdc-button-disabled).mat-primary.gmat-mdc-fab-fill {
+  --mdc-fab-container-color: #8aadf4 !important;
+  --mat-fab-foreground-color: #181926 !important;
+}
+chat-window > div > input-container {
+  background: unset !important;
+}
+input-container::before {
+  background: unset !important;
+}
+.xap-count-badge-dot {
+  background-color: #ed8796 !important;
+}
+[data-mat-icon-name="search"] svg > path:nth-child(1) {
+  fill: #8aadf4 !important;
+}
+[data-mat-icon-name="search"] svg > path:nth-child(2) {
+  fill: #a6da95 !important;
+}
+[data-mat-icon-name="search"] svg > path:nth-child(3) {
+  fill: #eed49f !important;
+}
+[data-mat-icon-name="search"] svg > path:nth-child(4) {
+  fill: #ed8796 !important;
+}
+.google-logo img {
+  content: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='148'%20height='48'%20viewBox='0%200%20148%2048'%3E%3Cpath%20d='M113%202.43h4.93v33.53H113zM49.5%2014.04c-6.31%200-11.45%204.82-11.45%2011.46%200%206.6%205.14%2011.46%2011.45%2011.46S60.95%2032.1%2060.95%2025.5c0-6.64-5.14-11.46-11.45-11.46m0%2018.4c-3.46%200-6.44-2.86-6.44-6.94%200-4.12%202.98-6.94%206.44-6.94s6.44%202.82%206.44%206.94c0%204.08-2.98%206.94-6.44%206.94m25-18.35c-6.31%200-11.45%204.82-11.45%2011.46%200%206.6%205.14%2011.46%2011.45%2011.46s11.45-4.86%2011.45-11.46c0-6.65-5.14-11.46-11.45-11.46m0%2018.4c-3.46%200-6.44-2.86-6.44-6.94%200-4.12%202.98-6.94%206.44-6.94s6.44%202.82%206.44%206.94c0%204.07-2.98%206.94-6.44%206.94m30.73-15.84h-.17c-1.13-1.34-3.3-2.56-6.03-2.56-5.73%200-10.98%205.03-10.98%2011.5C88.05%2032.01%2093.3%2037%2099.03%2037c2.73%200%204.9-1.22%206.03-2.6h.17v1.65c0%204.38-2.34%206.73-6.12%206.73-3.08%200-4.99-2.21-5.77-4.08l-4.38%201.82c1.26%203.04%204.6%206.77%2010.15%206.77%205.9%200%2010.89-3.47%2010.89-11.93V15h-4.77zm-5.78%2015.84c-3.47%200-6.38-2.91-6.38-6.9%200-4.04%202.91-6.99%206.38-6.99%203.43%200%206.12%202.95%206.12%206.99%200%203.99-2.69%206.9-6.12%206.9m-71.22-4.08c1.39-1.39%202.32-3.42%202.67-6.41H19.22v-4.76H35.6c.17.87.3%202.06.3%203.2%200%203.66-1%208.19-4.22%2011.41-3.14%203.27-7.14%205.01-12.46%205.01C9.38%2036.86%201.1%2028.84%201.1%2019S9.38%201.14%2019.22%201.14c5.44%200%209.32%202.13%2012.24%204.92L28.02%209.5c-2.09-1.96-4.92-3.48-8.8-3.48-7.19%200-12.81%205.79-12.81%2012.98s5.62%2012.98%2012.81%2012.98c4.66%200%207.32-1.87%209.01-3.57m103.54%204.08c-2.56%200-4.38-1.17-5.55-3.47l15.32-6.34-.52-1.3c-.95-2.56-3.86-7.29-9.81-7.29-5.9%200-10.81%204.64-10.81%2011.46%200%206.42%204.86%2011.46%2011.37%2011.46%205.25%200%208.29-3.21%209.55-5.08l-3.91-2.6c-1.3%201.9-3.08%203.16-5.64%203.16m-.39-13.98c2%200%203.69%201%204.25%202.43l-10.24%204.25c-.13-4.42%203.43-6.68%205.99-6.68'%20fill='%23a6adc8'/%3E%3C/svg%3E") !important;
+}
+/* ============================================================
+       D. NO CORNER RADIUS — through the engines, switch-guarded
+       ============================================================ */
+/* The baseline's hand-written radius list (used here and re-stated for the
+       components it names) is replaced by the shared routes: the site's own shape
+       tokens first (route 1 — the only route the site's utility classes and inline
+       `style=` radii cannot outrank), then the element and pseudo reset, then the
+       `:root:root` escalation for the site's own `!important` radius rules. */
+:root,
+html,
+body,
+body * {
+  --gem-sys-shape--corner-extra-small: 0px !important;
+  --gem-sys-shape--corner-small: 0px !important;
+  --gem-sys-shape--corner-medium: 0px !important;
+  --gem-sys-shape--corner-large: 0px !important;
+  --gem-sys-shape--corner-large-increased: 0px !important;
+  --gem-sys-shape--corner-extra-large: 0px !important;
+  --gem-sys-shape--corner-extra-large-increased: 0px !important;
+  --gem-sys-shape--corner-extra-extra-large: 0px !important;
+  --gem-sys-shape--corner-extra-extra-large-increased: 0px !important;
+  --gem-sys-shape--corner-none: 0px !important;
+  --mat-sys-corner-extra-small: 0px !important;
+  --mat-sys-corner-small: 0px !important;
+  --mat-sys-corner-medium: 0px !important;
+  --mat-sys-corner-large: 0px !important;
+  --mat-menu-container-shape: 0px !important;
+  --mat-dialog-container-shape: 0px !important;
+  --mat-sidenav-container-shape: 0px !important;
+  --mat-button-text-container-shape: 0px !important;
+  --mat-button-filled-container-shape: 0px !important;
+  --mat-button-outlined-container-shape: 0px !important;
+  --mat-button-tonal-container-shape: 0px !important;
+  --mat-button-protected-container-shape: 0px !important;
+  --mat-icon-button-container-shape: 0px !important;
+  --mat-list-list-item-container-shape: 0px !important;
+  --mat-button-toggle-shape: 0px !important;
+  --mdc-shape-small: 0px !important;
+  --mdc-shape-medium: 0px !important;
+  --mdc-shape-large: 0px !important;
+  --lumi-sys-shape--corner-small: 0px !important;
+  --lumi-sys-shape--corner-medium: 0px !important;
+  --lumi-sys-shape--corner-large: 0px !important;
+}
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-corner,
+::-webkit-slider-thumb,
+::-webkit-slider-runnable-track,
+::-webkit-progress-bar,
+::-webkit-progress-value,
+::-moz-range-thumb,
+::-moz-range-track,
+::-moz-progress-bar,
+::file-selector-button {
+  border-radius: 0 !important;
+}
+:root:root,
+:root:root *,
+:root:root *::before,
+:root:root *::after {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+:root:root::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-corner,
+:root:root *::-webkit-slider-thumb,
+:root:root *::-webkit-slider-runnable-track,
+:root:root *::-webkit-progress-bar,
+:root:root *::-webkit-progress-value,
+:root:root *::-moz-range-thumb,
+:root:root *::-moz-range-track,
+:root:root *::-moz-progress-bar,
+:root:root *::file-selector-button {
+  border-radius: 0 !important;
+}
+/* ============================================================
+       E. DECORATION
+       ============================================================ */
+::selection {
+  background-color: rgba(138, 173, 244, 0.35) !important;
+}
+/* ============================================================
+       F. LIGATURE + ICON COLOUR + COPY / ADD FALLBACK
+       (revised by the baseline author: "Material Symbols Outlined" first in the
+       stack, "CTM Icons" dropped)
+       ============================================================ */
+:is(.material-symbols-sharp, .material-icons,
+        .material-icons-outlined, .material-icons-round,
+        mat-icon.mat-ligature-font, mat-icon[data-mat-icon-type="font"]) {
+  font-feature-settings: "liga" 1, "clig" 1 !important;
+  font-variant-ligatures: normal !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  font-style: normal !important;
+  white-space: nowrap !important;
+  direction: ltr !important;
+  text-rendering: optimizeLegibility;
+}
+/* The five icon-font stacks of the baseline (`html body .google-symbols` and
+       friends, `…mat-ligature-font…`) are not carried: an adapter may not declare
+       `font-family` (test:adapter's static contract) and #lib.typography() owns the
+       font policy. The ligature declarations for the same elements are kept further
+       down, so the site's own icon font keeps rendering. */
+/* icon colour inside the app frame */
+chat-app :is(
+      .actions-container-v2, .buttons-container-v2,
+      .message-actions-hover-boundary, .input-area-container,
+      .input-area, .side-nav-entry-button,
+      .gem-nav-list-item, .project-new-conversation-button
+    ) :is(mat-icon, .google-symbols, .lumi-symbols) {
+  color: #b8c0e0 !important;
+}
+chat-app :is(
+      .actions-container-v2, .buttons-container-v2,
+      .message-actions-hover-boundary, .input-area-container,
+      .side-nav-entry-button, .gem-nav-list-item,
+      .project-new-conversation-button
+    ) :is(button, a):is(:hover, :focus-visible, [aria-pressed="true"]) :is(mat-icon, .google-symbols, .lumi-symbols) {
+  color: #8aadf4 !important;
+}
+/* Copy-icon fallback */
+chat-app button:is(
+      [aria-label*="copy" i], [aria-label*="sao chép" i],
+      [title*="copy" i], [title*="sao chép" i]
+    ):has(mat-icon:not([data-mat-icon-type="svg"]):not(:has(svg))) {
+  position: relative;
+}
+chat-app button:is(
+      [aria-label*="copy" i], [aria-label*="sao chép" i],
+      [title*="copy" i], [title*="sao chép" i]
+    ):has(mat-icon:not([data-mat-icon-type="svg"]):not(:has(svg))) mat-icon {
+  font-size: 0 !important;
+}
+chat-app button:is(
+      [aria-label*="copy" i], [aria-label*="sao chép" i],
+      [title*="copy" i], [title*="sao chép" i]
+    ):has(mat-icon:not([data-mat-icon-type="svg"]):not(:has(svg)))::after {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22black%22%20d%3D%22M16%201H6a2%202%200%200%200-2%202v12h2V3h10V1Zm3%204H10a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h9a2%202%200%200%200%202-2V7a2%202%200%200%200-2-2Zm0%2016h-9V7h9v14Z%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22black%22%20d%3D%22M16%201H6a2%202%200%200%200-2%202v12h2V3h10V1Zm3%204H10a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h9a2%202%200%200%200%202-2V7a2%202%200%200%200-2-2Zm0%2016h-9V7h9v14Z%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+/* plus-icon fallback */
+chat-app :is(.input-area, .input-area-container, input-container) button:is(
+      [aria-label="Add" i], [aria-label="Thêm" i],
+      [aria-label="Add tools" i], [aria-label="Thêm công cụ" i]
+    ):has(mat-icon:not([data-mat-icon-type="svg"]):not(:has(svg))) mat-icon {
+  font-size: 0 !important;
+}
+chat-app :is(.input-area, .input-area-container, input-container) button:is(
+      [aria-label="Add" i], [aria-label="Thêm" i],
+      [aria-label="Add tools" i], [aria-label="Thêm công cụ" i]
+    ):has(mat-icon:not([data-mat-icon-type="svg"]):not(:has(svg)))::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22black%22%20d%3D%22M19%2013H13v6h-2v-6H5v-2h6V5h2v6h6v2Z%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22black%22%20d%3D%22M19%2013H13v6h-2v-6H5v-2h6V5h2v6h6v2Z%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+/* ============================================================
+       F+. THE HIGHER-PRIORITY ICON-FONT OVERRIDE
+       ============================================================ */
+html body :is(.google-symbols, .lumi-symbols, .luminous-symbols,
+                  .material-symbols-outlined, .material-symbols-rounded,
+                  .material-symbols-sharp, .material-icons, .material-icons-outlined,
+                  .material-icons-round, .material-icons-sharp):not(#ctm1):not(#ctm2):not(#ctm3),
+html body mat-icon:is(.mat-ligature-font, [data-mat-icon-type="font"]):not(#ctm1):not(#ctm2):not(#ctm3) {
+  font-feature-settings: "liga" 1, "clig" 1 !important;
+  font-variant-ligatures: normal !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  font-style: normal !important;
+  white-space: nowrap !important;
+  direction: ltr !important;
+  -webkit-font-smoothing: antialiased;
+}
+/* ===== END OF PART 1 — PART 2 FOLLOWS ===== */
+/* ============================================================
+       G5. PAGE BACKGROUND + SIDEBAR
+       ============================================================ */
+bard-sidenav,
+bard-sidenav-content,
+mat-sidenav,
+.mat-drawer.mat-sidenav,
+.project-sidenav-container {
+  background-color: #1e2030 !important;
+  color: #cad3f5 !important;
+}
+bard-sidenav :is(.gem-nav-list-item, .side-nav-entry-button, .mat-mdc-list-item):is(:hover, :focus-visible, .is-active, .active, [aria-current="page"]),
+.mat-mdc-list-item.mdc-list-item--selected,
+.mdc-list-item.mdc-list-item--selected {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+}
+bard-sidenav :is(.title-text, .gemini-sidenav-text, .mavatar-user-name, .mavatar-tier-label) {
+  color: #cad3f5 !important;
+}
+bard-sidenav :is(.gem-nav-list-item-icon, .leading-icon-container, .trailing-icon-container,
+                     .mavatar-download-button, .mavatar-settings-button, .mavatar-sign-in-icon-button) {
+  color: #b8c0e0 !important;
+}
+bard-sidenav :is(.gem-nav-list-item, .side-nav-entry-button, .mat-mdc-list-item):focus-visible {
+  outline: 1px solid #8aadf4 !important;
+  outline-offset: -1px;
+}
+/* ============================================================
+       G6. COMPOSER — no blue outline on focus
+       ============================================================ */
+.initial-input-area-container,
+.input-area-container,
+.initial-input-area.is-embedded .initial-input-area-container,
+rich-textarea,
+rich-textarea .ql-container {
+  background-color: #1e2030 !important;
+  border-color: #494d64 !important;
+  color: #cad3f5 !important;
+}
+.initial-input-area-container:focus-within,
+.input-area-container:focus-within,
+input-area-v2 :is(.input-area, .text-input-field, .simplified-input-area, .input-area-container):focus-within {
+  outline: none !important;
+  outline-color: transparent !important;
+  border-color: #494d64 !important;
+  box-shadow: none !important;
+}
+input-area-v2 .input-area-container,
+input-area-v2 .input-area-fieldset,
+input-area-v2 .input-area,
+input-area-v2 .simplified-input-area,
+input-area-v2 .input-area-container.is-zero-state,
+.input-area-container.is-zero-state {
+  --gem-sys-color--surface: #1e2030 !important;
+  --gem-sys-color--outline-low: #494d64 !important;
+}
+rich-textarea textarea,
+rich-textarea [contenteditable="true"],
+.initial-input-area-container textarea,
+.input-area-container textarea,
+textarea,
+input:not([type="checkbox"]):not([type="radio"]),
+[role="textbox"] {
+  color: #cad3f5 !important;
+  caret-color: #8aadf4 !important;
+}
+input::placeholder,
+textarea::placeholder,
+[contenteditable="true"][data-placeholder]:empty::before,
+input-area-v2 :is(.ql-editor, textarea, input)::placeholder,
+input-area-v2 .ql-editor.ql-blank::before,
+rich-textarea .ql-editor.ql-blank::before {
+  color: #939ab7 !important;
+}
+.input-gradient,
+.input-gradient-overlay,
+.top-gradient-container,
+.bottom-gradient-container,
+.at-mentions-v2-panel {
+  --top-gradient-color: #24273a !important;
+  --bottom-gradient-color: #24273a !important;
+}
+/* ============================================================
+       G7. USER QUERY BUBBLE + FILE CHIP
+       ============================================================ */
+chat-app .user-query-bubble-with-background:not(.edit-mode),
+chat-app .query-content:not(.edit-mode) .user-query-bubble-with-background,
+chat-app .email-channel-card {
+  background-color: #363a4f !important;
+  background-image: none !important;
+  border-color: #494d64 !important;
+  color: #cad3f5 !important;
+}
+chat-app .new-file-preview-container .new-file-preview-file,
+chat-app .file-preview-container .new-file-preview-file,
+chat-app .code-link-preview-container {
+  background-color: #1e2030 !important;
+  color: #cad3f5 !important;
+  border-color: #494d64 !important;
+}
+chat-app .new-file-preview-container .new-file-preview-file.clickable:hover,
+chat-app .new-file-preview-container .new-file-preview-file:focus-within {
+  background-color: #363a4f !important;
+}
+chat-app .new-file-preview-file :is(.new-file-name, .new-file-icon) {
+  color: #cad3f5 !important;
+}
+chat-app .new-file-preview-file .new-file-type {
+  color: #a5adcb !important;
+}
+/* ============================================================
+       G8. SUGGESTION CARDS (zero state)
+       ============================================================ */
+chat-app :is(.suggestions-container-zero-state, .suggestions-container-legacy) > li,
+chat-app .suggestion,
+chat-app .suggestion-multi-suggestion,
+chat-app .intent-card-bar-container {
+  color: #cad3f5 !important;
+  border-color: #494d64 !important;
+  background-color: #1e2030 !important;
+}
+chat-app :is(.suggestions-container-zero-state, .suggestions-container-legacy) li:is(:hover, .selected, .active),
+chat-app .suggestion:is(:hover, :focus-visible, .selected, .active) {
+  background-color: #363a4f !important;
+  background-image: none !important;
+  color: #cad3f5 !important;
+}
+chat-app :is(.suggestions-container-zero-state, .suggestions-container-legacy) li:focus-visible {
+  outline: 1px solid #8aadf4 !important;
+  outline-offset: -1px;
+}
+/* ============================================================
+       G9. MENU + OVERLAY
+       ============================================================ */
+.gem-menu,
+.card-container.lm-menu-theme,
+.submenu-container,
+.simplified-input-menu-container .card-container,
+.mobile-tool-upgrade-banner,
+.at-mentions-v2-panel,
+.ql-bubble .ql-tooltip,
+.ql-bubble .ql-toolbar,
+.ql-bubble .ql-picker-options,
+.cdk-overlay-container :is(.regenerate-menu, .copy-debug-menu, .gds-mode-switch-menu) {
+  background-color: #24273a !important;
+  color: #cad3f5 !important;
+  border-color: #494d64 !important;
+}
+.gem-menu :is(gem-menu-item-content, .gem-menu-item-content, .submenu-mobile-header),
+.simplified-input-menu-container :is(.mat-mdc-list-item, .mdc-list-item) {
+  color: #cad3f5 !important;
+}
+.gem-menu :is(gem-menu-item-content, .gem-menu-item-content):is(:hover, :focus-visible, .selected),
+.simplified-input-menu-container :is(.mat-mdc-list-item, .mdc-list-item):is(:hover, .is-selected),
+.at-mentions-v2-item--active,
+.at-mentions-v2-item:not(.at-mentions-v2-item--disabled):hover,
+.cdk-overlay-container :is(.regenerate-menu, .copy-debug-menu, .gds-mode-switch-menu) :is(.mat-mdc-menu-item, .bard-mode-list-button):is(:hover, :focus-visible, :active) {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+}
+.at-mentions-v2-group-title,
+.at-mentions-v2-item-subtitle,
+.gem-menu .sublabel,
+.mobile-tool-upgrade-banner-description {
+  color: #a5adcb !important;
+}
+.ql-bubble .ql-stroke {
+  stroke: #b8c0e0 !important;
+}
+.ql-bubble .ql-fill {
+  fill: #b8c0e0 !important;
+}
+.ql-bubble .ql-active .ql-stroke {
+  stroke: #8aadf4 !important;
+}
+.ql-bubble .ql-active .ql-fill {
+  fill: #8aadf4 !important;
+}
+.cdk-overlay-dark-backdrop.cdk-overlay-backdrop-showing,
+.mat-drawer-backdrop.mat-drawer-shown {
+  background-color: rgba(24, 25, 38, 0.7) !important;
+}
+/* ============================================================
+       G10. MESSAGE CONTENT + MARKDOWN
+       ============================================================ */
+.md-content,
+.model-response-text,
+.response-container,
+.message-content,
+chat-app :is(.markdown, .markdown-main-panel) {
+  color: #cad3f5 !important;
+}
+.md-content a,
+rich-textarea a,
+.message-content a,
+chat-app .markdown a[href],
+chat-app :is(.content-container.status-unknown, .condensed-tos-disclaimer) a,
+.upgrade-to-continue a,
+.chat-history .md-content a {
+  color: #8aadf4 !important;
+  text-decoration-color: #8aadf4 !important;
+}
+.md-content pre,
+code-block,
+pre:has(> code),
+chat-app .markdown pre,
+chat-app .markdown .code-block {
+  background-color: #1e2030 !important;
+  border-color: #494d64 !important;
+  color: #cad3f5 !important;
+}
+.md-content :is(code, kbd):not(pre code) {
+  background-color: #363a4f !important;
+  color: #eed49f !important;
+}
+chat-app .markdown :not(pre) > code {
+  background-color: #363a4f !important;
+  color: #eed49f !important;
+}
+.md-content :is(th, td),
+.md-content hr,
+chat-app .markdown :is(table, th, td),
+chat-app .markdown :is(hr, .mat-divider) {
+  border-color: #494d64 !important;
+}
+.md-content th {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+}
+chat-app .thinking-container,
+chat-app .thinking-container .animated-thinking-content {
+  color: #cad3f5 !important;
+}
+/* ============================================================
+       G11. ACTION BUTTONS + FAB + TAB
+       ============================================================ */
+chat-app :is(.actions-container-v2, .buttons-container-v2, message-actions) .icon-button,
+chat-app :is(.message-actions-hover-boundary, .actions-container-v2) :is(mat-icon, gem-icon),
+chat-app .buttons-container-v2 .bottom-sheet-button-icon {
+  color: #b8c0e0 !important;
+}
+chat-app :is(.actions-container-v2, .buttons-container-v2, message-actions) .icon-button:is(:hover, :focus-visible) {
+  background-color: #363a4f !important;
+  color: #8aadf4 !important;
+}
+chat-app :is(.actions-container-v2, .buttons-container-v2, message-actions) .icon-button:is(.selected, .button-pressed, [aria-pressed="true"]) {
+  background-color: #494d64 !important;
+  color: #8aadf4 !important;
+}
+chat-app :is(.back-to-bottom-fab, .next-button, .previous-button) {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+}
+chat-app :is(.back-to-bottom-fab, .next-button, .previous-button):hover {
+  background-color: #363a4f !important;
+}
+chat-app :is([role="tab"][aria-selected="true"],
+                 [role="tablist"] button[aria-selected="true"],
+                 .mat-mdc-tab.mdc-tab--active, .mat-button-toggle-checked,
+                 .segmented-buttons .selected, .segmented-control .selected) {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+}
+chat-app :is([role="tablist"] button, [role="tablist"] [role="tab"],
+                 .mat-mdc-tab, .mat-button-toggle,
+                 .segmented-buttons button, .segmented-control button):hover:not([disabled]) {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+}
+/* ============================================================
+       G12. THE "THINKING" GRADIENT STRIP
+       ============================================================ */
+chat-app .gradient-strip {
+  background: repeating-linear-gradient(180deg, #8aadf4 0%, #b7bdf8 12%, #c6a0f6 24%, #f5bde6 36%, #ed8796 48%, #f5a97f 60%, #eed49f 72%, #a6da95 84%, #8aadf4 100%) !important;
+}
+/* ============================================================
+       G13. ROUND EXCEPTIONS — dropped, see §D
+       ============================================================ */
+/* The baseline's three `border-radius: 50%` exceptions — the progress spinner
+       (`mat-progress-spinner`, `.mdc-circular-progress`, `[class*="CircularProgress"]`),
+       the native radio painting and the `.gem-mic-button-wrapper` overlay circles —
+       are not carried: the collection's square policy squares every radius, and a
+       hand-written radius here is geometry the collection-wide `squareUI` switch
+       cannot reach (decision 0003, and the same disposition the x.com, reddit and
+       tiktok ports record for their circular rings). */
+.gem-mic-button-wrapper :is(.circle-overlay.blue-circle, .circle-overlay.gray-circle) {
+  background-color: #494d64 !important;
+  color: #8aadf4 !important;
+}
+chat-app .gem-mic-button-wrapper .mic-on,
+chat-app .tts-button[aria-pressed="true"] {
+  color: #8aadf4 !important;
+}
+/* ============================================================
+       G14. FOCUS + HIGH CONTRAST
+       ============================================================ */
+:where(button, a, input, textarea, select, [role="menuitem"]):focus-visible {
+  outline-color: #8aadf4 !important;
+}
+@media (forced-colors: active) {
+  .at-mentions-v2-panel,
+  .mat-mdc-menu-panel,
+  .input-area-container,
+  chat-app :is(.gem-nav-list-item, .suggestions-container-zero-state li, .new-file-preview-file),
+  chat-app :is(.mat-mdc-progress-spinner, .mat-mdc-button, .conversations-container .conversation) {
+    forced-color-adjust: auto;
+  }
+}
+/* ============================================================
+       H1–H3. COMPOSER — fix the too-dark background
+       ============================================================ */
+.input-area-container,
+.initial-input-area-container,
+.initial-input-area.is-embedded .initial-input-area-container,
+input-area-v2,
+input-area-v2 .input-area-container,
+input-area-v2 .input-area-fieldset,
+input-area-v2 .input-area,
+input-area-v2 .simplified-input-area,
+.text-input-field {
+  --gem-sys-color--surface-container-lowest: #363a4f !important;
+  --gem-sys-color--surface-container-low: #363a4f !important;
+  --gem-sys-color--surface-container: #363a4f !important;
+  --lumi-sys-color--surface-dim: #363a4f !important;
+  --mat-form-field-filled-container-color: #363a4f !important;
+}
+rich-textarea,
+rich-textarea .ql-container,
+rich-textarea .ql-editor,
+input-area-v2 .text-input-field,
+input-area-v2 .ql-container,
+input-area-v2 .ql-editor,
+rich-textarea .ql-editor p {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.input-area-container,
+.initial-input-area-container,
+input-area-v2 .input-area-container {
+  background-color: #1e2030 !important;
+  border: 1px solid #494d64 !important;
+}
+.input-area-container:focus-within,
+.input-area-container:focus,
+.initial-input-area-container:focus-within,
+.initial-input-area-container:focus,
+input-area-v2 .input-area-container:focus-within {
+  border-color: #494d64 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+/* ============================================================
+       H4. REMOVE THE FOCUS RING FROM EVERY INPUT AREA
+       ============================================================ */
+.input-area-container,
+.initial-input-area-container,
+.input-area,
+.input-area-fieldset,
+.text-input-field,
+.simplified-input-area,
+input-area-v2,
+input-area,
+rich-textarea,
+rich-textarea .ql-container,
+rich-textarea .ql-editor,
+[contenteditable="true"],
+textarea,
+[role="textbox"] {
+  outline: none !important;
+  outline-width: 0 !important;
+  outline-color: transparent !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+  --tw-ring-color: transparent !important;
+}
+fieldset:has(rich-textarea),
+fieldset:has([contenteditable="true"]),
+fieldset:has(textarea),
+div:has(> rich-textarea),
+div:has(> [contenteditable="true"]) {
+  outline: none !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+  --tw-ring-color: transparent !important;
+}
+rich-textarea .ql-editor,
+rich-textarea .ql-container,
+.input-area-container [contenteditable="true"] {
+  border-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+/* ============================================================
+       I2. ENABLE THE MASK — only for the icons that have one in I3
+       font-size: 0  → hide the ligature glyph (no more broken "li.", "tu"…)
+       background-color: currentColor → the shape's colour
+       mask-image (in I3) → the icon's shape
+       ============================================================ */
+html body mat-icon[data-mat-icon-type="font"]:not(:has(svg)):is(
+      [fonticon="add"],                       [data-mat-icon-name="add"],
+      [fonticon="plus"],                      [data-mat-icon-name="plus"],
+      [fonticon="add_2"],                     [data-mat-icon-name="add_2"],
+      [fonticon="search"],                    [data-mat-icon-name="search"],
+      [fonticon="close"],                     [data-mat-icon-name="close"],
+      [fonticon="check"],                     [data-mat-icon-name="check"],
+      [fonticon="done"],                      [data-mat-icon-name="done"],
+      [fonticon="more_vert"],                 [data-mat-icon-name="more_vert"],
+      [fonticon="more_horiz"],                [data-mat-icon-name="more_horiz"],
+      [fonticon="content_copy"],              [data-mat-icon-name="content_copy"],
+      [fonticon="copy_all"],                  [data-mat-icon-name="copy_all"],
+      [fonticon="send"],                      [data-mat-icon-name="send"],
+      [fonticon="arrow_upward"],              [data-mat-icon-name="arrow_upward"],
+      [fonticon="arrow_downward"],            [data-mat-icon-name="arrow_downward"],
+      [fonticon="mic"],                       [data-mat-icon-name="mic"],
+      [fonticon="mic_none"],                  [data-mat-icon-name="mic_none"],
+      [fonticon="thumb_up"],                  [data-mat-icon-name="thumb_up"],
+      [fonticon="thumb_down"],                [data-mat-icon-name="thumb_down"],
+      [fonticon="refresh"],                   [data-mat-icon-name="refresh"],
+      [fonticon="expand_more"],               [data-mat-icon-name="expand_more"],
+      [fonticon="expand_less"],               [data-mat-icon-name="expand_less"],
+      [fonticon="keyboard_arrow_down"],       [data-mat-icon-name="keyboard_arrow_down"],
+      [fonticon="edit"],                      [data-mat-icon-name="edit"],
+      [fonticon="menu"],                      [data-mat-icon-name="menu"],
+      [fonticon="image"],                     [data-mat-icon-name="image"],
+      [fonticon="attach_file"],               [data-mat-icon-name="attach_file"],
+      [fonticon="add_photo_alternate"],       [data-mat-icon-name="add_photo_alternate"],
+      [fonticon="library_books"],             [data-mat-icon-name="library_books"],
+      [fonticon="notebook"],                  [data-mat-icon-name="notebook"],
+      [fonticon="schedule"],                  [data-mat-icon-name="schedule"],
+      [fonticon="school"],                    [data-mat-icon-name="school"],
+      [fonticon="history"],                   [data-mat-icon-name="history"],
+      [fonticon="settings"],                  [data-mat-icon-name="settings"],
+      [fonticon="help"],                      [data-mat-icon-name="help"],
+      [fonticon="apps"],                      [data-mat-icon-name="apps"],
+      [fonticon="account_circle"],            [data-mat-icon-name="account_circle"],
+      [fonticon="folder"],                    [data-mat-icon-name="folder"],
+      [fonticon="features"],                  [data-mat-icon-name="features"],
+      [fonticon="filter_alt"],                [data-mat-icon-name="filter_alt"],
+      [fonticon="gemini_chat"],               [data-mat-icon-name="gemini_chat"],
+      [fonticon="gemini_chat_temp"],          [data-mat-icon-name="gemini_chat_temp"],
+      [fonticon="play_arrow"],                [data-mat-icon-name="play_arrow"],
+      [fonticon="side_nav_expand"],           [data-mat-icon-name="side_nav_expand"]
+    ) {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 0 !important;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+/* ============================================================
+       I3. THE MASK MAP — 43 icons, fully percent-encoded (%20)
+       ============================================================ */
+/* add / plus */
+html body mat-icon[fonticon="add"],
+html body mat-icon[data-mat-icon-name="add"],
+html body mat-icon[fonticon="plus"],
+html body mat-icon[data-mat-icon-name="plus"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M19%2013h-6v6h-2v-6H5v-2h6V5h2v6h6v2z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M19%2013h-6v6h-2v-6H5v-2h6V5h2v6h6v2z'/%3E%3C/svg%3E");
+}
+/* add_2 */
+html body mat-icon[fonticon="add_2"],
+html body mat-icon[data-mat-icon-name="add_2"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M19%203H5c-1.1%200-2%20.9-2%202v14c0%201.1.9%202%202%202h14c1.1%200%202-.9%202-2V5c0-1.1-.9-2-2-2zm-2%2010h-4v4h-2v-4H7v-2h4V7h2v4h4v2z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M19%203H5c-1.1%200-2%20.9-2%202v14c0%201.1.9%202%202%202h14c1.1%200%202-.9%202-2V5c0-1.1-.9-2-2-2zm-2%2010h-4v4h-2v-4H7v-2h4V7h2v4h4v2z'/%3E%3C/svg%3E");
+}
+/* search */
+html body mat-icon[fonticon="search"],
+html body mat-icon[data-mat-icon-name="search"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M15.5%2014h-.79l-.28-.27C15.41%2012.59%2016%2011.11%2016%209.5%2016%205.91%2013.09%203%209.5%203S3%205.91%203%209.5%205.91%2016%209.5%2016c1.61%200%203.09-.59%204.23-1.57l.27.28v.79l5%204.99L20.49%2019l-4.99-5zm-6%200C7.01%2014%205%2011.99%205%209.5S7.01%205%209.5%205%2014%207.01%2014%209.5%2011.99%2014%209.5%2014z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M15.5%2014h-.79l-.28-.27C15.41%2012.59%2016%2011.11%2016%209.5%2016%205.91%2013.09%203%209.5%203S3%205.91%203%209.5%205.91%2016%209.5%2016c1.61%200%203.09-.59%204.23-1.57l.27.28v.79l5%204.99L20.49%2019l-4.99-5zm-6%200C7.01%2014%205%2011.99%205%209.5S7.01%205%209.5%205%2014%207.01%2014%209.5%2011.99%2014%209.5%2014z'/%3E%3C/svg%3E");
+}
+/* close */
+html body mat-icon[fonticon="close"],
+html body mat-icon[data-mat-icon-name="close"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M19%206.41%2017.59%205%2012%2010.59%206.41%205%205%206.41%2010.59%2012%205%2017.59%206.41%2019%2012%2013.41%2017.59%2019%2019%2017.59%2013.41%2012z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M19%206.41%2017.59%205%2012%2010.59%206.41%205%205%206.41%2010.59%2012%205%2017.59%206.41%2019%2012%2013.41%2017.59%2019%2019%2017.59%2013.41%2012z'/%3E%3C/svg%3E");
+}
+/* check / done */
+html body mat-icon[fonticon="check"],
+html body mat-icon[data-mat-icon-name="check"],
+html body mat-icon[fonticon="done"],
+html body mat-icon[data-mat-icon-name="done"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M9%2016.17%204.83%2012l-1.42%201.41L9%2019%2021%207l-1.41-1.41z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M9%2016.17%204.83%2012l-1.42%201.41L9%2019%2021%207l-1.41-1.41z'/%3E%3C/svg%3E");
+}
+/* more_vert */
+html body mat-icon[fonticon="more_vert"],
+html body mat-icon[data-mat-icon-name="more_vert"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M12%208c1.1%200%202-.9%202-2s-.9-2-2-2-2%20.9-2%202%20.9%202%202%202zm0%202c-1.1%200-2%20.9-2%202s.9%202%202%202%202-.9%202-2-.9-2-2-2zm0%206c-1.1%200-2%20.9-2%202s.9%202%202%202%202-.9%202-2-.9-2-2-2z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M12%208c1.1%200%202-.9%202-2s-.9-2-2-2-2%20.9-2%202%20.9%202%202%202zm0%202c-1.1%200-2%20.9-2%202s.9%202%202%202%202-.9%202-2-.9-2-2-2zm0%206c-1.1%200-2%20.9-2%202s.9%202%202%202%202-.9%202-2-.9-2-2-2z'/%3E%3C/svg%3E");
+}
+/* more_horiz */
+html body mat-icon[fonticon="more_horiz"],
+html body mat-icon[data-mat-icon-name="more_horiz"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M6%2010c-1.1%200-2%20.9-2%202s.9%202%202%202%202-.9%202-2-.9-2-2-2zm12%200c-1.1%200-2%20.9-2%202s.9%202%202%202%202-.9%202-2-.9-2-2-2zm-6%200c-1.1%200-2%20.9-2%202s.9%202%202%202%202-.9%202-2-.9-2-2-2z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M6%2010c-1.1%200-2%20.9-2%202s.9%202%202%202%202-.9%202-2-.9-2-2-2zm12%200c-1.1%200-2%20.9-2%202s.9%202%202%202%202-.9%202-2-.9-2-2-2zm-6%200c-1.1%200-2%20.9-2%202s.9%202%202%202%202-.9%202-2-.9-2-2-2z'/%3E%3C/svg%3E");
+}
+/* content_copy / copy_all */
+html body mat-icon[fonticon="content_copy"],
+html body mat-icon[data-mat-icon-name="content_copy"],
+html body mat-icon[fonticon="copy_all"],
+html body mat-icon[data-mat-icon-name="copy_all"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M16%201H4c-1.1%200-2%20.9-2%202v14h2V3h12V1zm3%204H8c-1.1%200-2%20.9-2%202v14c0%201.1.9%202%202%202h11c1.1%200%202-.9%202-2V7c0-1.1-.9-2-2-2zm0%2016H8V7h11v14z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M16%201H4c-1.1%200-2%20.9-2%202v14h2V3h12V1zm3%204H8c-1.1%200-2%20.9-2%202v14c0%201.1.9%202%202%202h11c1.1%200%202-.9%202-2V7c0-1.1-.9-2-2-2zm0%2016H8V7h11v14z'/%3E%3C/svg%3E");
+}
+/* send */
+html body mat-icon[fonticon="send"],
+html body mat-icon[data-mat-icon-name="send"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M2.01%2021%2023%2012%202.01%203%202%2010l15%202-15%202z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M2.01%2021%2023%2012%202.01%203%202%2010l15%202-15%202z'/%3E%3C/svg%3E");
+}
+/* arrow_upward */
+html body mat-icon[fonticon="arrow_upward"],
+html body mat-icon[data-mat-icon-name="arrow_upward"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M4%2012l1.41%201.41L11%207.83V20h2V7.83l5.58%205.59L20%2012l-8-8-8%208z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M4%2012l1.41%201.41L11%207.83V20h2V7.83l5.58%205.59L20%2012l-8-8-8%208z'/%3E%3C/svg%3E");
+}
+/* arrow_downward */
+html body mat-icon[fonticon="arrow_downward"],
+html body mat-icon[data-mat-icon-name="arrow_downward"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M20%2012l-1.41-1.41L13%2016.17V4h-2v12.17l-5.58-5.59L4%2012l8%208%208-8z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M20%2012l-1.41-1.41L13%2016.17V4h-2v12.17l-5.58-5.59L4%2012l8%208%208-8z'/%3E%3C/svg%3E");
+}
+/* mic / mic_none */
+html body mat-icon[fonticon="mic"],
+html body mat-icon[data-mat-icon-name="mic"],
+html body mat-icon[fonticon="mic_none"],
+html body mat-icon[data-mat-icon-name="mic_none"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M12%2014c1.66%200%203-1.34%203-3V5c0-1.66-1.34-3-3-3S9%203.34%209%205v6c0%201.66%201.34%203%203%203zm5-3c0%202.76-2.24%205-5%205s-5-2.24-5-5H5c0%203.53%202.61%206.43%206%206.92V21h2v-3.08c3.39-.49%206-3.39%206-6.92h-2z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M12%2014c1.66%200%203-1.34%203-3V5c0-1.66-1.34-3-3-3S9%203.34%209%205v6c0%201.66%201.34%203%203%203zm5-3c0%202.76-2.24%205-5%205s-5-2.24-5-5H5c0%203.53%202.61%206.43%206%206.92V21h2v-3.08c3.39-.49%206-3.39%206-6.92h-2z'/%3E%3C/svg%3E");
+}
+/* thumb_up */
+html body mat-icon[fonticon="thumb_up"],
+html body mat-icon[data-mat-icon-name="thumb_up"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M1%2021h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17%201%207.59%207.59C7.22%207.95%207%208.45%207%209v10c0%201.1.9%202%202%202h9c.83%200%201.54-.5%201.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M1%2021h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17%201%207.59%207.59C7.22%207.95%207%208.45%207%209v10c0%201.1.9%202%202%202h9c.83%200%201.54-.5%201.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z'/%3E%3C/svg%3E");
+}
+/* thumb_down */
+html body mat-icon[fonticon="thumb_down"],
+html body mat-icon[data-mat-icon-name="thumb_down"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M15%203H6c-.83%200-1.54.5-1.84%201.22l-3.02%207.05c-.09.23-.14.47-.14.73v2c0%201.1.9%202%202%202h6.31l-.95%204.57-.03.32c0%20.41.17.79.44%201.06L9.83%2023l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4%200v12h4V3h-4z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M15%203H6c-.83%200-1.54.5-1.84%201.22l-3.02%207.05c-.09.23-.14.47-.14.73v2c0%201.1.9%202%202%202h6.31l-.95%204.57-.03.32c0%20.41.17.79.44%201.06L9.83%2023l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4%200v12h4V3h-4z'/%3E%3C/svg%3E");
+}
+/* refresh */
+html body mat-icon[fonticon="refresh"],
+html body mat-icon[data-mat-icon-name="refresh"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M17.65%206.35C16.2%204.9%2014.21%204%2012%204c-4.42%200-7.99%203.58-8%208s3.58%208%208%208c3.73%200%206.84-2.55%207.73-6h-2.08c-.82%202.33-3.04%204-5.65%204-3.31%200-6-2.69-6-6s2.69-6%206-6c1.66%200%203.14.69%204.22%201.78L13%2011h7V4l-2.35%202.35z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M17.65%206.35C16.2%204.9%2014.21%204%2012%204c-4.42%200-7.99%203.58-8%208s3.58%208%208%208c3.73%200%206.84-2.55%207.73-6h-2.08c-.82%202.33-3.04%204-5.65%204-3.31%200-6-2.69-6-6s2.69-6%206-6c1.66%200%203.14.69%204.22%201.78L13%2011h7V4l-2.35%202.35z'/%3E%3C/svg%3E");
+}
+/* expand_more / keyboard_arrow_down */
+html body mat-icon[fonticon="expand_more"],
+html body mat-icon[data-mat-icon-name="expand_more"],
+html body mat-icon[fonticon="keyboard_arrow_down"],
+html body mat-icon[data-mat-icon-name="keyboard_arrow_down"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M16.59%208.59%2012%2013.17%207.41%208.59%206%2010l6%206%206-6z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M16.59%208.59%2012%2013.17%207.41%208.59%206%2010l6%206%206-6z'/%3E%3C/svg%3E");
+}
+/* expand_less */
+html body mat-icon[fonticon="expand_less"],
+html body mat-icon[data-mat-icon-name="expand_less"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M12%208l-6%206%201.41%201.41L12%2010.83l4.59%204.58L18%2014z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M12%208l-6%206%201.41%201.41L12%2010.83l4.59%204.58L18%2014z'/%3E%3C/svg%3E");
+}
+/* edit */
+html body mat-icon[fonticon="edit"],
+html body mat-icon[data-mat-icon-name="edit"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M3%2017.25V21h3.75L17.81%209.94l-3.75-3.75L3%2017.25zM20.71%207.04c.39-.39.39-1.02%200-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41%200l-1.83%201.83%203.75%203.75%201.83-1.83z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M3%2017.25V21h3.75L17.81%209.94l-3.75-3.75L3%2017.25zM20.71%207.04c.39-.39.39-1.02%200-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41%200l-1.83%201.83%203.75%203.75%201.83-1.83z'/%3E%3C/svg%3E");
+}
+/* menu */
+html body mat-icon[fonticon="menu"],
+html body mat-icon[data-mat-icon-name="menu"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M3%2018h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M3%2018h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z'/%3E%3C/svg%3E");
+}
+/* image */
+html body mat-icon[fonticon="image"],
+html body mat-icon[data-mat-icon-name="image"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M21%2019V5c0-1.1-.9-2-2-2H5c-1.1%200-2%20.9-2%202v14c0%201.1.9%202%202%202h14c1.1%200%202-.9%202-2zM8.5%2013.5l2.5%203.01L14.5%2012l4.5%206H5l3.5-4.5z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M21%2019V5c0-1.1-.9-2-2-2H5c-1.1%200-2%20.9-2%202v14c0%201.1.9%202%202%202h14c1.1%200%202-.9%202-2zM8.5%2013.5l2.5%203.01L14.5%2012l4.5%206H5l3.5-4.5z'/%3E%3C/svg%3E");
+}
+/* attach_file */
+html body mat-icon[fonticon="attach_file"],
+html body mat-icon[data-mat-icon-name="attach_file"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M16.5%206v11.5c0%202.21-1.79%204-4%204s-4-1.79-4-4V5c0-1.38%201.12-2.5%202.5-2.5s2.5%201.12%202.5%202.5v10.5c0%20.55-.45%201-1%201s-1-.45-1-1V6H10v9.5c0%201.38%201.12%202.5%202.5%202.5s2.5-1.12%202.5-2.5V5c0-2.21-1.79-4-4-4S7%202.79%207%205v12.5c0%203.04%202.46%205.5%205.5%205.5s5.5-2.46%205.5-5.5V6h-1.5z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M16.5%206v11.5c0%202.21-1.79%204-4%204s-4-1.79-4-4V5c0-1.38%201.12-2.5%202.5-2.5s2.5%201.12%202.5%202.5v10.5c0%20.55-.45%201-1%201s-1-.45-1-1V6H10v9.5c0%201.38%201.12%202.5%202.5%202.5s2.5-1.12%202.5-2.5V5c0-2.21-1.79-4-4-4S7%202.79%207%205v12.5c0%203.04%202.46%205.5%205.5%205.5s5.5-2.46%205.5-5.5V6h-1.5z'/%3E%3C/svg%3E");
+}
+/* add_photo_alternate */
+html body mat-icon[fonticon="add_photo_alternate"],
+html body mat-icon[data-mat-icon-name="add_photo_alternate"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M18%2020H4V6h9V4H4c-1.1%200-2%20.9-2%202v14c0%201.1.9%202%202%202h14c1.1%200%202-.9%202-2v-9h-2v9zm-7.79-3.17-1.96-2.36L5.5%2018h11l-3.54-4.71zM20%204V1h-2v3h-3c.01.01%200%202%200%202h3v2.99c.01.01%202%200%202%200V6h3V4h-3z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M18%2020H4V6h9V4H4c-1.1%200-2%20.9-2%202v14c0%201.1.9%202%202%202h14c1.1%200%202-.9%202-2v-9h-2v9zm-7.79-3.17-1.96-2.36L5.5%2018h11l-3.54-4.71zM20%204V1h-2v3h-3c.01.01%200%202%200%202h3v2.99c.01.01%202%200%202%200V6h3V4h-3z'/%3E%3C/svg%3E");
+}
+/* library_books */
+html body mat-icon[fonticon="library_books"],
+html body mat-icon[data-mat-icon-name="library_books"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M4%206H2v14c0%201.1.9%202%202%202h14v-2H4V6zm16-4H8c-1.1%200-2%20.9-2%202v12c0%201.1.9%202%202%202h12c1.1%200%202-.9%202-2V4c0-1.1-.9-2-2-2zm-1%209H9V9h10v2zm-4%204H9v-2h6v2zm4-8H9V5h10v2z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M4%206H2v14c0%201.1.9%202%202%202h14v-2H4V6zm16-4H8c-1.1%200-2%20.9-2%202v12c0%201.1.9%202%202%202h12c1.1%200%202-.9%202-2V4c0-1.1-.9-2-2-2zm-1%209H9V9h10v2zm-4%204H9v-2h6v2zm4-8H9V5h10v2z'/%3E%3C/svg%3E");
+}
+/* notebook */
+html body mat-icon[fonticon="notebook"],
+html body mat-icon[data-mat-icon-name="notebook"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M18%202H6c-1.1%200-2%20.9-2%202v16c0%201.1.9%202%202%202h12c1.1%200%202-.9%202-2V4c0-1.1-.9-2-2-2zM6%204h5v8l-2.5-1.5L6%2012V4z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M18%202H6c-1.1%200-2%20.9-2%202v16c0%201.1.9%202%202%202h12c1.1%200%202-.9%202-2V4c0-1.1-.9-2-2-2zM6%204h5v8l-2.5-1.5L6%2012V4z'/%3E%3C/svg%3E");
+}
+/* schedule */
+html body mat-icon[fonticon="schedule"],
+html body mat-icon[data-mat-icon-name="schedule"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M11.99%202C6.47%202%202%206.48%202%2012s4.47%2010%209.99%2010C17.52%2022%2022%2017.52%2022%2012S17.52%202%2011.99%202zM12%2020c-4.42%200-8-3.58-8-8s3.58-8%208-8%208%203.58%208%208-3.58%208-8%208zm.5-13H11v6l5.25%203.15.75-1.23-4.5-2.67z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M11.99%202C6.47%202%202%206.48%202%2012s4.47%2010%209.99%2010C17.52%2022%2022%2017.52%2022%2012S17.52%202%2011.99%202zM12%2020c-4.42%200-8-3.58-8-8s3.58-8%208-8%208%203.58%208%208-3.58%208-8%208zm.5-13H11v6l5.25%203.15.75-1.23-4.5-2.67z'/%3E%3C/svg%3E");
+}
+/* school */
+html body mat-icon[fonticon="school"],
+html body mat-icon[data-mat-icon-name="school"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M5%2013.18v4L12%2021l7-3.82v-4L12%2017l-7-3.82zM12%203%201%209l11%206%209-4.91V17h2V9L12%203z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M5%2013.18v4L12%2021l7-3.82v-4L12%2017l-7-3.82zM12%203%201%209l11%206%209-4.91V17h2V9L12%203z'/%3E%3C/svg%3E");
+}
+/* history */
+html body mat-icon[fonticon="history"],
+html body mat-icon[data-mat-icon-name="history"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M13%203c-4.97%200-9%204.03-9%209H1l3.89%203.89.07.14L9%2012H6c0-3.87%203.13-7%207-7s7%203.13%207%207-3.13%207-7%207c-1.93%200-3.68-.79-4.94-2.06l-1.42%201.42C8.27%2019.99%2010.51%2021%2013%2021c4.97%200%209-4.03%209-9s-4.03-9-9-9zm-1%205v5l4.28%202.54.72-1.21-3.5-2.08V8H12z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M13%203c-4.97%200-9%204.03-9%209H1l3.89%203.89.07.14L9%2012H6c0-3.87%203.13-7%207-7s7%203.13%207%207-3.13%207-7%207c-1.93%200-3.68-.79-4.94-2.06l-1.42%201.42C8.27%2019.99%2010.51%2021%2013%2021c4.97%200%209-4.03%209-9s-4.03-9-9-9zm-1%205v5l4.28%202.54.72-1.21-3.5-2.08V8H12z'/%3E%3C/svg%3E");
+}
+/* settings */
+html body mat-icon[fonticon="settings"],
+html body mat-icon[data-mat-icon-name="settings"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M19.14%2012.94c.04-.3.06-.61.06-.94%200-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24%200-.43.17-.47.41l-.36%202.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47%200-.59.22L2.74%208.87c-.12.21-.08.47.12.61l2.03%201.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03%201.58c-.18.14-.23.41-.12.61l1.92%203.32c.12.22.37.29.59.22l2.39-.96c.5.38%201.03.7%201.62.94l.36%202.54c.05.24.24.41.48.41h3.84c.24%200%20.44-.17.47-.41l.36-2.54c.59-.24%201.13-.56%201.62-.94l2.39.96c.22.08.47%200%20.59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12%2015.6c-1.98%200-3.6-1.62-3.6-3.6s1.62-3.6%203.6-3.6%203.6%201.62%203.6%203.6-1.62%203.6-3.6%203.6z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M19.14%2012.94c.04-.3.06-.61.06-.94%200-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24%200-.43.17-.47.41l-.36%202.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47%200-.59.22L2.74%208.87c-.12.21-.08.47.12.61l2.03%201.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03%201.58c-.18.14-.23.41-.12.61l1.92%203.32c.12.22.37.29.59.22l2.39-.96c.5.38%201.03.7%201.62.94l.36%202.54c.05.24.24.41.48.41h3.84c.24%200%20.44-.17.47-.41l.36-2.54c.59-.24%201.13-.56%201.62-.94l2.39.96c.22.08.47%200%20.59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12%2015.6c-1.98%200-3.6-1.62-3.6-3.6s1.62-3.6%203.6-3.6%203.6%201.62%203.6%203.6-1.62%203.6-3.6%203.6z'/%3E%3C/svg%3E");
+}
+/* help */
+html body mat-icon[fonticon="help"],
+html body mat-icon[data-mat-icon-name="help"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M12%202C6.48%202%202%206.48%202%2012s4.48%2010%2010%2010%2010-4.48%2010-10S17.52%202%2012%202zm1%2017h-2v-2h2v2zm2.07-7.75-.9.92C13.45%2012.9%2013%2013.5%2013%2015h-2v-.5c0-1.1.45-2.1%201.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41%200-1.1-.9-2-2-2s-2%20.9-2%202H8c0-2.21%201.79-4%204-4s4%201.79%204%204c0%20.88-.36%201.68-.93%202.25z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M12%202C6.48%202%202%206.48%202%2012s4.48%2010%2010%2010%2010-4.48%2010-10S17.52%202%2012%202zm1%2017h-2v-2h2v2zm2.07-7.75-.9.92C13.45%2012.9%2013%2013.5%2013%2015h-2v-.5c0-1.1.45-2.1%201.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41%200-1.1-.9-2-2-2s-2%20.9-2%202H8c0-2.21%201.79-4%204-4s4%201.79%204%204c0%20.88-.36%201.68-.93%202.25z'/%3E%3C/svg%3E");
+}
+/* apps */
+html body mat-icon[fonticon="apps"],
+html body mat-icon[data-mat-icon-name="apps"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M4%208h4V4H4v4zm6%2012h4v-4h-4v4zm-6%200h4v-4H4v4zm0-6h4v-4H4v4zm6%200h4v-4h-4v4zm6-10v4h4V4h-4zm-6%204h4V4h-4v4zm6%206h4v-4h-4v4zm0%206h4v-4h-4v4z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M4%208h4V4H4v4zm6%2012h4v-4h-4v4zm-6%200h4v-4H4v4zm0-6h4v-4H4v4zm6%200h4v-4h-4v4zm6-10v4h4V4h-4zm-6%204h4V4h-4v4zm6%206h4v-4h-4v4zm0%206h4v-4h-4v4z'/%3E%3C/svg%3E");
+}
+/* account_circle */
+html body mat-icon[fonticon="account_circle"],
+html body mat-icon[data-mat-icon-name="account_circle"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M12%202C6.48%202%202%206.48%202%2012s4.48%2010%2010%2010%2010-4.48%2010-10S17.52%202%2012%202zm0%203c1.66%200%203%201.34%203%203s-1.34%203-3%203-3-1.34-3-3%201.34-3%203-3zm0%2014.2c-2.5%200-4.71-1.28-6-3.22.03-1.99%204-3.08%206-3.08%201.99%200%205.97%201.09%206%203.08-1.29%201.94-3.5%203.22-6%203.22z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M12%202C6.48%202%202%206.48%202%2012s4.48%2010%2010%2010%2010-4.48%2010-10S17.52%202%2012%202zm0%203c1.66%200%203%201.34%203%203s-1.34%203-3%203-3-1.34-3-3%201.34-3%203-3zm0%2014.2c-2.5%200-4.71-1.28-6-3.22.03-1.99%204-3.08%206-3.08%201.99%200%205.97%201.09%206%203.08-1.29%201.94-3.5%203.22-6%203.22z'/%3E%3C/svg%3E");
+}
+/* folder */
+html body mat-icon[fonticon="folder"],
+html body mat-icon[data-mat-icon-name="folder"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M10%204H4c-1.1%200-1.99.9-1.99%202L2%2018c0%201.1.9%202%202%202h16c1.1%200%202-.9%202-2V8c0-1.1-.9-2-2-2h-8l-2-2z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M10%204H4c-1.1%200-1.99.9-1.99%202L2%2018c0%201.1.9%202%202%202h16c1.1%200%202-.9%202-2V8c0-1.1-.9-2-2-2h-8l-2-2z'/%3E%3C/svg%3E");
+}
+/* features — Gemini's own icon; auto_awesome stands in for the shape */
+html body mat-icon[fonticon="features"],
+html body mat-icon[data-mat-icon-name="features"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M19%209l1.25-2.75L23%205l-2.75-1.25L19%201l-1.25%202.75L15%205l2.75%201.25L19%209zm-7.5.5L9%204%206.5%209.5%201%2012l5.5%202.5L9%2020l2.5-5.5L17%2012l-5.5-2.5zM19%2015l-1.25%202.75L15%2019l2.75%201.25L19%2023l1.25-2.75L23%2019l-2.75-1.25L19%2015z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M19%209l1.25-2.75L23%205l-2.75-1.25L19%201l-1.25%202.75L15%205l2.75%201.25L19%209zm-7.5.5L9%204%206.5%209.5%201%2012l5.5%202.5L9%2020l2.5-5.5L17%2012l-5.5-2.5zM19%2015l-1.25%202.75L15%2019l2.75%201.25L19%2023l1.25-2.75L23%2019l-2.75-1.25L19%2015z'/%3E%3C/svg%3E");
+}
+/* filter_alt */
+html body mat-icon[fonticon="filter_alt"],
+html body mat-icon[data-mat-icon-name="filter_alt"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M4.25%205.61C6.27%208.2%2010%2013%2010%2013v6c0%20.55.45%201%201%201h2c.55%200%201-.45%201-1v-6s3.72-4.8%205.74-7.39c.51-.66.04-1.61-.79-1.61H5.04c-.83%200-1.3.95-.79%201.61z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M4.25%205.61C6.27%208.2%2010%2013%2010%2013v6c0%20.55.45%201%201%201h2c.55%200%201-.45%201-1v-6s3.72-4.8%205.74-7.39c.51-.66.04-1.61-.79-1.61H5.04c-.83%200-1.3.95-.79%201.61z'/%3E%3C/svg%3E");
+}
+/* gemini_chat — Gemini's own icon (outlined chat bubble) */
+html body mat-icon[fonticon="gemini_chat"],
+html body mat-icon[data-mat-icon-name="gemini_chat"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M20%202H4c-1.1%200-2%20.9-2%202v18l4-4h14c1.1%200%202-.9%202-2V4c0-1.1-.9-2-2-2zm0%2014H6l-2%202V4h16v12z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M20%202H4c-1.1%200-2%20.9-2%202v18l4-4h14c1.1%200%202-.9%202-2V4c0-1.1-.9-2-2-2zm0%2014H6l-2%202V4h16v12z'/%3E%3C/svg%3E");
+}
+/* gemini_chat_temp — filled bubble */
+html body mat-icon[fonticon="gemini_chat_temp"],
+html body mat-icon[data-mat-icon-name="gemini_chat_temp"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M20%202H4c-1.1%200-2%20.9-2%202v18l4-4h14c1.1%200%202-.9%202-2V4c0-1.1-.9-2-2-2z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M20%202H4c-1.1%200-2%20.9-2%202v18l4-4h14c1.1%200%202-.9%202-2V4c0-1.1-.9-2-2-2z'/%3E%3C/svg%3E");
+}
+/* play_arrow */
+html body mat-icon[fonticon="play_arrow"],
+html body mat-icon[data-mat-icon-name="play_arrow"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M8%205v14l11-7z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M8%205v14l11-7z'/%3E%3C/svg%3E");
+}
+/* side_nav_expand — Gemini's own icon; menu_open stands in for the shape */
+html body mat-icon[fonticon="side_nav_expand"],
+html body mat-icon[data-mat-icon-name="side_nav_expand"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M3%2018h13v-2H3v2zm0-5h10v-2H3v2zm0-7v2h13V6H3zm18%209.59L17.42%2012%2021%208.41%2019.59%207l-5%205%205%205L21%2015.59z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M3%2018h13v-2H3v2zm0-5h10v-2H3v2zm0-7v2h13V6H3zm18%209.59L17.42%2012%2021%208.41%2019.59%207l-5%205%205%205L21%2015.59z'/%3E%3C/svg%3E");
+}
+/* ============================================================
+       I4. ICONS NOT IN THE MAP — keep their ligature text from breaking
+       ============================================================ */
+html body mat-icon[data-mat-icon-type="font"]:not([fonticon]):not([data-mat-icon-name]):not(:has(svg)) {
+  font-variant-ligatures: normal !important;
+  font-feature-settings: "liga" 1, "clig" 1 !important;
+  letter-spacing: normal !important;
+}
+/* ============================================================
+       I5. ICON COLOUR
+       ============================================================ */
+chat-app :is(
+      .actions-container-v2, .buttons-container-v2,
+      .message-actions-hover-boundary, .input-area-container,
+      .input-area, .side-nav-entry-button,
+      .gem-nav-list-item, .project-new-conversation-button
+    ) :is(mat-icon, .google-symbols, .lumi-symbols) {
+  color: #b8c0e0 !important;
+}
+chat-app :is(
+      .actions-container-v2, .buttons-container-v2,
+      .message-actions-hover-boundary, .input-area-container,
+      .side-nav-entry-button, .gem-nav-list-item,
+      .project-new-conversation-button
+    ) :is(button, a):is(:hover, :focus-visible, [aria-pressed="true"]) :is(mat-icon, .google-symbols, .lumi-symbols) {
+  color: #8aadf4 !important;
+}
+/*! csslint ignore:end */
+/* ============================================================
+       K. SPAN ICONS (Gemini uses <span> instead of mat-icon in a few places)
+       The baseline put the icon font first in the stack here so that "search"
+       renders as a ligature instead of six letters; that font-family is dropped
+       with the rest of the icon-font policy (see the header), the ligature
+       declarations stay, and plain text is safe either way because Google
+       Symbols has no Latin glyphs and falls through to sans-serif on its own.
+       ============================================================ */
+html body span[class*="x1heor9g"],
+html body span[class*="xlh3980"],
+html body :is(bard-sidenav, side-navigation-content, gem-nav-list-item, mat-nav-list, conversations-list) :is(button, a, [role="button"]) > span:only-child {
+  font-feature-settings: "liga" 1, "clig" 1 !important;
+  font-variant-ligatures: normal !important;
+  letter-spacing: normal !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  white-space: nowrap;
+  direction: ltr;
+}
+/* The second span-icon rule of the baseline (`html body :is(.google-symbols, …)`)
+       carried nothing but a `font-family`, so it is dropped whole. */
+/* ============================================================
+       J. HOVER STATE LAYERS — never made fully opaque
+       Gemini reads the --mat-list-* family (it never sets --mdc-*).
+       ============================================================ */
+.mdc-list-item,
+.gmat-mdc-list,
+gem-nav-list-item,
+.mat-mdc-list-item,
+mat-nav-list,
+conversations-list,
+.mat-mdc-menu-item,
+.mat-mdc-option,
+.mat-mdc-list-option,
+.mat-mdc-standard-chip,
+[role="menuitem"],
+[role="option"] {
+  --mat-list-list-item-hover-state-layer-opacity: 0.08 !important;
+  --mat-list-list-item-focus-state-layer-opacity: 0.12 !important;
+  --mat-list-list-item-hover-state-layer-color: #363a4f !important;
+  --mat-list-list-item-focus-state-layer-color: #363a4f !important;
+  --mat-list-list-item-hover-label-text-color: #cad3f5 !important;
+  --mat-list-list-item-focus-label-text-color: #cad3f5 !important;
+  --mdc-list-list-item-hover-state-layer-opacity: 0.08 !important;
+  --mdc-list-list-item-focus-state-layer-opacity: 0.12 !important;
+  --mdc-list-list-item-hover-state-layer-color: #363a4f !important;
+  --mdc-list-list-item-focus-state-layer-color: #363a4f !important;
+  --mat-menu-item-hover-state-layer-opacity: 0.08 !important;
+  --mat-menu-item-focus-state-layer-opacity: 0.12 !important;
+  --mat-menu-item-hover-state-layer-color: #363a4f !important;
+  --mat-option-hover-state-layer-opacity: 0.08 !important;
+  --mat-option-focus-state-layer-opacity: 0.12 !important;
+  --mat-option-hover-state-layer-color: #363a4f !important;
+  --mdc-chip-hover-state-layer-opacity: 0.08 !important;
+  --mdc-chip-focus-state-layer-opacity: 0.12 !important;
+}
+/* text and icon stay bright on hover / focus */
+bard-sidenav :is(.gem-nav-list-item, .side-nav-entry-button, .mat-mdc-list-item):is(:hover, :focus-visible) {
+  color: #cad3f5 !important;
+}
+bard-sidenav :is(.gem-nav-list-item, .side-nav-entry-button, .mat-mdc-list-item):is(:hover, :focus-visible) :is(span, div, p, a, .title-text, .gemini-sidenav-text, .label-and-badge,
+          .mdc-list-item__primary-text, .mat-mdc-list-item-unscoped-content) {
+  color: #cad3f5 !important;
+  opacity: 1 !important;
+}
+gem-nav-list-item.has-hovered-trailing-content :is(mat-icon, .google-symbols, button, a) {
+  color: #b8c0e0 !important;
+  opacity: 1 !important;
+}
+/* the three-dot button and the trailing icons that appear on hover */
+.mat-mdc-list-item :is(.mat-mdc-list-item-meta, .mdc-list-item__end, .trailing-icon-container) {
+  color: #b8c0e0 !important;
+  opacity: 1 !important;
+}
+/* closes the scope wrapper the build generates */
+code,
+pre,
+kbd,
+samp,
+pre [contenteditable],
+code [contenteditable],
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="tel"],
+input[type="number"] {
+  font-family: "Maple Mono NF CN", "Maple Mono NF", "Maple Mono CN", "Maple Mono", "Maple Mono NL", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC", "Sarasa Mono SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Malgun Gothic", monospace !important;
+}
