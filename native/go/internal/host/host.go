@@ -487,7 +487,8 @@ func (h *Host) pushState(view protocol.StateView, resynced bool, force bool) err
 		h.mu.Lock()
 		applied := h.applied
 		h.mu.Unlock()
-		if applied != nil && applied.Generation == view.Generation && applied.Revision == view.Revision {
+		if applied != nil && applied.Generation == view.Generation && applied.Revision == view.Revision &&
+			((applied.Policy == nil && view.Policy == nil) || (applied.Policy != nil && view.Policy != nil && *applied.Policy == *view.Policy)) {
 			return nil
 		}
 	}

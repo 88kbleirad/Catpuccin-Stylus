@@ -18,6 +18,11 @@ unverified surface here — named as unmeasured in its `statusNote`.
 
 ### Changed
 
+- Native policy reloads now reach open Firefox tabs even when the selected theme's
+  revision is unchanged. The installed runtime gate requires real production systemd
+  socket activation, with a disposable delegated manager and private session bus;
+  Firefox permission Deny/Allow/revoke is verified through its actual UI. See
+  [Phase 20.1](docs/native/evidence/phase-20.1/report.md).
 - The native Firefox extension now requests HTTPS access for the collection's own
   adapter and fallback domains, with broader access available only by explicit opt-in.
   Experimental adapters are disabled by default. Existing tabs recover their exact CSS

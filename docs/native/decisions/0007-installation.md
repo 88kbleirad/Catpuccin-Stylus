@@ -130,15 +130,15 @@ Four facts from the earlier phases constrain the design, all of them already doc
   signatures come from AMO (Phase 20). The gate proves the *registration* is exactly what
   Firefox reads, and the live gates load the extension into a test profile the harness
   controls.
-* **The operator's own user manager is never touched by a gate.** Activation is proven
-  three ways instead: the Go tests drive a fake `systemctl` and assert the exact command
-  sequence, `verify-systemd.mjs` starts the shipped units as transient units in the real
-  manager, and `verify-install.mjs` runs the *installed* unit's own `ExecStart` under
-  `systemd-socket-activate` and speaks the protocol through the socket it hands over. A
-  private `systemd --user` instance would have been the strongest evidence and is not
-  available: measured on this machine, `systemd --user` with a private
-  `XDG_RUNTIME_DIR` exits immediately (one manager per user), so the gate would have been
-  a lie about isolation it did not have.
+* **Persistent user-manager configuration is not changed by a gate.** Phase 20.1
+  runs the real installer-created production units under a private user manager and
+  session bus, launched inside a disposable `Delegate=yes` transient unit of the
+  existing user manager. Earlier direct private-manager startup failed because the
+  shell's session cgroup was root-owned; that was a delegation failure, not a
+  one-manager-per-user prohibition. The strict `native:installed` gate verifies socket
+  activation, readiness, four-flavor Firefox rendering, restarts and uninstall cleanup.
+  No foreground daemon or `systemd-socket-activate` substitutes for this result. See
+  [Phase 20.1 evidence](../evidence/phase-20.1/installed.md).
 * **Snap and Flatpak profile roots** are read by the same discovery code and not exercised
   here, exactly as in [decision 0006](0006-userchrome.md).
 * **A sandbox leaves the standard XDG parents behind.** `~/.local`, `~/.local/share` and

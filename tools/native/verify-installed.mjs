@@ -1,19 +1,23 @@
 #!/usr/bin/env node
 // Exit 0: real isolated manager + installed chain PASS; 2: BLOCKED; 1: defect.
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync, chmodSync, readdirSync, lstatSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync, chmodSync, readdirSync, lstatSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { connect, createServer } from "node:net";
 import { once } from "node:events";
-import { ROOT, buildBinary, tempTree, expect, expectTrue, checked, waitFor, sleep, onExit } from "./lib/harness.mjs";
+import { ROOT, buildBinary, expect, expectTrue, checked, waitFor, sleep, onExit } from "./lib/harness.mjs";
 import { marionette } from "./lib/marionette.mjs";
 
-const evidence = { gate: "installed", fullChain: "RUNNING", checks: 0 };
+if (!process.env.CATP_INSTALLED_ROOT) {
+  const result = spawnSync(process.execPath, [join(import.meta.dirname, "verify-installed-systemd.mjs")], { stdio: "inherit" });
+  process.exit(result.status ?? 2);
+}
+const evidence = { gate: "installed", mode: "systemd-only", fullChain: "RUNNING", checks: 0, launchUnit: process.env.CATP_INSTALLED_UNIT };
 if (process.env.NATIVE_EVIDENCE_DIR) {
   mkdirSync(process.env.NATIVE_EVIDENCE_DIR, { recursive: true });
   process.on("exit", () => writeFileSync(join(process.env.NATIVE_EVIDENCE_DIR, "installed.json"), JSON.stringify(evidence, null, 2) + "\n"));
 }
-const root = tempTree("catp20-installed-");
+const root = process.env.CATP_INSTALLED_ROOT;
 const home = join(root, "home");
 const profile = join(home, "profile");
 const run = join(home, "run");
@@ -22,7 +26,7 @@ const env = {
   ...process.env, HOME: home, XDG_CONFIG_HOME: join(home, ".config"),
   XDG_STATE_HOME: join(home, ".local/state"), XDG_DATA_HOME: join(home, ".local/share"),
   XDG_BIN_HOME: join(home, ".local/bin"), XDG_RUNTIME_DIR: run,
-  DBUS_SESSION_BUS_ADDRESS: `unix:path=${run}/bus`,
+  DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS,
   SYSTEMD_BUS_ADDRESS: `unix:path=${run}/systemd/private`,
   CATPPUCCIN_STYLUS_SOCKET: "", CATPPUCCIN_STYLUS_STATE: "", CATPPUCCIN_STYLUS_CONFIG: "",
   CATPPUCCIN_STYLUS_DATA: "", CATPPUCCIN_STYLUS_FLAVORS: "", CATPPUCCIN_STYLUS_DEBUG: "1",
@@ -80,12 +84,14 @@ const managerBinary = ["/usr/lib/systemd/systemd", "/lib/systemd/systemd"].find(
 let manager;
 let managerReady = false;
 let managerReason = "systemd executable unavailable";
-let daemon;
 let browser;
 let port;
-const blocked = [];
 async function privateManager() {
-  if (!managerBinary) return;
+  if (!managerBinary) throw new Error(managerReason);
+  expectTrue("installed gate runs without root", process.getuid() > 0);
+  evidence.uid = process.getuid();
+  evidence.cgroup = text("/proc/self/cgroup").trim();
+  evidence.sessionBus = command("busctl", ["--address", env.DBUS_SESSION_BUS_ADDRESS, "call", "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "GetId"]);
   manager = start(managerBinary, ["--user", "--log-target=console"]);
   try {
     await waitFor("the private manager socket", () => {
@@ -93,6 +99,12 @@ async function privateManager() {
       return existsSync(join(run, "systemd/private"));
     }, 3000);
     command("systemctl", ["--user", "show-environment"]);
+    await waitFor("the private manager running state", () => {
+      const state = spawnSync("systemctl", ["--user", "is-system-running"], { env, encoding: "utf8", timeout: 1000 });
+      if (state.stdout.trim() === "running") return true;
+      if (["initializing", "starting"].includes(state.stdout.trim())) return false;
+      throw new Error(`private manager is not healthy: ${state.stdout.trim()} ${state.stderr.trim()}`);
+    }, 5000);
     managerReady = true;
     evidence.manager = "PASS";
   } catch (error) {
@@ -101,17 +113,69 @@ async function privateManager() {
     evidence.managerReason = managerReason;
     await stop(manager);
     manager = null;
+    throw new Error(managerReason);
   }
 }
 function installer(action) {
   return JSON.parse(command(binary, [action, "--home", home, "--source", ROOT, "--profile", profile,
-    ...(action === "install" ? ["--force"] : []), ...(managerReady ? ["--systemd"] : []), "--json"]));
+    ...(action === "install" ? ["--force"] : []), "--systemd", "--json"]));
 }
 function control(...args) { return command("systemctl", ["--user", ...args]); }
-async function startDaemon() {
-  if (managerReady) control("start", "catpuccin-stylus.socket");
-  else daemon = start(installed, ["daemon"]);
-  await waitFor("the installed daemon", () => spawnSync(installed, ["status", "--json"], { env, encoding: "utf8", timeout: 500 }).status === 0, 5000);
+const property = (unit, name) => control("show", unit, `--property=${name}`, "--value");
+const socketPath = join(run, "catpuccin-stylus/control.sock");
+const unitDirectory = join(home, ".config/systemd/user");
+function installedProcesses() {
+  return readdirSync("/proc").filter((pid) => /^\d+$/.test(pid)).flatMap((pid) => {
+    try {
+      const args = readFileSync(`/proc/${pid}/cmdline`, "utf8").split("\0");
+      return [installed, `${installed}-host`].includes(args[0]) ? [{ pid: Number(pid), args }] : [];
+    } catch (error) {
+      if (["ENOENT", "ESRCH", "EACCES"].includes(error.code)) return [];
+      throw error;
+    }
+  });
+}
+async function startDaemon(first = false) {
+  control("start", "catpuccin-stylus.socket");
+  expect("installed socket is active", property("catpuccin-stylus.socket", "ActiveState"), "active");
+  expect("installed SocketMode property", property("catpuccin-stylus.socket", "SocketMode"), "0600");
+  expect("installed DirectoryMode property", property("catpuccin-stylus.socket", "DirectoryMode"), "0700");
+  expect("actual installed socket mode", (statSync(socketPath).mode & 0o777).toString(8), "600");
+  expect("actual installed socket directory mode", (statSync(join(run, "catpuccin-stylus")).mode & 0o777).toString(8), "700");
+  if (first) {
+    expect("service remains inactive before first connection", property("catpuccin-stylus.service", "ActiveState"), "inactive");
+    expect("no installed daemon exists before activation", installedProcesses().length, 0);
+  }
+  let probe;
+  try {
+    await waitFor("the installed daemon", () => {
+      probe = spawnSync(installed, ["status", "--json"], { env, encoding: "utf8", timeout: 500 });
+      if (property("catpuccin-stylus.service", "ActiveState") === "failed") throw new Error("installed service activation failed");
+      return probe.status === 0;
+    }, 5000);
+  } catch (error) {
+    throw new Error(`${error.message}; status: ${probe?.error?.message ?? probe?.stderr}; service: ${control("show", "catpuccin-stylus.service", "--property=Result,ExecMainCode,ExecMainStatus,StatusText")}; manager: ${manager.logs}`);
+  }
+  expect("daemon inherited the production socket", cli("status").socketActivated, true);
+  expect("production service waits for READY=1", property("catpuccin-stylus.service", "Type"), "notify");
+  expect("production service accepts main-process readiness", property("catpuccin-stylus.service", "NotifyAccess"), "main");
+  expect("production service reached ready state", property("catpuccin-stylus.service", "ActiveState"), "active");
+  expectTrue("production service has a live main process", Number(property("catpuccin-stylus.service", "MainPID")) > 0);
+  expectTrue("production service executes installed systemd daemon", property("catpuccin-stylus.service", "ExecStart").includes(`${installed} daemon --systemd`));
+  if (first) evidence.installedUnits = Object.fromEntries(["catpuccin-stylus.socket", "catpuccin-stylus.service"].map((unit) => [unit,
+    Object.fromEntries((unit.endsWith("socket") ? ["FragmentPath", "ActiveState", "SocketMode", "DirectoryMode", "RemoveOnStop", "Listen"] : ["FragmentPath", "Type", "NotifyAccess", "ActiveState", "MainPID", "ExecStart"]).map((name) => [name, property(unit, name)]))]));
+}
+async function uninstalled() {
+  await waitFor("all installed daemon and host processes to exit", () => installedProcesses().length === 0, 3000);
+  expect("uninstall leaves no installed processes", installedProcesses().length, 0);
+  expect("uninstall removes manager-owned socket node", existsSync(socketPath), false);
+  expect("uninstall removes host debug socket", existsSync(env.CATPPUCCIN_STYLUS_HOST_SOCKET), false);
+  for (const unit of ["catpuccin-stylus.service", "catpuccin-stylus.socket"]) {
+    expect(`uninstall removes ${unit}`, existsSync(join(unitDirectory, unit)), false);
+    expect(`uninstall unloads ${unit}`, property(unit, "LoadState"), "not-found");
+    expect(`uninstall deactivates ${unit}`, property(unit, "ActiveState"), "inactive");
+  }
+  expect("uninstall removes socket enablement", existsSync(join(unitDirectory, "sockets.target.wants/catpuccin-stylus.socket")), false);
 }
 function host(message) {
   return new Promise((resolve, reject) => {
@@ -155,22 +219,24 @@ async function launch(firefox, extension) {
 async function painted(client, flavor) {
   const palette = json(join(ROOT, "native/shared/flavors.json")).flavors[flavor];
   const rgb = (hex) => `rgb(${parseInt(hex.slice(1, 3), 16)}, ${parseInt(hex.slice(3, 5), 16)}, ${parseInt(hex.slice(5, 7), 16)})`;
-  await waitFor("installed theme paints browser toolbar", async () => {
+  const chrome = await waitFor("installed theme paints browser toolbar", async () => {
     await client.call("Marionette:SetContext", { value: "chrome" });
     const reply = await client.call("WebDriver:ExecuteScript", { script: "const w = Services.wm.getMostRecentWindow('navigator:browser'); return w.getComputedStyle(w.document.querySelector('#nav-bar')).backgroundColor", args: [] });
-    return reply.value === rgb(palette.base);
+    return reply.value === rgb(palette.base) && reply.value;
   }, 5000);
-  expectTrue(`installed ${flavor} chrome palette is rendered`, true);
+  expect(`installed ${flavor} chrome palette is rendered`, chrome, rgb(palette.base));
   await client.call("Marionette:SetContext", { value: "content" });
   await client.call("WebDriver:Navigate", { url: "https://github.com/" }, 20000);
-  await waitFor("installed dedicated CSS renders on github.com", async () => {
+  const website = await waitFor("installed dedicated CSS renders on github.com", async () => {
     const state = await host({ type: "debug-tab-state" });
     const record = state.injected?.find((entry) => entry.slug === "github.com" && entry.flavor === flavor && entry.bytes > 0);
     if (!record) return false;
     const reply = await client.call("WebDriver:ExecuteScript", { script: "return { url: location.hostname, background: getComputedStyle(document.body).backgroundColor, token: getComputedStyle(document.documentElement).getPropertyValue('--bgColor-default').trim() }", args: [] });
-    return reply.value.url === "github.com" && reply.value.background === rgb(palette.base) && reply.value.token.toLowerCase() === palette.base;
+    return reply.value.url === "github.com" && reply.value.background === rgb(palette.base) && reply.value.token.toLowerCase() === palette.base && { ...reply.value, injectedBytes: record.bytes };
   }, 10000);
-  expectTrue(`installed ${flavor} dedicated website CSS is rendered`, true);
+  expect(`installed ${flavor} dedicated website CSS is rendered`, website.background, rgb(palette.base));
+  evidence.rendering ??= {};
+  evidence.rendering[flavor] = { chrome, website };
   await client.call("Marionette:SetContext", { value: "chrome" });
 }
 
@@ -201,7 +267,6 @@ async function converged(flavor) {
 
 try {
   await privateManager();
-  if (!managerReady) blocked.push(`actual installed systemd chain: ${managerReason}`);
   console.log(`PRIVATE_MANAGER ${managerReady ? "PASS" : "BLOCKED"}: ${managerReady ? "new systemd --user with a gate-owned runtime and bus" : managerReason}`);
   port = await freePort();
   const originalUserJS = `// gate-owned unrelated preferences\nuser_pref("marionette.port", ${port});\nuser_pref("browser.shell.checkDefaultBrowser", false);\n`;
@@ -220,9 +285,11 @@ try {
   writeFileSync(configFile, originalConfig);
   const first = installer("install");
   expectTrue("clean install records the real profile", JSON.stringify(first).includes(profile));
-  expectTrue("installed host manifest points to installed host", json(join(home, ".mozilla/native-messaging-hosts/catpuccin_stylus.json")).path.startsWith(join(home, ".local/bin/")));
+  const manifest = json(join(home, ".mozilla/native-messaging-hosts/catpuccin_stylus.json"));
+  expect("registered host points to installed host", manifest.path, `${installed}-host`);
+  expect("registered host authorizes the real extension", manifest.allowed_extensions.join(","), "catpuccin-stylus@local");
   const chromeRecord = text(join(profile, "chrome/.catppuccin-stylus.json"));
-  await startDaemon();
+  await startDaemon(true);
   cli("set", "latte");
   const savedState = text(stateFile);
   installer("install");
@@ -237,28 +304,33 @@ try {
     client = await launch(firefox, true);
     expect("Firefox applies managed stylesheet preference", (await client.call("WebDriver:ExecuteScript", { script: `return Services.prefs.getBoolPref('${pref}')`, args: [] })).value, true);
     await converged("latte");
+    expectTrue("Firefox spawned the registered installed native host", installedProcesses().some(({ args }) => args[0] === `${installed}-host`));
     await painted(client, "latte");
     console.log("REAL_EXTENSION PASS: Firefox spawned the installed native host and painted chrome and dedicated CSS");
-  } else blocked.push("real temporary extension browser: set FIREFOX to an executable path");
-  if (managerReady) control("restart", "catpuccin-stylus.service");
-  else { await stop(daemon); daemon = null; await startDaemon(); }
+  } else throw new Error("real temporary extension browser required: set FIREFOX to an executable path");
+  const previousPID = property("catpuccin-stylus.service", "MainPID");
+  const beforeRestart = text(stateFile);
+  control("restart", "catpuccin-stylus.service");
+  expectTrue("systemd restart replaced daemon process", property("catpuccin-stylus.service", "MainPID") !== previousPID);
+  expect("systemd restart completed READY=1", property("catpuccin-stylus.service", "ActiveState"), "active");
+  expect("daemon restart preserves state", text(stateFile), beforeRestart);
   expect("daemon restart preserves selected flavor", json(stateFile).theme.flavor, "latte");
   if (client) {
     await converged("latte");
-    cli("set", "frappe");
-    await converged("frappe");
-    await painted(client, "frappe");
+    for (const flavor of ["frappe", "macchiato", "mocha"]) {
+      cli("set", flavor);
+      await converged(flavor);
+      await painted(client, flavor);
+    }
+    evidence.renderedFlavors = ["latte", "frappe", "macchiato", "mocha"];
     await quit(client);
     expectTrue("Firefox actually persisted the managed preference", text(prefsPath).includes(`user_pref("${pref}", true);`));
     client = await launch(firefox, true);
-    await converged("frappe");
+    await converged("mocha");
+    await painted(client, "mocha");
     await quit(client);
-  } else {
-    writeFileSync(prefsPath, text(prefsPath).replace(`user_pref("${pref}", false);`, `user_pref("${pref}", true);`));
-    console.log("PREF_PERSISTENCE SIMULATED: no browser PASS claimed");
   }
   const stateBeforeUninstall = text(stateFile);
-  if (!managerReady) { await stop(daemon); daemon = null; }
   installer("uninstall");
   expect("uninstall restores original userChrome bytes", text(chromePath), originalChrome);
   expect("uninstall restores original user.js bytes", text(userJSPath), originalUserJS);
@@ -275,23 +347,22 @@ try {
     expect("next real Firefox startup sees restored effective false", (await client.call("WebDriver:ExecuteScript", { script: `return Services.prefs.getBoolPref('${pref}')`, args: [] })).value, false);
     await quit(client);
   }
-  if (managerReady) expect("uninstall stops installed socket", spawnSync("systemctl", ["--user", "is-active", "catpuccin-stylus.socket"], { env, encoding: "utf8" }).status, 3);
+  await uninstalled();
   installer("install");
   expect("install after uninstall keeps prior state", text(stateFile), stateBeforeUninstall);
   expect("install after uninstall keeps prior policy", text(configFile), originalConfig);
   await startDaemon();
-  expect("reinstalled daemon loads persisted flavor", json(stateFile).theme.flavor, client ? "frappe" : "latte");
-  if (!managerReady) { await stop(daemon); daemon = null; }
+  expect("reinstalled daemon loads persisted flavor", json(stateFile).theme.flavor, "mocha");
   installer("uninstall");
   expect("second uninstall still restores original chrome", text(chromePath), originalChrome);
   expect("second uninstall still restores original user.js", text(userJSPath), originalUserJS);
+  await uninstalled();
   console.log(`REACHABLE_LIFECYCLE PASS — ${checked()} assertions`);
-  console.log(`INSTALLED_FULL_CHAIN ${blocked.length ? "BLOCKED" : "PASS"}${blocked.length ? ": " + blocked.join("; ") : ""}`);
-  evidence.fullChain = blocked.length ? "BLOCKED" : "PASS";
+  console.log("INSTALLED_FULL_CHAIN PASS");
+  evidence.fullChain = "PASS";
   evidence.reachableLifecycle = "PASS";
   evidence.checks = checked();
-  evidence.blocked = blocked;
-  process.exitCode = blocked.length ? 2 : 0;
+  process.exitCode = 0;
 } catch (error) {
   console.error(`INSTALLED_LIFECYCLE FAILED: ${error.stack}`);
   evidence.fullChain = "FAIL";
@@ -300,10 +371,12 @@ try {
   process.exitCode = 1;
 } finally {
   await stop(browser);
-  await stop(daemon);
   if (managerReady && existsSync(join(run, "systemd/private"))) {
     spawnSync("systemctl", ["--user", "stop", "catpuccin-stylus.service", "catpuccin-stylus.socket"], { env, timeout: 3000, stdio: "ignore" });
   }
+  if (managerReady) spawnSync("systemctl", ["--user", "exit"], { env, timeout: 3000, stdio: "ignore" });
   await stop(manager);
+  evidence.privateManagerExited = !manager || manager.exitCode !== null || manager.signalCode !== null;
+  evidence.childrenRemaining = children.size;
   makeRemovable(root);
 }

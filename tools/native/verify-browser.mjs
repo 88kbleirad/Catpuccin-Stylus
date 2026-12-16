@@ -41,7 +41,7 @@ try {
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
   const gates = process.argv.slice(2);
-  const selected = gates.length ? gates : ["native/poc/verify-css.mjs", "native/poc/verify-theme.mjs", "native/poc/verify-rapid-switch.mjs", "native/poc/verify-coverage.mjs", "native/poc/verify-chrome.mjs", "tools/native/verify-profiles.mjs"];
+  const selected = gates.length ? gates : ["native/poc/verify-css.mjs", "native/poc/verify-theme.mjs", "native/poc/verify-rapid-switch.mjs", "native/poc/verify-coverage.mjs", "native/poc/verify-permissions.mjs", "native/poc/verify-chrome.mjs", "tools/native/verify-profiles.mjs"];
   for (const gate of selected) {
     let log = "";
     const child = spawn("bash", ["-c", 'source "$1/gates.sh"; exec node "$2"', "gate", work, join(root, gate)], { cwd: root, env, stdio: ["ignore", "pipe", "pipe"] });

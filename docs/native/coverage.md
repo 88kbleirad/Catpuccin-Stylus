@@ -115,6 +115,10 @@ The live sweep left the error surface empty after successful state reconciliatio
 | the same through an *installed* runtime | `npm run native:installed` |
 | no accumulation, recovery after a suspension, reconnection | `native/poc/verify-rapid-switch.mjs`, `npm run native:profiles` |
 
+Current final integration: [Phase 20.1](evidence/phase-20.1/report.md) records actual
+installed-systemd PASS on Firefox 162 and real Firefox optional permission Deny,
+Allow and about:addons revocation, with fallback off/on and dedicated routing.
+
 The Phase 20 evidence (browsers, fonts, resource usage, convergence) is
 [the phase report](evidence/phase-20/report.md),
 [chrome compatibility](evidence/phase-20/compatibility.md) and

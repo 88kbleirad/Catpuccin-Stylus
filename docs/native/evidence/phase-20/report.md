@@ -1,5 +1,9 @@
 # Phase 20 — production coverage and installed runtime integration
 
+Historical Phase 20 snapshot. The systemd and optional-permission gaps below are
+superseded by [Phase 20.1 validation](../phase-20.1/report.md); its strict installed
+gate no longer provides the foreground fallback described in this older report.
+
 Production permission/routing implementation and reachable browser/lifecycle checks completed on Linux x86-64, 2026-12-16. Full installed systemd integration remains **BLOCKED** by the environment; this report does not claim an installed-unit PASS. Signing, publication, release artifacts, tags, push and merge remain deferred.
 
 ## Scope and checkpoint

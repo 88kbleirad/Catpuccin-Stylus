@@ -389,8 +389,8 @@ func TestHelloPushesTheStateToTheExtension(t *testing.T) {
 		t.Fatalf("the daemon's flavour must win, got %v", inject["flavor"])
 	}
 	adapters, _ := inject["adapters"].([]any)
-	if len(adapters) != 2 {
-		t.Fatalf("both adapters must be offered by default, got %d", len(adapters))
+	if len(adapters) != 1 {
+		t.Fatalf("only the supported adapter must be offered by default, got %d", len(adapters))
 	}
 	if _, ok := inject["generic"]; !ok {
 		t.Fatal("the generic fallback must travel with the defaults")
@@ -689,6 +689,52 @@ func TestDebugBridgeForwardsWhenEnabled(t *testing.T) {
 			t.Fatalf("the bridge bypassed the daemon: %+v (%v)", view, err)
 		}
 		time.Sleep(10 * time.Millisecond)
+	}
+}
+
+func TestPolicyReloadRepaintsAtTheSameSelectionRevision(t *testing.T) {
+	extension := newFakeExtension()
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	defer extension.in.Close()
+	defer extension.out.Close()
+	host := &Host{ctx: ctx, options: withDefaults(Options{DataDir: stageData(t), Out: extension.hostOut, PushTimeout: time.Second}), logger: quiet(), pending: make(map[string]chan message)}
+	go extension.pump(t)
+	go func() {
+		for {
+			raw, err := ReadFrame(extension.hostIn)
+			if err != nil {
+				return
+			}
+			var reply message
+			if json.Unmarshal(raw, &reply) == nil {
+				host.settle(reply["request"], reply)
+			}
+		}
+	}()
+	view := protocol.StateView{Generation: "g1", Revision: 7, State: &state.State{Theme: state.Theme{Flavor: "mocha"}}, Policy: &config.Policy{GenericFallback: config.FallbackOptIn, ExperimentalAdapters: config.ExperimentalDeny}}
+	for _, fallback := range []string{config.FallbackOptIn, config.FallbackOff, config.FallbackOptIn} {
+		view.Policy = &config.Policy{GenericFallback: fallback, ExperimentalAdapters: config.ExperimentalDeny}
+		if err := host.pushState(view, false, false); err != nil {
+			t.Fatal(err)
+		}
+		payload := extension.waitFor(t, MessageInjectCSS, time.Second)
+		_, generic := payload["generic"]
+		if generic != (fallback != config.FallbackOff) {
+			t.Fatalf("fallback %s produced generic=%v", fallback, generic)
+		}
+		extension.waitFor(t, MessageSetTheme, time.Second)
+	}
+	extension.mu.Lock()
+	before := len(extension.frames)
+	extension.mu.Unlock()
+	if err := host.pushState(view, false, false); err != nil {
+		t.Fatal(err)
+	}
+	extension.mu.Lock()
+	defer extension.mu.Unlock()
+	if len(extension.frames) != before {
+		t.Fatal("identical policy and selection must remain deduplicated")
 	}
 }
 

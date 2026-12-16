@@ -210,6 +210,9 @@ production host permissions, deterministic routing, live switching/recovery, ins
 rollback and Firefox 128/162 compatibility. Full installed-unit activation requires a
 real isolated user manager; a blocked environment is recorded as BLOCKED, never PASS.
 Signing and distribution remain deferred until this checkpoint is accepted.
+Phase 20.1 closes the real installed-systemd and optional-permission UI gates on
+Firefox 162; see [the final validation](evidence/phase-20.1/report.md). Distribution
+remains deferred; authenticated coverage and the stated platform limits are unchanged.
 
 ### Distribution — deferred
 

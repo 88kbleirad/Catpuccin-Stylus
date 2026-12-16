@@ -1,5 +1,9 @@
 # Phase 20 installed lifecycle evidence
 
+Historical result at baseline `0668a3be91`. See [Phase 20.1](../phase-20.1/installed.md)
+for actual installed-systemd PASS and current strict entrypoints. The fallback and
+exit behavior described below apply to the earlier gate only.
+
 Measured on 2026-12-16. **Actual installed full chain: BLOCKED. Reachable lifecycle: PASS (33 assertions each on Firefox 162.0 and Firefox 128.0 ESR).** The gate does not promote a manually launched daemon or `systemd-socket-activate` into a systemd installation pass.
 
 ## Reproduction and result contract

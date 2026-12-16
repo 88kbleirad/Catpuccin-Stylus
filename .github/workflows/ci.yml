@@ -97,6 +97,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y xvfb scrot xdotool fonts-dejavu-core fontconfig unzip
           bash tools/install-typography-fonts.sh
+          font_config="$RUNNER_TEMP/native-fonts.conf"
+          cat > "$font_config" <<EOF
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+          <fontconfig>
+            <include>/etc/fonts/fonts.conf</include>
+            <dir>${XDG_DATA_HOME:-$HOME/.local/share}/fonts/maple-nf-cn-v7.9</dir>
+          </fontconfig>
+          EOF
+          echo "FONTCONFIG_FILE=$font_config" >> "$GITHUB_ENV"
       - name: Firefox
         uses: browser-actions/setup-firefox@v1
         id: firefox

@@ -55,6 +55,7 @@
     "native:css": "node native/poc/verify-css.mjs && node native/poc/verify-coverage.mjs",
     "native:browser": "node tools/native/verify-browser.mjs",
     "native:installed": "node tools/native/verify-installed.mjs",
+    "native:permissions": "node native/poc/verify-permissions.mjs",
     "native:build": "node native/build/build-css.mjs --all",
     "native:exp:footprint": "node native/exp/measure-footprint.mjs",
     "port:baseline": "node tools/port-baseline.mjs",
