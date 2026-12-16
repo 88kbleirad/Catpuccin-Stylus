@@ -17,9 +17,8 @@
 //
 // No unit file is installed in the operator's environment: systemd-run creates and
 // removes a transient pair, and the harness stops it however the gate exits.
-import { mkdtempSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   FLAVORS,
@@ -40,6 +39,7 @@ import {
   section,
   startTransientUnit,
   systemctl,
+  tempTree,
   trySystemctl,
   unitProperty,
   waitFor,
@@ -112,7 +112,7 @@ section("1. the shipped unit templates");
 
   // A substituted copy is what the manager would read; verify speaks about nothing but
   // the unit then, except that this environment has no `man` to render Documentation=.
-  const staging = mkdtempSync(join(tmpdir(), "catp15-units-"));
+  const staging = tempTree("catp15-units-");
   writeFileSync(join(staging, "catpuccin-stylus.socket"), socketUnit);
   writeFileSync(
     join(staging, "catpuccin-stylus.service"),

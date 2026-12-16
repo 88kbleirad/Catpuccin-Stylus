@@ -1,0 +1,134 @@
+  ok github.com routes to github.com        github.com
+  ok example.com routes to generic          generic
+  ok senglish.net routes to senglish.net    senglish.net
+  ok github.com sheet removed by the exclusion none
+  ok example.com sheet removed by the exclusion none
+  ok senglish.net sheet removed by the exclusion none
+github.com: opened (own paint rgb(255, 255, 255), 26 sheets)
+example.com: opened (own paint rgba(0, 0, 0, 0), 2 sheets)
+senglish.net: opened (own paint rgb(18, 8, 13), 3 sheets)
+  ok github.com restyled after re-inclusion one sheet
+  ok example.com restyled after re-inclusion one sheet
+  ok senglish.net restyled after re-inclusion one sheet
+  ok a page-authored <style> is counted     3
+  ok and removing it returns the count      2
+latte
+  ok github.com adapter                     github.com
+  ok github.com canvas                      rgb(239, 241, 245)
+  ok github.com not reloaded                kept
+  ok github.com sheet is not a page stylesheet false
+  -- github.com page stylesheets        26
+  ok github.com token                       #eff1f5
+  ok github.com injections tracked          latte
+  ok example.com adapter                    generic
+  ok example.com canvas                     rgb(239, 241, 245)
+  ok example.com not reloaded               kept
+  ok example.com sheet is not a page stylesheet false
+  -- example.com page stylesheets        2
+  ok example.com injections tracked         latte
+  ok senglish.net adapter                   senglish.net
+  ok senglish.net canvas                    rgb(239, 241, 245)
+  ok senglish.net not reloaded              kept
+  ok senglish.net sheet is not a page stylesheet false
+  -- senglish.net page stylesheets        3
+  ok senglish.net injections tracked        latte
+frappe
+  ok github.com adapter                     github.com
+  ok github.com canvas                      rgb(48, 52, 70)
+  ok github.com not reloaded                kept
+  ok github.com sheet is not a page stylesheet false
+  -- github.com page stylesheets        26
+  ok github.com token                       #303446
+  ok github.com injections tracked          frappe
+  ok example.com adapter                    generic
+  ok example.com canvas                     rgb(48, 52, 70)
+  ok example.com not reloaded               kept
+  ok example.com sheet is not a page stylesheet false
+  -- example.com page stylesheets        2
+  ok example.com injections tracked         frappe
+  ok senglish.net adapter                   senglish.net
+  ok senglish.net canvas                    rgb(48, 52, 70)
+  ok senglish.net not reloaded              kept
+  ok senglish.net sheet is not a page stylesheet false
+  -- senglish.net page stylesheets        3
+  ok senglish.net injections tracked        frappe
+macchiato
+  ok github.com adapter                     github.com
+  ok github.com canvas                      rgb(36, 39, 58)
+  ok github.com not reloaded                kept
+  ok github.com sheet is not a page stylesheet false
+  -- github.com page stylesheets        26
+  ok github.com token                       #24273a
+  ok github.com injections tracked          macchiato
+  ok example.com adapter                    generic
+  ok example.com canvas                     rgb(36, 39, 58)
+  ok example.com not reloaded               kept
+  ok example.com sheet is not a page stylesheet false
+  -- example.com page stylesheets        2
+  ok example.com injections tracked         macchiato
+  ok senglish.net adapter                   senglish.net
+  ok senglish.net canvas                    rgb(36, 39, 58)
+  ok senglish.net not reloaded              kept
+  ok senglish.net sheet is not a page stylesheet false
+  -- senglish.net page stylesheets        3
+  ok senglish.net injections tracked        macchiato
+mocha
+  ok github.com adapter                     github.com
+  ok github.com canvas                      rgb(30, 30, 46)
+  ok github.com not reloaded                kept
+  ok github.com sheet is not a page stylesheet false
+  -- github.com page stylesheets        26
+  ok github.com token                       #1e1e2e
+  ok github.com injections tracked          mocha
+  ok example.com adapter                    generic
+  ok example.com canvas                     rgb(30, 30, 46)
+  ok example.com not reloaded               kept
+  ok example.com sheet is not a page stylesheet false
+  -- example.com page stylesheets        2
+  ok example.com injections tracked         mocha
+  ok senglish.net adapter                   senglish.net
+  ok senglish.net canvas                    rgb(30, 30, 46)
+  ok senglish.net not reloaded              kept
+  ok senglish.net sheet is not a page stylesheet false
+  -- senglish.net page stylesheets        3
+  ok senglish.net injections tracked        mocha
+  ok github.com sheet off                   none
+  ok github.com sheet back on               one sheet
+switches (github.com)
+  rounded elements off -> on             205 -> 0
+  machine text off -> on                 ui-monospace -> Maple Mono NF CN
+  page height off -> on                  8431 -> 8431
+  ok rounded elements with the switches off true
+  ok rounded elements with squareUI on      0
+  ok machine text off is not the engine's   false
+  ok machine text with typography on        Maple Mono NF CN
+  ok page height unchanged                  8431
+origin
+  ok a page !important rule does not win    rgb(30, 30, 46)
+  ok and it is not the native paint         false
+  ok senglish.net sheet removed             none
+exclusion
+  ok senglish.net returns to its own paint  rgb(18, 8, 13)
+  ok github.com keeps the theme             true
+  ok example.com keeps the theme            true
+  ok github.com sheet removed               none
+  ok example.com sheet removed              none
+  ok senglish.net sheet removed             none
+accumulation after four flavours
+  ok github.com keeps no earlier sheet      rgb(255, 255, 255)
+  ok github.com carries no adapter record   0
+  ok example.com keeps no earlier sheet     rgba(0, 0, 0, 0)
+  ok example.com carries no adapter record  0
+  ok senglish.net keeps no earlier sheet    rgb(18, 8, 13)
+  ok senglish.net carries no adapter record 0
+  ok github.com one sheet back              one sheet
+  ok example.com one sheet back             one sheet
+  ok senglish.net one sheet back            one sheet
+  ok github.com repainted after re-inclusion true
+  ok example.com repainted after re-inclusion true
+  ok senglish.net repainted after re-inclusion true
+new tab
+  ok new tab receives the current theme     true
+  ok new tab canvas                         rgb(48, 52, 70)
+
+css gate OK — 105 assertion(s): 17 adapter(s) in the routing table, four flavours, generic fallback, one-domain exclusion, no accumulation and a new tab; screenshots in /data/tmp/catppuccin-poc-css-Bk7i0x

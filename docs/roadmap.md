@@ -3,6 +3,55 @@
 One phase at a time; each phase ends with `npm run build && npm run check` plus
 evidence, and AGENTS.md requires a Vietnamese phase report.
 
+## Phase 19 — Linux installer, uninstaller and `doctor` (done)
+
+The native side stopped being a checkout. `catpuccin-stylus install` resolves the XDG
+layout with the daemon's own resolution (`state.ResolvePaths` plus `$XDG_BIN_HOME`),
+writes the executable and the `catpuccin-stylus-host` symlink the native messaging
+manifest points at (the name is what makes the one binary answer as the host), installs
+`flavors.json`, `routing.json`, `generic.json` and every compiled stylesheet under
+`$XDG_DATA_HOME`, renders the two shipped unit templates with absolute paths — refusing a
+`%h`/`%S`/`%t` left outside a comment, or a service unit whose `ExecStart` no longer says
+`daemon --systemd` — registers the host manifest with exactly one allowed extension id,
+and drives `chrome install` for the browser's own interface rather than reimplementing
+it. Every artifact is entered in `<data>/catpuccin-stylus/install.json` *before* it is
+created, so an interrupted run is recovered by the next `install`; a destination the
+record does not own is a refusal until `--force`, and the file it replaces is kept as
+`<path>.catppuccin-backup-<stamp>Z` and restored by `uninstall`; a symlink inside the
+installation's own bases is never followed; a reinstall after a build replaces the files
+it wrote and refuses one the user has edited since. A failed first installation leaves
+nothing at all, and a failed reinstall gives back the installation it found. `--home DIR`
+pins `HOME` and all four XDG bases into one directory and never asks the machine's user
+manager for anything unless `--systemd` says so; where no manager is reachable, the units
+are installed, the record says they are not active, and `doctor` says **not verified**
+rather than pretending.
+
+`catpuccin-stylus uninstall` reverses that record — newest step first, directories
+deepest first, each file checked against its recorded SHA256 — stops and disables the
+socket before its unit files go, keeps `state.json` and `config.json` because they are
+the user's (`--purge` is the explicit authorization), and keeps a file that changed since
+the installation with a line saying why. `doctor` now speaks `PASS`/`WARN`/`FAIL`/
+`NOT VERIFIED` across the executable, the vocabulary, the record, the XDG paths and their
+modes, the manager and both units, the socket, IPC protocol compatibility, the recorded
+hashes of every installed data file, the host manifest's `path` and `allowed_extensions`,
+the profiles' sheet and preference, the resolved font, and the extension's connection —
+which it never reports as verified, because the daemon counts subscribers but cannot see
+which process a subscriber is. Decisions:
+[native 0007](native/decisions/0007-installation.md).
+
+Gates: the new `tools/native/verify-install.mjs` **152 assertions** (`npm run native:install`,
+inside `npm run native:check`) — a clean sandbox, a `--dry-run` that leaves the tree unchanged,
+the installation and its record, the installed units verified with `systemd-analyze`, the
+installed binary and host link speaking the extension's own frames, socket activation
+driven by the installed unit's own `ExecStart` with all four flavours switched over the
+socket, state persistence across a daemon restart, idempotence, a refusal that changes
+nothing, `--force` with backup and restore, an uninstall that leaves only what was there
+before, a failed install that rolls itself back, and the harness's own cleanup on a
+successful and on a failing run — plus the Go tests (13 in `internal/install`, 9 in
+`internal/systemd`), `npm run native:check` (protocol 146 assertions, systemd 64, host 45)
+and the Phase 13–18 live gates unchanged (105 + 15 + 32 + 119 assertions). Evidence:
+`docs/native/evidence/phase-19/`.
+
 ## Phase 18 — `userChrome.css`, the brief's R13 (done)
 
 The one surface a WebExtension cannot reach — the browser's own interface — is now a file

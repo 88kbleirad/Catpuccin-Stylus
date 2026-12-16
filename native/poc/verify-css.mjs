@@ -20,15 +20,15 @@ import { connect } from "node:net";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { mkdirSync, rmSync } from "node:fs";
+import { rmSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
+import { tempTree } from "../../tools/native/lib/harness.mjs";
 
 const require = createRequire(import.meta.url);
 const { flavors } = require("../shared/flavors.json");
 const routing = require("../shared/routing.json");
 const NAMES = Object.keys(flavors);
-const shots = join(tmpdir(), "catppuccin-poc-css");
-mkdirSync(shots, { recursive: true });
+const shots = tempTree("catppuccin-poc-css-");
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 let checked = 0;
 const expect = (label, actual, expected) => {

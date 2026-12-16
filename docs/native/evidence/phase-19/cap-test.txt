@@ -1,0 +1,5 @@
+# Phase 19 — the connection-cap test, run 40 times
+
+$ go -C native/go test ./internal/daemon/ -run TestConnectionCapRefusesTheNextClient -count=40
+
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/daemon	0.241s

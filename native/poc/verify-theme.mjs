@@ -10,14 +10,14 @@
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { connect } from "node:net";
-import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { tempTree } from "../../tools/native/lib/harness.mjs";
 
 const require = createRequire(import.meta.url);
 const { flavors } = require("../shared/flavors.json");
 const NAMES = Object.keys(flavors);
-const shots = mkdtempSync(join(tmpdir(), "catppuccin-poc-shots-"));
+const shots = tempTree("catppuccin-poc-shots-");
 const fail = (message) => {
   throw new Error(message);
 };

@@ -1,0 +1,77 @@
+# Phase 19 — what is left running, and what a run leaves on disk
+
+Measured on this machine after the phase's gates had run: `npm run native:check`
+(Go tests, protocol 146, systemd 64, host 45, install 152), the four live Firefox gates
+(105 + 15 + 32 + 119), and `npm run build && npm run check`.
+
+## 1. processes
+
+$ o2ctl services stop poc19          # the supervised runner: Xvfb + web-ext + its daemon
+
+  processes under the runner's POC_ROOT    0
+  catpuccin-stylus daemon/host             0
+  systemd-socket-activate                  0
+  Xvfb on the gate's display               0
+
+## 2. the operator's own environment
+
+$ systemctl --user show -p LoadState catpuccin-stylus.socket
+  LoadState=not-found
+$ systemctl --user is-enabled catpuccin-stylus.socket
+  not-found
+
+  (not-found is the answer: no unit was ever enabled, started or written into the
+   operator's own search path by any run of this phase)
+
+## 3. temporary trees
+
+Every tree a gate makes now goes through `tempTree()`, which registers it for removal on
+exit — a clean exit and an uncaught failure alike — after the children that write into it
+have been killed.
+
+measured around the four live Firefox gates:
+  trees matching /data/tmp/catppuccin-poc-* before the run   2   (left by runs from before
+                                                                 this phase's harness change)
+  trees after the run                                       2   (the same two: the run's own
+                                                                 trees — printed by the gates as
+                                                                 ...catppuccin-poc-css-Bk7i0x and
+                                                                 ...catppuccin-poc-shots-Bl3CSZ —
+                                                                 were removed on exit)
+  after removing those two pre-fix leftovers:
+  /data/tmp/catppuccin-poc-*                                0
+  /data/tmp/catp19-*                                        0   (verify-install.mjs run twice)
+  /data/tmp/catp* newer than the last run                   0
+
+The harness change also has a proof of its own, in the gate: verify-install.mjs section 12
+spawns one probe that registers a tree and exits cleanly and one that registers a tree and
+throws, then asserts both trees are gone and the exit codes are 0 and non-zero.
+
+## 4. the one live failure seen while this phase was verified (pre-existing)
+
+The chrome gate's *live browser* section measures the chrome the extension's Theme API has
+painted. On a browser that has already served several full gate passes it fails with:
+
+  Error: latte selected tab painted by the Theme API: got rgba(0, 0, 0, 0), expected rgb(204, 208, 218)
+
+Measured, in order:
+  * a fresh runner (Xvfb + Firefox under web-ext) in the canonical order css → theme →
+    rapid-switch → chrome: 105 + 15 + 32 + 119 assertions green (the runs captured in
+    verify-css.txt / verify-theme.txt / verify-rapid-switch.txt / verify-chrome.txt);
+  * the same order a third time on that same long-lived browser: the chrome gate fails as
+    above, and running it alone on that browser fails the same way;
+  * the ORIGINAL gates (this phase's harness change stashed with
+    `git stash push -- native/poc tools/native package.json`, then three more passes) fail
+    identically on the accumulated browser — so the sensitivity belongs to the live browser
+    after repeated passes (every css pass opens and keeps a tab), not to this phase;
+  * after restarting the runner, the chrome gate alone is 119 assertions green again.
+
+## 5. two observations that are not gate failures
+
+  * an inherited socket is never unlinked by the daemon: `ownSocketRemoved=true` in its stop
+    line means "no socket of my own to remove". In production the manager's
+    `RemoveOnStop=yes` removes the node, which the install gate asserts the installed unit
+    declares; under `systemd-socket-activate` nothing does, so the gate removes the node
+    before a restart the way the manager would.
+  * SIGTERM does not end the native messaging host while it is blocked reading stdin: its
+    ctx-cancel closes os.Stdin, which does not unblock a pending read on Linux. Firefox
+    closes the port when the browser goes away (EOF), which is how the gate ends it — exit 0.

@@ -1,0 +1,158 @@
+
+the installer, on a temporary HOME
+  ok profiles lists them all                                4
+  ok profiles marks the default                             default
+  ok profiles resolves the path it read                     /data/tmp/catp18-chrome-GdMBmz/lifecycle-home/.mozilla/firefox/bbbb.work
+  ok profiles reports what is not on disk                   absent
+  ok profiles prints it as missing                          true
+  ok profiles ignores [Install…]                            false
+  ok the dry run names the action                           dry-run
+  ok the dry run plans the backup                           backup,write,create,write
+  ok the dry run changed nothing                            :root { --tab-border-radius: 4px; }
+/* mine */
+
+  ok the dry run left no record                             false
+  ok the dry run left no user.js                            false
+  ok install refuses a sheet it did not write               true
+  ok the refusal says how to authorize it                   true
+  ok the refusal changed nothing                            :root { --tab-border-radius: 4px; }
+/* mine */
+
+  ok the refusal left no user.js                            false
+  ok install reports what it did                            installed
+  ok the sheet on disk is the shipped sheet                 7b88a00b0a4b99e331fc074f2a9012906c474eedbdb26cb67f47239849220597
+  ok install kept the file that was there                   :root { --tab-border-radius: 4px; }
+/* mine */
+
+  ok user.js carries the preference                         true
+  ok the record keeps the sheet identity                    7b88a00b0a4b99e331fc074f2a9012906c474eedbdb26cb67f47239849220597
+  ok status reads the sheet as ours                         ours
+  ok status reads the preference                            true user.js (managed)
+  ok status lists the backup                                1
+  ok a second install is a no-op                            already-installed
+  ok a second install rewrote nothing                       {
+  "schema": 1,
+  "sheetSha256": "7b88a00b0a4b99e331fc074f2a9012906c474eedbdb26cb67f47239849220597",
+  "installedAt": "2026-12-16T08:57:50Z",
+  "backup": "userChrome.css.catppuccin-backup-20261216T085750Z",
+  "createdUserJS": true,
+  "addedPref": true,
+  "prefWasEnabled": false
+}
+
+  ok a second install took no backup                        1
+  ok rollback restores the original byte for byte           :root { --tab-border-radius: 4px; }
+/* mine */
+
+  ok rollback left no record                                false
+  ok rollback left no user.js it created                    false
+  ok rollback moved the backup back                         false
+  ok rollback left only the file that was there             userChrome.css
+  ok rollback reports what it undid                         rolled-back
+  ok a second rollback refuses                              true
+  ok install respects an enabled preference                 prefs.js
+  ok an enabled preference needs no user.js                 false
+  ok rollback leaves prefs.js alone                         user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+
+  ok rollback removes the sheet it wrote                    false
+  ok install refuses a directory that is not a profile      true
+  ok install refuses a directory that does not exist        true
+
+the sheet is the collection's own
+  ok the chrome font stack is the collection's stack        "Maple Mono NF CN", "Maple Mono NF", "Maple Mono CN", "Maple Mono", "Maple Mono NL", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC", "Sarasa Mono SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Malgun Gothic", monospace
+  ok the binary embeds the sheet the repository ships       7b88a00b0a4b99e331fc074f2a9012906c474eedbdb26cb67f47239849220597
+  ok the sheet declares no colour                           false
+
+before and after, in Firefox Mozilla Firefox 162.0
+  -- baseline sheet absent, after installed by `catpuccin-stylus chrome install`
+  ok the baseline is a round chrome                         true
+  ok every radius token is squared (0 left)                 
+  ok --border-radius-circle stays a circle                  9999px
+  ok --badge-border-radius stays a circle                   9999px
+  ok tabBackground was round before the install             true
+  ok tabBackground is square after it                       0px
+  ok backIcon was round before the install                  true
+  ok backIcon is square after it                            0px
+  ok newTabIcon was round before the install                true
+  ok newTabIcon is square after it                          0px
+  ok urlbarBackground was round before the install          true
+  ok urlbarBackground is square after it                    0px
+  ok urlbarInput was round before the install               true
+  ok urlbarInput is square after it                         0px
+  ok sidebarBox was round before the install                true
+  ok sidebarBox is square after it                          0px
+  ok the menu opens for the measurement                     showing
+  ok in this build the menupopup box is already square      0px
+  ok the menu items are what rounds a menu                  true
+  ok the menu item is square after it                       0px
+  ok the window control is there to be measured             true
+  ok the window control is left exactly as it was           0px
+  ok geometry toolbox is unchanged                          [1152,84]
+  ok geometry tab is unchanged                              [225,44]
+  ok geometry tabBar is unchanged                           [1086,44]
+  ok geometry navbar is unchanged                           [1152,40]
+  ok geometry urlbar is unchanged                           [723,32]
+  ok the same text is clipped as before                     
+  ok the back icon is still its own image                   url("chrome://browser/skin/back.svg")
+  ok the reload icon is still its own image                 url("chrome://global/skin/icons/reload.svg")
+  ok the focus ring is the browser's                        2px
+  ok the focus ring of a button is unchanged                rgb(50, 50, 55) 3px
+  ok chrome font root is not the browser's stack            true
+  ok chrome font root is the Maple stack                    true
+  ok chrome font tabLabel is not the browser's stack        true
+  ok chrome font tabLabel is the Maple stack                true
+  ok chrome font urlbarInput is not the browser's stack     true
+  ok chrome font urlbarInput is the Maple stack             true
+  ok chrome font navBar is not the browser's stack          true
+  ok chrome font navBar is the Maple stack                  true
+  ok chrome font statusPanel is not the browser's stack     true
+  ok chrome font statusPanel is the Maple stack             true
+  ok chrome font bookmarksBar is not the browser's stack    true
+  ok chrome font bookmarksBar is the Maple stack            true
+  ok the menu item takes the Maple stack too                true
+  -- control: the shipped sheet with every !important stripped, toolkit.legacyUserProfileCustomizations.stylesheets = true
+  ok the stripped sheet was read at all                     1
+  -- radius inventory: 36 tokens in the browser alone, 42 with the sheet
+  --   still round: baseline 26, without !important 26, with !important 0
+  --   --tab-border-radius: 24px → without !important 24px → with it 0
+  ok the tab token loses to the browser without !important  24px
+  ok and the token is not square                            true
+  ok the tab loses to the browser without !important        24px
+  ok the toolbar icon loses too                             24px
+  --   chrome text without !important: 1 surface(s) keep the browser's stack (root), 5 take Maple anyway (tabLabel, urlbarInput, navBar, statusPanel, bookmarksBar)
+  --   with !important every surface takes it: root, tabLabel, urlbarInput, navBar, statusPanel, bookmarksBar
+  ok the document root keeps the browser's font without !important Sans
+  ok and the root is not on the Maple stack there           true
+  ok the browser's own stack is what the root had           Sans
+
+the live browser: the sheet and the Theme API together
+  ok the browser's own profile carries the sheet            ours
+  ok and the preference that makes Firefox read it          true user.js (managed)
+  ok latte toolbar painted by the Theme API                 rgb(239, 241, 245)
+  ok latte selected tab painted by the Theme API            rgb(204, 208, 218)
+  ok latte sidebar painted by the Theme API                 rgb(230, 233, 239)
+  ok latte chrome still square after the switch             
+  ok latte chrome still on the Maple stack                  true
+  -- latte: no restart, revision switched live
+  ok frappe toolbar painted by the Theme API                rgb(48, 52, 70)
+  ok frappe selected tab painted by the Theme API           rgb(65, 69, 89)
+  ok frappe sidebar painted by the Theme API                rgb(41, 44, 60)
+  ok frappe chrome still square after the switch            
+  ok frappe chrome still on the Maple stack                 true
+  -- frappe: no restart, revision switched live
+  ok macchiato toolbar painted by the Theme API             rgb(36, 39, 58)
+  ok macchiato selected tab painted by the Theme API        rgb(54, 58, 79)
+  ok macchiato sidebar painted by the Theme API             rgb(30, 32, 48)
+  ok macchiato chrome still square after the switch         
+  ok macchiato chrome still on the Maple stack              true
+  -- macchiato: no restart, revision switched live
+  ok mocha toolbar painted by the Theme API                 rgb(30, 30, 46)
+  ok mocha selected tab painted by the Theme API            rgb(49, 50, 68)
+  ok mocha sidebar painted by the Theme API                 rgb(24, 24, 37)
+  ok mocha chrome still square after the switch             
+  ok mocha chrome still on the Maple stack                  true
+  -- mocha: no restart, revision switched live
+  ok the daemon is back on the default flavour              rgb(30, 30, 46)
+  ok and the chrome is still square                         true
+
+chrome gate OK — 119 assertions; the sheet installs, squares, refonts, and leaves the Theme API alone

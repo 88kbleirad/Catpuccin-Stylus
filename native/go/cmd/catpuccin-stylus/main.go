@@ -74,6 +74,10 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return runFollow(args[1:], stdout, stderr)
 	case "chrome":
 		return runChrome(args[1:], stdout, stderr)
+	case "install":
+		return runInstall(args[1:], stdout, stderr)
+	case "uninstall":
+		return runUninstall(args[1:], stdout, stderr)
 	case "paths":
 		return runPaths(args[1:], stdout)
 	case "flavors", "list":
@@ -106,6 +110,8 @@ func usage(w io.Writer) {
   catpuccin-stylus flavors              list the flavours and accents
   catpuccin-stylus paths                print the resolved XDG locations
   catpuccin-stylus doctor               check this machine's installation
+  catpuccin-stylus install              install the native side for this user (--dry-run, --home)
+  catpuccin-stylus uninstall            remove what it installed (--purge for state too)
   catpuccin-stylus chrome install       the browser's own interface (chrome help)
   catpuccin-stylus daemon               run the state authority (usually by systemd)
   catpuccin-stylus host                 the native messaging host Firefox starts

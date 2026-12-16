@@ -12,6 +12,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
 
@@ -514,13 +515,17 @@ func TestConnectionCapRefusesTheNextClient(t *testing.T) {
 	eventually(t, "both clients to be counted", func() bool {
 		return mustStatus(t, first).Clients == 2
 	})
+	// The refusal is the daemon's answer to the connection, not to a request: it writes
+	// the reason the moment it takes the connection and closes it right after
+	// (docs/native/ipc-protocol.md §4). Reading before writing is what makes that reason
+	// observable every time; a client that writes first races the close and sees the same
+	// refusal as a closed socket (EPIPE), which is why the write below is asserted as the
+	// close it is instead of as a round trip the daemon never promised.
 	third := subject.raw()
-	if _, err := third.Write([]byte(`{"v":1,"id":"cap","method":"status"}` + "\n")); err != nil {
-		t.Fatalf("write: %v", err)
-	}
-	reply, err := bufio.NewReader(third).ReadString('\n')
+	reader := bufio.NewReader(third)
+	reply, err := reader.ReadString('\n')
 	if err != nil {
-		t.Fatalf("read: %v", err)
+		t.Fatalf("the refusal must arrive on the connection the daemon closes: %v", err)
 	}
 	var response protocol.Response
 	if err := json.Unmarshal([]byte(reply), &response); err != nil {
@@ -528,6 +533,19 @@ func TestConnectionCapRefusesTheNextClient(t *testing.T) {
 	}
 	if response.Error == nil || response.Error.Code != protocol.CodeTooManyClients {
 		t.Fatalf("expected too-many-clients, got %q", reply)
+	}
+	if _, err := reader.ReadString('\n'); !errors.Is(err, io.EOF) {
+		t.Fatalf("the refusal must be the whole conversation, then the close: %v", err)
+	}
+	switch _, err := third.Write([]byte(`{"v":1,"id":"cap","method":"status"}` + "\n")); {
+	case errors.Is(err, syscall.EPIPE), errors.Is(err, syscall.ECONNRESET):
+	case err == nil:
+		t.Fatal("the refused connection is still writable, so the daemon never closed it")
+	default:
+		t.Fatalf("the refused connection must fail with the close it was given, got %v", err)
+	}
+	if status := mustStatus(t, first); status.Clients != 2 {
+		t.Fatalf("a refused connection must not be counted as a client: %d", status.Clients)
 	}
 	// Freeing a slot must let the next client in, and the cap still holds.
 	second.Close()

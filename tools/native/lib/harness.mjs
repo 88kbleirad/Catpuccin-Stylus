@@ -6,7 +6,7 @@
 // produced from; this one follows the product and may grow with it.
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { connect } from "node:net";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -21,6 +21,7 @@ export { sleep };
 
 const children = new Set();
 const hooks = [];
+const trees = new Set();
 let installed = false;
 const installCleanup = () => {
   if (installed) return;
@@ -40,9 +41,33 @@ const installCleanup = () => {
         /* already gone */
       }
     }
+    // The temporary trees go last, after the children that write into them: a daemon
+    // killed after its tree was removed would put the tree back.
+    for (const tree of trees) removeTree(tree);
   });
 };
 installCleanup();
+
+// removeTree takes the tree this process made and tolerates one that is already gone: a
+// gate may have removed it, and the way out must not fail on that. It takes exactly one
+// path, so no glob can ever reach a directory this process did not create.
+const removeTree = (tree) => {
+  try {
+    rmSync(tree, { recursive: true, force: true });
+  } catch {
+    /* best effort on the way out */
+  }
+};
+
+// tempTree makes a private tree under $TMPDIR and registers it for removal on exit, which
+// is what keeps a gate from leaving a sandbox behind. mkdtemp names it, so the path is
+// always one this process created: the operator's own directory (POC_ROOT) is never
+// passed here. The prefix is part of the path a gate prints while it runs.
+export function tempTree(prefix) {
+  const tree = mkdtempSync(join(tmpdir(), prefix));
+  trees.add(tree);
+  return tree;
+}
 
 export function onExit(hook) {
   hooks.push(hook);
@@ -87,7 +112,7 @@ export async function waitFor(what, predicate, timeoutMs = 5000, stepMs = 20) {
 // One static binary per gate run: the module cache and the network are off, so the
 // build is reproducible and costs nothing to repeat.
 export function buildBinary() {
-  const out = join(mkdtempSync(join(tmpdir(), "catp15-bin-")), "catpuccin-stylus");
+  const out = join(tempTree("catp15-bin-"), "catpuccin-stylus");
   execFileSync("go", ["-C", GO_DIR, "build", "-trimpath", "-ldflags", "-s -w", "-o", out, "./cmd/catpuccin-stylus"], {
     stdio: ["ignore", "inherit", "inherit"],
     env: { ...process.env, GOFLAGS: "-mod=mod", GOPROXY: "off", GOTOOLCHAIN: "local", CGO_ENABLED: "0" },
@@ -98,7 +123,7 @@ export function buildBinary() {
 // sandbox points every XDG variable at a temporary tree, so the gate exercises the
 // daemon's own path resolution and never touches the operator's files.
 export function sandbox(prefix = "catp15-") {
-  const root = mkdtempSync(join(tmpdir(), prefix));
+  const root = tempTree(prefix);
   const box = {
     root,
     home: join(root, "home"),

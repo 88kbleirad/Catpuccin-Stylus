@@ -24,10 +24,9 @@ import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { connect, createServer } from "node:net";
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { checked, expect, expectTrue, note, onExit, ROOT, section, sleep, track, waitFor } from "../../tools/native/lib/harness.mjs";
+import { checked, expect, expectTrue, note, onExit, ROOT, section, sleep, tempTree, track, waitFor } from "../../tools/native/lib/harness.mjs";
 
 const require = createRequire(import.meta.url);
 const { flavors } = require("../shared/flavors.json");
@@ -48,9 +47,8 @@ const binary = join(POC_ROOT, "bin", "catpuccin-stylus");
 const repoSheet = join(ROOT, "native", "go", "internal", "chrome", "userChrome.css");
 const sheetBytes = readFileSync(repoSheet);
 const sheetHash = createHash("sha256").update(sheetBytes).digest("hex");
-const work = mkdtempSync(join(tmpdir(), "catp18-chrome-"));
+const work = tempTree("catp18-chrome-");
 const daemonSocket = join(process.env.XDG_RUNTIME_DIR ?? "", "catpuccin-stylus", "control.sock");
-onExit(() => rmSync(work, { recursive: true, force: true }));
 
 const run = (...args) => {
   const result = spawnSync(binary, args, { encoding: "utf8" });

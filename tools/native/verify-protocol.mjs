@@ -60,11 +60,14 @@ section("1. the terminal client, offline");
   expect("a missing daemon is an error, not a crash", noDaemon.code, 1);
   expectMatch("…and it says how to start one", noDaemon.stderr, /start the daemon/);
 
+  // The four-status doctor of Phase 19: PASS/WARN/FAIL/NOT VERIFIED, and a check whose
+  // verdict the process cannot observe is never reported as verified.
   const doctor = runCli(binary, box, ["doctor", "--flavors", FLAVORS]);
   expectTrue("doctor runs with no daemon and no stylesheets", doctor.code === 0 || doctor.code === 1, "warnings are allowed");
-  expectMatch("doctor reports the vocabulary", doctor.stdout, /OK\s+vocabulary/);
-  expectMatch("doctor warns about the missing stylesheets", doctor.stdout, /WARN\s+stylesheets/);
-  expectMatch("doctor says the browser side is later", doctor.stdout, /host manifest\s+\S+ is not installed yet|WARN\s+host manifest/);
+  expectMatch("doctor reports the vocabulary it will be validated against", doctor.stdout, /PASS\s+vocabulary/);
+  expectMatch("doctor warns that nothing is installed yet", doctor.stdout, /WARN\s+install record/);
+  expectMatch("doctor says the browser side is not registered yet", doctor.stdout, /WARN\s+host manifest/);
+  expectMatch("doctor does not claim the extension is connected", doctor.stdout, /NOT VERIFIED\s+extension/);
 }
 
 // --- 2. the daemon: paths, modes, handshake ----------------------------------
@@ -433,9 +436,9 @@ section("11. the terminal client end to end");
   expectMatch("status reports the revision", status.stdout, /revision\s+4/);
 
   const doctor = runCli(binary, cliBox, ["doctor", "--flavors", FLAVORS]);
-  expectMatch("doctor sees the running daemon", doctor.stdout, /OK\s+daemon/);
-  expectMatch("doctor sees a private state file", doctor.stdout, /OK\s+state file/);
-  expectMatch("doctor sees a private socket", doctor.stdout, /OK\s+socket/);
+  expectMatch("doctor sees the running daemon", doctor.stdout, /PASS\s+daemon/);
+  expectMatch("doctor sees a private state file", doctor.stdout, /PASS\s+state file/);
+  expectMatch("doctor sees a private socket", doctor.stdout, /PASS\s+socket/);
 
   await stop(instance.child);
 }

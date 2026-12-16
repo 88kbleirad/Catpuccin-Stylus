@@ -18,6 +18,41 @@ unverified surface here — named as unmeasured in its `statusNote`.
 
 ### Changed
 
+- **The native side is an installation rather than a checkout** (Phase 19,
+  [decision 0007](docs/native/decisions/0007-installation.md)): `catpuccin-stylus install`
+  resolves the XDG layout with the daemon's own resolution (`state.ResolvePaths` plus
+  `$XDG_BIN_HOME`), installs the executable, the `catpuccin-stylus-host` symlink the
+  native messaging manifest points at, `flavors.json`, `routing.json`, `generic.json` and
+  every compiled stylesheet under `$XDG_DATA_HOME`, renders the two shipped unit templates
+  with absolute paths (a `%h`/`%S`/`%t` left outside a comment is a refusal, and the
+  service unit is refused if its `ExecStart` no longer says `daemon --systemd`), writes the
+  host manifest with exactly one allowed extension id, and drives `chrome install` for the
+  browser's own interface instead of reimplementing it. Everything it creates is entered in
+  `<data>/catpuccin-stylus/install.json` *before* it is created, so an interrupted run is
+  recovered by the next `install`, a destination it did not write is a refusal until
+  `--force` (and the replaced file is kept as `<path>.catppuccin-backup-<stamp>Z` and
+  restored by `uninstall`), a symlink inside its own bases is never followed, and a
+  reinstall after a build replaces its own untouched files while refusing a file the user
+  has edited since. `--home DIR` pins `HOME` and all four XDG bases into one directory and
+  never asks the machine's user manager for anything unless `--systemd` says so explicitly.
+- `catpuccin-stylus uninstall` reverses that record — newest step first, directories
+  deepest first, every file checked against the SHA256 the record lists — and removes only
+  what it wrote: `state.json` and `config.json` are the user's and stay (with `--purge` as
+  the explicit authorization), and a file changed since the installation is kept with a
+  line saying so. Nodes are stopped and disabled before their unit files go.
+- `catpuccin-stylus doctor` speaks four statuses — `PASS`, `WARN`, `FAIL` and
+  `NOT VERIFIED` — and reports the record, the XDG paths and their permissions, the user
+  manager and both unit states, the socket, IPC protocol compatibility, the recorded
+  SHA256 of every installed data file, the host manifest's `path`/`allowed_extensions`, the
+  profiles' sheet and preference, the resolved font, and the extension's connection. It
+  never reports the extension as verified: the daemon counts subscribers but cannot see
+  which process a subscriber is, so a manifest on disk is not evidence.
+- The native gates register the temporary trees they create with the harness, which removes
+  them on the way out (including on failure); the connection-cap test is root-caused rather
+  than retried — it wrote to a connection before reading the refusal the daemon writes
+  before closing it, so the write raced the close (40 consecutive runs of the single test
+  now pass), and it additionally asserts the close and that the refused connection is never
+  counted as a client.
 - **The browser's own interface is a file the installer owns** (Phase 18,
   [decision 0006](docs/native/decisions/0006-userchrome.md)): `catpuccin-stylus chrome
   install` writes a flavour-agnostic `chrome/userChrome.css` into a profile — the radius

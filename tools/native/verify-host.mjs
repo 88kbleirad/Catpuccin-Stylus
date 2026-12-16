@@ -11,20 +11,19 @@
 //
 // It needs no browser and no daemon: with the daemon unreachable the host still has to
 // behave, which is the case a user hits when the socket unit is not enabled yet.
-import { mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { spawn } from "node:child_process";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { FLAVORS, ROOT, buildBinary, checked, expect, expectMatch, expectTrue, note, section, sleep } from "./lib/harness.mjs";
+import { FLAVORS, ROOT, buildBinary, checked, expect, expectMatch, expectTrue, note, section, sleep, tempTree } from "./lib/harness.mjs";
 
 const REPO = ROOT;
 const binary = buildBinary();
 // A host is a host because of the name the manifest points at, so the gate makes one.
-const hostLink = join(mkdtempSync(join(tmpdir(), "catp16-link-")), "catpuccin-stylus-host");
+const hostLink = join(tempTree("catp16-link-"), "catpuccin-stylus-host");
 
 // The dispatcher turns the binary into the host by name, which is how the manifest names
 // it: no subcommand, no argument.
-const hostDir = mkdtempSync(join(tmpdir(), "catp16-host-"));
+const hostDir = tempTree("catp16-host-");
 const { symlinkSync } = await import("node:fs");
 symlinkSync(binary, hostLink);
 expectTrue("the module builds one binary", statSync(binary).size > 0, `${(statSync(binary).size / 1024 / 1024).toFixed(1)} MiB`);
@@ -122,7 +121,7 @@ section("3. debug messages are refused unless the host was asked for them");
 
 section("4. the manifest Firefox reads allows exactly one extension");
 {
-  const home = mkdtempSync(join(tmpdir(), "catp16-manifest-"));
+  const home = tempTree("catp16-manifest-");
   const installer = join(REPO, "native", "install.mjs");
   const { execFileSync } = await import("node:child_process");
   execFileSync("node", [installer, "--home", home], { encoding: "utf8" });
@@ -163,7 +162,7 @@ section("6. css-for rebuilds a sheet from disk, without a daemon");
 {
   // The one request the extension makes of the host. It needs no state, which is the point:
   // a background context that was suspended can ask for the bytes it inserted earlier.
-  const data = mkdtempSync(join(tmpdir(), "catp17-data-"));
+  const data = tempTree("catp17-data-");
   writeFileSync(join(data, "routing.json"), JSON.stringify({ adapters: [{ slug: "site.example", domains: ["site.example"], status: "supported" }] }));
   mkdirSync(join(data, "generated", "mocha"), { recursive: true });
   writeFileSync(join(data, "generated", "mocha", "site.example.css"), "body { color: red }\n");
