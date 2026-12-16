@@ -222,10 +222,11 @@ XPI, an inventory and `SHA256SUMS`; `native:release-check -- --reproduce` proves
 byte-identical independent rebuild; `native:installed --archive` installs from the
 extracted archive under real systemd and passed 391 assertions on Firefox 162 and 128.
 See [the Phase 21 report](evidence/phase-21/report.md) and
-[the release guide](release.md). Still deferred, in this order: an authorized unlisted
-AMO signing submission (with the current data-collection declaration reviewed first), a
-signed-XPI installation/upgrade gate, remote CI on the release commit, then tags and
-publication. The original scope of this section stands:
+[the release guide](release.md). Still deferred, in this order: the compliance decision and its implementation
+([review](evidence/phase-21/compliance.md) — the manifest cannot state a truthful
+declaration and still be submittable as it stands), an authorized unlisted AMO signing
+submission, a signed-XPI installation and upgrade gate, remote CI on the release commit,
+then tags and publication. The original scope of this section stands:
 
 * Objective: a user can install the signed extension and the native side without a
   checkout of this repository.

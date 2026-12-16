@@ -178,8 +178,7 @@ Verification after the last edits:
 | `native:release-check -- --reproduce` | PASS — `reproducible: true` |
 | `verify-production-extension.mjs` | PASS — six files, eleven debug refusals |
 | Archive installed, Firefox 162 / 128 | PASS — 391 / 391 assertions |
-| `verify-css` / `verify-rapid-switch` / `verify-permissions` / `verify-chrome` | PASS — 105 / 32 / 22 / 125 |
-| `verify-coverage` / `verify-profiles` | PASS — 31 / 28 |
+| `npm run native:browser`, the default list in one session (css / theme / rapid-switch / coverage / permissions / chrome / profiles) | PASS — 105 / 15 / 32 / 31 / 22 / 125 / 28 |
 | `verify-routing` / `verify-coverage` (static) / `verify-protocol` / `verify-host` | PASS — 974 / 138 / 146 / 71 |
 | `npm run lint` / `check` / `verify:evidence-privacy` | PASS — 57 scripts, 134 JSON, 197 links / 17 adapters / 117 screenshots |
 | `go -C native/go vet -tags production` / `host` tests | PASS |
@@ -200,6 +199,27 @@ never on a product defect, and both are now asserted:
 
 An earlier attempt to mask the first symptom by widening the paint deadline to 20 s was
 reverted: the deadline is 4 s again, and convergence measures 350-370 ms.
+
+## 7. Final release approval preparation
+
+The candidate is built and installed-verified, but it is **not approvable yet**, and the
+release approval phase established exactly why:
+
+- [Mozilla compliance review](compliance.md): the manifest has no
+  `data_collection_permissions` declaration, which AMO requires for extensions newly
+  submitted from 2025-11-03; `"required": ["none"]` would be false because data reaches the
+  native application; `technicalAndInteraction` may only be optional and is currently sent
+  unconditionally; and `strict_min_version` 128.0 puts the candidate in policy 6.2.2, which
+  requires an in-add-on consent experience for Firefox 139 and earlier. The review also
+  found that the per-tab URL reports the extension sends to the host are never read there,
+  which policy 6.1.2 prohibits. Three options with their exact patches are recorded, and
+  none was applied because each changes product scope and needs authorization.
+- [Signing runbook](../../signing.md): prerequisites, credentials that must stay outside the
+  repository, the exact unlisted `web-ext sign` invocation, how to verify the signed bytes
+  against this candidate, and the two gate changes the signed artifact needs. Submission is
+  unauthorized and was not attempted.
+- [Pull request preparation](pull-request.md): branch, base, the 14-commit range, the
+  proposed body, and the commands that are ready but deliberately not run.
 
 Remaining limits, stated rather than implied: signed installation, signed upgrade, AMO
 submission and remote CI are **BLOCKED / NOT RUN**; arm64 runtime, Firefox Snap/Flatpak,

@@ -19,10 +19,11 @@ not a TCP service. No root install is required. A desktop session normally provi
 | Target | Evidence scope |
 | --- | --- |
 | Linux amd64, Firefox 162 | Real installed production units and four-flavor chrome/content lifecycle passed in Phase 20.1; Phase 21 archive results are recorded in its evidence |
-| Linux amd64, Firefox 128 ESR | Chrome/font compatibility passed previously; the Phase 20.1 installed attempt failed before browser launch with `Result=resources`; see Phase 21 evidence for the final investigation |
-| Linux arm64 | Release cross-compilation target; runtime compatibility is NOT VERIFIED |
+| Linux amd64, Firefox 128 ESR | Installed archive lifecycle passed in Phase 21 (391 assertions); `Result=resources` did not reproduce after storage was reclaimed and its internal cause was never proven. Installability of a *signed* release on 128–139 is blocked by the compliance decision above |
+| Linux arm64 | Release cross-compilation target; the binary builds and is aarch64, but runtime compatibility is **NOT VERIFIED** — it has not been executed on ARM hardware |
 | Firefox Snap / Flatpak | NOT VERIFIED; sandboxed Native Messaging paths and host execution may differ; do not assume standard-profile registration applies |
-| Authenticated websites | NOT VERIFIED without their authenticated DOM; public-page evidence does not establish logged-in support |
+| Authenticated websites | **NOT VERIFIED** without their authenticated DOM; public-page evidence does not establish logged-in support |
+| Long-duration soak | **NOT VERIFIED** — no multi-hour or multi-day resource/leak measurement exists; the reported convergence and RSS figures are short single runs |
 
 Install **Maple Mono NF CN** locally before enabling typography. It is not bundled or
 fetched at runtime. Obtain the official font archive and its license/checksum using the
@@ -93,8 +94,9 @@ unexamined default. The profile must be closed while changing/restoring these fi
 The stable extension ID is **`catpuccin-stylus@local`**. Despite its historical suffix,
 this ID is frozen for the native channel and exactly matches the Native Messaging
 allowlist. Changing it would create a different add-on; it is not an upgrade mechanism.
-The extension requires Firefox 128.0 or newer, independently of which environments
-have full installed-lifecycle evidence.
+The installed candidate declares `strict_min_version` 128.0 and has installed-lifecycle
+evidence on Firefox 128 and 162. That minimum version is itself an open item: see the
+compliance boundary below before treating 128–139 as supported by a signed release.
 
 A release Firefox requires a **Mozilla-signed XPI** for permanent installation. Once
 authorized signing has produced that file, open `about:addons`, choose the gear menu
@@ -103,14 +105,40 @@ authorized signing has produced that file, open `about:addons`, choose the gear 
 validation only. `about:debugging` temporary installation does not establish permanent
 signed-install compatibility and disappears at browser restart.
 
-Signing has not been submitted. The operator must explicitly authorize an **unlisted**
-AMO signing submission for the frozen ID, possess an AMO developer account that may
-manage that ID, accept Mozilla's developer terms and provide JWT issuer/secret securely
-outside the repository. Credentials must never be pasted into tracked files, build
-logs or release archives. A signed result still requires content/signature inspection
-and the final installed archive gate. An unlisted signing submission is not a public
-AMO listing; a public listing requires separate authorization. No signing command is
-run automatically by the candidate build or CI.
+Signing has not been submitted, and it cannot be submitted yet. The operator must
+explicitly authorize an **unlisted** AMO submission for the frozen ID, possess an AMO
+developer account that may manage that ID, accept Mozilla's developer terms and provide
+the JWT issuer/secret securely outside the repository. Credentials must never be pasted
+into tracked files, build logs or release archives. A signed result still requires
+content/signature inspection and the final installed archive gate. An unlisted signing
+submission is not a public AMO listing; a public listing requires separate authorization.
+No signing command is run automatically by the candidate build or CI. The full procedure
+and the checks on the signed bytes are in [the signing runbook](signing.md).
+
+## Mozilla compliance boundary
+
+Metadata alone does not make this candidate submittable, and nothing in this guide claims
+otherwise. Three requirements are open, each needing a product decision:
+
+- **`data_collection_permissions` is absent.** AMO requires that key for extensions newly
+  submitted from 2025-11-03. The extension hands the domain of every tab it styles, the
+  exclusion list and its theme state to the native host, so `"required": ["none"]` would
+  be false: Mozilla's policy defines transmission as data handled outside the add-on or
+  the local browser, and it applies to data sent to a native application.
+- **`technicalAndInteraction` cannot be required.** Settings and usage data are sent to the
+  host unconditionally today, with no consent gate.
+- **Firefox 139 and earlier has no built-in consent.** Because the candidate declares 128.0
+  as its minimum, policy 6.2.2 would require a consent experience implemented inside the
+  add-on for those users.
+
+Every distribution in `release/native/` in this repository is **unsigned**: none has been
+signed, submitted to AMO or published, which is why the table above separates evidence
+scope from release approval. The review also found that the per-tab URL reports sent to the
+native host are never read by it, which policy 6.1.2 prohibits.
+[The compliance review](evidence/phase-21/compliance.md) records the evidence, the options
+and the exact patch each option needs. Until one is authorized and implemented, signed
+distribution is **BLOCKED**, and [the signing runbook](signing.md) lists what the operator
+must supply to reopen it.
 
 ## Select a theme and diagnose connection
 

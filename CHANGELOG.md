@@ -29,9 +29,14 @@ unverified surface here — named as unmeasured in its `statusNote`.
   is a separate line from the Stylus **1.4.0** artifacts, keeps the frozen ID
   `catpuccin-stylus@local`, and installs from the extracted archive without a
   checkout. Permanent Firefox installation of the unsigned candidate is not
-  supported: [signing is BLOCKED](docs/native/evidence/phase-21/report.md) pending an
-  authorized unlisted AMO submission and the current data-collection declaration
-  review. Read [the native release guide](docs/native/release.md).
+  supported: distribution is BLOCKED pending a Mozilla data-collection decision and an
+  authorized unlisted AMO submission. The candidate has no
+  `data_collection_permissions` declaration, which AMO requires for new submissions from
+  2025-11-03, and the truthful declaration, the optional technical-data consent and the
+  Firefox ≤139 consent requirement are open decisions recorded with primary-source
+  evidence in [the compliance review](docs/native/evidence/phase-21/compliance.md). Read
+  [the native release guide](docs/native/release.md) and
+  [the signing runbook](docs/native/signing.md).
 
 ### Changed
 
