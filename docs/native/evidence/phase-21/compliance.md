@@ -146,15 +146,25 @@ declining limited to the unavailable data. Official options are to raise
 `strict_min_version` to 140, to disable the collection on older versions, or to build that
 experience.
 
-**F5 — Unused per-tab reports are transmitted (policy violation).** The `url` field and the
-whole per-tab status object cross to the host and are discarded there (§2). Policy §6.1.2
-prohibits transmitting information not required for the add-on's stated functionality.
-The manifest description states the functionality as applying the flavour a terminal
-command sends and the collection's compiled stylesheets "to the tabs they match" — per-tab
-URLs are not part of it. This is a defect to fix before submission regardless of which
-declaration is chosen, and it is also the largest single data-minimisation win: the
-domains needed for routing (`css-for.slug`) and the exclusion list stay, the visited URL
-list goes.
+**F5 — Unused per-tab reports are transmitted (policy violation) — FIXED.** The `url` field
+and the whole per-tab status object crossed to the host and were discarded there (§2).
+Policy §6.1.2 prohibits transmitting information not required for the add-on's stated
+functionality. The manifest description states the functionality as applying the flavour a
+terminal command sends and the collection's compiled stylesheets "to the tabs they match" —
+per-tab URLs are not part of it.
+
+Fixed in the change that follows this review: the acknowledgements now carry the request id
+alone (`native/extension/background.js:356-400`), which removes the per-tab URLs, the
+applied status and its counters, the flavour/accent/colour echoes, the exclusion echo and
+the window count, and deletes the two unreachable cases that would have returned a report on
+request (`get-state`, `status`). What a pass decided stays in the extension's memory
+(`lastPass`) and reaches the browser gates only through the test assembly, which the
+production allowlist gate proves is not in the XPI. Re-verified: routing 974, css 105,
+theme 15, rapid-switch 32, coverage 31, permissions 22, chrome 125, profiles 28, production
+XPI (six files, eleven debug refusals), reproducible rebuild `true`, and the archive
+installed on Firefox 162 and 128 with 391 assertions each. The remaining transmission is
+`hello {flavor, exclusions}`, `css-for {flavor, slug}` and a refusal reason string; see
+[the protocol necessity audit](protocol-necessity.md).
 
 **Verified non-findings.** The extension ID `catpuccin-stylus@local` matches the Native
 Messaging allowlist exactly (`install.go:417-423`, `layout.go:33`), the XPI is MV3 with a
@@ -166,8 +176,12 @@ artifact, not against the working tree.
 
 ## 4. Options
 
-Every option needs authorization because each changes what the product supports or what
-the protocol carries. Nothing below was applied.
+[The protocol necessity audit](protocol-necessity.md) supersedes this section with the
+field-level analysis and a recommendation: removing the two remaining `hello` fields and the
+`css-for` request makes `required: ["none"]` truthful without touching the compatibility
+contract. The options below remain the record of the review that produced F1-F5. Every option
+needs authorization because each changes what the product supports or what the protocol
+carries; the per-tab report removal is the only part that was applied.
 
 **A — Ship on Firefox 140+ only.** Set `strict_min_version: "140.0"`, keep `F5` fixed,
 and declare the categories honestly. Smallest change, single supported path, built-in

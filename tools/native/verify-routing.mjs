@@ -55,7 +55,7 @@ const browser = {
   },
 };
 const context = { browser, session, crypto: webcrypto, TextEncoder, URL, setTimeout, clearTimeout, CATPPUCCIN_FLAVOR_NAMES: ["latte", "frappe", "macchiato", "mocha"], CATPPUCCIN_FLAVORS: { mocha: { red: "#f38ba8" } }, CATPPUCCIN_PROBE_KEYS: [], catppuccinTheme: () => ({}) };
-runInNewContext(`${source}\nglobalThis.gate = { handle, schedule, applyAllTabs, reset() { records.clear(); recovering = true; }, forgetBytes() { for (const key of Object.keys(session)) delete session[key]; } };`, context);
+runInNewContext(`${source}\nglobalThis.gate = { handle, schedule, applyAllTabs, lastPass: () => lastPass, reset() { records.clear(); recovering = true; }, forgetBytes() { for (const key of Object.keys(session)) delete session[key]; } };`, context);
 await new Promise((resolve) => setTimeout(resolve, 0));
 assert.equal(typeof handler, "function");
 const { gate } = context;
@@ -73,16 +73,20 @@ const unknown = add("https://unknown.test/");
 const denied = [add("https://unpermitted.test/"), add("http://github.com/"), add("https://evilgithub.com/"), ...["about:config", "about:addons", "file:///tmp/gate", "view-source:https://github.com/", "moz-extension://gate/status.html", "chrome://browser/", "data:text/html,gate", "blob:https://github.com/gate"].map(add)];
 for (const flavor of context.CATPPUCCIN_FLAVOR_NAMES) {
   for (const experimental of ["deny", "allow"]) {
-    const report = await gate.handle(payload(flavor, experimental));
+    // The acknowledgement carries the request id alone, so the decision is read from the pass
+    // the extension keeps in memory — the same source the browser gates reach through their
+    // test-only hook.
+    await gate.handle(payload(flavor, experimental));
+    const report = gate.lastPass();
     for (const tab of candidates) {
       const domain = new URL(tab.url).hostname;
       const entry = adapters.find((adapter) => adapter.domains.some((d) => domain === d || domain.endsWith(`.${d}`)));
-      const row = report.tabs.find((item) => item.url === tab.url);
+      const row = report.find((item) => item.url === tab.url);
       const allowed = experimental === "allow" || entry.status !== "experimental";
       check(`${flavor}/${experimental} ${domain}: ${JSON.stringify(row)}`, row.applied ?? null, allowed ? entry.slug : null);
       check(`one or zero sheets ${domain}`, sheets.get(tab.id)?.length ?? 0, allowed ? 1 : 0);
     }
-    check("eligible unknown gets generic", report.tabs.find((row) => row.url === unknown.url).applied, "generic");
+    check("eligible unknown gets generic", report.find((row) => row.url === unknown.url).applied, "generic");
     for (const tab of denied) check(`restricted or no matching domain ${tab.url}`, sheets.get(tab.id)?.length ?? 0, 0);
   }
 }
@@ -107,9 +111,9 @@ check("updated CSS removes the old sheet after suspension", sheets.get(github.id
 check("updated CSS leaves exactly one sheet", sheets.get(github.id).length, 1);
 // A legacy orphan without a byte journal must remain visible and must not stack.
 gate.reset(); gate.forgetBytes();
-const orphanReport = await gate.handle(payload());
+await gate.handle(payload());
 check("orphan refuses another insertion", sheets.get(github.id).length, 1);
-check("orphan reported to the caller", orphanReport.tabs.find((row) => row.url === github.url).reason, "orphan stylesheet; reload required");
+check("orphan reported to the caller", gate.lastPass().find((row) => row.url === github.url).reason, "orphan stylesheet; reload required");
 check("orphan keeps visible badge", badge, "!");
 check("orphan error title remains visible", errorTitle.includes("reload this tab"), true);
 // Navigating discards the old document; completion applies the current routing once.

@@ -50,6 +50,13 @@ unverified surface here — named as unmeasured in its `statusNote`.
   Experimental adapters are disabled by default. Existing tabs recover their exact CSS
   removal bytes after a background restart even when the installed stylesheet changed;
   an unrecoverable legacy sheet keeps a visible reload request and blocks another insertion.
+- Native acknowledgements no longer carry the per-tab report, the flavour and colour
+  echoes, the exclusion echo or the window count: the host settled every call from the
+  request id and read nothing else, so the tab's URL was crossing to another process for no
+  purpose. The pass stays in the extension and reaches the browser gates only through the
+  test assembly, which the production XPI does not contain. See
+  [the protocol necessity audit](docs/native/evidence/phase-21/protocol-necessity.md).
+
 - The chrome gate measures the selected tab's background rather than the first
   `.tab-background` in document order, and the coverage/switch gates inject their
   probes into the test assembly the browser actually loaded. Both made a gate that

@@ -167,7 +167,7 @@ the translator:
 | extension message | daemon call | back to the extension |
 | --- | --- | --- |
 | `hello {flavor, exclusions}` | `subscribe {role: "host", profile, since}` | on the reply: `inject-css` for the current flavour |
-| `set-theme {flavor}` | `set-theme {flavor, source: "host"}` | `ack` with `windows`; the CSS follows as a `state` event |
+| `set-theme {flavor}` | `set-theme {flavor, source: "host"}` | `ack`; the CSS follows as a `state` event |
 | `get-state` | `get-state` | `state` |
 | `set-exclusion {domain}` | `exclude-domain {domain}` | the `state` event drives a re-push |
 | `remove-exclusion {domain}` | `include-domain {domain}` | same |
@@ -177,7 +177,21 @@ the translator:
 `scripting.removeCSS` is keyed by the exact bytes that were inserted, and a background
 context that was terminated no longer holds them, so the extension asks for the compiled
 sheet by name and checks its hash against the identity the page reports. The host reads
-`generated/<flavor>/<slug>.css` and holds no state for it.
+`generated/<flavor>/<slug>.css` and holds no state for it. It is also the only extension
+message that names a site the user visited, so
+[the minimization review](evidence/phase-21/protocol-necessity.md) treats removing it as
+the remaining step towards a declaration without browsing activity.
+
+**An acknowledgement carries the `request` it answers and nothing else.** The host settles
+a pending call from that field and reads no other part of the reply (`settle` in
+`native/go/internal/host/host.go`), so the extension stopped sending the per-tab decision,
+the flavour echo, the extension colours, the exclusion echo and the window count: a tab's
+URL is browsing data, and the acknowledgement is not a reason to hand it to another
+program. What a pass decided stays in the extension's memory (`lastPass`,
+`native/extension/background.js`); the status page reads its own report over
+`runtime.onMessage`, which never travels the port, and the browser gates read the pass
+through the test assembly as a test-only field
+(`native/extension/test/background-test.js`), which the production XPI does not contain.
 
 **Every reply echoes the `request` it answers**, in both directions. The extension makes
 that request, so a reply it cannot pair is a reply it would read as an unsolicited message.

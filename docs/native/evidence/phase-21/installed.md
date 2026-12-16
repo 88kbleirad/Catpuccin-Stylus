@@ -82,10 +82,16 @@ gate against the final artifact on both browsers:
 | Firefox 162.0 | 391 | PASS |
 | Firefox 128.0esr | 391 | PASS |
 
-The measured archive is `release/native/catpuccin-stylus-native-0.2.0-linux-amd64.tar.gz`,
+The measured archive was `release/native/catpuccin-stylus-native-0.2.0-linux-amd64.tar.gz`,
 SHA-256 `b5b56b67e2b5c03dd10b22f02f6ab6a5bff054c4c77170a07462349733195bd7`, carrying the
 production XPI with SHA-256
-`af1ced2f5d6f7ef98fecac2b26df909b0af4f810ced6b14bbc590f2a549c3cb1`. Evidence directories
-`/var/tmp/catp21-release-128` and `/var/tmp/catp21-release-162`; both reported
-`INSTALLED_SYSTEMD_CLEANUP PASS` with `transientLoadState: not-found` and the private tree
-removed.
+`af1ced2f5d6f7ef98fecac2b26df909b0af4f810ced6b14bbc590f2a549c3cb1`.
+
+After the [protocol minimization](protocol-necessity.md) changed the extension, the
+candidates were rebuilt and both browsers were measured again against the new archive,
+SHA-256 `5511bda8c48856b6f84563c2b12ceb90feb1ffd9a9104cc278e3e2c7c08348e1`, carrying the XPI
+with SHA-256 `066ffb1e5edef5c29ede0718ba67e9db8610b6b9e92b5072b7898d053a412f20` (evidence
+`/var/tmp/catp21-minimized-installed-162` and `-128`): `REACHABLE_LIFECYCLE PASS — 391
+assertions`, `INSTALLED_FULL_CHAIN PASS` and `INSTALLED_SYSTEMD_CLEANUP PASS` on both, with
+`transientLoadState: not-found` and the private tree removed. The earlier revision's
+evidence directories were `/var/tmp/catp21-release-128` and `/var/tmp/catp21-release-162`.

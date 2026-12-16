@@ -123,7 +123,17 @@ handle = async (message) => {
       }, 250);
       return { type: "debug", request: message.request ?? null, restarted: true, records: records.size };
     }
-    default:
-      return productionHandle(message);
+    default: {
+      const reply = await productionHandle(message);
+      // Production acks carry the request id alone: a repaint's per-tab decision and the
+      // window count are not sent to the host. The gates were written against those fields,
+      // so this module — which is never packaged into the XPI — puts them back for the debug
+      // client. The pass itself comes from the variable production keeps in memory.
+      if (reply?.type === "ack") {
+        if (["inject-css", "set-exclusion", "remove-exclusion"].includes(message?.type)) reply.tabs = lastPass ?? [];
+        if (message?.type === "set-theme") reply.windows = (await browser.windows.getAll()).length;
+      }
+      return reply;
+    }
   }
 };

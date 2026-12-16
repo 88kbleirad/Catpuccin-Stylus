@@ -43,6 +43,11 @@ const records = new Map();
 const inserts = new Map();
 const pendingTabs = new Map();
 let recovering = true;
+// What the last pass decided per tab. It stays in this process: the acknowledgements below
+// carry the request id alone, because the host reads none of the report and a tab's URL is
+// browsing data that has no reason to cross to another program. The test assembly reads this
+// variable to assert the decision the gates were written against.
+let lastPass = null;
 
 let port = null;
 let reconnectDelay = 1000;
@@ -352,29 +357,10 @@ let handle = async (message) => {
   switch (message.type) {
     case "set-theme": {
       const result = await applyTheme(message.flavor);
-      if (!result.ok) return { type: "error", reason: result.reason };
+      if (!result.ok) return { type: "error", request: message.request ?? null, reason: result.reason };
       await persist({ flavor: message.flavor });
-      const windows = await browser.windows.getAll();
-      return {
-        type: "ack",
-        request: message.request ?? null,
-        flavor: message.flavor,
-        accent: state.accent,
-        colors: await appliedProbe(),
-        windows: windows.length,
-      };
+      return { type: "ack", request: message.request ?? null };
     }
-    case "get-state":
-      return {
-        type: "state",
-        request: message.request ?? null,
-        flavor: state.flavor,
-        accent: state.accent,
-        exclusions: state.exclusions,
-        generation: push?.generation ?? null,
-        revision: push?.revision ?? null,
-        colors: await appliedProbe(),
-      };
     // The terminal side compiles the collection's adapters and pushes the result here;
     // the extension owns the per-tab decision and the removal bookkeeping.
     case "inject-css": {
@@ -393,31 +379,23 @@ let handle = async (message) => {
       if (push.resynced) recovering = true;
       // Clear earlier errors first, so an orphan found by this sweep stays visible.
       clearError();
-      const tabs = await applyAllTabs();
-      return {
-        type: "ack",
-        request: message.request ?? null,
-        flavor: message.flavor,
-        tabs,
-        styles: push.adapters.length,
-        generic: Boolean(push.generic),
-        resynced: push.resynced,
-      };
+      lastPass = await applyAllTabs();
+      return { type: "ack", request: message.request ?? null };
     }
     case "set-exclusion": {
       const domain = String(message.domain ?? "").toLowerCase();
-      if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(domain)) return { type: "error", reason: `not a domain: ${message.domain}` };
+      if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(domain)) return { type: "error", request: message.request ?? null, reason: "not a domain" };
       const exclusions = [...new Set([...state.exclusions, domain])].sort();
       await persist({ exclusions });
-      return { type: "ack", request: message.request ?? null, exclusions, tabs: await applyAllTabs() };
+      lastPass = await applyAllTabs();
+      return { type: "ack", request: message.request ?? null };
     }
     case "remove-exclusion": {
       const exclusions = state.exclusions.filter((entry) => entry !== String(message.domain ?? "").toLowerCase());
       await persist({ exclusions });
-      return { type: "ack", request: message.request ?? null, exclusions, tabs: await applyAllTabs() };
+      lastPass = await applyAllTabs();
+      return { type: "ack", request: message.request ?? null };
     }
-    case "status":
-      return { type: "status", request: message.request ?? null, report: await statusReport() };
     default:
       return { type: "error", request: message.request ?? null, reason: `unknown message type ${String(message.type)}` };
   }

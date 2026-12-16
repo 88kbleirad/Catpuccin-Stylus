@@ -65,9 +65,12 @@ background scripts against a modeled browser and asserts all eleven debug reques
 refused over the actual native port and over runtime messaging, with zero privileged
 side effects, while the production `status` report still works.
 
-Final measurement: `web-ext lint` 0 errors, 0 warnings, 0 notices; XPI 13,109 bytes,
-SHA-256 `af1ced2f5d6f7ef98fecac2b26df909b0af4f810ced6b14bbc590f2a549c3cb1`, six files,
-verified for both the packaged candidate and the copy embedded in each archive.
+Final measurement: `web-ext lint` 0 errors, 0 warnings, 0 notices; XPI 13,120 bytes,
+SHA-256 `066ffb1e5edef5c29ede0718ba67e9db8610b6b9e92b5072b7898d053a412f20`, six files,
+verified for both the packaged candidate and the copy embedded in each archive. This is the
+artifact after the [protocol minimization](protocol-necessity.md) removed the per-tab report
+from the acknowledgements; the earlier candidate was 13,109 bytes
+(`af1ced2f…`).
 
 ## 3. Native archives and reproducibility
 
@@ -89,10 +92,13 @@ and reads the `systemd/` subdirectory, so the archive needed no resolver change.
 
 | Artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `catpuccin-stylus-native-0.2.0-linux-amd64.tar.gz` | 2,209,161 | `b5b56b67e2b5c03dd10b22f02f6ab6a5bff054c4c77170a07462349733195bd7` |
-| `catpuccin-stylus-native-0.2.0-linux-arm64.tar.gz` | 2,084,940 | `bdd13365d0906d54394551a8e87118bce73a564e6cccfbc3eb18c7a0e7cc83f0` |
-| `catpuccin-stylus-native-0.2.0-unsigned.xpi` | 13,109 | `af1ced2f5d6f7ef98fecac2b26df909b0af4f810ced6b14bbc590f2a549c3cb1` |
-| `catpuccin-stylus-native-0.2.0-release.json` | inventory | `7fa28bdfc4ea0f09f41707692cd7bc4aeced6877837b6356709c9a26d4d173de` |
+| `catpuccin-stylus-native-0.2.0-linux-amd64.tar.gz` | 2,210,080 | `5511bda8c48856b6f84563c2b12ceb90feb1ffd9a9104cc278e3e2c7c08348e1` |
+| `catpuccin-stylus-native-0.2.0-linux-arm64.tar.gz` | 2,085,789 | `ceeeaffaa85d61b5eb0cf689097f70c46a3edebc7499c66d1e7a6592b8e46539` |
+| `catpuccin-stylus-native-0.2.0-unsigned.xpi` | 13,120 | `066ffb1e5edef5c29ede0718ba67e9db8610b6b9e92b5072b7898d053a412f20` |
+| `catpuccin-stylus-native-0.2.0-release.json` | inventory | `a81322b8538fcb2df7ad8e8f88da3e43e8415902fdd06dc0a4bda9e252847b8f` |
+
+These replace the pre-minimization candidates (`b5b56b67…`, `bdd13365…`, `af1ced2f…`,
+`7fa28bdf…`), whose records above remain as the earlier verified revision.
 
 `SHA256SUMS` covers all four files and is itself listed in the report. The inventory
 records, per file, size, mode and SHA-256, plus the build settings, so an artifact can be
