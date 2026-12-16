@@ -19,7 +19,14 @@
 #   * the gates talk to the host's *debug bridge* ($CATPPUCCIN_STYLUS_SOCKET), which
 #     exists only because this runner sets CATPPUCCIN_STYLUS_DEBUG=1;
 #   * everything is staged under $POC_ROOT, including the data directory the host reads
-#     (routing.json, generic.json, generated/), so nothing in the repository is written.
+#     (routing.json, generic.json, generated/), so nothing in the repository is written;
+#   * the browser's own interface is installed before the browser starts —
+#     `catpuccin-stylus chrome install` writes userChrome.css into the profile (Phase 18),
+#     so every live gate runs with the sheet present;
+#   * Marionette is enabled (a private port, $POC_MARIONETTE_PORT) because the chrome
+#     gate measures the browser's computed styles, which no other surface exposes;
+#   * the build under test names itself in $FIREFOX_VERSION, which the chrome gate prints
+#     in its section title so a measurement carries the browser it came from.
 #
 # POC_NO_BROWSER=1 stops after the environment is up, which is what the multi-profile
 # gate uses: it starts the browsers itself.
@@ -28,8 +35,11 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 POC_ROOT=${POC_ROOT:-${TMPDIR:-/tmp}/catpuccin-poc}
 FIREFOX=${FIREFOX:-$(command -v firefox || true)}
+FIREFOX_VERSION=
+if [[ -x "$FIREFOX" ]]; then FIREFOX_VERSION=$("$FIREFOX" --version | head -1); fi
 DISPLAY_NAME=${POC_DISPLAY:-:99}
 POC_NO_BROWSER=${POC_NO_BROWSER:-0}
+MARIONETTE_PORT=${POC_MARIONETTE_PORT:-2828}
 
 # Go's build cache and temporary directory follow GOCACHE/GOTMPDIR when the caller sets
 # them; the runner only insists that the compiler is available.
@@ -64,6 +74,9 @@ export XDG_DATA_HOME="$POC_ROOT/data-parent"
 export CATPPUCCIN_STYLUS_DEBUG=1
 export CATPPUCCIN_STYLUS_HOST_SOCKET="$XDG_RUNTIME_DIR/bridge.sock"
 export CATPPUCCIN_STYLUS_HOST_PROFILE="${CATPPUCCIN_STYLUS_HOST_PROFILE:-profile-a}"
+# Marionette drives the browser's own window from the chrome gate; the sandbox flag is
+# what lets a chrome-context script reach `Services`.
+export MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1
 # Firefox inherits this environment, and so does the host it spawns. Nothing here may
 # name the socket the *gates* talk to, or the host would dial its own debug bridge: the
 # gates' variable lives in gates.sh instead.
@@ -104,9 +117,11 @@ export XDG_CONFIG_HOME=$XDG_CONFIG_HOME
 export XDG_DATA_HOME=$XDG_DATA_HOME
 export POC_ROOT=$POC_ROOT
 export FIREFOX=$FIREFOX
+export FIREFOX_VERSION='$FIREFOX_VERSION'
 export CATPPUCCIN_STYLUS_DEBUG=1
 export CATPPUCCIN_STYLUS_HOST_SOCKET=$CATPPUCCIN_STYLUS_HOST_SOCKET
 export CATPPUCCIN_STYLUS_HOST_PROFILE=$CATPPUCCIN_STYLUS_HOST_PROFILE
+export POC_MARIONETTE_PORT=$MARIONETTE_PORT
 EOF
 
 # The gates only: CATPPUCCIN_STYLUS_SOCKET is Phase 13's name for "the socket I talk to",
@@ -116,6 +131,9 @@ cat > "$POC_ROOT/gates.sh" <<EOF
 source $POC_ROOT/env.sh
 export CATPPUCCIN_STYLUS_SOCKET=$CATPPUCCIN_STYLUS_HOST_SOCKET
 EOF
+
+echo "installing the chrome sheet into the profile the browser will run"
+"$POC_ROOT/bin/catpuccin-stylus" chrome install --profile "$POC_ROOT/profile"
 
 echo "waiting for the daemon socket at $XDG_RUNTIME_DIR/catpuccin-stylus/control.sock"
 for _ in $(seq 1 150); do
@@ -154,6 +172,8 @@ npm exec --yes web-ext -- run \
   --source-dir "$ROOT/native/extension" \
   --firefox "$FIREFOX" \
   --firefox-profile "$POC_ROOT/profile" \
+  --arg=--marionette \
+  --pref=marionette.port="$MARIONETTE_PORT" \
   --no-reload &
 WEBEXT_PID=$!
 wait "$WEBEXT_PID"

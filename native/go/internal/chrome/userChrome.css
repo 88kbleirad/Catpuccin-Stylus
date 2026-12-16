@@ -1,0 +1,90 @@
+/* Catppuccin Stylus — the browser's own interface.
+ *
+ * Square UI and the machine-text stack, for the two things the WebExtension API
+ * cannot reach: the chrome around the page (this file) and the page itself (the
+ * extension). It holds **no colour**: the palette stays with the Theme API, so a
+ * flavour chosen at runtime still needs no restart (decision 0006).
+ *
+ * Why `!important` here, when the collection avoids it: Firefox declares its own radius
+ * tokens, and the document root's font, at a priority a normal declaration loses to.
+ * Measured on Firefox 162 against this very sheet with every `!important` stripped (the
+ * chrome gate's control profile, docs/native/evidence/phase-18/measurements.txt): 26 of
+ * the 36 radius tokens the chrome declares keep the browser's value and not one is
+ * squared — `--tab-border-radius` stays 24px, the tab and the toolbar icons stay round —
+ * and the document root keeps the browser's stack, so chrome text this sheet does not
+ * name stays sans. With the priority: every radius token is 0, the root is Maple, and the
+ * measured geometry, icons, clipping and focus rings do not move.
+ *
+ * The sheet only names UI surfaces (never `*`), only radius tokens (never a size,
+ * a padding or a min-height), and leaves `--border-radius-circle` and
+ * `--badge-border-radius` alone: a status dot is a circle by design, not by radius.
+ */
+
+:root {
+  /* The radius tokens Firefox 162 declares, one per component family (the whole
+   * `*radius*` inventory of the chrome, minus the two circles above). */
+  --tab-border-radius: 0 !important;
+  --toolbarbutton-border-radius: 0 !important;
+  --panel-border-radius: 0 !important;
+  --popup-border-radius: 0 !important;
+  --panel-menuitem-border-radius: 0 !important;
+  --menuitem-border-radius: 0 !important;
+  --urlbar-border-radius: 0 !important;
+  --urlbar-inner-border-radius: 0 !important;
+  --urlbar-background-border-radius: 0 !important;
+  --urlbar-background-border-top-radius-open: 0 !important;
+  --urlbarview-border-radius: 0 !important;
+  --urlbarview-row-border-radius: 0 !important;
+  --urlbarview-top-pick-icon-border-radius: 0 !important;
+  --urlbarview-rich-search-suggestion-icon-border-radius: 0 !important;
+  --button-border-radius: 0 !important;
+  --input-border-radius: 0 !important;
+  --input-search-border-radius: 0 !important;
+  --dialog-border-radius: 0 !important;
+  --card-border-radius: 0 !important;
+  --card-border-radius-compact: 0 !important;
+  --card-cover-image-border-radius: 0 !important;
+  --promo-border-radius: 0 !important;
+  --link-border-radius-focus: 0 !important;
+  --border-radius-xlarge: 0 !important;
+  --border-radius-large: 0 !important;
+  --border-radius-medium: 0 !important;
+  --border-radius-small: 0 !important;
+  --border-radius-xsmall: 0 !important;
+  --sidebar-box-start-start-radius: 0 !important;
+  --sidebar-box-start-end-radius: 0 !important;
+  --tab-group-label-highlight-radius: 0 !important;
+  --window-border-radius: 0 !important;
+}
+
+/* Text surfaces of the chrome. `font-family` only — weight, size, line-height and
+ * letter-spacing stay the browser's, so every hierarchy and every control metric is
+ * unchanged (the same rule the collection's typography engine follows). Never
+ * `#browser` or `#appcontent`: a page's own font is the page's business. */
+:root,
+#navigator-toolbox,
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar,
+#urlbar,
+#urlbar-input-container,
+#urlbar-input,
+.urlbarView-row,
+.searchmode-switcher,
+.tab-label,
+.tab-text,
+toolbarbutton,
+toolbarbutton > .toolbarbutton-text,
+#sidebar-box,
+#sidebar-header,
+#statuspanel-label,
+#identity-box,
+menupopup,
+menuitem,
+panel,
+tooltip {
+  font-family: "Maple Mono NF CN", "Maple Mono NF", "Maple Mono CN", "Maple Mono",
+    "Maple Mono NL", ui-monospace, "SFMono-Regular", Menlo, Consolas,
+    "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC", "Sarasa Mono SC",
+    "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Malgun Gothic", monospace !important;
+}

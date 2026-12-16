@@ -169,19 +169,26 @@ non-zero `border-radius`, the machine-text surface's first family **`ui-monospac
 reads instead of restating), and the document height **8538 → 8538 px**. *Mechanism.*
 both engines are compiled into every pushed sheet by `native/build/build-css.mjs`, so
 the sheet the bridge injects is the one Stylus would install. *Limitation.* the
-*browser chrome*'s own radii and text cannot be reached by `tabs.insertCSS` and were
-not squared or refonted in this phase: that is what `userChrome.css` is for (§3). The
+*browser chrome*'s own radii and text cannot be reached by `tabs.insertCSS`; they were
+not squared or refonted in this phase, and **Phase 18** does exactly that with the static
+`userChrome.css` §3 below names as missing (`decisions/0006-userchrome.md`,
+`evidence/phase-18/`). The
 gate asserts the *declared* stack, not the painted face; Maple Mono NF CN is installed
 in this environment (three faces in `fc-list`), and the collection ships no webfont
 (decision [0006](../design/decisions/0006-shared-configuration.md)).
 
-## 3. Not built, not verified
+## 3. Not built in Phase 13 — and what became of each
 
-* **`userChrome.css` (R13)** — not built. The Theme API colours the chrome and the
-  tab strip; squaring the chrome's own radii and forcing Maple Mono onto chrome text
-  needs a static `userChrome.css`, which cannot follow a flavour chosen at runtime
-  and needs the one restart the brief allows. Backup/rollback of an existing
-  `userChrome.css` is therefore untested.
+Each entry states the Phase 13 position and, where it changed, the phase that changed it.
+
+* **`userChrome.css` (R13)** — built in **Phase 18**:
+  `catpuccin-stylus chrome install` writes the sheet and the preference, `rollback`
+  restores a `userChrome.css` it replaced — byte for byte — or removes the one it wrote,
+  and `verify-chrome.mjs` measures the lifecycle and the chrome before and after the
+  install on Firefox 162. The sheet cannot follow a flavour chosen at runtime, which is
+  why it carries no colour: the Theme API keeps painting the chrome and a flavour switch
+  needs no restart at all (`decisions/0006-userchrome.md`,
+  `evidence/phase-18/measurements.txt`).
 * **`systemd --user` unit (R6)** — not built here, and this phase concluded it adds
   nothing to the demonstrated flow: the host must be started by Firefox to hold a
   native-messaging port, so a unit could own the socket but could not reach the

@@ -1,0 +1,58 @@
+# Phase 18 — the test harness's lifecycle, measured
+
+`npm run native:firefox` starts its own Firefox through `web-ext` and stops it on the way
+out (the runner's trap). What is left when the gates stop, measured on this machine while
+the phase's evidence was captured.
+
+## Product processes
+
+Counted with `pgrep -fc`, first while the supervised runner was up, then four seconds after
+`o2ctl services stop poc18`:
+
+| process | while running | after the stop |
+| --- | --- | --- |
+| `firefox-bin` (the build under test) | 9 (one browser and its content processes) | **0** |
+| `catpuccin-stylus-host` (the native messaging host Firefox spawned) | 1 | **0** |
+| `catpuccin-stylus daemon` (the state authority the runner started) | 1 | **0** |
+| `Xvfb :99` (the display the runner started) | 1 | **0** |
+
+So stopping the supervised runner leaves no product process: the browser is found through
+the host it spawned and killed (the runner's `stop_browser`), and the daemon and the display
+belong to the same process group, which the service stop signals.
+
+## The chrome gate's own browsers and directories
+
+* Each measurement browser is spawned detached and killed **as a process group**; a run that
+  is interrupted kills the group too (`onExit` in `native/poc/verify-chrome.mjs`). This was
+  not cosmetic: an interrupted run left a browser on the measurement port, the next run
+  connected to that corpse and waited for a reply that never came. After the fix, the three
+  measurement ports are allocated per run, so a browser that is left behind cannot swallow a
+  later run's port.
+* Its temporary tree (`mkdtemp` under `$TMPDIR`, four profiles plus a `HOME`) is removed on
+  exit **unless the run is killed**: measured after the composite run, `ls -d
+  /data/tmp/catp18-chrome-*` is **0** entries; the two directories that existed earlier in
+  this session were two runs this session interrupted with `kill`.
+
+## What the harness leaves behind anyway
+
+Measured after the gates stopped, in `$TMPDIR` (`/data/tmp`):
+
+| entry | entries | size |
+| --- | --- | --- |
+| `copy-*` — `web-ext`'s clone of the profile it was handed | 1 per browser start | ~110 MiB each |
+| `catp15-*` — one sandbox per `npm run native:check` run | 78 | 91 MiB total |
+| `catppuccin-poc-*` — the screenshots the live gates write | 6 | 1.8 MiB total |
+| `catp18-*` — the chrome gate's own trees | 0 | — |
+
+The first row is the one that matters on a long running loop: `web-ext` copies the profile
+into `$TMPDIR` on every browser start and does not remove it, so a few runs of the live gate
+set accumulate hundreds of megabytes. It is a harness property, not a product leak — the
+copies carry no state the product wrote — but it is why `/data` reached 90% during this
+phase's evidence capture, and this session removed 12 such copies (836 MiB) plus the two
+interrupted trees (206 MiB) by hand afterwards.
+
+`npm run native:check` leaves its sandboxes behind as well (78 of them, 91 MiB: they are
+small because the gates clean their state files and only the empty directories remain).
+
+`npm run build && npm run check` and `npm run native:firefox` both exited 0 on the final
+tree (`native-firefox.txt` in this directory is that run).

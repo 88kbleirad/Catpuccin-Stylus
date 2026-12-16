@@ -3,6 +3,39 @@
 One phase at a time; each phase ends with `npm run build && npm run check` plus
 evidence, and AGENTS.md requires a Vietnamese phase report.
 
+## Phase 18 — `userChrome.css`, the brief's R13 (done)
+
+The one surface a WebExtension cannot reach — the browser's own interface — is now a file
+the installer owns. `native/go/internal/chrome/userChrome.css` is flavour-agnostic by
+construction: it redefines the radius tokens the chrome declares about itself (the whole
+`*radius*` inventory minus the two circle tokens, so a status dot stays a circle) and puts
+the collection's machine-text stack — the list `src/lib/typography.less` declares — on the
+surfaces the chrome draws text in. It declares no colour: the palette stays with the
+`theme` API, so a flavour chosen at runtime still needs no restart, which the gate
+re-measures per flavour with the sheet installed. Every declaration carries `!important`,
+and the gate proves why with a *control profile*: the same sheet with every `!important`
+stripped squares nothing (26 of the 36 radius tokens the chrome declares keep the browser's
+value, `--tab-border-radius` among them) and leaves the document root's font with the
+browser. Measurements: `docs/native/evidence/phase-18/measurements.txt`.
+
+`catpuccin-stylus chrome profiles|status|install|rollback|print` discovers profiles from
+`profiles.ini` (three Linux roots, `[Install…]` is not a profile, an absent directory is
+reported as such), plans before it writes so `--dry-run` and the real run print the same
+list, refuses to replace a `userChrome.css` it did not write unless `--force` (keeping that
+file byte for byte under `userChrome.css.catppuccin-backup-<timestamp>Z`), records what it
+did in `chrome/.catppuccin-stylus.json`, is idempotent, and undoes exactly that on
+`rollback` — including the `user.js` it created. The preference Firefox needs goes into a
+delimited block of the profile's `user.js` rather than into `prefs.js`, which Firefox
+rewrites at shutdown; `doctor` now reports whether a profile carries the sheet and the
+preference. Decisions: [native 0006](native/decisions/0006-userchrome.md).
+
+Gates: the new `native/poc/verify-chrome.mjs` **119 assertions** (`npm run native:chrome`,
+inside `npm run native:firefox`), the Phase 13–17 gates re-run with the sheet installed in
+the profile every live gate uses (`verify-css` 105, `verify-theme` 15, `verify-rapid-switch`
+32), `tools/native/verify-profiles.mjs` 24, and `npm run native:check` (Go tests, the
+protocol gate, the systemd gate, the host gate's 45 assertions). Evidence:
+`docs/native/evidence/phase-18/`.
+
 ## Phase 17 — Extension productionization (done)
 
 The browser side is Manifest V3: the background is the **event page** Firefox actually

@@ -12,6 +12,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/88kbleirad/Catpuccin-Stylus/native/internal/chrome"
 	"github.com/88kbleirad/Catpuccin-Stylus/native/internal/client"
 	"github.com/88kbleirad/Catpuccin-Stylus/native/internal/protocol"
 	"github.com/88kbleirad/Catpuccin-Stylus/native/internal/state"
@@ -100,6 +101,11 @@ func runDoctor(args []string, stdout, stderr io.Writer) int {
 		}
 	}
 
+	// 7. the browser's own interface (Phase 18): userChrome.css in a profile
+	if homeErr == nil {
+		checks = append(checks, checkChrome(home))
+	}
+
 	failed := 0
 	for _, entry := range checks {
 		if entry.status == "fail" {
@@ -120,6 +126,44 @@ func runDoctor(args []string, stdout, stderr io.Writer) int {
 		return exitError
 	}
 	return exitOK
+}
+
+// checkChrome reports whether a profile carries the sheet and the preference Firefox
+// needs to read it. A machine with no profiles.ini yet is a warning, not a failure:
+// Firefox creates one the first time it runs.
+func checkChrome(home string) check {
+	profiles, err := chrome.Discover(home)
+	if err != nil {
+		return check{"chrome sheet", "fail", err.Error()}
+	}
+	if len(profiles) == 0 {
+		return check{"chrome sheet", "warn", fmt.Sprintf("no profiles.ini under %s", strings.Join(chrome.Roots(home), ", "))}
+	}
+	var installed, missing []string
+	for _, profile := range profiles {
+		if !profile.Exists {
+			continue
+		}
+		state, err := chrome.Inspect(profile.Dir)
+		if err != nil {
+			return check{"chrome sheet", "fail", fmt.Sprintf("%s: %v", profile.Dir, err)}
+		}
+		if state.Installed() && state.PrefEnabled {
+			installed = append(installed, profile.Name)
+		} else {
+			missing = append(missing, profile.Name)
+		}
+	}
+	switch {
+	case len(installed) > 0 && len(missing) == 0:
+		return check{"chrome sheet", "ok", fmt.Sprintf("installed in %s", strings.Join(installed, ", "))}
+	case len(installed) > 0:
+		return check{"chrome sheet", "ok", fmt.Sprintf("installed in %s, not in %s", strings.Join(installed, ", "), strings.Join(missing, ", "))}
+	case len(missing) > 0:
+		return check{"chrome sheet", "warn", fmt.Sprintf("not installed in %s; run `catpuccin-stylus chrome install`", strings.Join(missing, ", "))}
+	default:
+		return check{"chrome sheet", "warn", fmt.Sprintf("profiles.ini lists no profile directory that exists under %s", strings.Join(chrome.Roots(home), ", "))}
+	}
 }
 
 func checkStateFile(path string) check {

@@ -17,11 +17,11 @@ without Stylus and without reloading pages or restarting the browser.
 | R7 | Persistent theme state | `browser.storage.local`, re-applied on every browser start |
 | R8 | Live switching, no reload, no restart | verified: four flavours switched while pages stayed open |
 | R9 | Browser UI and website colours in sync | verified: one command drives `theme.update` and the injected stylesheets; the browser's own read-back is empty in Firefox 162.0 here, so the evidence is screenshot pixels (`feasibility.md` §2.2, §2.3) |
-| R10 | Square UI and Maple Mono NF CN | verified on a live page: `github.com` goes from 205 rounded elements to 0 with `squareUI`, machine text from `ui-monospace` to `Maple Mono NF CN` with `typography`, page height unchanged; the browser chrome's own radii and text still need `userChrome.css` (`feasibility.md` §2.10) |
+| R10 | Square UI and Maple Mono NF CN | verified on a live page: `github.com` goes from 205 rounded elements to 0 with `squareUI`, machine text from `ui-monospace` to `Maple Mono NF CN` with `typography`, page height unchanged; the browser chrome's own radii and text need `userChrome.css`, built in Phase 18 (`feasibility.md` §2.10, `decisions/0006-userchrome.md`) |
 | R11 | Dedicated adapters with a generic fallback | verified: dedicated adapter, generic fallback, per-domain exclusion |
 | R12 | Per-domain exclusions | `storage.local`, applied live |
-| R13 | `userChrome.css` allowed for static chrome | not built in this phase (`feasibility.md` §3) |
-| R14 | One initial restart allowed | not needed at all for the demonstrated flow; a `userChrome.css` adoption would use it (`feasibility.md` §3) |
+| R13 | `userChrome.css` allowed for static chrome | built in Phase 18: `catpuccin-stylus chrome install` writes the sheet and the preference, `rollback` undoes it exactly, and the sheet is flavour-agnostic so a flavour switch still needs no restart (`decisions/0006-userchrome.md`, `evidence/phase-18/`) |
+| R14 | One initial restart allowed | used once, by `chrome install`: Firefox reads `userChrome.css` at start-up, and a `chrome rollback` needs one to take effect. No flavour switch needs one (`evidence/phase-18/measurements.txt`) |
 
 ## Non-goals for this phase
 

@@ -18,6 +18,24 @@ unverified surface here — named as unmeasured in its `statusNote`.
 
 ### Changed
 
+- **The browser's own interface is a file the installer owns** (Phase 18,
+  [decision 0006](docs/native/decisions/0006-userchrome.md)): `catpuccin-stylus chrome
+  install` writes a flavour-agnostic `chrome/userChrome.css` into a profile — the radius
+  tokens the chrome declares about itself (36 of them on Firefox 162, 26 non-zero) and the
+  collection's machine-text stack on the chrome's text surfaces — and enables
+  `toolkit.legacyUserProfileCustomizations.stylesheets` in a delimited block of the
+  profile's `user.js`, so `chrome rollback` removes exactly what the install added. The
+  sheet declares no colour, so a flavour switch still needs no restart; every declaration
+  carries `!important` because a control profile of the same sheet without it squares
+  nothing (26 of 26 radius tokens keep the browser's value, `--tab-border-radius` stays
+  24px) and leaves the document root's font with the browser
+  (`docs/native/evidence/phase-18/measurements.txt`).
+- A `userChrome.css` this tool did not write is never overwritten silently: the install
+  refuses without `--force`, keeps the file byte for byte under
+  `userChrome.css.catppuccin-backup-<timestamp>Z`, and a rollback restores it. `doctor`
+  reports per profile whether the sheet and the preference are in place, and every live
+  gate now runs with the sheet installed in the profile it uses, so the Phase 13–17 gates
+  (105 + 15 + 32 assertions) prove the sheet leaves the page side alone.
 - **The browser side is Manifest V3** (Phase 17,
   [decision 0005](docs/native/decisions/0005-extension-mv3.md)): the background is the
   event page this Firefox runs (its `extensions.backgroundServiceWorker.enabled` is false
@@ -53,6 +71,18 @@ unverified surface here — named as unmeasured in its `statusNote`.
 
 ### Added
 
+- `catpuccin-stylus chrome` — `profiles` (discovery from `profiles.ini`, human and
+  `--json`), `status`, `install`, `rollback` and `print`, each with `--profile`, `--name`,
+  `--home`, `--dry-run`, `--force` and `--json`; the plan is printed before anything is
+  written, and a second `install` on a profile that already carries the sheet is a no-op
+  ([decision 0006](docs/native/decisions/0006-userchrome.md)).
+- `npm run native:chrome` — `native/poc/verify-chrome.mjs`, 119 assertions: the installer's
+  lifecycle on a temporary `HOME` (dry run, refusal, byte-identical backup, idempotency,
+  rollback, an already-enabled preference, a directory that is not a profile), the sheet's
+  identity (the stack `src/lib/typography.less` declares, the bytes the binary embeds, no
+  colour), a before/after measurement in Firefox 162 with the `!important` control, and a
+  live section where all four flavours switch with the sheet installed while the `theme`
+  API paints and the chrome stays square. It joins `npm run native:firefox`.
 - `npm run verify:repo-identity` — the repository's coordinates live in one place
   (`build/repo.mjs`) and are checked against the git remote (or
   `GITHUB_REPOSITORY` in CI), then scanned across the sources, the documentation
