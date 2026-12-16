@@ -95,7 +95,7 @@ jobs:
         run: |
           npm ci
           sudo apt-get update
-          sudo apt-get install -y xvfb scrot xdotool fonts-dejavu-core fontconfig unzip
+          sudo apt-get install -y xvfb scrot xdotool fonts-dejavu-core fontconfig unzip zip
           bash tools/install-typography-fonts.sh
           font_config="$RUNNER_TEMP/native-fonts.conf"
           cat > "$font_config" <<EOF

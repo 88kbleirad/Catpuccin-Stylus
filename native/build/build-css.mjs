@@ -78,18 +78,24 @@ for (const slug of targets) {
 // the PoC's fallback domain, then compile the same flavours from its metadata.
 const genericDomain = argOf("--generic", "");
 {
-  const artifact = genericDomain ? join(work, "generic.user.css") : join(ROOT, "experimental", "generic.user.css");
-  const sidecar = genericDomain ? join(work, "generic.meta.json") : join(ROOT, "experimental", "generic.meta.json");
-  if (genericDomain) await buildGeneric({ domains: [genericDomain], accent: "mauve", out: artifact, sidecar });
-  if (dataDir) await writeFile(join(dataDir, "generic.json"), await readFile(sidecar));
+  const freshGeneric = genericDomain || args.includes("--fresh-generic");
+  const artifact = freshGeneric ? join(work, "generic.user.css") : join(ROOT, "experimental", "generic.user.css");
+  const sidecar = freshGeneric ? join(work, "generic.meta.json") : join(ROOT, "experimental", "generic.meta.json");
+  if (freshGeneric) {
+    const metadata = genericDomain ? { domains: [genericDomain], accent: "mauve" } : JSON.parse(await readFile(join(ROOT, "experimental", "generic.meta.json"), "utf8"));
+    await buildGeneric({ domains: metadata.domains, accent: metadata.accent, out: artifact, sidecar });
+  }
+  const genericMetadata = await readFile(sidecar, "utf8");
+  const genericAccent = JSON.parse(genericMetadata).accent;
+  if (dataDir) await writeFile(join(dataDir, "generic.json"), genericMetadata);
   const text = await readFile(artifact, "utf8");
   const defaults = selectionsFromArtifact(text);
   for (const targetFlavor of FLAVORS) {
     // The generic template relies on the collection-wide switches the build injects.
-    const css = unwrapDocument(await compileArtifact(text, { ...defaults, flavor: targetFlavor, accentColor: "mauve", squareUI: "1", typography: "1" }));
+    const css = unwrapDocument(await compileArtifact(text, { ...defaults, flavor: targetFlavor, accentColor: genericAccent, squareUI: "1", typography: "1" }));
     await mkdir(join(OUT, targetFlavor), { recursive: true });
     await writeFile(join(OUT, targetFlavor, "generic.css"), `${css.trimEnd()}\n`);
-    console.log(`  ${targetFlavor}/generic.css ${css.length} bytes (${genericDomain}, accent mauve)`);
+    console.log(`  ${targetFlavor}/generic.css ${css.length} bytes (${genericDomain}, accent ${genericAccent})`);
   }
 }
 await rm(work, { recursive: true, force: true });

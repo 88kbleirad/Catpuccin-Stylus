@@ -16,6 +16,23 @@ longer reach the release artifact and each set updates from its own path. The
 logged-out shell measured, which leaves its signed-in app — like every other
 unverified surface here — named as unmeasured in its `statusNote`.
 
+### Added
+
+- **A native release candidate** (Phase 21): `npm run native:package` builds
+  `catpuccin-stylus-native-0.2.0-linux-{amd64,arm64}.tar.gz` and an unsigned
+  `catpuccin-stylus-native-0.2.0-unsigned.xpi` under `release/native/`, with an
+  inventory and `SHA256SUMS`; `native:release-check -- --reproduce` rebuilds the Go
+  binaries and the XPI independently and compares every byte. The XPI carries six
+  allowlisted files and no debug interface: the harness hooks moved to
+  `native/extension/test/`, which the isolated browser runner assembles, and the Go
+  host excludes its debug bridge under the `production` build tag. Native **0.2.0**
+  is a separate line from the Stylus **1.4.0** artifacts, keeps the frozen ID
+  `catpuccin-stylus@local`, and installs from the extracted archive without a
+  checkout. Permanent Firefox installation of the unsigned candidate is not
+  supported: [signing is BLOCKED](docs/native/evidence/phase-21/report.md) pending an
+  authorized unlisted AMO submission and the current data-collection declaration
+  review. Read [the native release guide](docs/native/release.md).
+
 ### Changed
 
 - Native policy reloads now reach open Firefox tabs even when the selected theme's
@@ -28,7 +45,11 @@ unverified surface here — named as unmeasured in its `statusNote`.
   Experimental adapters are disabled by default. Existing tabs recover their exact CSS
   removal bytes after a background restart even when the installed stylesheet changed;
   an unrecoverable legacy sheet keeps a visible reload request and blocks another insertion.
-  Firefox 128 popup corners are squared, and uninstall restores the effective Firefox
+- The chrome gate measures the selected tab's background rather than the first
+  `.tab-background` in document order, and the coverage/switch gates inject their
+  probes into the test assembly the browser actually loaded. Both made a gate that
+  ran after another one fail on state it inherited rather than on a product defect.
+- Firefox 128 popup corners are squared, and uninstall restores the effective Firefox
   stylesheet preference even after Firefox persisted it in `prefs.js`. See
   [Phase 20 coverage](docs/native/coverage.md) and
   [verification results](docs/native/evidence/phase-20/report.md).

@@ -1,8 +1,6 @@
 // The status page: what the background context knows — the native host, the state of the
 // daemon's view it last painted, and the per-tab record of inserted sheets. It asks the
-// background over runtime messaging (an extension page never travels the native port) and
-// renders the same report the debug hook returns, so the visible surface and the gate see
-// one object.
+// background over runtime messaging; an extension page never travels the native port.
 const ROWS = [
   ["flavour", (report) => report.flavor],
   ["accent", (report) => report.accent],

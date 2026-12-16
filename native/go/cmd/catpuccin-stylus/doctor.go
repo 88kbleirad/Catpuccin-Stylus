@@ -540,7 +540,7 @@ func checkTypography() check {
 	family := strings.TrimSpace(string(out))
 	if !strings.Contains(family, "Maple Mono") {
 		return check{"typography", statusWarn,
-			fmt.Sprintf("the system resolves %q to %q; install the Maple Mono NF CN font (the release archive, or your package manager) and run `fc-cache -f`", typographyFamily, family)}
+			fmt.Sprintf("the system resolves %q to %q; install the Maple Mono NF CN font (your package manager, or MapleMono-NF-CN.zip from https://github.com/subframe7536/maple-font/releases) into ~/.local/share/fonts, then run `fc-cache -f`", typographyFamily, family)}
 	}
 	return check{"typography", statusOK, fmt.Sprintf("%q resolves to %q", typographyFamily, family)}
 }

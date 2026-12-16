@@ -6,3 +6,6 @@ node_modules/
 # upload reference.
 /experimental/
 native/extension/.probe-*.js
+# Native release candidates are reproducible build outputs; the packaging workflow
+# rebuilds and verifies them. Artifact names, sizes and checksums are evidence.
+/release/

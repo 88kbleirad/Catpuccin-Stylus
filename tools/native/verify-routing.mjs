@@ -6,7 +6,7 @@ import { readFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
 import { webcrypto } from "node:crypto";
 
-const source = await readFile(new URL("../../native/extension/background.js", import.meta.url), "utf8");
+const source = (await Promise.all(["background.js", "test/background-test.js"].map(path => readFile(new URL(`../../native/extension/${path}`, import.meta.url), "utf8")))).join("\n");
 const { adapters } = JSON.parse(await readFile(new URL("../../native/shared/routing.json", import.meta.url)));
 let handler;
 let updated;

@@ -214,7 +214,18 @@ Phase 20.1 closes the real installed-systemd and optional-permission UI gates on
 Firefox 162; see [the final validation](evidence/phase-20.1/report.md). Distribution
 remains deferred; authenticated coverage and the stated platform limits are unchanged.
 
-### Distribution — deferred
+### Distribution — release candidate built, signing blocked
+
+Phase 21 builds the candidates locally: `npm run native:package` writes
+`release/native/catpuccin-stylus-native-0.2.0-linux-{amd64,arm64}.tar.gz`, the unsigned
+XPI, an inventory and `SHA256SUMS`; `native:release-check -- --reproduce` proves a
+byte-identical independent rebuild; `native:installed --archive` installs from the
+extracted archive under real systemd and passed 391 assertions on Firefox 162 and 128.
+See [the Phase 21 report](evidence/phase-21/report.md) and
+[the release guide](release.md). Still deferred, in this order: an authorized unlisted
+AMO signing submission (with the current data-collection declaration reviewed first), a
+signed-XPI installation/upgrade gate, remote CI on the release commit, then tags and
+publication. The original scope of this section stands:
 
 * Objective: a user can install the signed extension and the native side without a
   checkout of this repository.

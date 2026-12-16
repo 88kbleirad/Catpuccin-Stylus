@@ -57,6 +57,9 @@
     "native:installed": "node tools/native/verify-installed.mjs",
     "native:permissions": "node native/poc/verify-permissions.mjs",
     "native:build": "node native/build/build-css.mjs --all",
+    "native:package": "node tools/native/package-release.mjs",
+    "native:release-check": "node tools/native/verify-release.mjs",
+    "native:release-installed": "node tools/native/verify-release-installed.mjs",
     "native:exp:footprint": "node native/exp/measure-footprint.mjs",
     "port:baseline": "node tools/port-baseline.mjs",
     "audit": "node tools/audit-baseline.mjs",
@@ -68,6 +71,7 @@
   },
   "devDependencies": {
     "less": "^4.2.0",
-    "postcss": "^8.4.47"
+    "postcss": "^8.4.47",
+    "web-ext": "8.9.0"
   }
 }

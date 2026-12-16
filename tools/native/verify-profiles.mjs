@@ -116,7 +116,7 @@ function startBrowser(profile, hostSocket, label) {
   // runner does for the first browser.
   mkdirSync(profile, { recursive: true });
   const child = track(
-    spawn("npm", ["exec", "--yes", "web-ext", "--", "run", "--source-dir", join(ROOT, "native", "extension"), "--firefox", FIREFOX, "--firefox-profile", profile, "--no-reload"], {
+    spawn("npm", ["exec", "--yes", "web-ext", "--", "run", "--source-dir", process.env.CATPPUCCIN_STYLUS_TEST_EXTENSION, "--firefox", FIREFOX, "--firefox-profile", profile, "--no-reload"], {
       env: { ...process.env, CATPPUCCIN_STYLUS_HOST_SOCKET: hostSocket, CATPPUCCIN_STYLUS_HOST_PROFILE: label },
       stdio: ["ignore", "pipe", "pipe"],
       detached: true,

@@ -13,7 +13,7 @@
 //   * a background context that lost its memory recovers instead of stacking: an event
 //     page can be suspended, so the sheet carries its own identity in a custom property
 //     and the extension reads it back from the page when its record is gone
-//     (verify-rapid-switch.mjs, through the debug-restart hook).
+//     (verify-rapid-switch.mjs, through the test-only suspension simulation).
 
 const HOST = "catpuccin_stylus";
 const DEFAULTS = { flavor: "mocha", accent: "mauve", exclusions: [] };
@@ -42,13 +42,6 @@ let push = null;
 const records = new Map();
 const inserts = new Map();
 const pendingTabs = new Map();
-// Bounded: 32 lines are enough for a gate to see what a burst did, and the extension is not a
-// log sink.
-const insertLog = [];
-const logInsert = (entry) => {
-  insertLog.push({ at: new Date().toISOString(), ...entry });
-  if (insertLog.length > 32) insertLog.shift();
-};
 let recovering = true;
 
 let port = null;
@@ -263,7 +256,6 @@ const applyToTab = async (tab) => {
   let record = records.get(tab.id) ?? null;
   // A tab without a record after a suspension may still carry a sheet this context inserted
   // before it lost its memory, and that sheet's identity is in the page.
-  let adoption = null;
   if (!record && recovering && tab.url) {
     const live = await markerOf(tab.id);
     // The marker is the page's own account of what is in it: recording it as adopted is what
@@ -271,12 +263,7 @@ const applyToTab = async (tab) => {
     if (live) {
       const saved = (await browser.storage.session.get(sheetKey(tab.id)))[sheetKey(tab.id)];
       record = { ...live, code: saved?.identity === live.identity ? saved.code : undefined, adopted: true };
-      adoption = `the page reported ${live.identity}`;
-    } else {
-      adoption = "the page reported no identity";
     }
-  } else if (!record) {
-    adoption = "not recovering and no record";
   }
 
   if (!wanted.code) {
@@ -310,19 +297,6 @@ const applyToTab = async (tab) => {
   await browser.scripting.insertCSS({ target: { tabId: tab.id }, css: wanted.code, origin: "USER" });
   records.set(tab.id, { flavor: wanted.flavor, slug: wanted.slug, identity: wanted.identity, code: wanted.code, adopted: false });
   inserts.set(tab.id, (inserts.get(tab.id) ?? 0) + 1);
-  // One line per insertCSS, with what it replaced and why the page's own marker did not spare
-  // it: this is what the rapid-switch gate reads to tell "the sheet was already there" apart
-  // from "the sheet had to be replaced", and `adoption` is the reason a recovery inserted
-  // where it should have adopted.
-  logInsert({
-    tabId: tab.id,
-    identity: wanted.identity,
-    replaced: record?.identity ?? null,
-    adopted: Boolean(record?.adopted),
-    removed: dropped.removed,
-    recovering,
-    adoption,
-  });
   return { url: tab.url, applied: wanted.slug, flavor: wanted.flavor, reloaded: false, replaced: dropped.removed, inserted: true };
 };
 
@@ -373,7 +347,7 @@ const applyTheme = async (flavor) => {
 // A live theme switch must not restart Firefox and must not reload a page, so the
 // theme is applied from the running background page and acked with what the
 // browser reports afterwards.
-const handle = async (message) => {
+let handle = async (message) => {
   if (!message || typeof message !== "object") return { type: "error", request: null, reason: "message must be an object" };
   switch (message.type) {
     case "set-theme": {
@@ -441,118 +415,6 @@ const handle = async (message) => {
       const exclusions = state.exclusions.filter((entry) => entry !== String(message.domain ?? "").toLowerCase());
       await persist({ exclusions });
       return { type: "ack", request: message.request ?? null, exclusions, tabs: await applyAllTabs() };
-    }
-    // Test hooks, not used by the CLI: read the exact object the browser reports and
-    // paint a supplied colour set to identify which surface each key controls.
-    case "debug-open-tab": {
-      const tab = await browser.tabs.create({ url: message.url, active: false });
-      return { type: "debug", request: message.request ?? null, tabId: tab.id, url: tab.url };
-    }
-    case "debug-navigate": {
-      const tab = await browser.tabs.update(message.tabId, { url: message.url });
-      return { type: "debug", request: message.request ?? null, tabId: tab.id };
-    }
-    case "debug-window": {
-      const window = await browser.windows.create({ url: message.url });
-      return { type: "debug", request: message.request ?? null, windowId: window.id, tabId: window.tabs[0].id };
-    }
-    case "debug-close-tab": {
-      await browser.tabs.remove(message.tabId);
-      return { type: "debug", request: message.request ?? null };
-    }
-    case "debug-activate-tab": {
-      await browser.tabs.update(message.tabId, { active: true });
-      return { type: "debug", request: message.request ?? null, tabId: message.tabId };
-    }
-    // Manifest V3 refuses eval and Function() in the extension *and* in the injected
-    // sandbox ("call to Function() blocked by CSP"), so a probe the gates want evaluated
-    // cannot travel as a string. It travels as a file instead: the browser compiles an
-    // injected file as a content script, which is the same privilege an eval'd string had
-    // in the Manifest V2 proof of concept, and returns the file's completion value.
-    case "debug-eval": {
-      if (!message.file) {
-        return { type: "error", request: message.request ?? null, reason: "debug-eval needs a file inside the extension (Manifest V3 refuses eval)" };
-      }
-      const results = await browser.scripting.executeScript({ target: { tabId: message.tabId }, files: [message.file] });
-      // A frame that went away between the request and the injection comes back as an empty
-      // entry, not as a refusal, so the search tolerates a missing one.
-      const failed = results.find((entry) => entry?.error);
-      if (failed) return { type: "error", request: message.request ?? null, reason: `the probe failed in the page: ${failed.error?.message ?? "unknown error"}` };
-      return { type: "debug", request: message.request ?? null, result: results.map((entry) => entry?.result) };
-    }
-    case "debug-tab-state": {
-      const tabs = await browser.tabs.query({});
-      return {
-        type: "debug",
-        request: message.request ?? null,
-        injected: [...records.entries()].map(([tabId, record]) => ({
-          tabId,
-          slug: record.slug,
-          flavor: record.flavor,
-          identity: record.identity,
-          bytes: record.code?.length ?? 0,
-          inserts: inserts.get(tabId) ?? 0,
-          adopted: Boolean(record.adopted),
-        })),
-        insertLog: [...insertLog],
-        pending: pendingTabs.size,
-        tabs: tabs.map((tab) => ({ id: tab.id, url: tab.url, title: tab.title })),
-        exclusions: state.exclusions,
-        recovering,
-        port: Boolean(port),
-        reconnects,
-        badge: await browser.action.getBadgeText({}),
-        error: lastError,
-        generation: push?.generation ?? null,
-        revision: push?.revision ?? null,
-        policy: push?.policy ?? null,
-        covered: push?.covered ?? [],
-        granted: await browser.permissions.getAll(),
-        declared: browser.runtime.getManifest().permissions,
-        hosts: browser.runtime.getManifest().host_permissions,
-        statusUrl: browser.runtime.getURL("status.html"),
-        manifest: { version: browser.runtime.getManifest().manifest_version, background: browser.runtime.getManifest().background },
-      };
-    }
-    case "debug-state": {
-      const window = await browser.windows.getLastFocused();
-      return { type: "debug", request: message.request ?? null, focused: browser.theme.getCurrent(window.id) ?? null, all: browser.theme.getCurrent() ?? null };
-    }
-    case "debug-apply": {
-      const colors = message.colors ?? {};
-      await browser.theme.update({ colors });
-      return { type: "ack", request: message.request ?? null, colors: await appliedProbe() };
-    }
-    // The payload the host would send, applied through the same handler. The host filters the
-    // policy out of the payload before it gets here, so a gate that has to put a policy the
-    // host would have caught in front of the extension needs this hook.
-    case "debug-push":
-      return handle({ ...message, type: "inject-css" });
-    // An event page can be suspended without a chance to run anything: the sheets stay in
-    // the tabs while this context's memory goes away. The hook does exactly what a
-    // suspension does — drop the memory and reconnect — so the gate can watch recovery.
-    case "debug-restart": {
-      records.clear();
-      inserts.clear();
-      insertLog.length = 0;
-      pendingTabs.clear();
-      push = null;
-      recovering = true;
-      hashes.clear();
-      // The answer to this hook has to leave before the port does, so the port is dropped a
-      // moment later — and then the module's own start-up path runs again, which is what a
-      // suspension does: the host dies with the port, Firefox spawns the next one, the hello
-      // gets the state back and the tabs are re-derived from their markers.
-      setTimeout(() => {
-        try {
-          port?.disconnect();
-        } catch {
-          // A port that is already gone is the state this hook is simulating.
-        }
-        port = null;
-        connect();
-      }, 250);
-      return { type: "debug", request: message.request ?? null, restarted: true, records: records.size };
     }
     case "status":
       return { type: "status", request: message.request ?? null, report: await statusReport() };
@@ -655,8 +517,7 @@ browser.action.onClicked.addListener(() => {
   browser.tabs.create({ url: browser.runtime.getURL("status.html") }).catch((error) => note(error, "opening the status page"));
 });
 
-// The status page asks the background for the same report the debug hook returns; it is
-// an extension page, so it never travels the native port.
+// The status page is an extension page, so its report never travels the native port.
 browser.runtime.onMessage.addListener((message) => {
   if (message?.type !== "status") return undefined;
   return statusReport().then((report) => ({ type: "status", request: null, report }));

@@ -482,7 +482,10 @@ return (() => {
     rendered: Array.from(InspectorUtils.getUsedFontFaces(range), face => ({ name: face.name, family: face.CSSFamilyName })),
     painted: {
       toolbar: cs(pick("#nav-bar")) ? cs(pick("#nav-bar")).backgroundColor : "missing",
-      tab: cs(pick(".tab-background")) ? cs(pick(".tab-background")).backgroundColor : "missing",
+      // The selected tab is the only one the Theme API paints, and it is not necessarily the
+      // first tab in document order: a gate that ran after another one left unselected tabs
+      // ahead of it, and a bare tab-background lookup then measured a transparent tab.
+      tab: cs(w.gBrowser.selectedTab.querySelector(".tab-background")) ? cs(w.gBrowser.selectedTab.querySelector(".tab-background")).backgroundColor : "missing",
       sidebar: cs(pick("#sidebar-box")) ? cs(pick("#sidebar-box")).backgroundColor : "missing",
     },
     radii: {

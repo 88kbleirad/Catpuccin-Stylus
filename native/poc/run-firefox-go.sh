@@ -85,6 +85,8 @@ export XDG_DATA_HOME="$POC_ROOT/data-parent"
 export CATPPUCCIN_STYLUS_DEBUG=1
 export CATPPUCCIN_STYLUS_HOST_SOCKET="$XDG_RUNTIME_DIR/bridge.sock"
 export CATPPUCCIN_STYLUS_HOST_PROFILE="${CATPPUCCIN_STYLUS_HOST_PROFILE:-profile-a}"
+export CATPPUCCIN_STYLUS_TEST_EXTENSION="$POC_ROOT/test-extension"
+node "$ROOT/native/extension/test/assemble.mjs" --out "$CATPPUCCIN_STYLUS_TEST_EXTENSION"
 # Marionette drives the browser's own window from the chrome gate; the sandbox flag is
 # what lets a chrome-context script reach `Services`.
 export MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1
@@ -131,6 +133,7 @@ export CATPPUCCIN_STYLUS_DEBUG=1
 export CATPPUCCIN_STYLUS_HOST_SOCKET=$CATPPUCCIN_STYLUS_HOST_SOCKET
 export CATPPUCCIN_STYLUS_HOST_PROFILE=$CATPPUCCIN_STYLUS_HOST_PROFILE
 export POC_MARIONETTE_PORT=$MARIONETTE_PORT
+export CATPPUCCIN_STYLUS_TEST_EXTENSION='$CATPPUCCIN_STYLUS_TEST_EXTENSION'
 EOF
 
 # The gates only: CATPPUCCIN_STYLUS_SOCKET is Phase 13's name for "the socket I talk to",
@@ -179,7 +182,7 @@ trap stop_browser EXIT
 trap 'exit 0' TERM INT
 
 npm exec --yes web-ext -- run \
-  --source-dir "$ROOT/native/extension" \
+  --source-dir "$CATPPUCCIN_STYLUS_TEST_EXTENSION" \
   --firefox "$FIREFOX" \
   --firefox-profile "$POC_ROOT/profile" \
   --arg=--marionette \

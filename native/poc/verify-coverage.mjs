@@ -7,7 +7,10 @@ import { readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { performance } from "node:perf_hooks";
 
-const extension = join(import.meta.dirname, "..", "extension");
+// The probes are injected files, so they have to live in the extension the browser actually
+// loaded: the isolated test assembly the runner stages, never the production directory.
+const extension = process.env.CATPPUCCIN_STYLUS_TEST_EXTENSION;
+if (!extension) throw new Error("source the runner's gates.sh to select the isolated test extension");
 const files = new Set();
 const opened = [];
 process.on("exit", () => { for (const path of files) rmSync(path, { force: true }); });

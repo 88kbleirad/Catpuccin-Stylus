@@ -56,7 +56,8 @@ const send = (request) =>
 // and the file's completion value is what an eval would have returned. The name is the
 // digest of the probe, because Firefox caches a compiled script by URL — two probes in one
 // file would be the first probe twice. Dot-prefixed, so `web-ext build` never packages one.
-const EXTENSION = join(import.meta.dirname, "..", "extension");
+const EXTENSION = process.env.CATPPUCCIN_STYLUS_TEST_EXTENSION;
+if (!EXTENSION) throw new Error("source the runner's gates.sh to select the isolated test extension");
 const PROBES = new Map();
 process.on("exit", () => {
   for (const probe of PROBES.values()) rmSync(probe.path, { force: true });

@@ -1,0 +1,78 @@
+# Local candidates only: no signing token, contents write, tag or release API.
+# Approval requires this workflow and the existing CI workflow on the exact commit.
+name: Native candidate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: reproducible native candidates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.13'
+          cache-dependency-path: native/go/go.mod
+      - name: dependencies
+        run: |
+          npm ci
+          sudo apt-get update
+          sudo apt-get install -y unzip zip
+      - name: package unsigned production candidates
+        run: npm run native:package
+      - name: verify contents checksums and independent rebuild
+        run: npm run native:release-check -- --reproduce
+      - name: retain local candidates for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-0.2.0-unsigned-candidates
+          path: release/native/*
+          if-no-files-found: error
+
+  installed:
+    name: archive installed systemd lifecycle
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-0.2.0-unsigned-candidates
+          path: candidate
+      - name: runtime dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb scrot xdotool fontconfig unzip dbus-user-session
+      - uses: browser-actions/setup-firefox@v1
+        id: firefox
+        with:
+          firefox-version: latest
+      - name: verify archive lifecycle
+        env:
+          FIREFOX: ${{ steps.firefox.outputs.firefox-path }}
+          NATIVE_EVIDENCE_DIR: ${{ runner.temp }}/native-release-evidence
+        run: >-
+          node tools/native/verify-release-installed.mjs
+          --archive candidate/catpuccin-stylus-native-0.2.0-linux-amd64.tar.gz
+      - name: retain installed evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-release-installed-evidence
+          path: ${{ runner.temp }}/native-release-evidence/
+          if-no-files-found: warn

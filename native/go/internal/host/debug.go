@@ -1,3 +1,5 @@
+//go:build !production
+
 package host
 
 import (
@@ -13,6 +15,9 @@ import (
 
 	"github.com/88kbleirad/Catpuccin-Stylus/native/internal/protocol"
 )
+
+// Production archives build with -tags production, which excludes this bridge entirely.
+const debugAvailable = true
 
 // serveDebug is the test-only bridge the Phase 13 gates speak: one JSON object per line
 // on a 0600 Unix socket, one line back. It exists so the gates that proved the browser

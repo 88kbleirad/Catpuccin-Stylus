@@ -60,7 +60,8 @@ const send = (request) =>
 
 // Manifest V3 refuses eval, so a probe travels as a file the browser compiles as a content
 // script: the name is the digest of the probe, because a compiled script is cached by URL.
-const EXTENSION = join(import.meta.dirname, "..", "extension");
+const EXTENSION = process.env.CATPPUCCIN_STYLUS_TEST_EXTENSION;
+if (!EXTENSION) throw new Error("source the runner's gates.sh to select the isolated test extension");
 const PROBES = new Map();
 process.on("exit", () => {
   for (const probe of PROBES.values()) rmSync(probe.path, { force: true });

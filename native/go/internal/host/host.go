@@ -97,7 +97,7 @@ func Run(ctx context.Context, options Options) error {
 	// stays free to deliver the replies they wait for.
 	go bridge.workLoop(ctx)
 	go bridge.watchDaemon(ctx)
-	if options.Debug {
+	if debugAvailable && options.Debug {
 		go bridge.serveDebug(ctx)
 	}
 	// A cancelled context must not leave the host blocked on a frame the browser will
@@ -304,6 +304,10 @@ func (h *Host) dispatch(incoming message, respond func(message)) {
 		respond(message{"type": MessageAck, "exclusions": result.Exclusions, "revision": result.Revision})
 
 	case "push-css":
+		if !debugAvailable || !h.options.Debug {
+			respond(errorMessage("debug messages are disabled"))
+			return
+		}
 		// The debug hook the Phase 13 gates speak, kept faithful to the real path: a push
 		// reconciles the exclusions the extension holds and only then offers the sheets, so
 		// a gate never measures a page against a decision the extension has not heard yet.
@@ -346,7 +350,7 @@ func (h *Host) dispatch(incoming message, respond func(message)) {
 
 	default:
 		if strings.HasPrefix(kind, DebugPrefix) {
-			if !h.options.Debug {
+			if !debugAvailable || !h.options.Debug {
 				respond(errorMessage("debug messages are disabled; start the host with --allow-debug"))
 				return
 			}
