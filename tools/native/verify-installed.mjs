@@ -167,7 +167,12 @@ async function privateManager() {
   evidence.uid = process.getuid();
   evidence.cgroup = text("/proc/self/cgroup").trim();
   evidence.sessionBus = command("busctl", ["--address", env.DBUS_SESSION_BUS_ADDRESS, "call", "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "GetId"]);
-  evidence.filesystems = command("df", ["-h", root, "/tmp", "/run/user/1000"]);
+  // The host's own runtime directory exists only where a user manager session
+  // does: a bare CI container has none, and asking `df` about it made this gate
+  // die while recording evidence instead of testing the chain (Phase 23).
+  const hostRuntime = `/run/user/${process.getuid()}`;
+  evidence.hostRuntimeDirectory = existsSync(hostRuntime);
+  evidence.filesystems = command("df", ["-h", root, "/tmp", ...(evidence.hostRuntimeDirectory ? [hostRuntime] : [])]);
   manager = start(managerBinary, ["--user", "--log-target=console", "--log-level=debug"]);
   try {
     await waitFor("the private manager socket", () => {
