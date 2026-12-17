@@ -188,3 +188,16 @@ keeping from it:
   status=226/NAMESPACE`. The commit that carries this row reads the `status=…` line out of
   systemd-run's output and records the probe's exit status beside it, so the reason names
   the manager's own answer instead of the report's tail.
+
+| commit | runs | jobs | evidence lines |
+| --- | --- | --- | --- |
+| `2bd545ef` | CI [50030765536](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50030765536) — attempt 1 ✗, attempt 2 ✓ | attempt 1: `static gates` ✓, `browser gates` ✓, `native runtime and Firefox` ✗; attempt 2: all three ✓ | `INSTALLED_HOST_SANDBOX {"set":"privileges","observed":"","exit":218,"reason":"Main processes terminated with: code=exited, status=218/CAPABILITIES"}`, `REACHABLE_LIFECYCLE PASS — 406 assertions`, `INSTALLED_FULL_CHAIN PASS`, `theme gate OK — 15 painted surface(s)`, `live production coverage OK — 31 assertions`, `chrome gate OK — 125 assertions` |
+
+Attempt 1 failed in `native/poc/verify-coverage.mjs`, not in a sandbox gate: the browser's
+debug bridge went away under it (`connect ENOENT …/run/bridge.sock`) after the GitHub page
+it sampled came back without its own content. The runner keeps neither Firefox's nor the
+host's stderr, so the cause is not established; the job was re-run on the same commit and
+is green — attempt 2 reaches the end of that gate (`live production coverage OK — 31
+assertions`) — which is the evidence that the commit is not the cause. The Phase 24 report
+records what the artifact shows and the gate property it exposed
+([§6.1](../phase-24/report.md)).

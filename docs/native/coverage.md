@@ -116,6 +116,7 @@ The live sweep left the error surface empty after successful state reconciliatio
 | the seven decisions of §1, over the policy matrix | `npm run native:routing` (actual event-page handler with modeled browser APIs) and the live assertions in `npm run native:css` |
 | a live website receives the theme, and the chrome stays in sync | `native/poc/verify-css.mjs`, `verify-theme.mjs`, `verify-chrome.mjs` |
 | the same through an *installed* runtime | `npm run native:installed` |
+| the shipped unit carries no directive the platform cannot enforce | `npm run native:systemd` (the template, its markers and the directives inside them), `npm run native:installed` (the installed unit against the record, and against the platform's own user manager, whose answer is measured and recorded — [security.md](security.md) §4) |
 | no accumulation, recovery after a suspension, reconnection | `native/poc/verify-rapid-switch.mjs`, `npm run native:profiles` |
 
 Current final integration: [Phase 20.1](evidence/phase-20.1/report.md) records actual

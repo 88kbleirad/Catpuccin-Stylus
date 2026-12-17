@@ -147,6 +147,35 @@ Two readings of that run:
   status. The full run table, per commit, is
   [`../phase-23/remote-ci.md`](../phase-23/remote-ci.md) §4–5.
 
+### 6.1 The commit that records this ran the sandbox gates, and a browser gate flaked
+
+`2bd545ef` carries the host probe's exit status and this record. Its native job printed the
+corrected line — `INSTALLED_HOST_SANDBOX {"set":"privileges","observed":"","exit":218,
+"reason":"Main processes terminated with: code=exited, status=218/CAPABILITIES"}` — and
+then failed in `live Firefox gates`, in `native/poc/verify-coverage.mjs`, which lost the
+browser's debug bridge during its cleanup: `connect ENOENT
+…/run/bridge.sock`, as recorded in the run's `native-evidence` artifact
+([50030765536](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50030765536)).
+No sandbox gate failed; the installed lifecycle, `static gates` and `browser gates` were
+green on that commit, and the native job was re-run on the same commit: attempt 2 is green
+and reaches the end of the gate that flaked (`live production coverage OK — 31
+assertions`), which is the evidence that the commit is not the cause. The run table is in
+[`../phase-23/remote-ci.md`](../phase-23/remote-ci.md) §5.
+
+What the artifact shows, and what it does not:
+
+* the bridge socket belongs to the native host, which exits with the browser's port, so its
+  disappearance means Firefox or its host went away. Neither process's stderr is kept in
+  the artifact, so the cause is **not established** — the rerun is the evidence that it is
+  not the commit.
+* the coverage gate's last assertions ran against a GitHub page that had not rendered its
+  own content: `existing media geometry fonts and filters preserved` recorded
+  `svg 12×12`, `system-ui, sans-serif` where the green run recorded `Mona Sans VF,
+  -apple-system …` and a `234×14` image. The assertion compares before and after, so a
+  blank page satisfies it. That is a property of a Phase 13 PoC gate, not of this phase's
+  work; it is named here rather than quietly relied on, and fixing it is a change to a
+  different gate's semantics.
+
 ## 7. Limits
 
 * The probe measures the manager that answers `systemd-run --user` in the installer's
