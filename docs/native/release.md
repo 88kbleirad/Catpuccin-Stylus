@@ -275,8 +275,20 @@ been checked. No automatic signing or publication occurs during install/uninstal
 Build dependencies are pinned in `package-lock.json`; native Go uses no external runtime
 modules. The packaging script pins an exact Go toolchain and its output records that
 version. Development uses Node 22+, npm ci, GNU tar and the pinned web-ext toolchain.
-See the Phase 21 report for exact artifact sizes, SHA-256 values, reproducible rebuild
-results and final commands. The packaging workflow produces candidates and uploads
+
+The native channel compiles from `src/sites/*/meta.json` alone: the generic fallback's
+domain list and accent live in `native/release/config.json`, and `native/build/build-css.mjs`
+generates `experimental/generic.{user.css,meta.json}` from them when a tree does not have
+them yet. A clean checkout therefore needs no Stylus build before `npm run native:package`,
+`npm run native:build` or the installed gate — a tree that already has the generated sidecar
+keeps using it. Note that the archive embeds this document
+(`share/doc/catpuccin-stylus/release.md`) and `README.md`, so editing either changes the
+tarball checksums: build the candidates *after* the last documentation change, then record
+the hashes.
+See the Phase 21 and Phase 22 reports for exact artifact sizes, SHA-256 values, reproducible
+rebuild results and final commands, and
+[the Phase 23 CI record](evidence/phase-23/remote-ci.md) for the candidate hashes of the
+tested commit. The packaging workflow produces candidates and uploads
 review artifacts only; it cannot create a tag, GitHub Release or AMO submission.
 
 Without a signed artifact:

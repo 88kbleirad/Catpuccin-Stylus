@@ -354,20 +354,76 @@ if (MODE === "url" || MODE === "experimental") {
 
 // --- what the manager holds --------------------------------------------------
 
+// The evidence file is written on every way out, including a run that cannot see the
+// manager: a gate that fails before its report leaves only a stack trace, and remote CI
+// (Phase 23) showed exactly that — an empty list turned into a `TypeError` and the
+// recorded reason never reached the log.
+const writeReport = async () =>
+  writeFile(
+    join(EVIDENCE, `${MODE}-report.json`),
+    JSON.stringify(
+      {
+        mode: MODE,
+        ranAt: new Date().toISOString().slice(0, 10),
+        stylus: { version: STYLUS.version, sha256: STYLUS.sha256, source: STYLUS.url },
+        channel: CHANNEL,
+        artifact: { file: installEntry.artifact, version: VERSION, repo: REPO_URL, updateVersion: UPDATE_VERSION },
+        sites: sites.map((site) => site.url),
+        install: installEntry,
+        steps,
+        notes,
+        failures,
+      },
+      null,
+      2,
+    ) + "\n",
+  );
+const stop = async () => {
+  await chrome.close().catch(() => {});
+  await server.close();
+  if (KEEP) console.log(`profile kept at ${profile}`);
+  else {
+    for (const tree of [profile, updateDir, downloadDir]) await rm(tree, { recursive: true, force: true }).catch(() => {});
+  }
+};
+// One way to report a failure, on every way out.
+const reportFailure = () => {
+  for (const note of notes) console.log(`  note: ${note}`);
+  console.log(`install report: docs/evidence/install/${MODE}-report.json`);
+  if (!failures.length) return false;
+  console.error(`verify-install FAILED (${failures.length})`);
+  for (const failure of failures) console.error(`  - ${failure}`);
+  return true;
+};
+
 const manager = await chrome.newPage(`chrome-extension://${id}/manage.html`);
 await manager.waitUntil(`!!document.querySelector("#installed")`, { timeout: 15000 });
 await delay(1000);
 const installed = await managerStyles(manager);
 steps.push({ step: "installed", detail: installed });
-if (!installed.length) fail(MODE, "the manager lists no style after the install");
+if (!installed.length) {
+  fail(MODE, "the manager lists no style after the install");
+  // Record what the manager actually rendered, so a CI failure names its cause: the
+  // installer page that was reached (or not), the manager's own markup, and a screenshot.
+  steps.push({ step: "manager-html", detail: (await manager.evaluate(() => document.querySelector("#installed")?.outerHTML ?? "")).slice(0, 2000) });
+  await manager.screenshot(join(screenshotDir, "manager-empty.png")).catch(() => {});
+  await writeReport();
+  await stop();
+  reportFailure();
+  process.exit(1);
+}
 if (MODE === "url" || MODE === "experimental") {
-  // One artifact, one style — enabled, or it would not be applied at all.
+  // One artifact, one style — enabled, or it would not be applied at all. An empty list is
+  // already recorded above; dereferencing it here used to turn a reported failure into a
+  // `TypeError` that hid the reason (Phase 23 remote CI), so every assertion below is
+  // guarded and the recorded failure is what the run reports.
   if (installed.length !== 1) fail(MODE, `the manager lists ${installed.length} styles for one installed artifact`);
   // Stylus renders a long style name with a soft hyphen (`&shy;`) at its wrap
   // point, so the comparison ignores those and zero-width characters.
   const plain = (text) => String(text).replace(/[\u00ad\u200b\u200c\u200d]/g, "").trim();
-  installEntry.installedName = installed[0].name;
-  if (!plain(installed[0].name).includes(STYLE_NAME)) fail(MODE, `the installed style is ${plain(installed[0].name)}, expected ${STYLE_NAME}`);
+  const [first] = installed;
+  installEntry.installedName = first?.name ?? "";
+  if (first && !plain(first.name).includes(STYLE_NAME)) fail(MODE, `the installed style is ${plain(first.name)}, expected ${STYLE_NAME}`);
   if (installed.some((style) => !style.enabled)) fail(MODE, `an installed style is disabled: ${installed.filter((s) => !s.enabled).map((s) => s.name).join(", ")}`);
 } else {
   // The backup ships the unified style on and the per-site styles off, so an
@@ -610,38 +666,12 @@ await server.close();
 
 // --- evidence ----------------------------------------------------------------
 
-const report = {
-  mode: MODE,
-  ranAt: new Date().toISOString().slice(0, 10),
-  stylus: { version: STYLUS.version, sha256: STYLUS.sha256, source: STYLUS.url },
-  channel: CHANNEL,
-  artifact: {
-    file: installEntry.artifact,
-    version: VERSION,
-    repo: REPO_URL,
-    updateVersion: UPDATE_VERSION,
-  },
-  sites: sites.map((site) => site.url),
-  install: installEntry,
-  steps,
-  notes,
-  failures,
-};
-await writeFile(join(EVIDENCE, `${MODE}-report.json`), JSON.stringify(report, null, 2) + "\n");
-
-if (!KEEP) {
-  await rm(profile, { recursive: true, force: true }).catch(() => {});
-  await rm(updateDir, { recursive: true, force: true }).catch(() => {});
-  await rm(downloadDir, { recursive: true, force: true }).catch(() => {});
-} else {
-  console.log(`profile kept at ${profile}`);
-}
-
-for (const note of notes) console.log(`  note: ${note}`);
-console.log(`install report: docs/evidence/install/${MODE}-report.json`);
-if (failures.length) {
-  console.error(`verify-install FAILED (${failures.length})`);
-  for (const failure of failures) console.error(`  - ${failure}`);
-  process.exit(1);
-}
+await writeReport();
+// `chrome` and `server` are already closed here; stop() tolerates being called twice and
+// removes the trees this run made.
+await chrome.close().catch(() => {});
+await server.close();
+if (KEEP) console.log(`profile kept at ${profile}`);
+else for (const tree of [profile, updateDir, downloadDir]) await rm(tree, { recursive: true, force: true }).catch(() => {});
+if (reportFailure()) process.exit(1);
 console.log(`verify-install OK — ${MODE} install of ${VERSION} (${CHANNEL} channel, ${installEntry.artifact}), ${sites.length} website(s), update from its own path, flavor change + restart verified`);

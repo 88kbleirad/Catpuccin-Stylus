@@ -49,10 +49,13 @@ protects its domain from the fallback.
   never reads a `.user.css` and never asks for the `userScripts`-style APIs.
 
 `generic.json` is where the fallback's own domains come from
-(`experimental/generic.meta.json` → `native/generated/*/generic.css`); they are included in
-the static set because the sheet's selectors were authored and measured against them
-(docs/design/generic-fallback.md), and a fallback that could not run anywhere would not be
-testable at all.
+(`native/release/config.json` → `experimental/generic.meta.json` → `native/generated/*/generic.css`).
+The domain list is release data: a tree that already has the generated sidecar keeps using
+it, and a clean checkout (CI, an operator packaging a clone) gets the same list from the
+release contract, so no native gate depends on a git-ignored file that another build had to
+produce first. The domains are included in the static set because the sheet's selectors were
+authored and measured against them (docs/design/generic-fallback.md), and a fallback that
+could not run anywhere would not be testable at all.
 
 ## 3. The classification
 

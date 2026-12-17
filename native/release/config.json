@@ -7,6 +7,10 @@
   "dataCollection": {
     "required": ["none"]
   },
+  "generic": {
+    "domains": ["lite.cnn.com", "example.com"],
+    "accent": "mauve"
+  },
   "architectures": ["amd64", "arm64"],
   "buildTags": ["production"]
 }

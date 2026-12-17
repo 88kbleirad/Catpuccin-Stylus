@@ -12,6 +12,7 @@
 // The adapters and the palette are not touched: this only reuses build/build.mjs
 // and tools/lib/adapter.mjs, so a change to an adapter or a flavour reaches the
 // native bridge through the same compiler Stylus would run.
+import { existsSync } from "node:fs";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -74,15 +75,28 @@ for (const slug of targets) {
     listing.push({ slug, flavor: targetFlavor, accent: selectedAccent, bytes: css.length });
   }
 }
-// The generic fallback is the collection's own experimental artifact: build it for
-// the PoC's fallback domain, then compile the same flavours from its metadata.
+// The generic fallback is the collection's own experimental artifact. Its domain list is
+// release data, not a side effect of another build: `native/release/config.json` carries it,
+// so a clean checkout (CI, an operator packaging a clone) can compile the native channel
+// without running the Stylus build first. That failure is what Phase 23's remote CI caught:
+// `experimental/generic.meta.json` is git-ignored, and every native gate assumed it existed.
+const contract = JSON.parse(await readFile(join(ROOT, "native", "release", "config.json"), "utf8"));
+const contractGeneric = contract.generic;
+if (!contractGeneric?.domains?.length) throw new Error("native/release/config.json carries no generic fallback domains");
 const genericDomain = argOf("--generic", "");
 {
+  const repoArtifact = join(ROOT, "experimental", "generic.user.css");
+  const repoSidecar = join(ROOT, "experimental", "generic.meta.json");
   const freshGeneric = genericDomain || args.includes("--fresh-generic");
-  const artifact = freshGeneric ? join(work, "generic.user.css") : join(ROOT, "experimental", "generic.user.css");
-  const sidecar = freshGeneric ? join(work, "generic.meta.json") : join(ROOT, "experimental", "generic.meta.json");
-  if (freshGeneric) {
-    const metadata = genericDomain ? { domains: [genericDomain], accent: "mauve" } : JSON.parse(await readFile(join(ROOT, "experimental", "generic.meta.json"), "utf8"));
+  const artifact = freshGeneric ? join(work, "generic.user.css") : repoArtifact;
+  const sidecar = freshGeneric ? join(work, "generic.meta.json") : repoSidecar;
+  // A sidecar this tree already has wins, because a developer may have generated another
+  // domain list; the contract is the source of the list the committed
+  // `native/generated/*\/generic.css` were built from, and stands in when it is absent.
+  const repoMetadata = existsSync(repoSidecar) ? JSON.parse(await readFile(repoSidecar, "utf8")) : null;
+  if (freshGeneric || !existsSync(repoArtifact) || !repoMetadata) {
+    const metadata = genericDomain ? { domains: [genericDomain], accent: "mauve" } : repoMetadata ?? contractGeneric;
+    await mkdir(join(ROOT, "experimental"), { recursive: true });
     await buildGeneric({ domains: metadata.domains, accent: metadata.accent, out: artifact, sidecar });
   }
   const genericMetadata = await readFile(sidecar, "utf8");
