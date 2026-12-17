@@ -30,6 +30,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promis
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { extname, join, normalize } from "node:path";
+import { realpathSync } from "node:fs";
 import { connect, delay } from "./lib/cdp.mjs";
 import { EXPERIMENTAL_DIR, REPO_URL, RAW_EXPERIMENTAL_URL, RAW_URL, VERSION } from "../build/build.mjs";
 
@@ -202,6 +203,18 @@ const measureSite = async (chrome, site, label) => {
 // --- run ---------------------------------------------------------------------
 
 const extension = await stylusDir();
+// Which extension the browser is running is asserted, never assumed: a branded
+// Google Chrome shows chrome-extension:// targets of its own built-ins, and the
+// gate used to accept the first one it saw as Stylus (Phase 23; reproduced here
+// on Chrome 159). The id comes from the build itself — SHA-256 of the DER `key`
+// in the manifest, the first 16 bytes written as the letters a–p — and from the
+// path Chromium hashes when a build carries no key (`--stylus <dir>`).
+const manifest = JSON.parse(await readFile(join(extension, "manifest.json"), "utf8"));
+const extensionName = `${manifest.name} ${manifest.version}`;
+const idFromBytes = (bytes) => [...bytes.subarray(0, 16)].map((byte) => String.fromCharCode(97 + (byte >> 4)) + String.fromCharCode(97 + (byte & 15))).join("");
+const extensionId = manifest.key
+  ? idFromBytes(createHash("sha256").update(Buffer.from(manifest.key, "base64")).digest())
+  : idFromBytes(createHash("sha256").update(realpathSync(extension)).digest());
 const profile = await mkdtemp(join(tmpdir(), "catppuccin-profile-"));
 const updateDir = await mkdtemp(join(tmpdir(), "catppuccin-updates-"));
 const downloadDir = await mkdtemp(join(tmpdir(), "catppuccin-downloads-"));
@@ -225,21 +238,44 @@ const server = await serve([
 const launch = () =>
   connect({
     window: WINDOW,
-    args: [
-      `--user-data-dir=${profile}`,
-      `--load-extension=${extension}`,
-      `--disable-extensions-except=${extension}`,
-      "--lang=en-US",
-    ],
+    // Without --disable-extensions-except: branded Google Chrome compiles the
+    // loading half of that pair out but honours the disabling half, which then
+    // disables every extension, the loaded Stylus included.
+    args: [`--user-data-dir=${profile}`, `--load-extension=${extension}`, "--lang=en-US"],
   });
 
-const extensionId = async (chrome) => {
-  for (let i = 0; i < 40; i += 1) {
-    const target = (await chrome.targets()).find((t) => /^chrome-extension:\/\/[a-p]{32}\//.test(t.url));
-    if (target) return new URL(target.url).host;
-    await delay(250);
+// `--load-extension` is ignored by branded Google Chrome since 137 (the refusal
+// sits under GOOGLE_CHROME_BRANDING), where `Extensions.loadUnpacked` is the
+// route that loads the folder; on a build that honours the switch, the same call
+// answers "Method not available." Both routes are tried, and the extension is
+// then required as a live target of the derived id.
+const attach = async (chrome) => {
+  const { product } = await chrome.send("Browser.getVersion").catch(() => ({ product: "unknown" }));
+  const exposed = (await chrome.targets()).filter(({ url }) => url.startsWith("chrome-extension://")).map(({ url }) => new URL(url).host);
+  const loaded = await chrome.send("Extensions.loadUnpacked", { path: extension }).then(({ id }) => id).catch((error) => error.message);
+  const origin = `chrome-extension://${extensionId}/`;
+  let live = false;
+  for (let attempt = 0; attempt < 60 && !live; attempt += 1) {
+    live = (await chrome.targets()).some(({ url }) => url.startsWith(origin));
+    if (!live) await delay(250);
   }
-  throw new Error("the Stylus extension did not start (no chrome-extension:// target appeared)");
+  if (!live) {
+    fail(
+      "extension",
+      `${extensionName} (${extensionId}) is not running in ${product}: --load-extension is ignored by branded Google Chrome 137+, ` +
+        `Extensions.loadUnpacked answered ${JSON.stringify(loaded)}, and the browser exposed ${exposed.join(", ") || "no extension target"}`,
+    );
+  }
+  return {
+    browser: product,
+    source: extension,
+    name: extensionName,
+    id: extensionId,
+    live,
+    loadedVia: live ? (loaded === extensionId ? "Extensions.loadUnpacked" : "command line switch") : null,
+    loadUnpacked: loaded,
+    exposedBeforeLoad: exposed,
+  };
 };
 
 const managerStyles = (page) =>
@@ -260,8 +296,8 @@ const managerStyles = (page) =>
   );
 
 let chrome = await launch();
-const id = await extensionId(chrome);
-steps.push({ step: "extension", detail: `Stylus ${STYLUS.version} loaded from ${extension}, extension id ${id}` });
+steps.push({ step: "extension", detail: await attach(chrome) });
+const id = extensionId;
 
 const sites = SITES_FOR_CHANNEL.filter((site) => !ONLY || ONLY.split(",").includes(site.slug));
 const before = {};
@@ -565,7 +601,7 @@ steps.push({ step: "reconfigure", detail: latte });
 
 await chrome.close();
 chrome = await launch();
-await extensionId(chrome);
+steps.push({ step: "extension-after-restart", detail: await attach(chrome) });
 const persisted = await checkFlavor(chrome, "persisted-latte");
 steps.push({ step: "persistence", detail: persisted });
 

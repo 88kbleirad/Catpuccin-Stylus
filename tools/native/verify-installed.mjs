@@ -114,7 +114,22 @@ const unsignedControl = [
 if (signed && !unsignedControl) throw new Error("signature verification needs the unsigned candidate as a control: set CATP_UNSIGNED_CONTROL");
 if (!existsSync(xpi)) throw new Error(`release archive carries no installable XPI: ${xpi}`);
 evidence.releaseRoot = release;
-evidence.repositoryUnavailable = process.env.CATP_REPOSITORY_PATH ? !existsSync(join(process.env.CATP_REPOSITORY_PATH, "native/go/go.mod")) : false;
+// The checkout must be unreachable inside this gate, and *why* it is unreachable
+// is recorded: the launcher denies it with a mode bit, and a gate that can still
+// read it must say so instead of only answering false (Phase 23 recorded exactly
+// that, on a platform whose user units skip file-system namespacing).
+const repository = process.env.CATP_REPOSITORY_PATH;
+const repositoryProbe = (() => {
+  if (!repository) return "no CATP_REPOSITORY_PATH";
+  try {
+    statSync(join(repository, "native/go/go.mod"));
+    return "readable";
+  } catch (error) {
+    return error.code ?? error.message;
+  }
+})();
+evidence.repositoryUnavailable = ["ENOENT", "EACCES"].includes(repositoryProbe);
+evidence.repositoryProbe = { path: repository ?? null, result: repositoryProbe };
 evidence.installerSource = source;
 evidence.extension = {
   path: xpi,
@@ -354,7 +369,7 @@ function availableResources() {
 }
 
 try {
-  expect("source checkout is unavailable inside installed gate", evidence.repositoryUnavailable, true);
+  expect(`source checkout is unavailable inside installed gate (probe: ${evidence.repositoryProbe.result})`, evidence.repositoryUnavailable, true);
   expect("release binary reports native version 0.2.0", command(binary, ["version"]), "catpuccin-stylus 0.2.0 (protocol 1)");
   await privateManager();
   console.log(`PRIVATE_MANAGER ${managerReady ? "PASS" : "BLOCKED"}: ${managerReady ? "new systemd --user with a gate-owned runtime and bus" : managerReason}`);

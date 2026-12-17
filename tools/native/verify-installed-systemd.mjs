@@ -2,7 +2,7 @@
 // The installed gate always runs in a disposable delegated user unit and session bus.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,6 +18,21 @@ if (!archive || !existsSync(archive)) {
 const root = mkdtempSync(join(homedir(), ".catp21-installed-"));
 const toolDirectory = dirname(fileURLToPath(import.meta.url));
 const repository = resolve(toolDirectory, "../..");
+// The checkout the release was built in must be unreachable from inside the unit,
+// and a per-user unit cannot be relied on to make it so: where a distribution
+// restricts unprivileged user namespaces (Ubuntu 26.04 ships
+// kernel.apparmor_restrict_unprivileged_userns=1), systemd-executor enters the
+// unprivileged_userns profile, loses CAP_SYS_ADMIN and silently skips the mount
+// that InaccessiblePaths= installs — the unit still succeeds, the path stays
+// readable and the gate's own probe answers false (Phase 23, remote CI). The mode
+// bit is what the kernel enforces for this user in every process, so it carries
+// the claim; the gate asserts the result, not this launcher.
+const repositoryMode = statSync(repository).mode;
+let hidden = false;
+const hideRepository = () => { chmodSync(repository, 0o000); hidden = true; };
+const revealRepository = () => { if (!hidden) return; chmodSync(repository, repositoryMode); hidden = false; };
+for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.once(signal, () => { revealRepository(); process.exit(1); });
+process.once("exit", revealRepository);
 const gateDirectory = join(root, "gate");
 mkdirSync(join(gateDirectory, "lib"), { recursive: true });
 for (const path of ["verify-installed.mjs", "lib/harness.mjs", "lib/marionette.mjs"])
@@ -46,17 +61,19 @@ for (const name of ["PATH", "LANG", "LC_ALL", "TMPDIR", "FIREFOX", "LD_LIBRARY_P
 if (process.env.NATIVE_EVIDENCE_DIR) environment.NATIVE_EVIDENCE_DIR = resolve(process.env.NATIVE_EVIDENCE_DIR);
 const gate = join(gateDirectory, "verify-installed.mjs");
 const args = ["--user", "--wait", "--collect", "--pipe", `--unit=${unit}`, "--property=Delegate=yes",
-  `--property=InaccessiblePaths=${repository}`,
   `--working-directory=${root}`, "/usr/bin/env", "-u", "SYSTEMD_BUS_ADDRESS", "-u", "DBUS_SESSION_BUS_ADDRESS",
   ...Object.entries(environment).map(([name, value]) => `${name}=${value}`),
   "dbus-run-session", "--", process.execPath, gate];
-console.log(`INSTALLED_SYSTEMD_LAUNCH ${unit}: systemd-run --user --wait --collect --pipe --property=Delegate=yes; dbus-run-session`);
+const mode = (repositoryMode & 0o7777).toString(8).padStart(4, "0");
+console.log(`INSTALLED_SYSTEMD_LAUNCH ${unit}: systemd-run --user --wait --collect --pipe --property=Delegate=yes; dbus-run-session; source checkout ${repository} mode ${mode} -> 0000 for the unit`);
 let result;
+hideRepository();
 try {
   result = spawnSync("systemd-run", args, { stdio: "inherit" });
 } finally {
   // The transient service has exited, so systemd has reaped its private manager,
   // session bus and any children before the isolated filesystem is removed.
+  revealRepository();
   rmSync(root, { recursive: true, force: true });
 }
 const unloaded = spawnSync("systemctl", ["--user", "show", unit, "--property=LoadState", "--value"], { encoding: "utf8" });
