@@ -2,10 +2,11 @@
 
 **Status: everything below is blocked on authorization or on an artifact that does not
 exist yet. Nothing was pushed, submitted, signed or published.** The repository is on
-`phase13/firefox-native-poc` at `450263e949` (`main` at `76ff20f` as the base, 18 commits
-ahead); no remote branch, pull request, submission, tag or release exists. That SHA is what
-a push should carry, and what remote CI has to be reported against — a later commit
-invalidates the CI evidence and must be tested again.
+`phase13/firefox-native-poc`, based on `main` at `76ff20f` (18 commits ahead at the time of
+writing); no remote branch, pull request, submission, tag or release exists. The SHA a push
+carries is `git rev-parse HEAD` at that moment — not frozen in this document, because a
+later commit invalidates the CI evidence and has to be tested again. Record it together
+with the pull-request URL and both run URLs.
 
 This document is the procedure that runs the moment each authorization arrives, with the
 commands as written in the repository's own gates, so the operator does not have to
@@ -25,10 +26,11 @@ What will run on a pull request, from `.github/workflows/`:
 
 Commands, in order, after the operator authorizes a push (the branch name is only a
 recommendation; [the pull-request preparation](../phase-21/pull-request.md) records the
-range, the title and the body to use):
+range, the title and the body to use, and `git rev-parse HEAD` is the SHA to report):
 
 ```sh
 branch=release/native-0.2.0-declaration
+git rev-parse HEAD            # the SHA to record and to report CI against
 git push -u origin HEAD:refs/heads/$branch
 gh pr create --base main --head $branch \
   --title "feat(native): send the native host no data and declare it" \

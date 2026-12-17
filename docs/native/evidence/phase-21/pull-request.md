@@ -13,16 +13,16 @@ it still needs the operator's explicit authorization.
 
 | Item | Value |
 | --- | --- |
-| Current branch | `phase13/firefox-native-poc` at `450263e949` (Phase 23) |
+| Current branch | `phase13/firefox-native-poc` |
 | Base | `main` at `76ff20f` (`origin/main`) |
-| Commits ahead of base | 18 |
-| Diff | 305 files, +100,015 / −515 |
+| Range | `git rev-list --count 76ff20f..HEAD` and `git diff --shortstat 76ff20f HEAD`; at the time of writing: 18 commits, 305 files, +100,015 / −515 |
+| SHA to push | whatever `git rev-parse HEAD` prints at the moment of the push — deliberately not frozen here, because every commit after this document (including documentation commits) invalidates the CI evidence |
 | Recommended release branch | `release/native-0.2.0` created at the current HEAD and pushed to `origin`; the existing `phase13/…` name predates the release candidate and would read as scratch work in review |
 
-The SHA to push, and the SHA remote CI must be reported against, is the HEAD above. Any
-later commit invalidates the CI evidence and has to be tested again: the gates in
-[the Phase 23 plan](../phase-23/plan.md) §1 name what to record (commit SHA, PR URL, both
-workflow run URLs and their conclusions).
+Record the pushed SHA, the pull-request URL and both workflow run URLs against that SHA;
+a later commit means the CI evidence does not describe the tree any more and has to be
+re-run. The gates in [the Phase 23 plan](../phase-23/plan.md) §1 name exactly what to
+record.
 
 The branch name is a recommendation only: the commit range is what matters. Creating and
 pushing a branch, opening the pull request and enabling the release workflows are all
@@ -31,7 +31,7 @@ unauthorized actions that this phase stops short of.
 ## Commands, ready and deliberately not run
 
 ```sh
-git switch -c release/native-0.2.0 450263e949
+git switch -c release/native-0.2.0 "$(git rev-parse HEAD)"
 git push -u origin release/native-0.2.0
 gh pr create --base main --head release/native-0.2.0 \
   --title "feat(native): ship the Catppuccin Stylus native Linux channel 0.2.0" \
