@@ -48,6 +48,29 @@ if (extracted.status !== 0) {
 const home = join(root, "home");
 const run = join(home, "run");
 for (const path of [home, run]) mkdirSync(path, { recursive: true, mode: 0o700 });
+// Whether the *host* user manager — the one a user's own session runs units in, and not
+// the private manager this gate tests against — applies the service unit's file-system
+// sandbox. The gate installs into its private manager, so this is the only place the
+// platform's own answer is measured; Phase 23's defect (a unit that dies with 218
+// EXIT_CAPABILITIES under the host manager) was invisible without it. It is recorded, not
+// asserted: a container whose manager cannot create mount namespaces refuses the mounts
+// for its own reasons, and the unit under test is the one the private manager runs
+// (docs/native/security.md §4).
+const sandboxObservation = `printf 'tmp=%s root=%s\\n' "$(awk '$5=="/tmp"{print "private"; exit}' /proc/self/mountinfo)" "$(awk '$5=="/"{print $6; exit}' /proc/self/mountinfo)"`;
+const hostSandbox = (() => {
+  const probe = spawnSync("systemd-run", [
+    "--user", "--wait", "--collect", "--pipe",
+    ...["PrivateTmp=yes", "ProtectSystem=strict", "ProtectHome=read-only", `ReadWritePaths=${root}`,
+      "ProtectKernelTunables=yes", "ProtectKernelModules=yes", "ProtectControlGroups=yes", "ProtectClock=yes",
+    ].map((property) => `--property=${property}`),
+    "/bin/sh", "-c", sandboxObservation,
+  ], { encoding: "utf8" });
+  const observed = (probe.stdout ?? "").trim();
+  if (probe.status === 0 && observed.includes("tmp=private") && observed.includes("root=ro"))
+    return { set: "full", observed, reason: "" };
+  return { set: "privileges", observed, reason: ((probe.stderr ?? "").trim().split("\n").pop() ?? "").slice(0, 200) || `no file-system mount applied (exit ${probe.status})` };
+})();
+console.log(`INSTALLED_HOST_SANDBOX ${JSON.stringify(hostSandbox)}`);
 const unit = `catpuccin-installed-${process.pid}-${Date.now()}.service`;
 const environment = {
   HOME: home, XDG_RUNTIME_DIR: run, XDG_CONFIG_HOME: join(home, ".config"),
@@ -55,6 +78,7 @@ const environment = {
   XDG_CACHE_HOME: join(home, ".cache"), CATP_INSTALLED_ROOT: root, CATP_INSTALLED_UNIT: unit,
   CATP_RELEASE_ROOT: release, CATP_RELEASE_ARCHIVE: resolve(archive), CATP_REPOSITORY_PATH: repository,
   CATP_RELEASE_SHA256: createHash("sha256").update(readFileSync(archive)).digest("hex"),
+  CATP_HOST_SANDBOX: hostSandbox.set,
 };
 for (const name of ["PATH", "LANG", "LC_ALL", "TMPDIR", "FIREFOX", "LD_LIBRARY_PATH", "FONTCONFIG_FILE", "FONTCONFIG_PATH", "CATP_SIGNED_XPI", "CATP_UNSIGNED_CONTROL", "CATP_SIGNATURE_PROBE"])
   if (process.env[name]) environment[name] = process.env[name];
@@ -84,6 +108,7 @@ if (environment.NATIVE_EVIDENCE_DIR) {
   const path = join(environment.NATIVE_EVIDENCE_DIR, "installed.json");
   if (existsSync(path)) {
     const evidence = JSON.parse(readFileSync(path, "utf8"));
+    evidence.hostSandbox = hostSandbox;
     evidence.launchCleanup = cleanup;
     if (!clean) evidence.fullChain = "FAIL";
     writeFileSync(path, JSON.stringify(evidence, null, 2) + "\n");

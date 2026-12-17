@@ -29,18 +29,14 @@ Restart=no
 KillSignal=SIGTERM
 # The daemon writes one state file and reads one policy file; everything else it may
 # need is a permission we can take away (docs/native/security.md §4).
+#
+# No CapabilityBoundingSet=: a user service starts with CapPrm and CapEff already 0
+# (measured, docs/native/security.md §4), so an empty bounding set can take nothing away
+# — while on a platform that restricts unprivileged user namespaces it is fatal
+# (exit status 218, EXIT_CAPABILITIES). The restrictions below do the work it was
+# documented for.
 NoNewPrivileges=yes
-CapabilityBoundingSet=
-AmbientCapabilities=
 RestrictAddressFamilies=AF_UNIX
-PrivateTmp=yes
-ProtectSystem=strict
-ProtectHome=read-only
-ReadWritePaths=%S/catpuccin-stylus
-ProtectKernelTunables=yes
-ProtectKernelModules=yes
-ProtectControlGroups=yes
-ProtectClock=yes
 RestrictNamespaces=yes
 RestrictRealtime=yes
 RestrictSUIDSGID=yes
@@ -49,6 +45,22 @@ MemoryDenyWriteExecute=yes
 SystemCallArchitectures=native
 SystemCallFilter=@system-service
 UMask=0077
+# The file-system half of the sandbox, between its own markers: the installer removes
+# this block on a platform whose user manager cannot apply it, because there systemd
+# either refuses the unit (exit status 226/218) or skips the mounts silently, which
+# leaves the unit claiming isolation it does not have. `catpuccin-stylus install`
+# measures the platform and records which set it installed
+# (docs/native/security.md §4).
+# sandbox:filesystem
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%S/catpuccin-stylus
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+# sandbox:end
 
 [Install]
 WantedBy=default.target

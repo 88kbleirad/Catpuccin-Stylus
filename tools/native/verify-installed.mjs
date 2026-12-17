@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createServer } from "node:net";
 import { once } from "node:events";
-import { expect, expectTrue, checked, waitFor, sleep, onExit } from "./lib/harness.mjs";
+import { expect, expectTrue, checked, note, waitFor, sleep, onExit } from "./lib/harness.mjs";
 import { INSTALL_PERMANENT, marionette } from "./lib/marionette.mjs";
 
 if (!process.env.CATP_INSTALLED_ROOT) {
@@ -155,6 +155,9 @@ const cli = (...args) => JSON.parse(command(installed, [...args, "--json"]));
 const managerBinary = ["/usr/lib/systemd/systemd", "/lib/systemd/systemd"].find(existsSync);
 let manager;
 let managerReady = false;
+// The set the installation recorded, read back by startDaemon: the manager's own answer for
+// PrivateTmp has to be the one the installer measured.
+let installedSandboxSet = "";
 let managerReason = "systemd executable unavailable";
 let browser;
 let port;
@@ -227,6 +230,10 @@ async function startDaemon(first = false) {
     expect("service remains inactive before first connection", property("catpuccin-stylus.service", "ActiveState"), "inactive");
     expect("no installed daemon exists before activation", installedProcesses().length, 0);
   }
+  // What the manager itself parsed out of the installed unit: the file must say what it
+  // says, and the manager is the reader that decides what that means.
+  expect(`the manager ${first ? "carries" : "still carries"} the sandbox the installation recorded`,
+    property("catpuccin-stylus.service", "PrivateTmp"), installedSandboxSet === "full" ? "yes" : "no");
   let probe;
   try {
     await waitFor("the installed daemon", () => {
@@ -399,6 +406,27 @@ try {
   expect("registered host points to installed host", manifest.path, `${installed}-host`);
   expect("registered host authorizes the real extension", manifest.allowed_extensions.join(","), "catpuccin-stylus@local");
   availableResources();
+
+  // Which sandbox the installation carries, and whether the unit agrees with what the
+  // installer measured. The file-system mounts are not portable: on a platform whose user
+  // manager refuses or silently skips them the unit must not name them, because a unit
+  // that claims a sandbox it does not have is worse than one that states what it has
+  // (docs/native/security.md §4).
+  const sandbox = first.sandbox ?? {};
+  expectTrue("install recorded which sandbox this platform can apply", ["full", "privileges"].includes(sandbox.set), JSON.stringify(sandbox));
+  expectTrue("the record names the directives the probe asked for", Array.isArray(sandbox.probed) && sandbox.probed.length > 0, JSON.stringify(sandbox));
+  installedSandboxSet = sandbox.set;
+  const serviceUnit = text(join(unitDirectory, "catpuccin-stylus.service"));
+  expectTrue(`the installed unit ${sandbox.set === "full" ? "carries" : "drops"} the file-system mounts this platform answers with`,
+    serviceUnit.includes("PrivateTmp=yes") === (sandbox.set === "full"));
+  expectTrue("the installed unit keeps the privilege and seccomp restrictions",
+    ["NoNewPrivileges=yes", "RestrictNamespaces=yes", "MemoryDenyWriteExecute=yes", "SystemCallFilter=@system-service", "UMask=0077"].every((directive) => serviceUnit.includes(directive)));
+  expectTrue("the installed unit marks nothing it stripped", !serviceUnit.includes("# sandbox:"));
+  if (process.env.CATP_HOST_SANDBOX && process.env.CATP_HOST_SANDBOX !== sandbox.set) {
+    // The gate installs into its own private manager, so this is a fidelity limit of the
+    // gate and not of the installation: the platform's own manager answers differently.
+    note(`this platform's host user manager answers ${process.env.CATP_HOST_SANDBOX} where the gate's private manager answered ${sandbox.set}`);
+  }
   const chromeRecord = text(join(profile, "chrome/.catppuccin-stylus.json"));
   await startDaemon(true);
   const fontConfig = join(root, "missing-fonts.conf");

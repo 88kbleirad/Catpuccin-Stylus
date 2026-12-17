@@ -54,24 +54,62 @@ showed both:
 `DirectoryMode=0700` is also not optional: the node's directory is what keeps `$TMPDIR`
 fallbacks honest, and systemd's own default for it is `0755`.
 
-## 4. Unit hardening (designed, Phase 19's gate)
+## 4. Unit hardening (designed Phase 19, measured per platform Phase 24)
 
 The daemon needs: the state directory, `SIGHUP`, and inherited listeners. It needs
-nothing else, so the shipped unit should say so:
+nothing else, so the shipped unit says so. Which of those directives a *user* manager can
+actually apply is not something a static unit file can decide — Phase 23's remote CI run
+proved that the hard way — so `install` measures the platform and records what it wrote.
 
-| directive | effect |
-| --- | --- |
-| `NoNewPrivileges=yes`, `CapabilityBoundingSet=` | no privilege, no capability |
-| `RestrictAddressFamilies=AF_UNIX` | no socket other than the Unix one — a network syscall fails, not "is unused" |
-| `PrivateTmp=yes`, `ProtectSystem=strict`, `ProtectHome=read-only`, `ReadWritePaths=%S/catpuccin-stylus` | the only writable path is the one the state file needs |
-| `MemoryDenyWriteExecute=yes`, `LockPersonality=yes`, `RestrictNamespaces=yes`, `RestrictSUIDSGID=yes` | hardening that costs a state-only service nothing |
-| `SystemCallFilter=@system-service`, `SystemCallArchitectures=native` | the service's syscall surface |
-| `UMask=0077` | anything the daemon creates is private even if a mode is missed |
-| `ExecStart` with an absolute path, `Type=exec`, `BusName=` unset | no name on the session bus to be spoofed |
+| directive | effect | applies |
+| --- | --- | --- |
+| `NoNewPrivileges=yes` | no privilege is ever gained | every platform measured |
+| `RestrictAddressFamilies=AF_UNIX` | no socket other than the Unix one — a network syscall fails, not "is unused" | every platform measured |
+| `MemoryDenyWriteExecute=yes`, `LockPersonality=yes`, `RestrictNamespaces=yes`, `RestrictSUIDSGID=yes`, `RestrictRealtime=yes`, `SystemCallFilter=@system-service`, `SystemCallArchitectures=native`, `UMask=0077` | the service's syscall, personality, namespace, realtime and file-creation surface | every platform measured |
+| `PrivateTmp=yes`, `ProtectSystem=strict`, `ProtectHome=read-only`, `ReadWritePaths=%S/catpuccin-stylus`, `ProtectKernelTunables=yes`, `ProtectKernelModules=yes`, `ProtectControlGroups=yes`, `ProtectClock=yes` | the only writable path is the one the state file needs | **only where the user manager applies the mounts** — the block between the unit's `# sandbox:filesystem` and `# sandbox:end` markers |
+| `ExecStart` with an absolute path, `Type=notify`, `NotifyAccess=main`, `BusName=` unset | no name on the session bus to be spoofed; the manager waits for READY | every platform measured |
 
-These are **not** exercised by Phase 14. The socket gate runs the daemon as a plain
-`systemd-run` command, so the table is a requirement for Phase 19, where `doctor` must
-also print the unit's `ActiveState`/`SocketMode` so a user can see what is in force.
+### 4.1 Why the file-system half is conditional, and why the capability pair is gone
+
+Measured, not assumed (Phase 24; the retained outputs are under
+`docs/native/evidence/phase-24/`):
+
+* A user service starts with `CapPrm` and `CapEff` already `0000000000000000` (only
+  `CapBnd` is full), so `CapabilityBoundingSet=` / `AmbientCapabilities=` can take nothing
+  away from this daemon. Where unprivileged user namespaces are restricted — Ubuntu 26.04
+  ships `kernel.apparmor_restrict_unprivileged_userns=1` — the capability drop inside
+  systemd's implicit user namespace is itself fatal: the unit dies with exit status
+  `218` (`EXIT_CAPABILITIES`). Both directives are therefore no longer in the unit; the
+  restrictions that follow do the work they were documented for.
+* On that same platform a unit carrying the file-system mounts dies with `218` too, and
+  one carrying `PrivateTmp=yes` alone *starts* while `/tmp` stays shared: systemd accepted
+  the directive and applied nothing. Isolation that is silently absent is what the old
+  unit shipped there, so the probe reads the unit's own `/proc/self/mountinfo` — a private
+  `/tmp` is its own mount, `ProtectSystem=strict` remounts `/` read-only — rather than
+  trusting the manager's exit status.
+* A hardening directive can also fail for a reason that is not about hardening at all:
+  `ReadWritePaths=` requires its target to exist *inside* the unit's namespace, so with
+  `PrivateTmp=yes` a target under `/tmp` no longer does, and the unit dies with `226`
+  (`EXIT_NAMESPACE`) — measured here first as a false alarm about the platform. The probe
+  therefore names a path the installation already has (its home), and the shipped unit's
+  own target is the state directory the installation creates before enabling the socket.
+* So `catpuccin-stylus install` starts one transient probe unit carrying the shipped
+  file-system directives (the writable path naming a directory the installation already
+  has) and writes them into the service unit only when both observations hold. Otherwise
+  it writes the unit without them, leaves the privilege, seccomp and file-creation directives in place, and states the measured set and the
+  reason in `Result.sandbox`, in the installation record, and through `doctor`'s
+  `sandbox` line.
+
+### 4.2 What the installed gate can and cannot see
+
+The gate runs the whole chain in a delegated transient user unit with its own private
+user manager, so the sandbox it exercises is *that* manager's answer. Phase 23 showed the
+two can differ: a nested manager may accept and apply what the host manager refuses. The
+launcher therefore also probes the platform's own user manager and records it
+(`INSTALLED_HOST_SANDBOX`, and `hostSandbox` in `installed.json`); a disagreement is
+recorded as a fidelity limit of the gate. What the installation must prove — and does —
+is that the unit it wrote agrees with the manager that will run it, that the daemon starts
+under it, and that no directive the platform refused is left behind.
 
 ## 5. No arbitrary shell execution, no dynamic code
 

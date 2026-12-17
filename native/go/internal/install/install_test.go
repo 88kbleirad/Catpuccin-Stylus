@@ -41,13 +41,80 @@ Description=Catppuccin Stylus state authority
 [Service]
 ExecStart=%h/.local/bin/catpuccin-stylus daemon --systemd
 Environment=CATPPUCCIN_STYLUS_FLAVORS=%h/.local/share/catpuccin-stylus/flavors.json
+NoNewPrivileges=yes
+RestrictNamespaces=yes
+MemoryDenyWriteExecute=yes
+SystemCallFilter=@system-service
+UMask=0077
+# sandbox:filesystem
 ReadWritePaths=%S/catpuccin-stylus
+PrivateTmp=yes
+# sandbox:end
 
 [Install]
 WantedBy=default.target
 `
 
 const cssFixture = "body { color: red; }\n"
+
+// prober answers like a platform whose user manager applies the file-system sandbox, which
+// is the set the fixture template carries. A test that wants the other answer replaces Run:
+// no test starts a unit through the real prober.
+func prober() *systemd.Prober {
+	return &systemd.Prober{Run: func(...string) (string, error) { return "tmp=private root=ro\n", nil }}
+}
+
+// TestPlatformWithoutFileSystemSandboxInstallsTheReducedSet is the measurement's
+// consequence: where the user manager cannot apply the file-system mounts, the installed
+// unit must not carry them, the record must name the set it does carry, and the
+// privilege/seccomp half must survive intact. A unit that claims a sandbox it does not
+// have is the failure this whole path exists to prevent (docs/native/security.md §4).
+func TestPlatformWithoutFileSystemSandboxInstallsTheReducedSet(t *testing.T) {
+	layout, source := newLayout(t), fixtureSource(t)
+	prober := &systemd.Prober{Run: func(...string) (string, error) { return "tmp= root=rw\n", nil }}
+
+	result, err := install.Install(install.Options{Layout: layout, Source: source, Exe: fakeExe(t), Prober: prober})
+	if err != nil {
+		t.Fatalf("Install: %v", err)
+	}
+	if result.Sandbox.Set != systemd.SetPrivileges {
+		t.Fatalf("Sandbox.Set = %q, want %q", result.Sandbox.Set, systemd.SetPrivileges)
+	}
+	if result.Sandbox.Reason == "" || len(result.Sandbox.Probed) == 0 {
+		t.Fatalf("the refusal was not recorded: %+v", result.Sandbox)
+	}
+
+	raw, err := os.ReadFile(layout.ServiceUnit)
+	if err != nil {
+		t.Fatalf("read the installed unit: %v", err)
+	}
+	unit := string(raw)
+	if strings.Contains(unit, "PrivateTmp") || strings.Contains(unit, "ProtectSystem") || strings.Contains(unit, "sandbox:") {
+		t.Fatalf("the installed unit still carries the file-system block:\n%s", unit)
+	}
+	for _, kept := range []string{"NoNewPrivileges=yes", "RestrictNamespaces=yes", "MemoryDenyWriteExecute=yes", "SystemCallFilter=@system-service", "UMask=0077"} {
+		if !strings.Contains(unit, kept) {
+			t.Fatalf("the installed unit lost %s:\n%s", kept, unit)
+		}
+	}
+
+	recorded, err := install.LoadManifest(layout.ManifestPath)
+	if err != nil {
+		t.Fatalf("LoadManifest: %v", err)
+	}
+	if recorded.Sandbox.Set != systemd.SetPrivileges || !strings.Contains(strings.Join(recorded.Notes, "\n"), "privileges only") {
+		t.Fatalf("the record does not state the set: %+v %v", recorded.Sandbox, recorded.Notes)
+	}
+	reported := false
+	for _, change := range result.Changes {
+		if change.Action == "sandbox" {
+			reported = true
+		}
+	}
+	if !reported {
+		t.Fatalf("no change named the sandbox: %v", result.Changes)
+	}
+}
 
 // backupStamp is the timestamp the tests pin Options.Now to, which is what the
 // backup file names are built from.
@@ -205,7 +272,7 @@ func TestInstallRecordsEverythingItWrites(t *testing.T) {
 	profile := firefoxProfile(t) // outside the layout: its files are not the install's entries
 
 	result, err := install.Install(install.Options{
-		Layout: layout, Source: source, Exe: fakeExe(t), Profile: profile,
+		Layout: layout, Source: source, Exe: fakeExe(t), Profile: profile, Prober: prober(),
 	})
 	if err != nil {
 		t.Fatalf("Install: %v", err)
@@ -263,7 +330,7 @@ func TestSecondInstallIsIdempotent(t *testing.T) {
 	source := fixtureSource(t)
 	exe := fakeExe(t)
 	profile := firefoxProfile(t)
-	options := install.Options{Layout: layout, Source: source, Exe: exe, Profile: profile}
+	options := install.Options{Prober: prober(), Layout: layout, Source: source, Exe: exe, Profile: profile}
 
 	if _, err := install.Install(options); err != nil {
 		t.Fatalf("first Install: %v", err)
@@ -326,7 +393,7 @@ func TestForeignDestinationsRefusedThenForcedAndRestored(t *testing.T) {
 	}
 	before := treeHash(t, layout.Home)
 
-	_, err := install.Install(install.Options{Layout: layout, Source: source, Exe: exe, Now: fixedNow})
+	_, err := install.Install(install.Options{Prober: prober(), Layout: layout, Source: source, Exe: exe, Now: fixedNow})
 	var conflicts install.Conflicts
 	if !errors.As(err, &conflicts) {
 		t.Fatalf("Install error = %v, want install.Conflicts", err)
@@ -338,7 +405,7 @@ func TestForeignDestinationsRefusedThenForcedAndRestored(t *testing.T) {
 		t.Errorf("a refused install changed the tree")
 	}
 
-	if _, err := install.Install(install.Options{Layout: layout, Source: source, Exe: exe, Force: true, Now: fixedNow}); err != nil {
+	if _, err := install.Install(install.Options{Prober: prober(), Layout: layout, Source: source, Exe: exe, Force: true, Now: fixedNow}); err != nil {
 		t.Fatalf("forced Install: %v", err)
 	}
 	for path := range foreign {
@@ -376,7 +443,7 @@ func TestSymlinkedDestinationIsRefused(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	_, err := install.Install(install.Options{Layout: layout, Source: source, Exe: fakeExe(t)})
+	_, err := install.Install(install.Options{Prober: prober(), Layout: layout, Source: source, Exe: fakeExe(t)})
 	var problem *install.Problem
 	if !errors.As(err, &problem) {
 		t.Fatalf("Install error = %v, want *install.Problem", err)
@@ -433,7 +500,7 @@ func TestInterruptedInstallationIsRecovered(t *testing.T) {
 		t.Fatalf("record status = %q before the recovering install, want %q", status, install.StatusInstalling)
 	}
 
-	result, err := install.Install(install.Options{Layout: layout, Source: source, Exe: exe})
+	result, err := install.Install(install.Options{Prober: prober(), Layout: layout, Source: source, Exe: exe})
 	if err != nil {
 		t.Fatalf("recovering Install: %v", err)
 	}
@@ -459,7 +526,7 @@ func TestPartialInstallRollsBackItsWrites(t *testing.T) {
 	writeFile(t, layout.BinDir, "in the way\n")
 	before := treeHash(t, layout.Home)
 
-	_, err := install.Install(install.Options{Layout: layout, Source: source, Exe: fakeExe(t)})
+	_, err := install.Install(install.Options{Prober: prober(), Layout: layout, Source: source, Exe: fakeExe(t)})
 	if err == nil {
 		t.Fatal("Install succeeded, want a step failure")
 	}
@@ -504,7 +571,7 @@ func TestFailedReinstallKeepsThePreviousInstallation(t *testing.T) {
 	source := fixtureSource(t)
 	exe := fakeExe(t)
 
-	if _, err := install.Install(install.Options{Layout: layout, Source: source, Exe: exe}); err != nil {
+	if _, err := install.Install(install.Options{Prober: prober(), Layout: layout, Source: source, Exe: exe}); err != nil {
 		t.Fatalf("first Install: %v", err)
 	}
 	before := treeHash(t, layout.Home)
@@ -519,7 +586,7 @@ func TestFailedReinstallKeepsThePreviousInstallation(t *testing.T) {
 		}
 		return "", errors.New("the manager refused the reload")
 	}}
-	if _, err := install.Install(install.Options{Layout: layout, Source: source, Exe: exe, Activate: true, Manager: manager}); err == nil {
+	if _, err := install.Install(install.Options{Prober: prober(), Layout: layout, Source: source, Exe: exe, Activate: true, Manager: manager}); err == nil {
 		t.Fatal("reinstall with a failing manager succeeded")
 	}
 	if after := treeHash(t, layout.Home); !reflect.DeepEqual(before, after) {
@@ -541,14 +608,14 @@ func TestReinstallAfterSourceChangeReplacesOurFile(t *testing.T) {
 	source := fixtureSource(t)
 	exe := fakeExe(t)
 
-	if _, err := install.Install(install.Options{Layout: layout, Source: source, Exe: exe}); err != nil {
+	if _, err := install.Install(install.Options{Prober: prober(), Layout: layout, Source: source, Exe: exe}); err != nil {
 		t.Fatalf("first Install: %v", err)
 	}
 	stylesheet := filepath.Join(source.Generated, "mocha", "site.example.css")
 	const moved = "body { color: blue; }\n"
 	writeFile(t, stylesheet, moved)
 
-	result, err := install.Install(install.Options{Layout: layout, Source: source, Exe: exe})
+	result, err := install.Install(install.Options{Prober: prober(), Layout: layout, Source: source, Exe: exe})
 	if err != nil {
 		t.Fatalf("reinstall: %v", err)
 	}
@@ -578,14 +645,14 @@ func TestEditedInstalledFileIsRefusedWithoutForce(t *testing.T) {
 	source := fixtureSource(t)
 	exe := fakeExe(t)
 
-	if _, err := install.Install(install.Options{Layout: layout, Source: source, Exe: exe}); err != nil {
+	if _, err := install.Install(install.Options{Prober: prober(), Layout: layout, Source: source, Exe: exe}); err != nil {
 		t.Fatalf("first Install: %v", err)
 	}
 	installed := filepath.Join(layout.Paths.Data, install.GeneratedDir, "mocha", "site.example.css")
 	const edited = "the user edited this stylesheet\n"
 	writeFile(t, installed, edited)
 
-	_, err := install.Install(install.Options{Layout: layout, Source: source, Exe: exe})
+	_, err := install.Install(install.Options{Prober: prober(), Layout: layout, Source: source, Exe: exe})
 	var conflicts install.Conflicts
 	if !errors.As(err, &conflicts) {
 		t.Fatalf("reinstall error = %v, want install.Conflicts", err)
@@ -601,7 +668,7 @@ func TestEditedInstalledFileIsRefusedWithoutForce(t *testing.T) {
 		t.Errorf("refused reinstall touched the edit: %q, %v", raw, err)
 	}
 
-	if _, err := install.Install(install.Options{Layout: layout, Source: source, Exe: exe, Force: true, Now: fixedNow}); err != nil {
+	if _, err := install.Install(install.Options{Prober: prober(), Layout: layout, Source: source, Exe: exe, Force: true, Now: fixedNow}); err != nil {
 		t.Fatalf("forced reinstall: %v", err)
 	}
 	raw, err = os.ReadFile(installed)
@@ -620,7 +687,7 @@ func TestUninstallRemovesOnlyOwnedArtifacts(t *testing.T) {
 	exe := fakeExe(t)
 	installOnce := func() install.Result {
 		t.Helper()
-		result, err := install.Install(install.Options{Layout: layout, Source: fixtureSource(t), Exe: exe})
+		result, err := install.Install(install.Options{Layout: layout, Source: fixtureSource(t), Exe: exe, Prober: prober()})
 		if err != nil {
 			t.Fatalf("Install: %v", err)
 		}
@@ -674,7 +741,7 @@ func TestChangedFileSurvivesUninstall(t *testing.T) {
 	source := fixtureSource(t)
 	exe := fakeExe(t)
 
-	if _, err := install.Install(install.Options{Layout: layout, Source: source, Exe: exe}); err != nil {
+	if _, err := install.Install(install.Options{Prober: prober(), Layout: layout, Source: source, Exe: exe}); err != nil {
 		t.Fatalf("Install: %v", err)
 	}
 	target := filepath.Join(layout.Paths.Data, "flavors.json")

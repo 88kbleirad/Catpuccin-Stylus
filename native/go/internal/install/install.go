@@ -29,9 +29,12 @@ type Change struct {
 
 // Result is what a command did, and the record it left behind.
 type Result struct {
-	Action   string    `json:"action"`
-	Changes  []Change  `json:"changes"`
-	Manifest *Manifest `json:"manifest,omitempty"`
+	Action  string    `json:"action"`
+	Changes []Change  `json:"changes"`
+	// Sandbox is what this run measured about the platform, and therefore which sandbox
+	// the service unit it wrote carries (docs/native/security.md §4).
+	Sandbox  systemd.Sandbox `json:"sandbox"`
+	Manifest *Manifest       `json:"manifest,omitempty"`
 }
 
 // Options is one installation command: the layout it acts on, the source it installs
@@ -59,6 +62,9 @@ type Options struct {
 	Activate bool
 	Now      time.Time
 	Manager  *systemd.Manager
+	// Prober asks the user manager whether it can apply the file-system sandbox. It is a
+	// seam: the tests answer without starting a unit.
+	Prober *systemd.Prober
 	// Report is called for every change as it happens, so a long install is visible while
 	// it runs.
 	Report func(Change)
@@ -105,8 +111,16 @@ func Install(o Options) (Result, error) {
 		return out, problems
 	}
 
+	out.Sandbox = plan.Sandbox
+	if manifest.Sandbox.Set != plan.Sandbox.Set {
+		// Reported only when the record did not already carry this set: a reinstall on the
+		// same platform keeps the idempotent contract, and a platform that changed under an
+		// installation is exactly what a reader has to see.
+		run.report("sandbox", "systemd", sandboxNote(plan.Sandbox))
+	}
 	run.manifest = manifest
 	run.manifest.Status = StatusInstalling
+	run.manifest.Sandbox = plan.Sandbox
 	if !o.DryRun {
 		// The directories are entered before anything else is written. The record itself
 		// lives in one of them, so the first save would otherwise create that directory
@@ -253,6 +267,7 @@ type installPlan struct {
 	Activate  bool
 	ManagerOK bool
 	Manager   string
+	Sandbox   systemd.Sandbox
 	Profile   string
 	// ProfileNote explains a profile that was not found or not selected.
 	ProfileNote string
@@ -335,9 +350,15 @@ func planInstall(o Options) (*installPlan, error) {
 	}
 	plan.Link = linkSpec{Path: layout.HostLink, Target: App}
 
-	// The two units, rendered with this installation's own paths: the manager resolves
-	// specifiers from its own environment, so nothing may be left for it to guess.
-	rendered, err := renderUnits(o)
+	// The sandbox is measured before the unit is rendered: a platform whose user manager
+	// refuses or skips the file-system mounts must not be handed a unit that claims them.
+	plan.Sandbox = probeSandbox(o)
+	if plan.Sandbox.Set != systemd.SetFull {
+		// The record keeps the reason as well as the set: a reader of the installation has
+		// to see why the unit is weaker here, and that nothing else was dropped.
+		plan.Notes = append(plan.Notes, sandboxNote(plan.Sandbox))
+	}
+	rendered, err := renderUnits(o, plan.Sandbox.Set)
 	if err != nil {
 		return nil, err
 	}
@@ -370,7 +391,7 @@ type rendered struct{ socket, service string }
 // renderUnits substitutes the paths of this installation into the shipped templates and
 // refuses a template that no longer carries a placeholder, because the alternative is
 // installing a unit that would run somebody else's binary.
-func renderUnits(o Options) (rendered, error) {
+func renderUnits(o Options, sandbox systemd.Set) (rendered, error) {
 	layout := o.Layout
 	paths := systemd.Paths{
 		Binary:    layout.Binary,
@@ -403,7 +424,36 @@ func renderUnits(o Options) (rendered, error) {
 	if err != nil {
 		return rendered{}, fmt.Errorf("%s: %w", o.Source.ServiceUnit, err)
 	}
+	renderedService, err = systemd.ApplySandbox(renderedService, sandbox)
+	if err != nil {
+		return rendered{}, fmt.Errorf("%s: %w", o.Source.ServiceUnit, err)
+	}
 	return rendered{socket: renderedSocket, service: renderedService}, nil
+}
+
+// probeSandbox asks the user manager what it can apply. A dry run asks nothing of systemd,
+// so it records that this run did not measure the platform rather than claiming a set.
+func probeSandbox(o Options) systemd.Sandbox {
+	if o.DryRun {
+		return systemd.Sandbox{Set: systemd.SetFull, Reason: "dry run: the platform was not measured"}
+	}
+	// The probe names the installation's home, and not the state directory the shipped unit
+	// writes into: that directory is created by this installation later, and a ReadWritePaths=
+	// target that does not exist yet makes systemd refuse the unit (exit status 226,
+	// EXIT_NAMESPACE) for a reason that has nothing to do with the platform — a target under
+	// /tmp is the same trap once PrivateTmp=yes has replaced /tmp with an empty tmpfs
+	// (measured, docs/native/evidence/phase-24/local-probe.txt).
+	return o.Prober.Sandbox(o.Layout.Home)
+}
+
+// sandboxNote is the line a reader and an uninstall need: which half of the sandbox this
+// installation carries, and why the other half is missing when it is.
+func sandboxNote(sandbox systemd.Sandbox) string {
+	if sandbox.Set == systemd.SetFull {
+		return "full: the file-system mounts apply on this platform (PrivateTmp, ProtectSystem, ProtectHome, the kernel protections)"
+	}
+	return "privileges only: this platform's user manager cannot apply the file-system sandbox (" + sandbox.Reason +
+		"); the unit keeps NoNewPrivileges, RestrictNamespaces, MemoryDenyWriteExecute, SystemCallFilter and UMask"
 }
 
 // firefoxManifest is the native messaging manifest, with an absolute path to the host
@@ -544,6 +594,9 @@ func (o Options) withDefaults() Options {
 	}
 	if o.Manager == nil {
 		o.Manager = systemd.New()
+	}
+	if o.Prober == nil {
+		o.Prober = systemd.NewProber()
 	}
 	return o
 }

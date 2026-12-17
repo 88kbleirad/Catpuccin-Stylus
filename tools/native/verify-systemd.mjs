@@ -86,19 +86,11 @@ section("1. the shipped unit templates");
   for (const [label, text, needle] of required) expectTrue(label, text.includes(needle), `missing ${needle}`);
 
   // The hardening directives the daemon was designed for: a policy-only process needs
-  // none of what the table takes away (docs/native/security.md §4).
+  // none of what the table takes away (docs/native/security.md §4). These are the ones a
+  // user manager applies on every platform the channel supports.
   const hardening = [
     "NoNewPrivileges=yes",
-    "CapabilityBoundingSet=",
-    "AmbientCapabilities=",
     "RestrictAddressFamilies=AF_UNIX",
-    "PrivateTmp=yes",
-    "ProtectSystem=strict",
-    "ProtectHome=read-only",
-    "ReadWritePaths=%S/catpuccin-stylus",
-    "ProtectKernelTunables=yes",
-    "ProtectKernelModules=yes",
-    "ProtectControlGroups=yes",
     "RestrictNamespaces=yes",
     "RestrictRealtime=yes",
     "RestrictSUIDSGID=yes",
@@ -109,6 +101,34 @@ section("1. the shipped unit templates");
     "UMask=0077",
   ];
   for (const directive of hardening) expectTrue(`hardening: ${directive}`, serviceUnit.includes(directive));
+
+  // A user service starts with CapPrm and CapEff already 0 (measured, docs/native/security.md
+  // §4), so a capability directive can take nothing away from it — while on a platform that
+  // restricts unprivileged user namespaces it is fatal (exit status 218, CAPABILITIES), which
+  // is what Phase 23 found in remote CI.
+  const settings = serviceUnit.split("\n").map((line) => line.trim());
+  for (const gone of ["CapabilityBoundingSet=", "AmbientCapabilities="])
+    expectTrue(`no capability directive: ${gone}`, !settings.includes(gone));
+
+  // The file-system half is delimited, because the installer drops it where the platform's
+  // user manager refuses or silently skips those mounts: a unit that keeps the directives
+  // outside the markers would claim a sandbox nobody measured.
+  const open = serviceUnit.indexOf("# sandbox:filesystem");
+  const close = serviceUnit.indexOf("# sandbox:end");
+  expectTrue("the file-system sandbox is marked for the installer", open > 0 && close > open);
+  const marked = serviceUnit.slice(open, close);
+  for (const directive of [
+    "PrivateTmp=yes",
+    "ProtectSystem=strict",
+    "ProtectHome=read-only",
+    "ReadWritePaths=%S/catpuccin-stylus",
+    "ProtectKernelTunables=yes",
+    "ProtectKernelModules=yes",
+    "ProtectControlGroups=yes",
+    "ProtectClock=yes",
+  ]) {
+    expectTrue(`marked file-system directive: ${directive}`, marked.includes(directive));
+  }
 
   // A substituted copy is what the manager would read; verify speaks about nothing but
   // the unit then, except that this environment has no `man` to render Documentation=.

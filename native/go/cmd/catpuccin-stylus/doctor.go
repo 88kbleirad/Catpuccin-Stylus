@@ -139,7 +139,9 @@ func runDoctor(args []string, stdout, stderr io.Writer) int {
 	checks = append(checks, checkStateFile(paths.State))
 	checks = append(checks, checkStylesheets(filepath.Join(paths.Data, install.GeneratedDir), manifest))
 
-	// 5. the user manager and the two units it was asked to load.
+	// 5. the user manager and the two units it was asked to load, and which sandbox those
+	// units carry on this machine.
+	checks = append(checks, checkSandbox(layout))
 	checks = append(checks, checkSystemd()...)
 
 	// 6. the control socket on disk.
@@ -279,6 +281,29 @@ func checkDirectory(name, path, hint string) check {
 		return check{name, statusWarn, fmt.Sprintf("%s has mode %o, expected 700; chmod 700 %s", path, mode, path)}
 	}
 	return check{name, statusOK, fmt.Sprintf("%s (0700)", path)}
+}
+
+// checkSandbox reports which half of the sandbox the installed service unit carries. It
+// reads the unit rather than the record, because the unit is what the manager applies: an
+// installation whose platform could not apply the file-system mounts says so here, and a
+// unit that names them is one systemd will either apply or refuse — silently doing neither
+// is the failure Phase 23 found (docs/native/security.md §4).
+func checkSandbox(layout install.Layout) check {
+	raw, err := os.ReadFile(layout.ServiceUnit)
+	if err != nil {
+		return check{"sandbox", statusUnverified,
+			fmt.Sprintf("no installed service unit to read at %s: %v; run `catpuccin-stylus install`", layout.ServiceUnit, err)}
+	}
+	unit := string(raw)
+	switch {
+	case strings.Contains(unit, "PrivateTmp=yes"):
+		return check{"sandbox", statusOK, "the file-system sandbox is installed (PrivateTmp, ProtectSystem, ProtectHome, the kernel protections) beside the privilege and seccomp restrictions"}
+	case strings.Contains(unit, "NoNewPrivileges=yes"):
+		return check{"sandbox", statusWarn,
+			"this platform's user manager cannot apply the file-system mounts, so the unit carries the privilege and seccomp restrictions only; `catpuccin-stylus install` records what it measured"}
+	default:
+		return check{"sandbox", statusWarn, "the installed service unit carries no sandbox directives this build knows; reinstall with `catpuccin-stylus install`"}
+	}
 }
 
 // checkStylesheets counts the compiled data and, when an installation recorded it, verifies

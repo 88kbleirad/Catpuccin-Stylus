@@ -23,6 +23,7 @@ import (
 	"strings"
 
 	"github.com/88kbleirad/Catpuccin-Stylus/native/internal/state"
+	"github.com/88kbleirad/Catpuccin-Stylus/native/internal/systemd"
 )
 
 // The names this package owns. They are the interface with Firefox (the host name and the
@@ -154,6 +155,9 @@ type Manifest struct {
 
 	Entries []Owned `json:"entries"`
 
+	// Sandbox is the sandbox the installed service unit actually carries, measured when it
+	// was written (docs/native/security.md §4).
+	Sandbox systemd.Sandbox `json:"sandbox"`
 	Systemd SystemdRecord `json:"systemd"`
 	Firefox FirefoxRecord `json:"firefox"`
 	Chrome  *ChromeRecord `json:"chrome,omitempty"`
