@@ -192,12 +192,21 @@ keeping from it:
 | commit | runs | jobs | evidence lines |
 | --- | --- | --- | --- |
 | `2bd545ef` | CI [50030765536](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50030765536) — attempt 1 ✗, attempt 2 ✓ | attempt 1: `static gates` ✓, `browser gates` ✓, `native runtime and Firefox` ✗; attempt 2: all three ✓ | `INSTALLED_HOST_SANDBOX {"set":"privileges","observed":"","exit":218,"reason":"Main processes terminated with: code=exited, status=218/CAPABILITIES"}`, `REACHABLE_LIFECYCLE PASS — 406 assertions`, `INSTALLED_FULL_CHAIN PASS`, `theme gate OK — 15 painted surface(s)`, `live production coverage OK — 31 assertions`, `chrome gate OK — 125 assertions` |
+| `ba53f4c1` | CI [50043733781](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50043733781) ✓, candidate [50043733339](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50043733339) ✓ | all six jobs ✓ | `INSTALLED_HOST_SANDBOX {"set":"privileges","observed":"","exit":218,"reason":"Main processes terminated with: code=exited, status=218/CAPABILITIES"}`, `REACHABLE_LIFECYCLE PASS — 406 assertions`, `INSTALLED_FULL_CHAIN PASS`, `INSTALLED_SYSTEMD_CLEANUP PASS: {"transientUnit":"catpuccin-installed-6239-1797507470148.service","transientLoadState":"not-found","privateTreeRemoved":true}`, `css gate OK — 105 assertion(s)`, `theme gate OK — 15 painted surface(s)`, `rapid-switch gate OK — 32 assertion(s)`, `live production coverage OK — 31 assertions`, `permission UI gate OK — 22 assertions`, `chrome gate OK — 125 assertions`, `verify-profiles OK — 28 assertion(s)`, `"reproducible": true` |
 
-Attempt 1 failed in `native/poc/verify-coverage.mjs`, not in a sandbox gate: the browser's
-debug bridge went away under it (`connect ENOENT …/run/bridge.sock`) after the GitHub page
-it sampled came back without its own content. The runner keeps neither Firefox's nor the
-host's stderr, so the cause is not established; the job was re-run on the same commit and
-is green — attempt 2 reaches the end of that gate (`live production coverage OK — 31
-assertions`) — which is the evidence that the commit is not the cause. The Phase 24 report
-records what the artifact shows and the gate property it exposed
-([§6.1](../phase-24/report.md)).
+Attempt 1 failed in `native/poc/verify-coverage.mjs`, not in a sandbox gate: the bridge the
+gates talk to — the native host's socket — went away under it (`connect ENOENT
+…/run/bridge.sock`). The runner keeps neither Firefox's nor the host's stderr, so the cause
+is not established; the job was re-run on the same commit and is green — attempt 2 reaches
+the end of that gate (`live production coverage OK — 31 assertions`) — which is the
+evidence that the commit is not the cause.
+
+Two defects that run exposed are fixed in `ba53f4c1`, and both are about what a failure
+reports rather than about the loss itself: the gate's `finally` threw its own
+`connect ENOENT` over the step that had lost the bridge, and the artifact's `runner.txt`
+carried web-ext's start-up lines with nothing from the browser. What the failing attempt's
+artifact does and does not show — including the correction of an earlier revision of this
+paragraph, which read the synthetic example.com fixture's values as a GitHub page that had
+not rendered its own content — is in the Phase 24 report
+[§6.1](../phase-24/report.md), and the fix, with its local reproductions, is
+[§6.2](../phase-24/report.md).

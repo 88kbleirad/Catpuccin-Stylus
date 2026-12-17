@@ -178,7 +178,11 @@ What the artifact shows, and what it does not — re-read against the artifact i
   socket error and a stack pointing at the gate's own `finally` (line 176) — 60.07 s after
   its last `ok` line, which is two 30 s `wait` windows: the body's `settled()` timed out on
   the dead bridge, and the `finally`'s `settled()` then replaced that error with the same
-  message. Both defects are fixed in §6.2.
+  message. Both defects are fixed in `ba53f4c1` (§6.2), whose CI run
+  [50043733781](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50043733781) and
+  candidate run
+  [50043733339](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50043733339) are
+  green, all six jobs.
 * a correction to an earlier revision of this record: the values it quoted as *"a GitHub page
   that had not rendered its own content"* — `svg 12×12`, `system-ui, sans-serif` — are the
   **synthetic** `#coverage-media` fixture the gate builds on example.com, printed by the line
