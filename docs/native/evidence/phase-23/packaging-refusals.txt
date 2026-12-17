@@ -1,0 +1,11 @@
+
+$ node tools/native/package-release.mjs --out /tmp/pkg-e --signed-xpi /tmp/fake-signed.xpi --signed-evidence /tmp/ev-fake.json
+case: acceptance plumbing (synthetic artifact + evidence whose shape matches a real passing run)
+exit: 0
+archive members:
+  share/catpuccin-stylus/extension/catpuccin-stylus-native-0.2.0-signed.xpi
+  share/catpuccin-stylus/extension/catpuccin-stylus-native-0.2.0-unsigned.xpi
+inventory:
+{"name":"catpuccin-stylus-native-0.2.0-unsigned.xpi","size":13225,"sha256":"04964b5040e1e69e32e7b3de80e6c1a8beaa567caccf06c27062a58aa5653b1a","signed":false,"extensionId":"catpuccin-stylus@local"}
+{"name":"catpuccin-stylus-native-0.2.0-signed.xpi","size":13362,"sha256":"b2b496f4935c8a8e741b700cc783ee2bf5b8906cba78780aaa982fe7bafdc8c0","signed":true,"signedState":2,"signatureBlock":"META-INF/mozilla.rsa","evidence":"/tmp/ev-fake.json","extensionId":"catpuccin-stylus@local","reproducibleCandidate":{"name":"catpuccin-stylus-native-0.2.0-unsigned.xpi","sha256":"04964b5040e1e69e32e7b3de80e6c1a8beaa567caccf06c27062a58aa5653b1a"}}
+note: the inventory distinguishes the Mozilla-signed artifact (signed: true, signatureBlock, evidence, reproducibleCandidate) from the reproducible unsigned build. The synthetic artifact used here proves the plumbing only; a real run needs an AMO signature and the browser's signedState 2.

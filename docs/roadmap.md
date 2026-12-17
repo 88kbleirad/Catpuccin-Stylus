@@ -3,6 +3,220 @@
 One phase at a time; each phase ends with `npm run build && npm run check` plus
 evidence, and AGENTS.md requires a Vietnamese phase report.
 
+## Phase 23 — final compliance, signing and remote CI (partial)
+
+The Phase 21 review's open questions are closed as far as they can be without an account or
+an authorization. [The compliance audit](native/evidence/phase-23/compliance.md) reads the
+artifact against the current published rules — MDN's `browser_specific_settings`, the
+Extension Workshop built-in-consent article, Add-on Policies §6 (including its
+native-messaging clause) and the pinned addons-linter rule — and shows that the port
+reaches exactly three fixed refusal categories, that no frame echoes a value from an input,
+that no packaged file opens a network transport, and that `required: ["none"]` is accurate,
+so the Firefox 139-and-earlier consent clause has no subject. Both whitelisted linter
+warnings are explained, and Firefox 128 with the declaration present is measured, not
+assumed.
+
+The signed path is implemented and every part of it that does not need an AMO artifact is
+verified: `native:signature` proves the browser's own installer refuses the reproducible
+unsigned candidate on Firefox 162.0 and 128.0esr (so a permanent install is evidence of a
+real signature, not of a bypass); `verify-installed.mjs` gains a permanent install mode that
+asserts `signedState: 2`, non-temporary installation and payload equality with the
+reproducible candidate, repeating the control first; `package-release.mjs` gains
+`--signed-xpi/--signed-evidence` and records a Mozilla artifact as `signed: true` while
+keeping the unsigned hash as provenance. Push, PR, AMO submission, signing and the signed
+installation gate stay **BLOCKED** on operator authorization and credentials, and the whole
+procedure is written out in [the Phase 23 plan](native/evidence/phase-23/plan.md). No
+product file changed in this phase.
+
+## Phase 22 — the data-collection declaration and the minimized protocol (done)
+
+The Phase 21 [compliance review](native/evidence/phase-21/compliance.md) and
+[protocol necessity audit](native/evidence/phase-21/protocol-necessity.md) left one
+question open: what the extension sends the native host, and whether a truthful AMO
+declaration can be made while Firefox 128 stays supported. Option C was implemented
+([decision 0008](native/decisions/0008-protocol-minimization.md)): `hello` is a bare
+notification, `css-for` — the last request that named a tab's flavour and domain — is
+removed (the removal bytes come from the session journal written before every insert, and a
+record without them keeps the existing reload-request orphan path), and a refusal carries a
+fixed category instead of interpolated text. The only frames that cross are `{type}`,
+`{type, request}` and `{type, request, reason}`; both `verify-routing` (loading the production
+file alone) and `verify-production-extension` assert that against the artifact.
+
+The daemon's exclusion list now travels the other way inside `inject-css` as the whole list,
+and the extension replaces its copy with it: the host's mirror and `syncExclusions` are
+deleted, yet a domain the daemon stopped excluding still disappears from a profile that held
+it, which the Go test and the routing gate both assert. The manifest declares
+`"data_collection_permissions": {"required": ["none"]}` with `strict_min_version` 128.0, and
+`native/release/config.json` carries both so packaging and verification refuse a drift. The
+development pin moved to web-ext 10.10.0, because addons-linter 7.x rejected the declaration
+as reserved and 10.x parses it; the only lint diagnostics allowed are the two
+version-mismatch warnings a 128.0 minimum produces for a key that exists from 140.
+
+Gates: `go test ./...` and `go vet` (default and `production`); `verify-host` 70,
+`verify-routing` 985, `verify-production-extension`, `verify-protocol` 146,
+`verify-systemd` 64, `verify-install` 152; the browser suite in one session on Firefox 162
+(css 105, theme 15, rapid-switch 32, coverage 31, permissions 22, chrome 125, profiles 28);
+the archive installed gate with the new candidate on Firefox 162 and 128.0esr (391
+assertions each, full chain and cleanup); `native:package` plus
+`native:release-check -- --reproduce` (`reproducible: true`). Evidence:
+[`docs/native/evidence/phase-22/`](native/evidence/phase-22/report.md). Signed installation
+and AMO submission remain **BLOCKED** on an operator authorization; remote CI was not run.
+
+## Phase 19 — Linux installer, uninstaller and `doctor` (done)
+
+The native side stopped being a checkout. `catpuccin-stylus install` resolves the XDG
+layout with the daemon's own resolution (`state.ResolvePaths` plus `$XDG_BIN_HOME`),
+writes the executable and the `catpuccin-stylus-host` symlink the native messaging
+manifest points at (the name is what makes the one binary answer as the host), installs
+`flavors.json`, `routing.json`, `generic.json` and every compiled stylesheet under
+`$XDG_DATA_HOME`, renders the two shipped unit templates with absolute paths — refusing a
+`%h`/`%S`/`%t` left outside a comment, or a service unit whose `ExecStart` no longer says
+`daemon --systemd` — registers the host manifest with exactly one allowed extension id,
+and drives `chrome install` for the browser's own interface rather than reimplementing
+it. Every artifact is entered in `<data>/catpuccin-stylus/install.json` *before* it is
+created, so an interrupted run is recovered by the next `install`; a destination the
+record does not own is a refusal until `--force`, and the file it replaces is kept as
+`<path>.catppuccin-backup-<stamp>Z` and restored by `uninstall`; a symlink inside the
+installation's own bases is never followed; a reinstall after a build replaces the files
+it wrote and refuses one the user has edited since. A failed first installation leaves
+nothing at all, and a failed reinstall gives back the installation it found. `--home DIR`
+pins `HOME` and all four XDG bases into one directory and never asks the machine's user
+manager for anything unless `--systemd` says so; where no manager is reachable, the units
+are installed, the record says they are not active, and `doctor` says **not verified**
+rather than pretending.
+
+`catpuccin-stylus uninstall` reverses that record — newest step first, directories
+deepest first, each file checked against its recorded SHA256 — stops and disables the
+socket before its unit files go, keeps `state.json` and `config.json` because they are
+the user's (`--purge` is the explicit authorization), and keeps a file that changed since
+the installation with a line saying why. `doctor` now speaks `PASS`/`WARN`/`FAIL`/
+`NOT VERIFIED` across the executable, the vocabulary, the record, the XDG paths and their
+modes, the manager and both units, the socket, IPC protocol compatibility, the recorded
+hashes of every installed data file, the host manifest's `path` and `allowed_extensions`,
+the profiles' sheet and preference, the resolved font, and the extension's connection —
+which it never reports as verified, because the daemon counts subscribers but cannot see
+which process a subscriber is. Decisions:
+[native 0007](native/decisions/0007-installation.md).
+
+Gates: the new `tools/native/verify-install.mjs` **152 assertions** (`npm run native:install`,
+inside `npm run native:check`) — a clean sandbox, a `--dry-run` that leaves the tree unchanged,
+the installation and its record, the installed units verified with `systemd-analyze`, the
+installed binary and host link speaking the extension's own frames, socket activation
+driven by the installed unit's own `ExecStart` with all four flavours switched over the
+socket, state persistence across a daemon restart, idempotence, a refusal that changes
+nothing, `--force` with backup and restore, an uninstall that leaves only what was there
+before, a failed install that rolls itself back, and the harness's own cleanup on a
+successful and on a failing run — plus the Go tests (13 in `internal/install`, 9 in
+`internal/systemd`), `npm run native:check` (protocol 146 assertions, systemd 64, host 45)
+and the Phase 13–18 live gates unchanged (105 + 15 + 32 + 119 assertions). Evidence:
+`docs/native/evidence/phase-19/`.
+
+## Phase 18 — `userChrome.css`, the brief's R13 (done)
+
+The one surface a WebExtension cannot reach — the browser's own interface — is now a file
+the installer owns. `native/go/internal/chrome/userChrome.css` is flavour-agnostic by
+construction: it redefines the radius tokens the chrome declares about itself (the whole
+`*radius*` inventory minus the two circle tokens, so a status dot stays a circle) and puts
+the collection's machine-text stack — the list `src/lib/typography.less` declares — on the
+surfaces the chrome draws text in. It declares no colour: the palette stays with the
+`theme` API, so a flavour chosen at runtime still needs no restart, which the gate
+re-measures per flavour with the sheet installed. Every declaration carries `!important`,
+and the gate proves why with a *control profile*: the same sheet with every `!important`
+stripped squares nothing (26 of the 36 radius tokens the chrome declares keep the browser's
+value, `--tab-border-radius` among them) and leaves the document root's font with the
+browser. Measurements: `docs/native/evidence/phase-18/measurements.txt`.
+
+`catpuccin-stylus chrome profiles|status|install|rollback|print` discovers profiles from
+`profiles.ini` (three Linux roots, `[Install…]` is not a profile, an absent directory is
+reported as such), plans before it writes so `--dry-run` and the real run print the same
+list, refuses to replace a `userChrome.css` it did not write unless `--force` (keeping that
+file byte for byte under `userChrome.css.catppuccin-backup-<timestamp>Z`), records what it
+did in `chrome/.catppuccin-stylus.json`, is idempotent, and undoes exactly that on
+`rollback` — including the `user.js` it created. The preference Firefox needs goes into a
+delimited block of the profile's `user.js` rather than into `prefs.js`, which Firefox
+rewrites at shutdown; `doctor` now reports whether a profile carries the sheet and the
+preference. Decisions: [native 0006](native/decisions/0006-userchrome.md).
+
+Gates: the new `native/poc/verify-chrome.mjs` **119 assertions** (`npm run native:chrome`,
+inside `npm run native:firefox`), the Phase 13–17 gates re-run with the sheet installed in
+the profile every live gate uses (`verify-css` 105, `verify-theme` 15, `verify-rapid-switch`
+32), `tools/native/verify-profiles.mjs` 24, and `npm run native:check` (Go tests, the
+protocol gate, the systemd gate, the host gate's 45 assertions). Evidence:
+`docs/native/evidence/phase-18/`.
+
+## Phase 17 — Extension productionization (done)
+
+The browser side is Manifest V3: the background is the **event page** Firefox actually
+runs (`extensions.backgroundServiceWorker.enabled` is false and locked in this build, and
+the manifest validator refuses a service worker on its own —
+[decision 0005](native/decisions/0005-extension-mv3.md)), `tabs.insertCSS`/`executeScript`
+became `scripting.insertCSS`/`removeCSS`/`executeScript` with `origin: "USER"` (the user
+origin is what keeps a page's own `!important` rule losing — the assertion the Phase 13
+gate was written around), and the host permissions moved to `host_permissions`.
+
+Because an event page can be terminated while its stylesheets stay in the pages, the sheet
+now carries its own identity in a `:root` custom property and the extension reads it back
+after a restart: it **adopts** what the page has instead of inserting a second copy, and it
+removes a sheet it did not insert by asking the host for the compiled bytes (`css-for`,
+which made the host echo request ids on its replies). A burst of switches is debounced per
+tab; a pass that runs with no payload at all — the gap between a suspension and the host's
+re-push — does nothing rather than untheming the page; a push that arrives while a tab's
+repaint is running joins it, so a burst ends on the
+last state and costs at most one `insertCSS` per switch — twelve switches measured 7 to 12
+insertions per tab across repeated runs of the same burst; the payload's policy
+(`experimentalAdapters`, `genericFallback`) is enforced in the extension as well as in the
+host, including the rule that refuses the generic fallback on a domain the routing table
+covers; and a failure is visible — a badge with the flavour's own red, and a status page
+(`status.html`, opened from the toolbar) that renders the whole report.
+
+Gates: `native/poc/verify-css.mjs` 105, `verify-theme.mjs` 15, the new
+`native/poc/verify-rapid-switch.mjs` 32 (a twelve-switch burst, a simulated suspension,
+the policy probes, the error surface), `tools/native/verify-profiles.mjs` 24, plus
+`npm run native:check` (45 assertions in the host gate). Evidence:
+`docs/native/evidence/phase-17/`.
+
+## Phase 16 — Native messaging host parity and cutover (done)
+
+The Firefox-spawned host is now the same Go binary, dispatched by its own name
+(`catpuccin-stylus-host`), with stdout reserved for frames, an ordered work queue so the
+reader can always deliver the reply a command is waiting for, and a drain on EOF. It owns
+nothing: the extension's `set-theme`/exclusion messages become daemon calls, the daemon's
+events drive the pushes (exclusions, then the compiled stylesheets, then the chrome), and
+the broadcast policy filters `experimental` adapters and the generic fallback here rather
+than in the browser. The Phase 13 gates run unchanged against Firefox 162.0 — 15 painted
+chrome surfaces and 90 website assertions — and two profiles share one revision, survive a
+daemon restart and converge (`docs/native/evidence/phase-16/`). Decisions:
+[native 0004](native/decisions/0004-native-host.md).
+
+## Phase 15 — Production Linux daemon and IPC (done)
+
+The Phase 14 architecture, implemented: one static Go binary in `native/go/` with the
+daemon, the terminal client, the IPC client library, the state store, the versioned
+protocol and the diagnostics; `native/systemd/` carries the socket and service
+templates (`SocketMode=0600`, `DirectoryMode=0700`, `RemoveOnStop=yes`, `Type=notify`,
+`Restart=no`, and the sandbox directives); logging is a journald stream with the syslog
+priority in each line. `npm run native:check` runs 47 Go tests, a 145-assertion protocol
+gate over the real binary and CLI, and a 64-assertion systemd gate that creates a
+transient unit pair instead of installing anything. The Phase 14 prototype stays frozen
+under `native/exp/` as the source of the phase-14 evidence. Decisions:
+[native 0003](native/decisions/0003-native-runtime.md); evidence:
+`docs/native/evidence/phase-15/`.
+
+## Phase 14 — Linux native architecture (done)
+
+The production architecture behind the Phase 13 bridge: a per-user daemon behind a
+systemd user *socket* unit (`catpuccin-stylus.socket`) owns the state file and the
+fan-out, a thin Firefox-spawned host translates native-messaging frames, and the
+extension keeps the chrome and per-tab work it proved. `docs/native/architecture.md`
+holds the option comparison, `ipc-protocol.md` the versioned contract,
+`state-management.md` the single source of truth and its atomic write, `security.md`
+the boundaries, `lifecycle.md` every start/stop/reconnect path,
+[decision 0002](native/decisions/0002-native-architecture.md) the decision, and
+[native/implementation-plan.md](native/implementation-plan.md) the plan for Phases
+15–21 plus the distribution design. Three experiments under `native/exp/` (109
+assertions, `npm run native:check`) establish the claims; the CSS engine, the
+adapters and the Phase 13 browser gates are untouched.
+
 ## Phase 0 — baseline audit (done)
 
 `docs/audit/baseline.md`, `style-inventory.json`, `risk-register.md`,

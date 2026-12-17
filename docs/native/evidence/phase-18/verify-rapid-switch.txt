@@ -1,0 +1,38 @@
+burst of 12 switches
+  github.com: 1 record(s), 12 insertCSS call(s)
+  ok github.com carries one record                  1
+  ok github.com inserted at most once per switch    12 <= 12
+  ok github.com record names the last flavour       frappe
+  ok github.com is painted in the last flavour      rgb(48, 52, 70)
+  example.com: 1 record(s), 12 insertCSS call(s)
+  ok example.com carries one record                 1
+  ok example.com inserted at most once per switch   12 <= 12
+  ok example.com record names the last flavour      frappe
+  ok example.com is painted in the last flavour     rgb(48, 52, 70)
+  ok github.com returns to its own paint            rgb(255, 255, 255)
+  ok the restart clears the record map              0
+  ok and the extension knows it has to re-derive    true
+  ok no record survives the restart                 0
+  ok the adopted record carries the identity the page reported frappe/github.com/7ea7d903
+  ok the page reported it, so nothing was inserted  0
+  ok the record came from the page, not from an insert adopted=true
+  ok the marker in the page is that identity        frappe/github.com/7ea7d903
+  ok one record after the switch                    1
+  ok and no earlier sheet is left behind            rgb(255, 255, 255)
+  ok an experimental adapter a denying policy sent is refused the policy keeps example.com out
+  ok the page is not painted by it                  rgba(0, 0, 0, 0)
+  ok the generic fallback is refused on a covered domain a dedicated adapter covers example.com, so the generic fallback is refused
+  ok and the covered page keeps its own paint       rgba(0, 0, 0, 0)
+  ok genericFallback=off is enforced here           the policy keeps the generic fallback out
+  ok no error is outstanding                        
+  ok there is a tab the extension cannot touch      tab 1
+  ok the failure is refused with a reason           error
+  ok the badge says so                              !
+  ok and the reason is kept for the status page     Missing host permission for the tab
+  ok the status page opens at the extension's own URL moz-extension://41ce4d77-f374-46e2-a383-373f941dbe88/status.html
+  ok it rendered the report it asked the background for Catppuccin Stylus — macchiato — needs attention
+  -- the browser refuses to inject into an extension page (Missing host permission for the tab); its title is the readable surface
+  ok the next push clears both the badge and the reason null
+  ok the page follows the report without a reload   Catppuccin Stylus — macchiato
+
+rapid-switch gate OK — 32 assertion(s)

@@ -1,0 +1,1840 @@
+
+:root,
+html {
+  color-scheme: light !important;
+}
+:root {
+  /* Gmail logo */
+  /* Tooltips */
+  /* Buttons */
+  /* Solid primary */
+  /* Transparent primary */
+  /* Transparent secondary */
+  /* Header and sidebars */
+  /* Header icons */
+  /* Search mail input */
+  /* Search mail input on focus */
+  /* Active search / filter modal */
+  /* Pill filters */
+  /* Advanced search/filters modal */
+  /* Sidebar selected item */
+  /* Icons */
+  /* Compose email button */
+  /* Top section of inbox */
+  /* Inbox categories */
+  /* Icons */
+  /* Currently selected category */
+  /* Inbox categories hover */
+  /* Email count / pagination */
+  /* Inbox footer */
+  /* Storage progress bar */
+  /* External link icon */
+  /* Read emails */
+  /* Read email text */
+  /* Important icon filled, star icon filled */
+  /* Read email dates */
+  /* Read email summary truncated */
+  /* Selected unread emails */
+  /* Unsubscribe button */
+  /* Draft text */
+  /* No drafts message, trash 30 days message */
+  /* Your social/promotions/updates tab is empty */
+  /* You could lose access banner */
+  /* Attachments chips */
+  /* Floating menu */
+  /* Modal search input */
+  /* Magnifying glass icon */
+  /* Edit label modal */
+  /* Toast notifications */
+  /* Close icon */
+  /* Compose mail window */
+  /* Top header bar */
+  /* Bottom toolbar icons */
+  /* Floating toolbar (expanded window) */
+  /* Send button */
+  /* Contact autofill */
+  --pkw-background: #e6e9ef;
+  --pkw-outline: #ccd0da;
+  --pkw-outline-variant: #ccd0da;
+  --pkw-on-surface-variant: #4c4f69;
+  /* Contact chip */
+  /* Settings */
+  /* Navigation header */
+  /* Main panel */
+  /* Labels page */
+  /* Confirm popup modal */
+}
+:root ::selection {
+  background-color: rgba(136, 57, 239, 0.3);
+}
+:root input::placeholder,
+:root textarea::placeholder {
+  color: #6c6f85 !important;
+}
+:root input,
+:root textarea {
+  caret-color: #4c4f69;
+}
+:root #input-styling input,
+:root #input-styling select,
+:root #input-styling button {
+  background-color: #e6e9ef;
+  color: #4c4f69;
+  border-color: #ccd0da;
+  border-style: solid;
+  border-width: 1px;
+  box-shadow: none;
+}
+:root * {
+  text-shadow: none !important;
+}
+:root [src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/logo_gmail_lockup_default_1x_r5.png"],
+:root [src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/logo_gmail_lockup_dark_1x_r5.png"] {
+  height: unset !important;
+  width: unset !important;
+  content: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2217.727%2014.319%2030%2022.5%22%20width%3D%2230%22%20height%3D%2222.5%22%3E%3Cpath%20fill%3D%22%2389b4fa%22%20d%3D%22M19.773%2036.819h4.773V25.227l-6.819-5.114v14.659a2.044%202.044%200%200%200%202.045%202.045%22/%3E%3Cpath%20fill%3D%22%23a6e3a1%22%20d%3D%22M40.909%2036.819h4.773a2.044%202.044%200%200%200%202.045-2.045v-14.66l-6.819%205.114%22/%3E%3Cpath%20fill%3D%22%23f9e2af%22%20d%3D%22M40.909%2016.364v8.864l6.819-5.114v-2.727c0-2.529-2.888-3.971-4.909-2.455%22/%3E%3Cpath%20fill%3D%22%23f38ba8%22%20d%3D%22M24.545%2025.227v-8.863l8.181%206.136%208.181-6.136v8.864l-8.181%206.136m-15-13.977v2.727l6.819%205.114v-8.864l-1.909-1.431c-2.025-1.517-4.91-.075-4.91%202.455%22/%3E%3C/svg%3E");
+}
+:root .T-ays-iP,
+:root .gb_Ac {
+  background-color: #dce0e8;
+  color: #4c4f69;
+}
+:root .T-I-atl {
+  background-color: #8839ef;
+  color: #dce0e8;
+}
+:root .l0,
+:root div.b8 .a8k,
+:root .bAo > .ad {
+  color: #8839ef;
+}
+:root .l0::before,
+:root div.b8 .a8k::before,
+:root .bAo > .ad::before {
+  background-color: #8839ef;
+}
+:root .bs0 > .acM,
+:root .bti > .btg,
+:root .a8Y > .T-I-ax7 {
+  color: #4c4f69;
+  /* Disabled */
+}
+:root .bs0 > .acM.acN,
+:root .bti > .btg.acN,
+:root .a8Y > .T-I-ax7.acN {
+  color: #6c6f85;
+}
+:root .bs0 > .acM:hover::before,
+:root .bti > .btg:hover::before,
+:root .a8Y > .T-I-ax7:hover::before {
+  background-color: #7c7f93;
+}
+:root .w-asV,
+:root .bkL,
+:root .bhZ.bym,
+:root .bhZ.bjB,
+:root .bhZ.bym.baA {
+  background-color: #e6e9ef;
+}
+:root .gb_Kc svg,
+:root .gb_Pc.gb_Uc svg,
+:root .gb_Lc .gb_rd .gb_sd,
+:root .gb_Lc .gb_rd .gb_Kc,
+:root .gb_Lc .gb_rd .gb_ud,
+:root .gb_Pc.gb_Uc .gb_sd {
+  color: #4c4f69;
+}
+:root .gb_Kc .gb_hd {
+  background-color: #bcc0cc;
+}
+:root .gb_Kc .gb_hd .gb_je,
+:root .gb_Kc .gb_hd .gb_qe,
+:root .gb_Kc .gb_hd .gsan_a,
+:root .gb_Kc .gb_hd .gsas_a,
+:root .gb_Kc .gb_hd svg {
+  color: #4c4f69;
+}
+:root .gb_hd.gb_id {
+  background-color: #eff1f5;
+}
+:root .gssb_c {
+  /* Icons */
+  /* Recent searches */
+  /* Hovered recent searches */
+  /* Separator */
+  /* Search results */
+  /* Icons */
+  /* People involved */
+}
+:root .gssb_c button svg,
+:root .gssb_c .asor {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(82%) saturate(1008%) hue-rotate(189deg) brightness(120%) contrast(90%);
+}
+:root .gssb_c .aRp,
+:root .gssb_c .gssb_e,
+:root .gssb_c .gssb_m {
+  background-color: #eff1f5;
+  color: #4c4f69;
+}
+:root .gssb_c .gssb_i {
+  background-color: #ccd0da;
+  /* X icon */
+}
+:root .gssb_c .gssb_i > .gssb_a {
+  border-left-color: #8839ef;
+}
+:root .gssb_c .gssb_i .gsaq_b {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(82%) saturate(1008%) hue-rotate(189deg) brightness(120%) contrast(90%);
+}
+:root .gssb_c .aSP,
+:root .gssb_c .gssb_e {
+  border-color: #acb0be;
+}
+:root .gssb_c .gssb_l {
+  background-color: #ccd0da;
+}
+:root .gssb_c .gsoi_0,
+:root .gssb_c .asor_o,
+:root .gssb_c .gsoi_msra {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(82%) saturate(1008%) hue-rotate(189deg) brightness(120%) contrast(90%);
+}
+:root .gssb_c .asor_e {
+  color: #6c6f85;
+}
+:root .H2 {
+  background-color: #eff1f5;
+  border-color: #ccd0da;
+  color: #5c5f77;
+  fill: #5c5f77;
+}
+:root .H2:hover {
+  background-color: #e6e9ef;
+}
+:root .H2.bws {
+  background-color: #8839ef;
+  color: #dce0e8;
+  fill: #dce0e8;
+}
+:root .H2.bws .HV {
+  filter: brightness(0) saturate(100%) invert(25%) sepia(44%) saturate(549%) hue-rotate(204deg) brightness(18%) contrast(96%);
+}
+:root .H2.bws:hover .H1 {
+  background-color: #7a21ed;
+}
+:root .aqc .H2 {
+  border-color: #4c4f69;
+  color: #4c4f69;
+}
+:root .aqc .H2.bws {
+  background-color: #acb0be;
+  color: #e6e9ef;
+}
+:root .ZF-z6,
+:root .ZF-zT,
+:root .ZF-Av .lJ,
+:root .ZF-Av .lN {
+  background-color: #eff1f5;
+  /* Text inputs */
+  /* Calendar input */
+  /* Checkbox inputs */
+  /* Dropdown/select inputs */
+}
+:root .ZF-z6,
+:root .ZF-zT,
+:root .ZF-Av .lJ,
+:root .ZF-Av .lN,
+:root .ZF-z6 .boo > .ZG,
+:root .ZF-zT .boo > .ZG,
+:root .ZF-Av .lJ .boo > .ZG,
+:root .ZF-Av .lN .boo > .ZG,
+:root .ZF-z6 .boo .aQl > .J-JN-M-I-Jm,
+:root .ZF-zT .boo .aQl > .J-JN-M-I-Jm,
+:root .ZF-Av .lJ .boo .aQl > .J-JN-M-I-Jm,
+:root .ZF-Av .lN .boo .aQl > .J-JN-M-I-Jm,
+:root .ZF-z6 .boo .aaa > .J-JN-M-I-Jm,
+:root .ZF-zT .boo .aaa > .J-JN-M-I-Jm,
+:root .ZF-Av .lJ .boo .aaa > .J-JN-M-I-Jm,
+:root .ZF-Av .lN .boo .aaa > .J-JN-M-I-Jm,
+:root .ZF-z6 .boo .ZE > .J-JN-M-I-Jm,
+:root .ZF-zT .boo .ZE > .J-JN-M-I-Jm,
+:root .ZF-Av .lJ .boo .ZE > .J-JN-M-I-Jm,
+:root .ZF-Av .lN .boo .ZE > .J-JN-M-I-Jm {
+  color: #4c4f69;
+}
+:root .ZF-z6 .btl.acK,
+:root .ZF-zT .btl.acK,
+:root .ZF-Av .lJ .btl.acK,
+:root .ZF-Av .lN .btl.acK,
+:root .ZF-z6 .btn::before,
+:root .ZF-zT .btn::before,
+:root .ZF-Av .lJ .btn::before,
+:root .ZF-Av .lN .btn::before {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(82%) saturate(1008%) hue-rotate(189deg) brightness(120%) contrast(90%);
+}
+:root .ZF-z6 .nr,
+:root .ZF-zT .nr,
+:root .ZF-Av .lJ .nr,
+:root .ZF-Av .lN .nr {
+  background-color: #eff1f5;
+  color: #4c4f69;
+}
+:root .ZF-z6 .nr:focus,
+:root .ZF-zT .nr:focus,
+:root .ZF-Av .lJ .nr:focus,
+:root .ZF-Av .lN .nr:focus {
+  box-shadow: inset 0 -1px 0 0 #8839ef;
+}
+:root .ZF-z6 .bs5::after,
+:root .ZF-zT .bs5::after,
+:root .ZF-Av .lJ .bs5::after,
+:root .ZF-Av .lN .bs5::after {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(82%) saturate(1008%) hue-rotate(189deg) brightness(120%) contrast(90%);
+}
+:root .ZF-z6 .J-JB-KA,
+:root .ZF-zT .J-JB-KA,
+:root .ZF-Av .lJ .J-JB-KA,
+:root .ZF-Av .lN .J-JB-KA,
+:root .ZF-z6 .J-JB-KA-JS,
+:root .ZF-zT .J-JB-KA-JS,
+:root .ZF-Av .lJ .J-JB-KA-JS,
+:root .ZF-Av .lN .J-JB-KA-JS,
+:root .ZF-z6 .J-JB-KA-Jk,
+:root .ZF-zT .J-JB-KA-Jk,
+:root .ZF-Av .lJ .J-JB-KA-Jk,
+:root .ZF-Av .lN .J-JB-KA-Jk,
+:root .ZF-z6 .J-JB-KA-LG,
+:root .ZF-zT .J-JB-KA-LG,
+:root .ZF-Av .lJ .J-JB-KA-LG,
+:root .ZF-Av .lN .J-JB-KA-LG {
+  background-color: #eff1f5;
+  color: #4c4f69;
+  border-color: #ccd0da;
+  /* Past days */
+  /* Future days */
+  /* Hovered day */
+  /* Selected day */
+  /* Unselected today */
+}
+:root .ZF-z6 .J-JB-KA .J-JB-KA-Ku-Kk,
+:root .ZF-zT .J-JB-KA .J-JB-KA-Ku-Kk,
+:root .ZF-Av .lJ .J-JB-KA .J-JB-KA-Ku-Kk,
+:root .ZF-Av .lN .J-JB-KA .J-JB-KA-Ku-Kk,
+:root .ZF-z6 .J-JB-KA-JS .J-JB-KA-Ku-Kk,
+:root .ZF-zT .J-JB-KA-JS .J-JB-KA-Ku-Kk,
+:root .ZF-Av .lJ .J-JB-KA-JS .J-JB-KA-Ku-Kk,
+:root .ZF-Av .lN .J-JB-KA-JS .J-JB-KA-Ku-Kk,
+:root .ZF-z6 .J-JB-KA-Jk .J-JB-KA-Ku-Kk,
+:root .ZF-zT .J-JB-KA-Jk .J-JB-KA-Ku-Kk,
+:root .ZF-Av .lJ .J-JB-KA-Jk .J-JB-KA-Ku-Kk,
+:root .ZF-Av .lN .J-JB-KA-Jk .J-JB-KA-Ku-Kk,
+:root .ZF-z6 .J-JB-KA-LG .J-JB-KA-Ku-Kk,
+:root .ZF-zT .J-JB-KA-LG .J-JB-KA-Ku-Kk,
+:root .ZF-Av .lJ .J-JB-KA-LG .J-JB-KA-Ku-Kk,
+:root .ZF-Av .lN .J-JB-KA-LG .J-JB-KA-Ku-Kk {
+  color: #6c6f85;
+}
+:root .ZF-z6 .J-JB-KA .J-JB-KA-a1R-JB.J-JB-KA-LH,
+:root .ZF-zT .J-JB-KA .J-JB-KA-a1R-JB.J-JB-KA-LH,
+:root .ZF-Av .lJ .J-JB-KA .J-JB-KA-a1R-JB.J-JB-KA-LH,
+:root .ZF-Av .lN .J-JB-KA .J-JB-KA-a1R-JB.J-JB-KA-LH,
+:root .ZF-z6 .J-JB-KA-JS .J-JB-KA-a1R-JB.J-JB-KA-LH,
+:root .ZF-zT .J-JB-KA-JS .J-JB-KA-a1R-JB.J-JB-KA-LH,
+:root .ZF-Av .lJ .J-JB-KA-JS .J-JB-KA-a1R-JB.J-JB-KA-LH,
+:root .ZF-Av .lN .J-JB-KA-JS .J-JB-KA-a1R-JB.J-JB-KA-LH,
+:root .ZF-z6 .J-JB-KA-Jk .J-JB-KA-a1R-JB.J-JB-KA-LH,
+:root .ZF-zT .J-JB-KA-Jk .J-JB-KA-a1R-JB.J-JB-KA-LH,
+:root .ZF-Av .lJ .J-JB-KA-Jk .J-JB-KA-a1R-JB.J-JB-KA-LH,
+:root .ZF-Av .lN .J-JB-KA-Jk .J-JB-KA-a1R-JB.J-JB-KA-LH,
+:root .ZF-z6 .J-JB-KA-LG .J-JB-KA-a1R-JB.J-JB-KA-LH,
+:root .ZF-zT .J-JB-KA-LG .J-JB-KA-a1R-JB.J-JB-KA-LH,
+:root .ZF-Av .lJ .J-JB-KA-LG .J-JB-KA-a1R-JB.J-JB-KA-LH,
+:root .ZF-Av .lN .J-JB-KA-LG .J-JB-KA-a1R-JB.J-JB-KA-LH,
+:root .ZF-z6 .J-JB-KA .J-JB-KA-a1R-JB.J-JB-KA-Ku-Kk,
+:root .ZF-zT .J-JB-KA .J-JB-KA-a1R-JB.J-JB-KA-Ku-Kk,
+:root .ZF-Av .lJ .J-JB-KA .J-JB-KA-a1R-JB.J-JB-KA-Ku-Kk,
+:root .ZF-Av .lN .J-JB-KA .J-JB-KA-a1R-JB.J-JB-KA-Ku-Kk,
+:root .ZF-z6 .J-JB-KA-JS .J-JB-KA-a1R-JB.J-JB-KA-Ku-Kk,
+:root .ZF-zT .J-JB-KA-JS .J-JB-KA-a1R-JB.J-JB-KA-Ku-Kk,
+:root .ZF-Av .lJ .J-JB-KA-JS .J-JB-KA-a1R-JB.J-JB-KA-Ku-Kk,
+:root .ZF-Av .lN .J-JB-KA-JS .J-JB-KA-a1R-JB.J-JB-KA-Ku-Kk,
+:root .ZF-z6 .J-JB-KA-Jk .J-JB-KA-a1R-JB.J-JB-KA-Ku-Kk,
+:root .ZF-zT .J-JB-KA-Jk .J-JB-KA-a1R-JB.J-JB-KA-Ku-Kk,
+:root .ZF-Av .lJ .J-JB-KA-Jk .J-JB-KA-a1R-JB.J-JB-KA-Ku-Kk,
+:root .ZF-Av .lN .J-JB-KA-Jk .J-JB-KA-a1R-JB.J-JB-KA-Ku-Kk,
+:root .ZF-z6 .J-JB-KA-LG .J-JB-KA-a1R-JB.J-JB-KA-Ku-Kk,
+:root .ZF-zT .J-JB-KA-LG .J-JB-KA-a1R-JB.J-JB-KA-Ku-Kk,
+:root .ZF-Av .lJ .J-JB-KA-LG .J-JB-KA-a1R-JB.J-JB-KA-Ku-Kk,
+:root .ZF-Av .lN .J-JB-KA-LG .J-JB-KA-a1R-JB.J-JB-KA-Ku-Kk,
+:root .ZF-z6 .J-JB-KA .J-JB-KA-JB.J-JB-KA-a1R-JB,
+:root .ZF-zT .J-JB-KA .J-JB-KA-JB.J-JB-KA-a1R-JB,
+:root .ZF-Av .lJ .J-JB-KA .J-JB-KA-JB.J-JB-KA-a1R-JB,
+:root .ZF-Av .lN .J-JB-KA .J-JB-KA-JB.J-JB-KA-a1R-JB,
+:root .ZF-z6 .J-JB-KA-JS .J-JB-KA-JB.J-JB-KA-a1R-JB,
+:root .ZF-zT .J-JB-KA-JS .J-JB-KA-JB.J-JB-KA-a1R-JB,
+:root .ZF-Av .lJ .J-JB-KA-JS .J-JB-KA-JB.J-JB-KA-a1R-JB,
+:root .ZF-Av .lN .J-JB-KA-JS .J-JB-KA-JB.J-JB-KA-a1R-JB,
+:root .ZF-z6 .J-JB-KA-Jk .J-JB-KA-JB.J-JB-KA-a1R-JB,
+:root .ZF-zT .J-JB-KA-Jk .J-JB-KA-JB.J-JB-KA-a1R-JB,
+:root .ZF-Av .lJ .J-JB-KA-Jk .J-JB-KA-JB.J-JB-KA-a1R-JB,
+:root .ZF-Av .lN .J-JB-KA-Jk .J-JB-KA-JB.J-JB-KA-a1R-JB,
+:root .ZF-z6 .J-JB-KA-LG .J-JB-KA-JB.J-JB-KA-a1R-JB,
+:root .ZF-zT .J-JB-KA-LG .J-JB-KA-JB.J-JB-KA-a1R-JB,
+:root .ZF-Av .lJ .J-JB-KA-LG .J-JB-KA-JB.J-JB-KA-a1R-JB,
+:root .ZF-Av .lN .J-JB-KA-LG .J-JB-KA-JB.J-JB-KA-a1R-JB {
+  color: #5c5f77;
+}
+:root .ZF-z6 .J-JB-KA .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover,
+:root .ZF-zT .J-JB-KA .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover,
+:root .ZF-Av .lJ .J-JB-KA .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover,
+:root .ZF-Av .lN .J-JB-KA .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover,
+:root .ZF-z6 .J-JB-KA-JS .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover,
+:root .ZF-zT .J-JB-KA-JS .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover,
+:root .ZF-Av .lJ .J-JB-KA-JS .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover,
+:root .ZF-Av .lN .J-JB-KA-JS .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover,
+:root .ZF-z6 .J-JB-KA-Jk .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover,
+:root .ZF-zT .J-JB-KA-Jk .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover,
+:root .ZF-Av .lJ .J-JB-KA-Jk .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover,
+:root .ZF-Av .lN .J-JB-KA-Jk .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover,
+:root .ZF-z6 .J-JB-KA-LG .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover,
+:root .ZF-zT .J-JB-KA-LG .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover,
+:root .ZF-Av .lJ .J-JB-KA-LG .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover,
+:root .ZF-Av .lN .J-JB-KA-LG .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover {
+  color: #dce0e8;
+}
+:root .ZF-z6 .J-JB-KA .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover::before,
+:root .ZF-zT .J-JB-KA .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover::before,
+:root .ZF-Av .lJ .J-JB-KA .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover::before,
+:root .ZF-Av .lN .J-JB-KA .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover::before,
+:root .ZF-z6 .J-JB-KA-JS .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover::before,
+:root .ZF-zT .J-JB-KA-JS .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover::before,
+:root .ZF-Av .lJ .J-JB-KA-JS .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover::before,
+:root .ZF-Av .lN .J-JB-KA-JS .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover::before,
+:root .ZF-z6 .J-JB-KA-Jk .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover::before,
+:root .ZF-zT .J-JB-KA-Jk .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover::before,
+:root .ZF-Av .lJ .J-JB-KA-Jk .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover::before,
+:root .ZF-Av .lN .J-JB-KA-Jk .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover::before,
+:root .ZF-z6 .J-JB-KA-LG .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover::before,
+:root .ZF-zT .J-JB-KA-LG .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover::before,
+:root .ZF-Av .lJ .J-JB-KA-LG .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover::before,
+:root .ZF-Av .lN .J-JB-KA-LG .J-JB-KA-JB:not(.J-JB-KA-K8, .J-JB-KA-KO):hover::before {
+  background-color: rgba(136, 57, 239, 0.7);
+}
+:root .ZF-z6 .J-JB-KA .J-JB-KA-KO,
+:root .ZF-zT .J-JB-KA .J-JB-KA-KO,
+:root .ZF-Av .lJ .J-JB-KA .J-JB-KA-KO,
+:root .ZF-Av .lN .J-JB-KA .J-JB-KA-KO,
+:root .ZF-z6 .J-JB-KA-JS .J-JB-KA-KO,
+:root .ZF-zT .J-JB-KA-JS .J-JB-KA-KO,
+:root .ZF-Av .lJ .J-JB-KA-JS .J-JB-KA-KO,
+:root .ZF-Av .lN .J-JB-KA-JS .J-JB-KA-KO,
+:root .ZF-z6 .J-JB-KA-Jk .J-JB-KA-KO,
+:root .ZF-zT .J-JB-KA-Jk .J-JB-KA-KO,
+:root .ZF-Av .lJ .J-JB-KA-Jk .J-JB-KA-KO,
+:root .ZF-Av .lN .J-JB-KA-Jk .J-JB-KA-KO,
+:root .ZF-z6 .J-JB-KA-LG .J-JB-KA-KO,
+:root .ZF-zT .J-JB-KA-LG .J-JB-KA-KO,
+:root .ZF-Av .lJ .J-JB-KA-LG .J-JB-KA-KO,
+:root .ZF-Av .lN .J-JB-KA-LG .J-JB-KA-KO {
+  color: #dce0e8;
+}
+:root .ZF-z6 .J-JB-KA .J-JB-KA-KO::before,
+:root .ZF-zT .J-JB-KA .J-JB-KA-KO::before,
+:root .ZF-Av .lJ .J-JB-KA .J-JB-KA-KO::before,
+:root .ZF-Av .lN .J-JB-KA .J-JB-KA-KO::before,
+:root .ZF-z6 .J-JB-KA-JS .J-JB-KA-KO::before,
+:root .ZF-zT .J-JB-KA-JS .J-JB-KA-KO::before,
+:root .ZF-Av .lJ .J-JB-KA-JS .J-JB-KA-KO::before,
+:root .ZF-Av .lN .J-JB-KA-JS .J-JB-KA-KO::before,
+:root .ZF-z6 .J-JB-KA-Jk .J-JB-KA-KO::before,
+:root .ZF-zT .J-JB-KA-Jk .J-JB-KA-KO::before,
+:root .ZF-Av .lJ .J-JB-KA-Jk .J-JB-KA-KO::before,
+:root .ZF-Av .lN .J-JB-KA-Jk .J-JB-KA-KO::before,
+:root .ZF-z6 .J-JB-KA-LG .J-JB-KA-KO::before,
+:root .ZF-zT .J-JB-KA-LG .J-JB-KA-KO::before,
+:root .ZF-Av .lJ .J-JB-KA-LG .J-JB-KA-KO::before,
+:root .ZF-Av .lN .J-JB-KA-LG .J-JB-KA-KO::before {
+  background-color: #8839ef;
+}
+:root .ZF-z6 .J-JB-KA .J-JB-KA-K8,
+:root .ZF-zT .J-JB-KA .J-JB-KA-K8,
+:root .ZF-Av .lJ .J-JB-KA .J-JB-KA-K8,
+:root .ZF-Av .lN .J-JB-KA .J-JB-KA-K8,
+:root .ZF-z6 .J-JB-KA-JS .J-JB-KA-K8,
+:root .ZF-zT .J-JB-KA-JS .J-JB-KA-K8,
+:root .ZF-Av .lJ .J-JB-KA-JS .J-JB-KA-K8,
+:root .ZF-Av .lN .J-JB-KA-JS .J-JB-KA-K8,
+:root .ZF-z6 .J-JB-KA-Jk .J-JB-KA-K8,
+:root .ZF-zT .J-JB-KA-Jk .J-JB-KA-K8,
+:root .ZF-Av .lJ .J-JB-KA-Jk .J-JB-KA-K8,
+:root .ZF-Av .lN .J-JB-KA-Jk .J-JB-KA-K8,
+:root .ZF-z6 .J-JB-KA-LG .J-JB-KA-K8,
+:root .ZF-zT .J-JB-KA-LG .J-JB-KA-K8,
+:root .ZF-Av .lJ .J-JB-KA-LG .J-JB-KA-K8,
+:root .ZF-Av .lN .J-JB-KA-LG .J-JB-KA-K8 {
+  color: #dce0e8;
+}
+:root .ZF-z6 .J-JB-KA .J-JB-KA-K8::before,
+:root .ZF-zT .J-JB-KA .J-JB-KA-K8::before,
+:root .ZF-Av .lJ .J-JB-KA .J-JB-KA-K8::before,
+:root .ZF-Av .lN .J-JB-KA .J-JB-KA-K8::before,
+:root .ZF-z6 .J-JB-KA-JS .J-JB-KA-K8::before,
+:root .ZF-zT .J-JB-KA-JS .J-JB-KA-K8::before,
+:root .ZF-Av .lJ .J-JB-KA-JS .J-JB-KA-K8::before,
+:root .ZF-Av .lN .J-JB-KA-JS .J-JB-KA-K8::before,
+:root .ZF-z6 .J-JB-KA-Jk .J-JB-KA-K8::before,
+:root .ZF-zT .J-JB-KA-Jk .J-JB-KA-K8::before,
+:root .ZF-Av .lJ .J-JB-KA-Jk .J-JB-KA-K8::before,
+:root .ZF-Av .lN .J-JB-KA-Jk .J-JB-KA-K8::before,
+:root .ZF-z6 .J-JB-KA-LG .J-JB-KA-K8::before,
+:root .ZF-zT .J-JB-KA-LG .J-JB-KA-K8::before,
+:root .ZF-Av .lJ .J-JB-KA-LG .J-JB-KA-K8::before,
+:root .ZF-Av .lN .J-JB-KA-LG .J-JB-KA-K8::before {
+  background-color: #7c7f93;
+}
+:root .ZF-z6 .bs1 + .bs3,
+:root .ZF-zT .bs1 + .bs3,
+:root .ZF-Av .lJ .bs1 + .bs3,
+:root .ZF-Av .lN .bs1 + .bs3,
+:root .ZF-z6 .btj + .aD,
+:root .ZF-zT .btj + .aD,
+:root .ZF-Av .lJ .btj + .aD,
+:root .ZF-Av .lN .btj + .aD {
+  color: #4c4f69;
+}
+:root .ZF-z6 .bs1 + .bs3::before,
+:root .ZF-zT .bs1 + .bs3::before,
+:root .ZF-Av .lJ .bs1 + .bs3::before,
+:root .ZF-Av .lN .bs1 + .bs3::before,
+:root .ZF-z6 .btj + .aD::before,
+:root .ZF-zT .btj + .aD::before,
+:root .ZF-Av .lJ .btj + .aD::before,
+:root .ZF-Av .lN .btj + .aD::before {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(82%) saturate(1008%) hue-rotate(189deg) brightness(120%) contrast(90%);
+}
+:root .ZF-z6 .J-JN-M-I,
+:root .ZF-zT .J-JN-M-I,
+:root .ZF-Av .lJ .J-JN-M-I,
+:root .ZF-Av .lN .J-JN-M-I {
+  color: #4c4f69;
+}
+:root .TK .TO.nZ:active,
+:root .TK .TO.ol:active,
+:root .TK .TO.nZ,
+:root .TK .TO.ol,
+:root .byl .TK .nZ.aBP,
+:root .byl .TK .nZ.aS3,
+:root .byl .TK .nZ.aS4,
+:root .byl .TK .nZ.aS5,
+:root .byl .TK .nZ.aS6,
+:root .VDSZAf.H5o3mc {
+  background-color: #ccd0da;
+}
+:root .TO.NQ,
+:root .n6 .ah9:hover,
+:root .n6 .ah9.aiu:hover,
+:root .n6 .ah9:focus,
+:root .TK .TO:active,
+:root .n6 .ah9.aiu:active,
+:root .CL:hover,
+:root .H5o3mc:not(.VDSZAf):hover,
+:root .CL.NQ,
+:root .H5o3mc:not(.VDSZAf).NQ {
+  background-color: #bcc0cc;
+}
+:root .byl .TK .TO.nZ > .aHS-bnt .n0,
+:root .TK .nZ > .aHS-bnt .bsU,
+:root .byl .TK .nZ.aS3 .nU > .n0,
+:root .TK .nZ.aS3 .bsU,
+:root .byl .TK .nZ.aS4 .nU > .n0,
+:root .TK .nZ.aS4 .bsU,
+:root .byl .TK .nZ.aS5 .nU > .n0,
+:root .TK .nZ.aS5 .bsU,
+:root .byl .TK .nZ.aS6 .nU > .n0,
+:root .TK .nZ.aS6 .bsU,
+:root .TK .TO.nZ .nU > .n0,
+:root .TK .ol.NQ .nU > .n0,
+:root .TK .TO.ol .nU > .n0,
+:root .TK .nZ .bsU,
+:root .TK .ol .bsU,
+:root .VDSZAf.H5o3mc > .Q7,
+:root .TO .nU > .n0,
+:root .TO.NQ .nU > .n0,
+:root .TO.nZ .nU > .n0,
+:root .ah9 > .CJ,
+:root .n3 > .CL > .CK,
+:root .aAv,
+:root .bsU {
+  color: #4c4f69;
+}
+:root .nZ > .TN.aHS-bnt .qj,
+:root .TO:not(.nZ) > .TN > .qj:not([style*="background-color"]),
+:root .n6 .n4 .G-asx,
+:root .aAw .aAu,
+:root .pM,
+:root .TO.nZ > .TN > .qj,
+:root .n3 .CL::before {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(82%) saturate(1008%) hue-rotate(189deg) brightness(120%) contrast(90%);
+}
+:root .z0 > .L3 {
+  background-color: #8839ef;
+  color: #dce0e8;
+}
+:root .z0 > .L3:focus {
+  background-color: #4c4f69;
+}
+:root .WR .z0 > .L3::before,
+:root .WR.anZ .z0 > .L3::before {
+  filter: brightness(0) saturate(100%) invert(25%) sepia(44%) saturate(549%) hue-rotate(204deg) brightness(18%) contrast(96%);
+}
+:root .bkK > .nH {
+  background-color: #ccd0da;
+  /* Icons */
+}
+:root .bkK > .nH .bzn,
+:root .bkK > .nH .aqJ .amJ,
+:root .bkK > .nH .adg .adk {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(82%) saturate(1008%) hue-rotate(189deg) brightness(120%) contrast(90%);
+}
+:root .aKx > .aKz {
+  color: #4c4f69;
+}
+:root .aAy > div {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(82%) saturate(1008%) hue-rotate(189deg) brightness(120%) contrast(90%);
+}
+:root .J-KU-KO::before {
+  background-color: #4c4f69;
+}
+:root .aRz.J-KU:hover {
+  background-color: #bcc0cc;
+}
+:root div[aria-label="Show more messages"] .Dj {
+  color: #5c5f77;
+}
+:root div[aria-label="Show more messages"]::before {
+  background-color: #4c4f69;
+}
+:root .h0 {
+  color: #5c5f77;
+}
+:root .md.mj,
+:root .aeU .ma,
+:root .ma .mb,
+:root .ae3 .l6,
+:root .l9,
+:root .l8,
+:root .aiD {
+  color: #5c5f77;
+}
+:root .aiC {
+  background-color: #9ca0b0;
+}
+:root .aiC .aiA {
+  background-color: #6c6f85;
+}
+:root .aiz {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(82%) saturate(1008%) hue-rotate(189deg) brightness(120%) contrast(90%);
+}
+:root .yO {
+  background-color: #eff1f5;
+  color: #4c4f69;
+  box-shadow: inset 0 -1px 0 0 #ccd0da;
+}
+:root .yO:hover {
+  box-shadow: inset 1px 0 0 #ccd0da, inset -1px 0 0 #ccd0da, 0 0 4px 0 #bcc0cc, 0 0 6px 2px #bcc0cc;
+}
+:root .zE {
+  color: #4c4f69;
+}
+:root .xY > .T-Jo,
+:root td.apU > .T-KT.aXw::before,
+:root .pG .a9q,
+:root .aqN,
+:root .bqY li {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(82%) saturate(1008%) hue-rotate(189deg) brightness(120%) contrast(90%);
+}
+:root .ha .a9q.pH,
+:root .a9q.pH,
+:root .aoj,
+:root td.apU > .T-KT.T-KT-Jp::before {
+  filter: brightness(0) saturate(100%) invert(85%) sepia(27%) saturate(512%) hue-rotate(336deg) brightness(108%) contrast(96%);
+}
+:root .pG:hover > .a9q::before {
+  background-color: rgba(223, 142, 29, 0.3);
+}
+:root .yO > .xW {
+  color: #6c6f85;
+}
+:root .y2 {
+  color: #5c5f77;
+}
+:root .x7 {
+  background-color: #8839ef;
+  color: #e6e9ef;
+  /* Dates */
+}
+:root .x7 .xW {
+  color: #dce0e8;
+}
+:root .x7 .xY > .T-Jo,
+:root .x7 td.apU > .T-KT.aXw::before,
+:root .x7 .pG .a9q,
+:root .x7 .aqN,
+:root .x7 .bqY li {
+  filter: brightness(0) saturate(100%) invert(25%) sepia(44%) saturate(549%) hue-rotate(204deg) brightness(18%) contrast(96%);
+}
+:root .aOd.T-I {
+  color: #4c4f69;
+  box-shadow: inset 0 0 0 1px #acb0be;
+}
+:root .boq {
+  color: #d20f39;
+}
+:root .TD,
+:root .Tm .ya {
+  background-color: #bcc0cc;
+  color: #4c4f69;
+}
+:root .aRs {
+  background-color: #eff1f5;
+  color: #6c6f85;
+}
+:root .aRs .aRv {
+  color: #4c4f69;
+}
+:root .aRs .aRq {
+  color: #8839ef;
+}
+:root .GR {
+  background-color: #eff1f5;
+  /* Primary text */
+  /* Subtext */
+  /* Dismiss button */
+  /* Add recovery info button */
+}
+:root .GR .GX {
+  color: #4c4f69;
+}
+:root .GR .GT {
+  color: #5c5f77;
+}
+:root .GR .GW {
+  color: #4c4f69;
+}
+:root .GR .GW::before {
+  background-color: #4c4f69;
+}
+:root .GR .GV {
+  color: #8839ef;
+}
+:root .GR .GV::before {
+  background-color: #8839ef;
+}
+:root .brc {
+  box-shadow: inset 0 0 0 1px #ccd0da;
+  color: #4c4f69;
+}
+:root .brc:hover {
+  background-color: #ccd0da;
+}
+:root .J-M,
+:root .OO.Pa {
+  background-color: #bcc0cc;
+  /* Menu section header */
+  /* Menu item */
+  /* Disabled */
+  /* Checkmark, arrow, checkbox, star, calendar icon */
+  /* Hovered menu item */
+  /* Menu section divider */
+}
+:root .J-M .J-awr,
+:root .OO.Pa .J-awr,
+:root .J-M .asc,
+:root .OO.Pa .asc {
+  color: #5c5f77;
+}
+:root .J-M .J-N,
+:root .OO.Pa .J-N,
+:root .J-M .J-Ks-KO .J-N-Jz,
+:root .OO.Pa .J-Ks-KO .J-N-Jz,
+:root .J-M .J-N-JT .J-N-Jz,
+:root .OO.Pa .J-N-JT .J-N-Jz,
+:root .J-M .J-N-JW .J-N-Jz,
+:root .OO.Pa .J-N-JW .J-N-Jz,
+:root .J-M .J-LC,
+:root .OO.Pa .J-LC,
+:root .J-M .J-JK,
+:root .OO.Pa .J-JK,
+:root .J-M .bmz,
+:root .OO.Pa .bmz {
+  color: #4c4f69;
+}
+:root .J-M .J-N-JE .J-N-atj,
+:root .OO.Pa .J-N-JE .J-N-atj,
+:root .J-M .J-N-JE .J-N-Jz,
+:root .OO.Pa .J-N-JE .J-N-Jz {
+  color: #6c6f85 !important;
+}
+:root .J-M .J-Ks-KO .J-N-Jo,
+:root .OO.Pa .J-Ks-KO .J-N-Jo,
+:root .J-M .asi .J-Ks-KO::before,
+:root .OO.Pa .asi .J-Ks-KO::before,
+:root .J-M .J-Ph-hFsbo,
+:root .OO.Pa .J-Ph-hFsbo,
+:root .J-M .J-LC-Jo,
+:root .OO.Pa .J-LC-Jo,
+:root .J-M .bi4 > .T-KT:not(.T-KT-Jp, .byM)::before,
+:root .OO.Pa .bi4 > .T-KT:not(.T-KT-Jp, .byM)::before,
+:root .J-M .aaA.mYVwse,
+:root .OO.Pa .aaA.mYVwse,
+:root .J-M .J-N-JX,
+:root .OO.Pa .J-N-JX {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(82%) saturate(1008%) hue-rotate(189deg) brightness(120%) contrast(90%);
+}
+:root .J-M .bmz.bjF::before,
+:root .OO.Pa .bmz.bjF::before {
+  border-color: #6c6f85;
+}
+:root .J-M .J-N-JT,
+:root .OO.Pa .J-N-JT,
+:root .J-M .J-N-JW,
+:root .OO.Pa .J-N-JW,
+:root .J-M .J-LC-JT,
+:root .OO.Pa .J-LC-JT,
+:root .J-M .J-LC-JW,
+:root .OO.Pa .J-LC-JW,
+:root .J-M .J-JK-JT,
+:root .OO.Pa .J-JK-JT,
+:root .J-M .J-JK-JW,
+:root .OO.Pa .J-JK-JW,
+:root .J-M .bmz.bk5,
+:root .OO.Pa .bmz.bk5 {
+  background-color: #acb0be;
+  border-color: #8c8fa1;
+}
+:root .J-M .J-Kh,
+:root .OO.Pa .J-Kh {
+  border-top-color: #acb0be;
+}
+:root .agd .J-M-JJ input {
+  background-color: #bcc0cc;
+  color: #4c4f69;
+}
+:root .bqf {
+  box-shadow: inset 0 -2px 0 0 #acb0be;
+}
+:root .bqf:focus {
+  box-shadow: inset 0 -2px 0 0 #8839ef;
+}
+:root .A0 {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(82%) saturate(1008%) hue-rotate(189deg) brightness(120%) contrast(90%);
+}
+:root div.Kj-JD {
+  background-color: #eff1f5;
+  /* Edit label text */
+  /* Close X icon */
+  /* Input labels */
+  /* Cancel button */
+  /* Save button */
+}
+:root div.Kj-JD span.Kj-JD-K7-K0 {
+  color: #4c4f69;
+}
+:root div.Kj-JD span.Kj-JD-K7-Jq::after {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(82%) saturate(1008%) hue-rotate(189deg) brightness(120%) contrast(90%);
+}
+:root div.Kj-JD input,
+:root div.Kj-JD select,
+:root div.Kj-JD button {
+  background-color: #e6e9ef;
+  color: #4c4f69;
+  border-color: #ccd0da;
+  border-style: solid;
+  border-width: 1px;
+  box-shadow: none;
+}
+:root div.Kj-JD div.Kj-JD-Jz {
+  color: #5c5f77;
+}
+:root div.Kj-JD div.Kj-JD-Jl > button,
+:root div.Kj-JD .bBh .Kj-JD-Jl > .J-at1-auR {
+  color: #5c5f77;
+}
+:root div.Kj-JD div.Kj-JD-Jl > button.J-at1-atl,
+:root div.Kj-JD div.Kj-JD-Jl > button.J-at1-auR {
+  background-color: #8839ef;
+  color: #dce0e8;
+}
+:root .bAp.b8.UC .vh {
+  background-color: #dce0e8;
+  color: #4c4f69;
+}
+:root .b8 .bBe .bBf {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(82%) saturate(1008%) hue-rotate(189deg) brightness(120%) contrast(90%);
+}
+:root .Hy.Hy .m,
+:root .IG {
+  background-color: #e6e9ef;
+}
+:root .Hy.Hy .m .Hp,
+:root .IG .Hp,
+:root .Hy.Hy .m .zu,
+:root .IG .zu,
+:root .Hy.Hy .m .H,
+:root .IG .H,
+:root .Hy.Hy .m .Iy .az9,
+:root .IG .Iy .az9 {
+  color: #4c4f69;
+}
+:root .Hy.Hy .m .Hm img,
+:root .IG .Hm img,
+:root .Hy.Hy .m .SB,
+:root .IG .SB,
+:root .Hy.Hy .m .b7 .mK,
+:root .IG .b7 .mK,
+:root .Hy.Hy .m .bAm .aaq .mK,
+:root .IG .bAm .aaq .mK,
+:root .Hy.Hy .m .Un .mK,
+:root .IG .Un .mK,
+:root .Hy.Hy .m .HX .mK,
+:root .IG .HX .mK,
+:root .Hy.Hy .m .HQ .Un::after,
+:root .IG .HQ .Un::after {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(82%) saturate(1008%) hue-rotate(189deg) brightness(120%) contrast(90%);
+}
+:root .aaZ,
+:root .Ap,
+:root .Am,
+:root .aDg > .aDj,
+:root .aoP .Ar,
+:root .wO,
+:root .aoT,
+:root .agP,
+:root .aGb,
+:root .GQ {
+  color: #4c4f69;
+  caret-color: #4c4f69;
+}
+:root .aaZ,
+:root .Ap,
+:root .Am,
+:root .aDg > .aDj,
+:root .aoP .Ar,
+:root .wO,
+:root .aoT,
+:root .agP,
+:root .aGb,
+:root .GQ,
+:root .aaZ::before,
+:root .Ap::before,
+:root .Am::before,
+:root .aDg > .aDj::before,
+:root .aoP .Ar::before,
+:root .wO::before,
+:root .aoT::before,
+:root .agP::before,
+:root .aGb::before,
+:root .GQ::before {
+  background: #eff1f5;
+}
+:root .gQ,
+:root .gO,
+:root .oL {
+  color: #6c6f85;
+}
+:root .aaA,
+:root .btC .dv,
+:root .btC .og.T-I-J3,
+:root .btC .J-N-JX.og.T-I-J3,
+:root .btC .Y1,
+:root .btC .Xv.T-I.J-JN-M-I > .J-JN-M-I-JG,
+:root .J-JN-M-I-JG,
+:root .J-Z-M-I-J6-H > .J-Z-M-I-JG {
+  filter: brightness(0) saturate(100%) invert(75%) sepia(82%) saturate(1008%) hue-rotate(189deg) brightness(120%) contrast(90%);
+}
+:root .J-Z {
+  background-color: #e6e9ef;
+}
+:root .J-Z .J-Z-I,
+:root .J-Z .J-Z-M-I {
+  color: #5c5f77;
+}
+:root .gU .v7.T-I:not(.btz),
+:root .gU .hG:not(.v6) {
+  background-color: #8839ef;
+  color: #dce0e8;
+}
+:root .hG > .G-asx,
+:root .SI .hG > .G-asx {
+  filter: brightness(0) saturate(100%) invert(25%) sepia(44%) saturate(549%) hue-rotate(204deg) brightness(18%) contrast(96%);
+}
+:root .afC,
+:root .bvx {
+  background: #e6e9ef;
+  /* Contact list item */
+}
+:root .afC .agJ .aL8,
+:root .bvx .agJ .aL8,
+:root .afC .agJ .aXS,
+:root .bvx .agJ .aXS {
+  color: #4c4f69;
+}
+:root .afC .agJ:hover,
+:root .bvx .agJ:hover {
+  background: #eff1f5;
+}
+:root .agh,
+:root .bbV {
+  background: #eff1f5;
+}
+:root .agh .afV,
+:root .bbV .afV {
+  background: #eff1f5;
+  color: #4c4f69;
+}
+:root .agh .afV:hover,
+:root .bbV .afV:hover {
+  background: #ccd0da;
+  color: #4c4f69;
+}
+:root .dt {
+  color: #4c4f69;
+}
+:root .v {
+  /* Tabs */
+  /* Currently selected tab */
+}
+:root .v .fY,
+:root .v .f1 {
+  background-color: #ccd0da;
+}
+:root .v .fY .f0,
+:root .v .f1 .f0 {
+  color: #4c4f69;
+}
+:root .v .fZ {
+  box-shadow: inset 0 -2px 0 0 #8839ef;
+}
+:root .r4 {
+  background-color: #eff1f5;
+  color: #4c4f69;
+  /* Dividers */
+  /* Links */
+  /* Some buttons */
+}
+:root .r4 .r7 td,
+:root .r4 .Jb .J0:not(:last-child) {
+  border-bottom-color: #ccd0da;
+}
+:root .r4 .r7 .e,
+:root .r4 .sA,
+:root .r4 .r4 .e,
+:root .r4 .el {
+  color: #8839ef;
+}
+:root .r4 input,
+:root .r4 select,
+:root .r4 button {
+  background-color: #e6e9ef;
+  color: #4c4f69;
+  border-color: #ccd0da;
+  border-style: solid;
+  border-width: 1px;
+  box-shadow: none;
+}
+:root .r4 .qK,
+:root .r4 .qL {
+  background-color: #e6e9ef;
+}
+:root .r4 .nr,
+:root .r4 .Ar {
+  background-color: #eff1f5;
+  color: #4c4f69;
+  border-color: #ccd0da !important;
+}
+:root .r4 .Uu {
+  box-shadow: inset 0 0 0 1px #ccd0da;
+  color: #8839ef;
+}
+:root .alO {
+  background-color: #eff1f5;
+  color: #4c4f69;
+  /* Table items */
+  /* Links */
+  /* Dividers */
+}
+:root .alO .rb {
+  color: #5c5f77;
+}
+:root .alO .To.Ze {
+  background-color: #ccd0da;
+}
+:root .alO .alP {
+  color: #8839ef;
+}
+:root .alO .rZ {
+  background-color: #ccd0da;
+}
+:root div[aria-modal="true"] {
+  --gm3-dialog-refactored-container-color: #eff1f5;
+  --gm3-dialog-refactored-supporting-text-color: #4c4f69;
+  --gm3-dialog-refactored-headline-color: #4c4f69;
+  /* Buttons */
+}
+:root div[aria-modal="true"] [data-mdc-dialog-action="ok"] {
+  background-color: #8839ef;
+  --gm3-button-text-label-text-color: #dce0e8;
+  --gm3-button-text-hover-label-text-color: #dce0e8;
+  --gm3-button-text-pressed-label-text-color: #dce0e8;
+}
+:root div[aria-modal="true"] [data-mdc-dialog-action="cancel"] {
+  --gm3-button-text-label-text-color: #5c5f77;
+  --gm3-button-text-hover-label-text-color: #4c4f69;
+  --gm3-button-text-focus-label-text-color: #4c4f69;
+  --gm3-button-text-pressed-label-text-color: #4c4f69;
+}
+:root div[aria-modal="true"] [data-mdc-dialog-action="cancel"]:hover,
+:root div[aria-modal="true"] [data-mdc-dialog-action="cancel"]:focus,
+:root div[aria-modal="true"] [data-mdc-dialog-action="cancel"]:active {
+  background-color: #ccd0da;
+}
+/* --- the square policy (the winner's "VUÔNG HÓA TUYỆT ĐỐI", id 87's
+       "Unified Square") -------------------------------------------------------
+       Route 2 zeroes every element and pseudo-element plus the control pseudos the
+       baseline zeroed by hand (`::-webkit-scrollbar-thumb`/`-corner`); route 3
+       repeats it on `:root:root` escalation, because Gmail's Material components
+       pin corners with class-level `!important` rules that a 0,0,0 selector loses
+       to. Both compile to the baseline's own declarations, switch-guarded by
+       `@squareUI`. The content exceptions further down re-state
+       `border-radius: revert !important` with more specificity than the reset, so
+       a sender's corners, an avatar and the rating/progress controls keep their
+       shape. --- */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-corner,
+::-webkit-slider-thumb,
+::-webkit-slider-runnable-track,
+::-webkit-progress-bar,
+::-webkit-progress-value,
+::-moz-range-thumb,
+::-moz-range-track,
+::-moz-progress-bar,
+::file-selector-button {
+  border-radius: 0 !important;
+}
+:root:root,
+:root:root *,
+:root:root *::before,
+:root:root *::after {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+:root:root::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-corner,
+:root:root *::-webkit-slider-thumb,
+:root:root *::-webkit-slider-runnable-track,
+:root:root *::-webkit-progress-bar,
+:root:root *::-webkit-progress-value,
+:root:root *::-moz-range-thumb,
+:root:root *::-moz-range-track,
+:root:root *::-moz-progress-bar,
+:root:root *::file-selector-button {
+  border-radius: 0 !important;
+}
+html {
+  scrollbar-color: #acb0be #e6e9ef;
+}
+/* ============================================================
+       ZCODE V3.0.0 — the priority patch (Mauve accent)
+       ============================================================ */
+/* --- P1. The category tabs (Primary/Promotions/Social/Updates): no more
+       bright rectangles — transparent fill, Text ink, the selected tab in Mauve
+       with its Mauve underline kept. --- */
+.aAy,
+.aAy .aAz,
+.aAy div,
+.aAy span {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+.aAy * {
+  color: #5c5f77 !important;
+}
+.aAy .aKz,
+.aAy [aria-selected="true"] * {
+  color: #4c4f69 !important;
+}
+.aAy[aria-selected="true"] .aKz,
+.aAy.aYv .aKz {
+  color: #8839ef !important;
+  border-bottom: 2px solid #8839ef !important;
+}
+/* --- P2. The selected mail row: a DARK mauve wash (not a flat bright
+       Mauve fill), the text keeps its contrast. --- */
+tr.zA.x7,
+.zA.x7,
+[aria-selected="true"].zA {
+  background: rgba(136, 57, 239, 0.16) !important;
+  box-shadow: inset 3px 0 0 #8839ef !important;
+}
+tr.zA.x7 * {
+  color: #4c4f69 !important;
+}
+/* --- P3. The search field: Surface1 on hover, a Mauve border on focus. --- */
+.gb_Kc .gb_hd:hover {
+  background-color: #bcc0cc !important;
+}
+.gb_hd:focus-within,
+.gb_hd.gb_id {
+  border: 1px solid #8839ef !important;
+  outline: none !important;
+}
+/* --- P4. The compose button: Lavender on hover (normalized with Mocha). --- */
+.T-I-atl:hover,
+.T-I-atl.T-I-Je:hover {
+  background-color: #7287fd !important;
+  color: #dce0e8 !important;
+}
+/* --- P5. Checkbox + star: a Mauve tick, the star in Yellow. --- */
+.T-Jo-auh {
+  border-color: #8839ef !important;
+}
+.T-Jo.T-Jo-auh::after {
+  border-color: #dce0e8 !important;
+}
+.ah9-mail-starred,
+.ah9[aria-label*="Starred" i],
+.T-KT.T-KT-Jp {
+  color: #df8e1d !important;
+  fill: #df8e1d !important;
+}
+/* --- P6 (v4, a full replacement): protecting the message CONTENT ---
+       The earlier version reverted the whole `.ii` shell too, which put the
+       reading pane back on Gmail's WHITE canvas (the bug in the screenshot).
+       v4 splits the two:
+       • `.a3s` (the HTML the SENDER wrote) and its children: reverted
+         untouched — marketing mail, logos, tables and QR codes keep their design.
+       • `.ii` (Gmail's own shell): a TRANSPARENT fill so Base shows through,
+         Text ink for plain-text messages (which have no `.a3s`). */
+/* P6 v4.1 — the INHERITANCE architecture (the fix for dark text on a dark
+       canvas):
+       • No colour/background revert on `.a3s` any more — the sender's own colours
+         are respected 100 % (the old `revert !important` wiped the inline colours,
+         which is what produced black-on-Base).
+       • Only `border-radius` is reverted inside `.a3s` (the sender's geometry).
+       • The INHERITED colour is set on `.ii` = Text: an element for which the
+         sender declared no colour inherits the light ink; one that declared its
+         own (inline `span`/`td`/`font`) still wins over inheritance, so the
+         sender's design is kept. */
+.a3s,
+.a3s *,
+.ii.gt iframe,
+.ii.gt iframe * {
+  border-radius: revert !important;
+}
+.ii {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #4c4f69 !important;
+}
+.ii a {
+  color: #1e66f5 !important;
+}
+.ii a:visited {
+  color: #7287fd !important;
+}
+/* Legacy e-mail colour attributes: black -> Text (the dark values only) */
+.a3s font[color="black"],
+.a3s font[color="#000000"],
+.a3s font[color="#000"],
+.a3s font[color="default"] {
+  color: #4c4f69;
+}
+/* P6b (v4.2 — on by default, per §2): catching DARK text the sender declared
+       explicitly (the root of the black BOLD text: a mail sets a dark colour on a
+       root table/span and inheritance cannot rescue it). Two filters keep it safe:
+       • `:not([style*="background"])` — an element that sets its own background
+         (usually deliberate design) does NOT get its ink changed.
+       • Only the characteristic dark values are caught, never a meaningful colour. */
+.a3s [style*="color:#000"]:not([style*="background"]),
+.a3s [style*="color: #000"]:not([style*="background"]),
+.a3s [style*="color:#000000"]:not([style*="background"]),
+.a3s [style*="color: black"]:not([style*="background"]),
+.a3s [style*="color:rgb(0, 0, 0)"]:not([style*="background"]),
+.a3s [style*="color:rgb(0,0,0)"]:not([style*="background"]),
+.a3s [style*="color:#111"]:not([style*="background"]),
+.a3s [style*="color:#1a1a1a"]:not([style*="background"]),
+.a3s [style*="color:#202124"]:not([style*="background"]),
+.a3s [style*="color:#222"]:not([style*="background"]),
+.a3s [style*="color:#333"]:not([style*="background"]) {
+  color: #4c4f69 !important;
+}
+/* font[color] with a dark attribute value */
+.a3s font[color="#111111"],
+.a3s font[color="#222222"],
+.a3s font[color="#333333"],
+.a3s font[color="#1a1a1a"] {
+  color: #4c4f69;
+}
+/* b/strong normally inherit — forced along `.ii`'s light direction when the
+       dark ancestor was caught above (a bold heading follows Text) */
+.a3s :is(b, strong) {
+  color: inherit;
+}
+/* --- P8 (v4). The message reading frame (§3 — highest priority) ---
+       The whole frame: Base canvas, subject/sender in Text, metadata in
+       Subtext1, the Reply/Forward buttons in Surface0 with a Surface1 border.
+       `.a3s` (the sender's content) is NOT touched — it is protected in P6. */
+.h7,
+.adn,
+.ads,
+.adB,
+.iC,
+.gH,
+.gE,
+.ha,
+.hx,
+.hA,
+.ajy,
+.adg,
+.y2,
+.hN,
+.F,
+.aNQ {
+  background: #eff1f5 !important;
+  background-image: none !important;
+}
+.hP,
+.gD,
+.gL .g2 {
+  color: #4c4f69 !important;
+}
+.ajz,
+.ajA,
+.gJ,
+.gK,
+.ci,
+.Wg,
+.agD {
+  color: #5c5f77 !important;
+}
+.h7 .hX,
+.gE .gK {
+  color: #5c5f77 !important;
+}
+/* Action icons inside the reading frame: Subtext1, Mauve on hover */
+.h7 .T-I-J3,
+.adn .T-I-J3,
+.gE .T-I-J3 {
+  color: #5c5f77 !important;
+}
+.h7 .T-I:hover .T-I-J3,
+.adn .T-I:hover .T-I-J3 {
+  color: #8839ef !important;
+}
+/* The Reply / Reply all / Forward buttons below each message */
+.amn > .ams,
+.ams {
+  background: #ccd0da !important;
+  color: #4c4f69 !important;
+  border: 1px solid #bcc0cc !important;
+  box-shadow: none !important;
+}
+.amn > .ams:hover,
+.ams:hover {
+  background: #bcc0cc !important;
+  color: #4c4f69 !important;
+}
+/* --- P9 (v4). The translate banner ("It looks like this message...") ---
+       Surface0 fill, Text ink, Mauve links — the Translate action keeps working. */
+.mQ,
+.mQ .mR,
+[role="complementary"].bAn {
+  background: #ccd0da !important;
+  color: #4c4f69 !important;
+  border-color: #bcc0cc !important;
+}
+.mQ a,
+.mQ .mS {
+  color: #8839ef !important;
+}
+/* --- P10 (v4). The Mail/Chat/Meet rail (§7) ---
+       Mantle fill, the selected item Surface0 with a Mauve bar, Surface1 on hover. */
+.aeN,
+.aBA,
+.aoy,
+.bkL.bkM {
+  background: #e6e9ef !important;
+}
+.aeN .aYF,
+.aeN [role="tab"] {
+  color: #5c5f77 !important;
+}
+.aeN [role="tab"][aria-selected="true"] {
+  background: #ccd0da !important;
+  box-shadow: inset 3px 0 0 #8839ef !important;
+}
+.aeN [role="tab"]:hover {
+  background: #bcc0cc !important;
+}
+/* --- P11 (v4.2). Killing the three white strips that were left (from the
+       screenshot):
+       A – the strip above the subject (.if/.bA4/.ade wrappers of the subject row);
+       B – the button strip under a message (.aju/.amn around Reply/Forward/
+           Emoji/Share);
+       C – the translate banner: the old `.mQ` no longer matches Gmail's Material
+           markup → caught by aria-label instead (more stable than a class). --- */
+.if,
+.bA4,
+.ade,
+.aju,
+.amn,
+.adn > table,
+.ads > table {
+  background: #eff1f5 !important;
+  background-image: none !important;
+}
+[aria-label*="Translate" i],
+[aria-label*="Translate" i] *:not(svg):not(img) {
+  background-color: #ccd0da !important;
+  color: #4c4f69 !important;
+  border-color: #bcc0cc !important;
+}
+[aria-label*="Translate" i] a {
+  color: #1e66f5 !important;
+}
+/* --- the GM3 token family Gmail's Material components read ----------------
+       P12 (v4.3) of the winner, completed with every token and every `R, G, B`
+       companion id 63 declares (its `-fixed`/`-variant` steps and the companions the
+       winner omitted). Universal on purpose: a sender's HTML does not consume
+       `var(--gm3-*)`, so the mail body is unaffected. Each companion is taken with
+       red()/green()/blue() of the token it belongs to, so the triplet follows the
+       flavor instead of being a Mocha literal; the spacing the compiled triplet
+       carries is 76's (`30, 30, 46`), not 63's (`30,30,46`) — the diff reports that
+       spelling difference, not a lost value. --- */
+* {
+  --gm3-sys-color-background: #eff1f5 !important;
+  --gm3-sys-color-background-rgb: 239, 241, 245 !important;
+  --gm3-sys-color-on-background: #4c4f69 !important;
+  --gm3-sys-color-on-background-rgb: 76, 79, 105 !important;
+  --gm3-sys-color-surface: #eff1f5 !important;
+  --gm3-sys-color-surface-rgb: 239, 241, 245 !important;
+  --gm3-sys-color-surface-dim: #e6e9ef !important;
+  --gm3-sys-color-surface-dim-rgb: 230, 233, 239 !important;
+  --gm3-sys-color-surface-bright: #bcc0cc !important;
+  --gm3-sys-color-surface-bright-rgb: 188, 192, 204 !important;
+  --gm3-sys-color-surface-container-lowest: #dce0e8 !important;
+  --gm3-sys-color-surface-container-lowest-rgb: 220, 224, 232 !important;
+  --gm3-sys-color-surface-container-low: #e6e9ef !important;
+  --gm3-sys-color-surface-container-low-rgb: 230, 233, 239 !important;
+  --gm3-sys-color-surface-container: #e2e5eb !important;
+  --gm3-sys-color-surface-container-rgb: 226, 229, 235 !important;
+  --gm3-sys-color-surface-container-high: #ccd0da !important;
+  --gm3-sys-color-surface-container-high-rgb: 204, 208, 218 !important;
+  --gm3-sys-color-surface-container-highest: #bcc0cc !important;
+  --gm3-sys-color-surface-container-highest-rgb: 188, 192, 204 !important;
+  --gm3-sys-color-surface-variant: #ccd0da !important;
+  --gm3-sys-color-surface-variant-rgb: 204, 208, 218 !important;
+  --gm3-sys-color-on-surface: #4c4f69 !important;
+  --gm3-sys-color-on-surface-rgb: 76, 79, 105 !important;
+  --gm3-sys-color-on-surface-variant: #6c6f85 !important;
+  --gm3-sys-color-on-surface-variant-rgb: 108, 111, 133 !important;
+  --gm3-sys-color-surface-tint: #8839ef !important;
+  --gm3-sys-color-surface-tint-rgb: 136, 57, 239 !important;
+  --gm3-sys-color-outline: #9ca0b0 !important;
+  --gm3-sys-color-outline-rgb: 156, 160, 176 !important;
+  --gm3-sys-color-outline-variant: #bcc0cc !important;
+  --gm3-sys-color-outline-variant-rgb: 188, 192, 204 !important;
+  --gm3-sys-color-hairline: #bcc0cc !important;
+  --gm3-sys-color-hairline-rgb: 188, 192, 204 !important;
+  --gm3-sys-color-primary: #8839ef !important;
+  --gm3-sys-color-primary-rgb: 136, 57, 239 !important;
+  --gm3-sys-color-primary-variant: #a46bf1 !important;
+  --gm3-sys-color-primary-variant-rgb: 164, 107, 241 !important;
+  --gm3-sys-color-on-primary: #dce0e8 !important;
+  --gm3-sys-color-on-primary-rgb: 220, 224, 232 !important;
+  --gm3-sys-color-primary-container: #d2bef3 !important;
+  --gm3-sys-color-primary-container-rgb: 210, 190, 243 !important;
+  --gm3-sys-color-on-primary-container: #7287fd !important;
+  --gm3-sys-color-on-primary-container-rgb: 114, 135, 253 !important;
+  --gm3-sys-color-primary-fixed: #8839ef !important;
+  --gm3-sys-color-primary-fixed-rgb: 136, 57, 239 !important;
+  --gm3-sys-color-primary-fixed-dim: #9757ee !important;
+  --gm3-sys-color-primary-fixed-dim-rgb: 151, 87, 238 !important;
+  --gm3-sys-color-on-primary-fixed: #dce0e8 !important;
+  --gm3-sys-color-on-primary-fixed-rgb: 220, 224, 232 !important;
+  --gm3-sys-color-on-primary-fixed-variant: #a670ef !important;
+  --gm3-sys-color-on-primary-fixed-variant-rgb: 166, 112, 239 !important;
+  --gm3-sys-color-secondary: #1e66f5 !important;
+  --gm3-sys-color-secondary-rgb: 30, 102, 245 !important;
+  --gm3-sys-color-secondary-variant: #588cf5 !important;
+  --gm3-sys-color-secondary-variant-rgb: 88, 140, 245 !important;
+  --gm3-sys-color-on-secondary: #dce0e8 !important;
+  --gm3-sys-color-on-secondary-rgb: 220, 224, 232 !important;
+  --gm3-sys-color-secondary-container: #b5caf5 !important;
+  --gm3-sys-color-secondary-container-rgb: 181, 202, 245 !important;
+  --gm3-sys-color-on-secondary-container: #209fb5 !important;
+  --gm3-sys-color-on-secondary-container-rgb: 32, 159, 181 !important;
+  --gm3-sys-color-secondary-fixed: #1e66f5 !important;
+  --gm3-sys-color-secondary-fixed-rgb: 30, 102, 245 !important;
+  --gm3-sys-color-secondary-fixed-dim: #407cf3 !important;
+  --gm3-sys-color-secondary-fixed-dim-rgb: 64, 124, 243 !important;
+  --gm3-sys-color-on-secondary-fixed: #dce0e8 !important;
+  --gm3-sys-color-on-secondary-fixed-rgb: 220, 224, 232 !important;
+  --gm3-sys-color-on-secondary-fixed-variant: #5d8ff3 !important;
+  --gm3-sys-color-on-secondary-fixed-variant-rgb: 93, 143, 243 !important;
+  --gm3-sys-color-tertiary: #ea76cb !important;
+  --gm3-sys-color-tertiary-rgb: 234, 118, 203 !important;
+  --gm3-sys-color-on-tertiary: #dce0e8 !important;
+  --gm3-sys-color-on-tertiary-rgb: 220, 224, 232 !important;
+  --gm3-sys-color-tertiary-container: #eecfe9 !important;
+  --gm3-sys-color-tertiary-container-rgb: 238, 207, 233 !important;
+  --gm3-sys-color-on-tertiary-container: #dd7878 !important;
+  --gm3-sys-color-on-tertiary-container-rgb: 221, 120, 120 !important;
+  --gm3-sys-color-tertiary-fixed: #ea76cb !important;
+  --gm3-sys-color-tertiary-fixed-rgb: 234, 118, 203 !important;
+  --gm3-sys-color-tertiary-fixed-dim: #e789d0 !important;
+  --gm3-sys-color-tertiary-fixed-dim-rgb: 231, 137, 208 !important;
+  --gm3-sys-color-on-tertiary-fixed: #dce0e8 !important;
+  --gm3-sys-color-on-tertiary-fixed-rgb: 220, 224, 232 !important;
+  --gm3-sys-color-on-tertiary-fixed-variant: #e696d4 !important;
+  --gm3-sys-color-on-tertiary-fixed-variant-rgb: 230, 150, 212 !important;
+  --gm3-sys-color-error: #d20f39 !important;
+  --gm3-sys-color-error-rgb: 210, 15, 57 !important;
+  --gm3-sys-color-on-error: #dce0e8 !important;
+  --gm3-sys-color-on-error-rgb: 220, 224, 232 !important;
+  --gm3-sys-color-error-container: #e7b1c0 !important;
+  --gm3-sys-color-error-container-rgb: 231, 177, 192 !important;
+  --gm3-sys-color-on-error-container: #e64553 !important;
+  --gm3-sys-color-on-error-container-rgb: 230, 69, 83 !important;
+  --gm3-sys-color-inverse-surface: #4c4f69 !important;
+  --gm3-sys-color-inverse-surface-rgb: 76, 79, 105 !important;
+  --gm3-sys-color-inverse-on-surface: #dce0e8 !important;
+  --gm3-sys-color-inverse-on-surface-rgb: 220, 224, 232 !important;
+  --gm3-sys-color-inverse-primary: #7287fd !important;
+  --gm3-sys-color-inverse-primary-rgb: 114, 135, 253 !important;
+  --gm3-sys-color-scrim: #dce0e8 !important;
+  --gm3-sys-color-scrim-rgb: 220, 224, 232 !important;
+  --gm3-sys-color-shadow: #dce0e8 !important;
+  --gm3-sys-color-shadow-rgb: 220, 224, 232 !important;
+  --gm3-sys-color-shadow-color: #dce0e8 !important;
+  --gm3-sys-color-shadow-color-rgb: 220, 224, 232 !important;
+  --gm3-sys-color-textfield-primary: #8839ef !important;
+  --gm3-sys-color-textfield-primary-rgb: 136, 57, 239 !important;
+  --gm3-sys-color-textfield-surface: #ccd0da !important;
+  --gm3-sys-color-textfield-surface-rgb: 204, 208, 218 !important;
+  --gm3-sys-color-textfield-surface-variant: #bcc0cc !important;
+  --gm3-sys-color-textfield-surface-variant-rgb: 188, 192, 204 !important;
+}
+/* P12.2 — the mail-row states and the `.bfY`/`.bf0` fade gradients (from the
+       dump: Gmail paints the fade with the row's own background colour, so a
+       different fill leaves a visible smear) */
+.zA {
+  background-color: #eff1f5 !important;
+}
+.zA.zE {
+  background-color: #e8ebf5 !important;
+}
+/* unread */
+.zE .bfY {
+  background-image: linear-gradient(90deg, #e8ebf5, rgba(232, 235, 245, 0)) !important;
+}
+.zE .bf0 {
+  background-image: linear-gradient(270deg, #e8ebf5, rgba(232, 235, 245, 0)) !important;
+}
+.yO .bfY {
+  background-image: linear-gradient(90deg, #eff1f5, rgba(239, 241, 245, 0)) !important;
+}
+.yO .bf0 {
+  background-image: linear-gradient(270deg, #eff1f5, rgba(239, 241, 245, 0)) !important;
+}
+/* P12.3 — the reading frame following the dump's structure exactly: `.aHU`
+       (the message card), `.amr .amn > .ams` (the button strip), the footer
+       `.ac5`/`.gB`, and a `:has()` sweep for the unnamed wrappers. */
+.aHU,
+[role="main"] div:has(.hP) {
+  background-color: #eff1f5 !important;
+}
+.hx .gD {
+  color: #4c4f69 !important;
+}
+.hx .go,
+.hx .g3 {
+  color: #6c6f85 !important;
+}
+.amr,
+.amn {
+  background-color: #eff1f5 !important;
+}
+.ac5,
+.gB {
+  background-color: #eff1f5 !important;
+}
+div:has(.amr):not(.hx) {
+  background-color: #eff1f5 !important;
+}
+/* the black PNG icons of Reply/Forward → inverted to light */
+.ams.bkG::before,
+.ams.bkH::before,
+.ams.bkI::before {
+  filter: invert(1) !important;
+}
+/* P12.4 — Gmail pins `color:#222` on `.hx` (the source of the dark text):
+       the inheritance root of all three layers `.hx`/`.ii`/`.a3s` is flipped to
+       Text; text with the sender's own colour still wins (inheritance only
+       applies where nothing is declared). */
+.hx,
+.ii,
+.a3s {
+  color: #4c4f69 !important;
+}
+/* P12.5 — the toolbar and the footer */
+[role="toolbar"] {
+  background-color: #e6e9ef !important;
+}
+[role="contentinfo"] {
+  background-color: #e6e9ef !important;
+}
+div:has([role="main"]) {
+  background-color: #eff1f5 !important;
+}
+div:has(.z0) {
+  background-color: #e6e9ef !important;
+}
+/* --- P7. The rounding exception (§9): avatars and spinners keep their
+       shape. --- */
+img,
+[role="progressbar"],
+.ajA,
+.asU {
+  border-radius: revert !important;
+}
+/* ==================================================================
+       The mail-scoped declarations of the merged family (id 63 and id 87)
+       ------------------------------------------------------------------
+       63 "Gmail — Catppuccin Mocha" (disabled, 16 KiB) and 87 "Gmail – Catppuccin
+       Mocha (Unified Square)" (disabled, 81 KiB) each name chat.google.com as well
+       (87 meet.google.com too). What follows is everything they say about Gmail's
+       own surfaces that the winner (76) does not already say — Gmail's role
+       landmarks, its search field, its nav ladder, its dialogs, the reading pane
+       states the winner leaves to inheritance, and the square search field 87
+       normalized. Their Google Chat and Google Meet declarations are the sibling
+       adapters' (src/sites/chat.google.com, src/sites/meet.google.com) and are
+       listed in meta.json > baseline.dropped with that reason.
+       ==================================================================== */
+/* --- the landmarks and the canvas (63 §2, §10; 87 §13.1) ------------------ */
+html,
+body {
+  background-color: #eff1f5 !important;
+  color: #4c4f69 !important;
+}
+[role="banner"] {
+  background-color: #e6e9ef !important;
+  color: #4c4f69 !important;
+}
+[role="main"] {
+  background-color: #eff1f5 !important;
+  color: #4c4f69 !important;
+}
+[role="complementary"] {
+  background-color: #e6e9ef !important;
+  color: #4c4f69 !important;
+}
+/* the toolbar and footer backgrounds are the winner's; 63 also states their ink */
+[role="toolbar"] {
+  color: #4c4f69 !important;
+}
+[role="contentinfo"] {
+  color: #6c6f85 !important;
+}
+/* --- the search field (63 §3; 87 §13.2) -----------------------------------
+       63 painted the field Surface0 and the placeholder Overlay2; 87 made it
+       square, gave it a Surface1 border and a focus ring on the accent, and left
+       the field's *box* to Gmail (its heights/padding are geometry, which this
+       collection does not change). --- */
+form[role="search"] {
+  background-color: #ccd0da !important;
+  color: #4c4f69 !important;
+}
+header form[role="search"],
+form[role="search"],
+.gb_he,
+.gb_we,
+.gb_hd,
+.gb_Kc .gb_hd {
+  background-color: #ccd0da !important;
+  border: 1px solid #bcc0cc !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+header form[role="search"]:focus-within,
+form[role="search"]:focus-within,
+.gb_hd:focus-within,
+.gb_hd.gb_id {
+  background-color: #ccd0da !important;
+  border-color: #8839ef !important;
+  box-shadow: 0 0 0 1px #8839ef !important;
+}
+header form[role="search"] *,
+form[role="search"] *,
+.gb_hd * {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+form[role="search"] input,
+header form[role="search"] input,
+.gb_hd input,
+input[aria-label*="Search" i],
+input[aria-label*="Tìm kiếm" i] {
+  background-color: transparent !important;
+  color: #4c4f69 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  caret-color: #8839ef !important;
+}
+form[role="search"] input::placeholder,
+header form[role="search"] input::placeholder,
+.gb_hd input::placeholder,
+input[aria-label*="Search" i]::placeholder,
+input[aria-label*="Tìm kiếm" i]::placeholder {
+  /* the winner states Subtext0 for Gmail's placeholders (63 preferred Overlay2):
+         the winner's value is the one a merge keeps */
+  color: #6c6f85 !important;
+  opacity: 1 !important;
+}
+header form[role="search"] button,
+form[role="search"] button,
+.gb_hd button,
+header form[role="search"] [role="button"],
+form[role="search"] [role="button"] {
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #4c4f69 !important;
+}
+header form[role="search"] button:hover,
+form[role="search"] button:hover,
+.gb_hd button:hover {
+  background-color: #bcc0cc !important;
+}
+header form[role="search"] svg,
+form[role="search"] svg,
+.gb_hd svg {
+  color: #4c4f69 !important;
+  fill: currentColor !important;
+  stroke: none !important;
+}
+/* --- the left rail, its compose button and the nav ladder (63 §4) --------- */
+div:has(.z0) {
+  color: #4c4f69 !important;
+}
+.z0 > .L3 {
+  background-color: #8839ef !important;
+  color: #dce0e8 !important;
+}
+.z0 > .L3:hover,
+.z0 > .T-I-KE.L3:focus {
+  background-color: #7287fd !important;
+  color: #dce0e8 !important;
+}
+.TO .nU > .n0 {
+  color: #4c4f69 !important;
+}
+.TO:hover,
+.CL:hover,
+.TO.nZ,
+.TO.ol {
+  background-color: #ccd0da !important;
+}
+/* 63 painted the selected row Surface0 like the rest; the winner (76) separates
+       it (`.TO.NQ` → Surface1). The winner's value is the one a merge keeps. */
+.TO.NQ,
+.CL.NQ {
+  background-color: #bcc0cc !important;
+}
+/* 63 also muted the nav counters (`.bsU` Subtext0, `Text` while selected); the
+       winner names `.bsU` in its nav-ladder group with Text, so the merge keeps
+       the winner's value and does not restate 63's. */
+/* --- the row hover the winner does not name (63 §5) ----------------------
+       63 also reset the row ink wholesale (`.zA { color: Text }`, `.zA > td,
+       .zA span, .zA .xW { color: inherit }`, `.zA .y2 { color: Subtext0 }`, all
+       `!important`). The winner styles each row class with its own specificity
+       policy — `:root .zE`/`:root .yO` for the row, `:root .y2` Subtext1 for the
+       date, `.yO > .xW` Subtext0 and `.x7 .xW` Crust for the unread badge — and
+       63's blanket inheritance would flatten that hierarchy, so the merge keeps
+       the winner's and does not restate 63's (meta.json > baseline.dropped). --- */
+.zA:hover {
+  background-color: #ccd0da !important;
+}
+/* --- dialogs, menus, popovers (63 §6) ------------------------------------- */
+[role="dialog"],
+[role="menu"],
+[role="listbox"],
+[role="alertdialog"] {
+  background-color: #ccd0da !important;
+  color: #4c4f69 !important;
+  border-color: #bcc0cc !important;
+}
+[role="menuitem"]:hover,
+[role="option"]:hover {
+  background-color: #bcc0cc !important;
+}
+/* --- the reading pane: the states the winner leaves to inheritance (63 §8) */
+.aHU {
+  background-color: #eff1f5 !important;
+}
+.hP {
+  color: #4c4f69 !important;
+}
+.hx .gD {
+  color: #4c4f69 !important;
+}
+.hx .go,
+.hx .g3 {
+  color: #6c6f85 !important;
+}
+.ams,
+.amn > .ams {
+  background-color: #ccd0da !important;
+  color: #4c4f69 !important;
+  border-color: #bcc0cc !important;
+}
+/* --- selection (63 §9) ---------------------------------------------------
+       63 filled the selection Surface2 and inked it `#fff`, which reads
+       white-on-light under the winner's Latte tint; the port keeps the fill and
+       states the flavor's ink instead, so Latte gets dark-on-light. 63's accent
+       caret for every `input`/`textarea` is not restated either: the winner
+       states `caret-color: Text` on that pair, and the search field — the one
+       input 87 themes — keeps its accent caret from the block above. --- */
+::selection {
+  background: #acb0be;
+  color: #4c4f69;
+}
+code,
+pre,
+kbd,
+samp,
+pre [contenteditable],
+code [contenteditable],
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="tel"],
+input[type="number"] {
+  font-family: "Maple Mono NF CN", "Maple Mono NF", "Maple Mono CN", "Maple Mono", "Maple Mono NL", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC", "Sarasa Mono SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Malgun Gothic", monospace !important;
+}

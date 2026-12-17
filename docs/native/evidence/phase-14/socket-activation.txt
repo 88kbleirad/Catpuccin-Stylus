@@ -1,0 +1,39 @@
+# Phase 14 — socket-activation experiment
+
+Command: node native/exp/verify-socket-activation.mjs
+
+```
+
+1. the socket belongs to a unit, not to the daemon
+  ok the socket unit is listening                         active
+  ok the unit's SocketMode reaches the socket node        600
+  ok no daemon runs before anyone connects                0
+  -- the daemon owns no listening socket of its own: systemd handed it one descriptor
+
+2. the first client activates it
+  ok the daemon knows it inherited the socket             true
+  ok …and reports the address the unit gave it            /data/tmp/catp-exp-act-d6vFGC/run/catpuccin-stylus/control.sock
+  ok exactly one daemon serves the socket                 1
+
+3. a theme is chosen while no browser runs
+  ok the selection is acknowledged                        latte
+  ok …persisted                                           latte
+  ok …at revision 1                                       1
+
+4. the daemon leaves, the socket stays
+  ok no daemon process remains                            0
+  ok the socket node is still there                       true
+  ok the socket unit is still active                      active
+
+5. the next client gets a fresh daemon and the same state
+  ok a new daemon answers                                 1
+  ok …with the flavour chosen while it was gone           latte
+  ok …and the same generation                             8b7e166c06b52378
+  ok exactly one daemon again                             1
+
+6. cleanup
+  ok the transient unit is gone                           gone
+  ok no socket node is left (RemoveOnStop=yes)            false
+  ok no daemon survives the gate                          0
+
+verify-socket-activation OK — 19 assertion(s)

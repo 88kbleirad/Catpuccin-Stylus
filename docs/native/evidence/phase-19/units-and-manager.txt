@@ -1,0 +1,51 @@
+# Phase 19 — the units, the manager, and how activation was proven
+
+## 1. can a private `systemd --user` give the gate an isolated manager?
+
+$ mkdir -p $T/run $T/config $T/home && chmod 700 $T/run
+$ env -i HOME=$T/home XDG_RUNTIME_DIR=$T/run XDG_CONFIG_HOME=$T/config PATH=/usr/bin:/bin /usr/lib/systemd/systemd --user
+exit=1
+
+$ env -i … XDG_RUNTIME_DIR=$T/run systemctl --user is-system-running
+Failed to connect to user scope bus via local transport: No such file or directory
+exit=1
+$ ls $T/run
+systemd
+
+One manager per user: the second instance exits before it listens, so the gate cannot own
+an isolated manager on this machine. Activation is therefore proven by the next two steps.
+
+## 2. the installed unit files are valid units for this systemd (257.13)
+
+$ systemd-analyze --user verify $SB/.config/systemd/user/catpuccin-stylus.socket $SB/.config/systemd/user/catpuccin-stylus.service
+catpuccin-stylus.socket: Command 'man systemd.socket(5)' failed with code 1
+catpuccin-stylus.service: Command 'man systemd.service(5)' failed with code 1
+exit=0
+
+## 3. the installed service unit's own ExecStart, activated by systemd-socket-activate
+
+$ systemd-socket-activate -l $SB/run/catpuccin-stylus/control.sock $SB/.local/bin/catpuccin-stylus daemon --systemd --socket …
+  status      flavours=latte/frappe/macchiato/mocha socketActivated=True version=0.2.0 protocol=1
+  set-theme   latte      ok revision=1
+  set-theme   frappe     ok revision=2
+  set-theme   macchiato  ok revision=3
+  set-theme   mocha      ok revision=4
+  state       revision=0 -> 4 (persisted)
+
+$ cat $SB/.local/state/catpuccin-stylus/state.json | head -6
+{
+  "schema": 1,
+  "generation": "e93a58db72a7bf35",
+  "revision": 4,
+  "updatedAt": "2026-12-16T08:07:15Z",
+  "updatedBy": "cli",
+
+$ kill <the activator's process group>   # the daemon holds the inherited fd and does NOT go
+                                         # with the activator on its own — the gate kills the
+                                         # group and asserts no process survives; the daemon's
+                                         # own log line on the way out is `msg=stopped
+                                         # clients=0 revision=4 ownSocketRemoved=true`, where
+                                         # ownSocketRemoved=true means "no node of my own to
+                                         # remove": an inherited socket is never unlinked, so
+                                         # the node stays until the manager's RemoveOnStop=yes
+                                         # (or, in the gate, an explicit unlink) takes it away

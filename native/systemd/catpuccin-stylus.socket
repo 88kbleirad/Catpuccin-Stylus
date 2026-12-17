@@ -1,0 +1,33 @@
+# The control socket of the native side, owned by systemd rather than by a process.
+#
+# Ownership is the point: the daemon can exit between requests, the terminal can still
+# start it with no browser running, and the node's mode and directory mode are the
+# unit's business instead of a process's.
+#
+# Install (per user): place this file in ~/.config/systemd/user/ and run
+#   systemctl --user enable --now catpuccin-stylus.socket
+# The installer substitutes paths where it installs elsewhere; nothing else in the file
+# is meant to be edited by hand.
+
+[Unit]
+Description=Catppuccin Stylus control socket
+Documentation=man:systemd.socket(5)
+Before=catpuccin-stylus.service
+
+[Socket]
+# %t is the user's $XDG_RUNTIME_DIR: a 0700 directory on tmpfs that systemd creates.
+ListenStream=%t/catpuccin-stylus/control.sock
+# Two properties systemd does NOT default to what a theme socket needs, so both are
+# explicit here: SocketMode defaults to 0666 (subject to the umask) and RemoveOnStop
+# defaults to no, which would leave the node behind after `systemctl --user stop`.
+SocketMode=0600
+DirectoryMode=0700
+RemoveOnStop=yes
+# One daemon serves every client: the state has to be shared between them.
+Accept=no
+# The daemon exits when nobody is connected; the socket stays and starts it again on the
+# next request.
+Service=catpuccin-stylus.service
+
+[Install]
+WantedBy=sockets.target

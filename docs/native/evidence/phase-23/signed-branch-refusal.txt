@@ -1,0 +1,78 @@
+INSTALLED_SYSTEMD_LAUNCH catpuccin-installed-892123-1797485924631.service: systemd-run --user --wait --collect --pipe --property=Delegate=yes; dbus-run-session
+Running as unit: catpuccin-installed-892123-1797485924631.service; invocation ID: 970c055271d24c1ebcc188c99c3d46d6
+  ok source checkout is unavailable inside installed gate   true
+  ok release binary reports native version 0.2.0            catpuccin-stylus 0.2.0 (protocol 1)
+  ok installed gate runs without root                       true
+PRIVATE_MANAGER PASS: new systemd --user with a gate-owned runtime and bus
+  ok clean install records the real profile                 true
+  ok registered host points to installed host               /data/home/.catp21-installed-ZXdgEM/home/.local/bin/catpuccin-stylus-host
+  ok registered host authorizes the real extension          catpuccin-stylus@local
+  ok installed flavors.json is available                    true
+  ok installed routing.json is available                    true
+  ok installed generic.json is available                    true
+  ok installed latte dedicated stylesheet is available      true
+  ok installed frappe dedicated stylesheet is available     true
+  ok installed macchiato dedicated stylesheet is available  true
+  ok installed mocha dedicated stylesheet is available      true
+  ok installed socket is active                             active
+  ok installed SocketMode property                          0600
+  ok installed DirectoryMode property                       0700
+  ok actual installed socket mode                           600
+  ok actual installed socket directory mode                 700
+  ok service remains inactive before first connection       inactive
+  ok no installed daemon exists before activation           0
+  ok daemon inherited the production socket                 true
+  ok production service waits for READY=1                   notify
+  ok production service accepts main-process readiness      main
+  ok production service reached ready state                 active
+  ok production service has a live main process             true
+  ok production service executes installed systemd daemon   true
+  ok missing Maple font produces an actionable doctor warning warn
+  ok missing-font warning names Maple and installation action true
+  ok reinstall preserves committed state                    {
+  "schema": 1,
+  "generation": "6afba83d658d5c1f",
+  "revision": 1,
+  "updatedAt": "2026-12-17T05:38:45Z",
+  "updatedBy": "cli",
+  "theme": {
+    "flavor": "latte",
+    "accent": "mauve"
+  },
+  "ui": {
+    "squareUI": true,
+    "typography": true
+  },
+  "exclusions": []
+}
+
+  ok reinstall preserves original chrome rollback record    {
+  "schema": 1,
+  "sheetSha256": "818b6bec403b2879531027f0ed8b591a4f0315511c762ac53cd428cc7e5e7ef8",
+  "installedAt": "2026-12-17T05:38:44Z",
+  "backup": "userChrome.css.catppuccin-backup-20261217T053844Z",
+  "createdUserJS": false,
+  "addedPref": true,
+  "prefWasEnabled": false,
+  "prefsJSCaptured": true,
+  "prefsJSValue": false,
+  "userJSBefore": "// gate-owned unrelated preferences\nuser_pref(\"marionette.port\", 38015);\nuser_pref(\"browser.shell.checkDefaultBrowser\", false);\n"
+}
+
+  ok reinstall preserves policy bytes                       {"schema":1,"genericFallback":"off","experimentalAdapters":"deny","idleExitMs":0,"maxClients":16,"logLevel":"info"}
+
+FIREFOX Mozilla Firefox 162.0
+  ok Firefox uses the exact installer profile               /data/home/.catp21-installed-ZXdgEM/home/profile
+  ok this Firefox enforces add-on signatures                true
+  ok the browser's installer refuses the unsigned candidate true
+INSTALLED_LIFECYCLE FAILED: Error: Firefox installs the signed XPI permanently: got undefined, expected catpuccin-stylus@local
+    at expect (file:///data/home/.catp21-installed-ZXdgEM/gate/lib/harness.mjs:85:50)
+    at launch (file:///data/home/.catp21-installed-ZXdgEM/gate/verify-installed.mjs:266:5)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///data/home/.catp21-installed-ZXdgEM/gate/verify-installed.mjs:405:14
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+Service runtime: 3.510s
+CPU time consumed: 3.363s
+Memory peak: 472.5M (swap: 0B)
+INSTALLED_SYSTEMD_CLEANUP PASS: {"transientUnit":"catpuccin-installed-892123-1797485924631.service","transientLoadState":"not-found","privateTreeRemoved":true}

@@ -1,0 +1,81 @@
+# Phase 19 — `doctor`, measured against a sandbox installation
+
+A sandbox is one temporary directory holding $HOME and every XDG base (`--home`);
+nothing outside it is read or written, and no user manager is reachable inside it.
+
+$ catpuccin-stylus install --home $SB --source <repo root>
+  symlink  /tmp/catp19-ev-izfS/.local/bin/catpuccin-stylus-host  (Firefox spawns the host by this name)
+  keep     /tmp/catp19-ev-izfS/.config/systemd/user/catpuccin-stylus.socket  (not activated: systemd was not asked for)
+  warn     firefox profile  (no default profile found; pass --profile DIR or one of --name: (none discovered); the browser's own interface was not installed (run `catpuccin-stylus chrome install` once a profile exists))
+
+installed catpuccin-stylus 0.2.0
+  binary   /tmp/catp19-ev-izfS/.local/bin/catpuccin-stylus
+  data     /tmp/catp19-ev-izfS/.local/share/catpuccin-stylus
+  state    /tmp/catp19-ev-izfS/.local/state/catpuccin-stylus
+  socket   /tmp/catp19-ev-izfS/run/catpuccin-stylus/control.sock
+  record   /tmp/catp19-ev-izfS/.local/share/catpuccin-stylus/install.json
+
+Firefox reads chrome/userChrome.css at start-up: restart it once to see square chrome.
+
+The extension must be installed in Firefox before the page side can reach the host.
+
+$ catpuccin-stylus doctor --home $SB        # nothing running yet
+PASS         executable             /tmp/catp19-ev-izfS/.local/bin/catpuccin-stylus (6877629 byte(s), version 0.2.0, protocol 1)
+PASS         vocabulary             /tmp/catp19-ev-izfS/.local/share/catpuccin-stylus/flavors.json (4 flavours, 15 accents)
+PASS         install record         /tmp/catp19-ev-izfS/.local/share/catpuccin-stylus/install.json: catpuccin-stylus 0.2.0, 30 entries, socket /tmp/catp19-ev-izfS/run/catpuccin-stylus/control.sock, systemd enabled=false active=false
+WARN         config dir             /tmp/catp19-ev-izfS/.config/catpuccin-stylus does not exist; the daemon reads its policy here; `catpuccin-stylus install` or the first policy change creates it
+PASS         state dir              /tmp/catp19-ev-izfS/.local/state/catpuccin-stylus (0700)
+PASS         data dir               /tmp/catp19-ev-izfS/.local/share/catpuccin-stylus (0700)
+WARN         runtime dir            /tmp/catp19-ev-izfS/run/catpuccin-stylus does not exist; systemd creates it, or `catpuccin-stylus daemon` binds the control socket in it
+WARN         state file             /tmp/catp19-ev-izfS/.local/state/catpuccin-stylus/state.json does not exist yet; the first change creates it
+PASS         stylesheets            12 compiled stylesheet(s) under /tmp/catp19-ev-izfS/.local/share/catpuccin-stylus/generated; all 15 recorded data file(s) match their SHA256
+NOT VERIFIED systemd user manager   systemctl --user is not reachable (systemctl --user is-system-running: Failed to connect to user scope bus via local transport: No such file or directory), so no unit state can be observed; an installation still works by hand: `catpuccin-stylus daemon`
+WARN         socket                 /tmp/catp19-ev-izfS/run/catpuccin-stylus/control.sock does not exist; systemd creates it, or `catpuccin-stylus daemon` binds it
+WARN         daemon                 not answering on /tmp/catp19-ev-izfS/run/catpuccin-stylus/control.sock (cannot reach the daemon at /tmp/catp19-ev-izfS/run/catpuccin-stylus/control.sock: dial unix /tmp/catp19-ev-izfS/run/catpuccin-stylus/control.sock: connect: no such file or directory); systemctl --user start catpuccin-stylus.socket, or `catpuccin-stylus daemon`
+PASS         host manifest          /tmp/catp19-ev-izfS/.mozilla/native-messaging-hosts/catpuccin_stylus.json (name catpuccin_stylus, stdio, host /tmp/catp19-ev-izfS/.local/bin/catpuccin-stylus-host, allows catpuccin-stylus@local); a manifest is not proof the extension is installed, only that Firefox will spawn this host when it asks
+WARN         chrome sheet           no profiles.ini under /tmp/catp19-ev-izfS/.mozilla/firefox, /tmp/catp19-ev-izfS/snap/firefox/common/.mozilla/firefox, /tmp/catp19-ev-izfS/.var/app/org.mozilla.firefox/.mozilla/firefox
+WARN         typography             the system resolves "Maple Mono NF CN" to "DejaVu Sans"; install the Maple Mono NF CN font (the release archive, or your package manager) and run `fc-cache -f`
+NOT VERIFIED extension              the daemon is not answering and the browser side cannot be observed from here; `catpuccin-stylus status` with the browser open is what settles it
+doctor: nothing failed, 7 warning(s), 2 not verified
+exit=0
+
+## the daemon the installed unit starts
+
+$ systemd-socket-activate -l $SB/run/catpuccin-stylus/control.sock \
+      $SB/.local/bin/catpuccin-stylus daemon --systemd --socket … --state … --config … --flavors …
+Listening on /tmp/catp19-ev-izfS/run/catpuccin-stylus/control.sock as 3.
+
+systemd-socket-activate applies no `SocketMode=`/`DirectoryMode=` (it is not a manager), so the
+gate applies exactly what the installed socket unit declares — SocketMode=0600,
+DirectoryMode=0700 — to the node it created, which is what the manager would do with them:
+
+drwx------ /tmp/catp19-ev-izfS/run/catpuccin-stylus
+srw------- /tmp/catp19-ev-izfS/run/catpuccin-stylus/control.sock
+
+$ catpuccin-stylus doctor --home $SB
+PASS         executable             /tmp/catp19-ev-izfS/.local/bin/catpuccin-stylus (6877629 byte(s), version 0.2.0, protocol 1)
+PASS         vocabulary             /tmp/catp19-ev-izfS/.local/share/catpuccin-stylus/flavors.json (4 flavours, 15 accents)
+PASS         install record         /tmp/catp19-ev-izfS/.local/share/catpuccin-stylus/install.json: catpuccin-stylus 0.2.0, 30 entries, socket /tmp/catp19-ev-izfS/run/catpuccin-stylus/control.sock, systemd enabled=false active=false
+WARN         config dir             /tmp/catp19-ev-izfS/.config/catpuccin-stylus does not exist; the daemon reads its policy here; `catpuccin-stylus install` or the first policy change creates it
+PASS         state dir              /tmp/catp19-ev-izfS/.local/state/catpuccin-stylus (0700)
+PASS         data dir               /tmp/catp19-ev-izfS/.local/share/catpuccin-stylus (0700)
+PASS         runtime dir            /tmp/catp19-ev-izfS/run/catpuccin-stylus (0700)
+WARN         state file             /tmp/catp19-ev-izfS/.local/state/catpuccin-stylus/state.json does not exist yet; the first change creates it
+PASS         stylesheets            12 compiled stylesheet(s) under /tmp/catp19-ev-izfS/.local/share/catpuccin-stylus/generated; all 15 recorded data file(s) match their SHA256
+NOT VERIFIED systemd user manager   systemctl --user is not reachable (systemctl --user is-system-running: Failed to connect to user scope bus via local transport: No such file or directory), so no unit state can be observed; an installation still works by hand: `catpuccin-stylus daemon`
+PASS         socket                 /tmp/catp19-ev-izfS/run/catpuccin-stylus/control.sock (0600, accepts connections)
+PASS         daemon                 catpuccin-stylusd 0.2.0 on /tmp/catp19-ev-izfS/run/catpuccin-stylus/control.sock (protocol 1, revision 0, 1 client(s), 0 subscriber(s))
+PASS         host manifest          /tmp/catp19-ev-izfS/.mozilla/native-messaging-hosts/catpuccin_stylus.json (name catpuccin_stylus, stdio, host /tmp/catp19-ev-izfS/.local/bin/catpuccin-stylus-host, allows catpuccin-stylus@local); a manifest is not proof the extension is installed, only that Firefox will spawn this host when it asks
+WARN         chrome sheet           no profiles.ini under /tmp/catp19-ev-izfS/.mozilla/firefox, /tmp/catp19-ev-izfS/snap/firefox/common/.mozilla/firefox, /tmp/catp19-ev-izfS/.var/app/org.mozilla.firefox/.mozilla/firefox
+WARN         typography             the system resolves "Maple Mono NF CN" to "DejaVu Sans"; install the Maple Mono NF CN font (the release archive, or your package manager) and run `fc-cache -f`
+NOT VERIFIED extension              the daemon counts 1 client(s) and 0 subscriber(s), but a subscriber cannot be identified as the extension, so neither a manifest nor a count is proof it is connected; `catpuccin-stylus status` with the browser open is what settles it
+doctor: nothing failed, 4 warning(s), 2 not verified
+exit=0
+
+## the operator's own user manager was never asked
+
+$ systemctl --user show -p LoadState catpuccin-stylus.socket
+LoadState=not-found
+$ systemctl --user is-enabled catpuccin-stylus.socket
+not-found
+exit=4

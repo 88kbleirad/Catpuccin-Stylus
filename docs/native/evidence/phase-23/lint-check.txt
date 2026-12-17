@@ -1,0 +1,45 @@
+
+> catpuccin-stylus@1.4.0 lint
+> node tools/lint.mjs
+
+lint OK — 58 script(s) parsed, 139 JSON file(s) parsed, 17 meta.json file(s) checked, 256 markdown link(s) resolved
+
+> catpuccin-stylus@1.4.0 check
+> node build/check.mjs
+
+check OK — 17 site(s): chat.google.com, chatgpt.com, claude.ai, dictionary.cambridge.org, facebook.com, gemini.google.com, github.com, mail.google.com, meet.google.com, news.ycombinator.com, reddit.com, senglish.net, tiktok.com, vietnamlinuxfamily.net, web.telegram.org, x.com, youtube.com
+
+> catpuccin-stylus@1.4.0 verify:evidence-privacy
+> node tools/verify-evidence-privacy.mjs
+
+  note: docs/evidence/x-before.png: readable QR-Code carrying link (sha256 2769b1b55ee84ce8…, 40 bytes), left as captured
+  note: docs/evidence/x-latte-blue.png: readable QR-Code carrying link (sha256 2769b1b55ee84ce8…, 40 bytes), left as captured
+  note: docs/evidence/x.com/live-rendered-root-latte-mauve-sw1.png: readable QR-Code carrying link (sha256 2769b1b55ee84ce8…, 40 bytes), left as captured
+verify-evidence-privacy OK — 117 screenshot(s) and their metadata read back; 3 machine-readable symbol(s) inspected, none carrying a credential
+
+> catpuccin-stylus@1.4.0 build
+> node build/build.mjs && node build/distribution.mjs
+
+experimental/chat.google.com.user.less  (fixed, mocha, accent mauve)
+experimental/chatgpt.com.user.less  (fixed, mocha, accent mauve)
+experimental/claude.ai.user.less  (fixed, mocha, accent blue)
+dist/dictionary.cambridge.org.user.less  (fixed, mocha, accent lavender)
+experimental/facebook.com.user.less  (fixed, mocha, accent blue)
+dist/gemini.google.com.user.less  (fixed, mocha, accent blue)
+dist/github.com.user.less  (fixed, mocha, accent blue)
+experimental/mail.google.com.user.less  (fixed, mocha, accent mauve)
+experimental/meet.google.com.user.less  (fixed, mocha, accent mauve)
+dist/news.ycombinator.com.user.less  (fixed, mocha, accent mauve)
+dist/reddit.com.user.less  (fixed, mocha, accent blue)
+dist/senglish.net.user.less  (fixed, mocha, accent blue)
+dist/tiktok.com.user.less  (fixed, mocha, accent blue)
+dist/vietnamlinuxfamily.net.user.less  (fixed, mocha, accent mauve)
+dist/web.telegram.org.user.less  (fixed, mocha, accent mauve)
+dist/x.com.user.less  (fixed, mocha, accent mauve)
+dist/youtube.com.user.less  (fixed, mocha, accent blue)
+dist/catppuccin.user.css  (11 website(s), 424648 bytes, version 1.4.0)
+dist/stylus-backup.json  (12 style(s), 1 enabled)
+dist/SHA256SUMS  (13 file(s))
+experimental/catppuccin-experimental.user.css  (6 website(s): chat.google.com, chatgpt.com, claude.ai, facebook.com, mail.google.com, meet.google.com, 316859 bytes)
+experimental/stylus-backup.json  (7 style(s))
+experimental/SHA256SUMS  (10 file(s))

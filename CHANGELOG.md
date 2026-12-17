@@ -18,6 +18,197 @@ unverified surface here — named as unmeasured in its `statusNote`.
 
 ### Added
 
+- **Phase 23 compliance, signature-enforcement and signed-artifact gates.** A published
+  compliance audit of the production XPI
+  ([audit](docs/native/evidence/phase-23/compliance.md)): every extension→host frame is
+  asserted against the artifact, the port's refusal vocabulary is exactly three fixed
+  categories and none echoes a value from an input, no packaged file opens a network
+  transport, and `required: ["none"]` is justified against the taxonomy and the
+  native-messaging clause of the Add-on Policies. `npm run native:signature` proves the
+  browser's own installer refuses the reproducible unsigned candidate (Firefox 162.0 and
+  128.0esr, `-5`), `verify-installed.mjs` can install a Mozilla-signed artifact permanently
+  and assert `signedState: 2` plus payload equality, and `package-release.mjs` takes
+  `--signed-xpi/--signed-evidence` and records a signed artifact distinctly from the
+  reproducible unsigned build. Remote CI, the AMO submission and the signed installation
+  gate remain blocked on operator authorization
+  ([plan](docs/native/evidence/phase-23/plan.md)).
+
+- **A native release candidate** (Phase 21): `npm run native:package` builds
+  `catpuccin-stylus-native-0.2.0-linux-{amd64,arm64}.tar.gz` and an unsigned
+  `catpuccin-stylus-native-0.2.0-unsigned.xpi` under `release/native/`, with an
+  inventory and `SHA256SUMS`; `native:release-check -- --reproduce` rebuilds the Go
+  binaries and the XPI independently and compares every byte. The XPI carries six
+  allowlisted files and no debug interface: the harness hooks moved to
+  `native/extension/test/`, which the isolated browser runner assembles, and the Go
+  host excludes its debug bridge under the `production` build tag. Native **0.2.0**
+  is a separate line from the Stylus **1.4.0** artifacts, keeps the frozen ID
+  `catpuccin-stylus@local`, and installs from the extracted archive without a
+  checkout. Permanent Firefox installation of the unsigned candidate is not
+  supported: distribution is BLOCKED pending an authorized unlisted AMO submission. The
+  candidate declares `"data_collection_permissions": {"required": ["none"]}` — truthful
+  because the extension sends the native host no data at all (Phase 22) — and keeps
+  `strict_min_version` 128.0, so the compatibility contract is unchanged. Read
+  [the native release guide](docs/native/release.md), the original
+  [compliance review](docs/native/evidence/phase-21/compliance.md) and
+  [the signing runbook](docs/native/signing.md).
+
+### Changed
+
+- **The installed unit's sandbox is measured on the platform that will run it** (Phase 24):
+  `catpuccin-stylus install` starts one transient probe unit carrying the shipped
+  file-system directives and writes them into the service unit only when the manager
+  actually applied both mounts — observed in the probe unit's own `/proc/self/mountinfo`
+  (a private `/tmp` is its own mount, `ProtectSystem=strict` remounts `/` read-only), not
+  inferred from the manager's exit status, which reports success for a unit it leaves
+  unconfined. On a platform whose user manager cannot apply them, the unit is written
+  without that marked block, and the measured set plus the reason appear in the install
+  report, in `install.json` and in `doctor`'s `sandbox` line. `CapabilityBoundingSet=` and
+  `AmbientCapabilities=` are gone: a user service already starts with an empty `CapEff`, and
+  the capability drop is fatal (`218`, `EXIT_CAPABILITIES`) where unprivileged user
+  namespaces are restricted, as Ubuntu 26.04 ships them. The installed gate now probes the
+  platform's own user manager beside the delegated one it runs in and asserts the unit it
+  installed against the manager that will run it, so a directive the platform refused
+  cannot survive in a shipped unit. See [security.md §4](docs/native/security.md) and
+  [the Phase 24 evidence](docs/native/evidence/phase-24/report.md).
+
+- Native policy reloads now reach open Firefox tabs even when the selected theme's
+  revision is unchanged. The installed runtime gate requires real production systemd
+  socket activation, with a disposable delegated manager and private session bus;
+  Firefox permission Deny/Allow/revoke is verified through its actual UI. See
+  [Phase 20.1](docs/native/evidence/phase-20.1/report.md).
+- The native Firefox extension now requests HTTPS access for the collection's own
+  adapter and fallback domains, with broader access available only by explicit opt-in.
+  Experimental adapters are disabled by default. Existing tabs recover their exact CSS
+  removal bytes after a background restart even when the installed stylesheet changed;
+  an unrecoverable legacy sheet keeps a visible reload request and blocks another insertion.
+- Native acknowledgements no longer carry the per-tab report, the flavour and colour
+  echoes, the exclusion echo or the window count: the host settled every call from the
+  request id and read nothing else, so the tab's URL was crossing to another process for no
+  purpose. The pass stays in the extension and reaches the browser gates only through the
+  test assembly, which the production XPI does not contain. See
+  [the protocol necessity audit](docs/native/evidence/phase-21/protocol-necessity.md).
+- **The extension sends the native host no data at all** (Phase 22). `hello` is now a bare
+  notification, the `css-for` request that named a tab's flavour and domain is removed (the
+  removal bytes come from the session journal, and a record without them keeps the existing
+  reload-request orphan path), and a refusal carries a fixed category instead of
+  interpolated text: the only frames that cross are `{type}`, `{type, request}` and
+  `{type, request, reason}`. The daemon's whole exclusion list travels the other way inside
+  `inject-css` and replaces the extension's copy, so a domain the daemon stopped excluding
+  still disappears from the browser. The manifest therefore declares
+  `"data_collection_permissions": {"required": ["none"]}` while keeping Firefox 128 support;
+  web-ext moved to the exact pin 10.10.0, because addons-linter 7.x rejected the declaration
+  as reserved and 10.x parses it (allowing only the two version-mismatch warnings a 128.0
+  minimum produces). See [decision 0008](docs/native/decisions/0008-protocol-minimization.md)
+  and [the Phase 22 report](docs/native/evidence/phase-22/report.md).
+
+- The chrome gate measures the selected tab's background rather than the first
+  `.tab-background` in document order, and the coverage/switch gates inject their
+  probes into the test assembly the browser actually loaded. Both made a gate that
+  ran after another one fail on state it inherited rather than on a product defect.
+- Firefox 128 popup corners are squared, and uninstall restores the effective Firefox
+  stylesheet preference even after Firefox persisted it in `prefs.js`. See
+  [Phase 20 coverage](docs/native/coverage.md) and
+  [verification results](docs/native/evidence/phase-20/report.md).
+- **The native side is an installation rather than a checkout** (Phase 19,
+  [decision 0007](docs/native/decisions/0007-installation.md)): `catpuccin-stylus install`
+  resolves the XDG layout with the daemon's own resolution (`state.ResolvePaths` plus
+  `$XDG_BIN_HOME`), installs the executable, the `catpuccin-stylus-host` symlink the
+  native messaging manifest points at, `flavors.json`, `routing.json`, `generic.json` and
+  every compiled stylesheet under `$XDG_DATA_HOME`, renders the two shipped unit templates
+  with absolute paths (a `%h`/`%S`/`%t` left outside a comment is a refusal, and the
+  service unit is refused if its `ExecStart` no longer says `daemon --systemd`), writes the
+  host manifest with exactly one allowed extension id, and drives `chrome install` for the
+  browser's own interface instead of reimplementing it. Everything it creates is entered in
+  `<data>/catpuccin-stylus/install.json` *before* it is created, so an interrupted run is
+  recovered by the next `install`, a destination it did not write is a refusal until
+  `--force` (and the replaced file is kept as `<path>.catppuccin-backup-<stamp>Z` and
+  restored by `uninstall`), a symlink inside its own bases is never followed, and a
+  reinstall after a build replaces its own untouched files while refusing a file the user
+  has edited since. `--home DIR` pins `HOME` and all four XDG bases into one directory and
+  never asks the machine's user manager for anything unless `--systemd` says so explicitly.
+- `catpuccin-stylus uninstall` reverses that record — newest step first, directories
+  deepest first, every file checked against the SHA256 the record lists — and removes only
+  what it wrote: `state.json` and `config.json` are the user's and stay (with `--purge` as
+  the explicit authorization), and a file changed since the installation is kept with a
+  line saying so. Nodes are stopped and disabled before their unit files go.
+- `catpuccin-stylus doctor` speaks four statuses — `PASS`, `WARN`, `FAIL` and
+  `NOT VERIFIED` — and reports the record, the XDG paths and their permissions, the user
+  manager and both unit states, the socket, IPC protocol compatibility, the recorded
+  SHA256 of every installed data file, the host manifest's `path`/`allowed_extensions`, the
+  profiles' sheet and preference, the resolved font, and the extension's connection. It
+  never reports the extension as verified: the daemon counts subscribers but cannot see
+  which process a subscriber is, so a manifest on disk is not evidence.
+- The native gates register the temporary trees they create with the harness, which removes
+  them on the way out (including on failure); the connection-cap test is root-caused rather
+  than retried — it wrote to a connection before reading the refusal the daemon writes
+  before closing it, so the write raced the close (40 consecutive runs of the single test
+  now pass), and it additionally asserts the close and that the refused connection is never
+  counted as a client.
+- **The browser's own interface is a file the installer owns** (Phase 18,
+  [decision 0006](docs/native/decisions/0006-userchrome.md)): `catpuccin-stylus chrome
+  install` writes a flavour-agnostic `chrome/userChrome.css` into a profile — the radius
+  tokens the chrome declares about itself (36 of them on Firefox 162, 26 non-zero) and the
+  collection's machine-text stack on the chrome's text surfaces — and enables
+  `toolkit.legacyUserProfileCustomizations.stylesheets` in a delimited block of the
+  profile's `user.js`, so `chrome rollback` removes exactly what the install added. The
+  sheet declares no colour, so a flavour switch still needs no restart; every declaration
+  carries `!important` because a control profile of the same sheet without it squares
+  nothing (26 of 26 radius tokens keep the browser's value, `--tab-border-radius` stays
+  24px) and leaves the document root's font with the browser
+  (`docs/native/evidence/phase-18/measurements.txt`).
+- A `userChrome.css` this tool did not write is never overwritten silently: the install
+  refuses without `--force`, keeps the file byte for byte under
+  `userChrome.css.catppuccin-backup-<timestamp>Z`, and a rollback restores it. `doctor`
+  reports per profile whether the sheet and the preference are in place, and every live
+  gate now runs with the sheet installed in the profile it uses, so the Phase 13–17 gates
+  (105 + 15 + 32 assertions) prove the sheet leaves the page side alone.
+- **The browser side is Manifest V3** (Phase 17,
+  [decision 0005](docs/native/decisions/0005-extension-mv3.md)): the background is the
+  event page this Firefox runs (its `extensions.backgroundServiceWorker.enabled` is false
+  and locked, and the manifest validator refuses a service worker on its own),
+  `tabs.insertCSS`/`executescript` became `scripting.insertCSS`/`removeCSS` with
+  `origin: "USER"` — so a page's own `!important` rule still loses — and the host
+  permissions moved to `host_permissions` next to the API permissions.
+- A stylesheet now carries its own identity in a `:root` custom property
+  (`--catppuccin-stylus-sheet: <flavour>/<slug>/<hash8>`), so a background context that was
+  suspended **adopts** what the pages already carry instead of inserting a second copy, and
+  removes a sheet it did not insert by asking the host for the compiled bytes
+  (`css-for`; the host echoes request ids on its replies). A burst of switches is debounced
+  per tab — a push that arrives while a tab's repaint is running joins it and costs no
+  insertion, and a push that arrives after that pass finished costs its own — so a burst
+  ends on the last state and costs at most one `insertCSS` per switch (twelve switches
+  measured 7 to 12 insertions per tab across repeated runs of the same burst).
+- A pass that runs before the host has re-pushed after a suspension is a **no-op** instead
+  of an untheming: it used to read "no payload" as "nothing belongs here", drop the sheet
+  it had just adopted from the page through `css-for`, and leave the tab blank until the
+  re-push inserted a sheet that had never been gone (measured in the rapid-switch gate: one
+  run in ten on a browser that had accumulated fifty tabs, and one sweep inserted for all
+  fifty).
+- A failure is visible instead of silent: a `browser.action` badge (the flavour's own red)
+  and a status page (`status.html`, opened from the toolbar button) showing the flavour,
+  the host state, the generation and revision, the policy, the exclusions, the per-tab
+  records and the last error. The payload's policy (`experimentalAdapters`,
+  `genericFallback`) is enforced in the extension as well as in the host, including the
+  rule that refuses the generic fallback on any domain the routing table covers.
+- `native/poc/run-firefox.sh` (the Manifest V2 runner) is removed; a new gate,
+  `native/poc/verify-rapid-switch.mjs` (32 assertions), covers the burst, the suspension
+  recovery, the policy and the error surface, and `npm run native:firefox` runs it with the
+  two Phase 13 gates (105 + 15 assertions, unchanged in what they assert).
+
+### Added
+
+- `catpuccin-stylus chrome` — `profiles` (discovery from `profiles.ini`, human and
+  `--json`), `status`, `install`, `rollback` and `print`, each with `--profile`, `--name`,
+  `--home`, `--dry-run`, `--force` and `--json`; the plan is printed before anything is
+  written, and a second `install` on a profile that already carries the sheet is a no-op
+  ([decision 0006](docs/native/decisions/0006-userchrome.md)).
+- `npm run native:chrome` — `native/poc/verify-chrome.mjs`, 119 assertions: the installer's
+  lifecycle on a temporary `HOME` (dry run, refusal, byte-identical backup, idempotency,
+  rollback, an already-enabled preference, a directory that is not a profile), the sheet's
+  identity (the stack `src/lib/typography.less` declares, the bytes the binary embeds, no
+  colour), a before/after measurement in Firefox 162 with the `!important` control, and a
+  live section where all four flavours switch with the sheet installed while the `theme`
+  API paints and the chrome stays square. It joins `npm run native:firefox`.
 - `npm run verify:repo-identity` — the repository's coordinates live in one place
   (`build/repo.mjs`) and are checked against the git remote (or
   `GITHUB_REPOSITORY` in CI), then scanned across the sources, the documentation
@@ -190,6 +381,10 @@ unverified surface here — named as unmeasured in its `statusNote`.
 
 ### Fixed
 
+- **Typography checks could report an absent font as installed.** CI now provisions
+  Maple Mono NF CN v7.9, checks the faces Chromium renders with and without Maple,
+  and reserves exact pixel comparisons for the recorded reference environment
+  ([decision 0023](docs/design/decisions/0023-typography-reproducibility.md)).
 - **Repository URLs named a repository that does not exist.** The artifacts, the
   documentation, the issue templates and the site metadata spelled
   `Catppuccin-Stylus` (the palette's spelling) where the repository is

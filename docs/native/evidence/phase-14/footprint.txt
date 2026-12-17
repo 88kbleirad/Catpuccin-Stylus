@@ -1,0 +1,25 @@
+# Phase 14 — technology-selection measurement
+
+Command: node native/exp/measure-footprint.mjs 5
+
+```
+implementation                               | Go 1.27 prototype (native/exp/go)  | Node v22.23.3 (native/host, the Phase 13 PoC)
+resident memory, idle (5 runs)               | 4.8 MiB                            | 44.9 MiB
+resident memory, one subscriber attached     | 5.0 MiB                            | not built in the PoC
+spawn → socket accepting (mean of 5)         | 27 ms                              | 27 ms
+on-disk size of the artifact                 | 3.6 MiB static binary              | 5.9 MiB of installed JS dependencies
+runtime dependency on the user's machine     | none (static binary)               | node >= 22
+
+measure-footprint OK — 5 run(s) per implementation, resident memory from /proc/<pid>/status
+
+(markdown form)
+| measurement | Go 1.27 prototype (native/exp/go) | Node v22.23.3 (native/host, the Phase 13 PoC) |
+| --- | --- | --- |
+| resident memory, idle (5 runs) | 4.8 MiB | 44.9 MiB |
+| resident memory, one subscriber attached | 5.1 MiB | not built in the PoC |
+| spawn → socket accepting (mean of 5) | 27 ms | 26 ms |
+| on-disk size of the artifact | 3.6 MiB static binary | 5.9 MiB of installed JS dependencies |
+| runtime dependency on the user's machine | none (static binary) | node >= 22 |
+
+measure-footprint OK — 5 run(s) per implementation, resident memory from /proc/<pid>/status
+

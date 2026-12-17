@@ -1,0 +1,1 @@
+routing gate OK — 985 assertions: 17 adapters, four flavors, policy, subdomains, restrictions, navigation, changed CSS recovery, visible orphan refusal and a minimized extension→host frame set

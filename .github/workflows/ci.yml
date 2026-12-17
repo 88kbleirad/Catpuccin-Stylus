@@ -1,5 +1,4 @@
-# Continuous integration: every gate the repository ships, in two jobs so the
-# dependency-free ones report fast and the Chromium ones stay isolated.
+# Both jobs need Chromium. The first includes the square and typography fixtures.
 #
 #   static   lint, build, check, the static verify gates, the audit gate,
 #            release:check, then proof that the committed dist/ is exactly what
@@ -42,13 +41,8 @@ jobs:
           cache: npm
       - name: install dependencies
         run: npm ci
-      # zbarimg reads the machine-readable codes in the committed screenshots
-      # (verify:evidence-privacy). The browser job installs it too: every capture
-      # is redacted by tools/lib/redact.mjs *as it is taken*, and that redaction
-      # needs zbarimg — without it a capture fails rather than publishing an
-      # unredacted screenshot (docs/design/decisions/0022-evidence-privacy.md).
-      - name: install zbar (evidence privacy)
-        run: sudo apt-get update -qq && sudo apt-get install -y -q zbar-tools
+      - name: install Chrome, typography fonts and zbar (evidence privacy)
+        uses: ./.github/actions/setup-typography
       - name: lint
         run: npm run lint
       - name: build
@@ -63,6 +57,8 @@ jobs:
         run: npm run verify:square
       - name: verify typography
         run: npm run verify:typography
+      - name: test typography failures
+        run: npm run test:typography
       - name: verify repository identity
         run: npm run verify:repo-identity
       - name: verify evidence privacy
@@ -82,6 +78,80 @@ jobs:
             exit 1
           fi
 
+  native:
+    name: native runtime and Firefox
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: native/go/go.mod
+          cache-dependency-path: native/go/go.mod
+      - name: dependencies
+        run: |
+          npm ci
+          sudo apt-get update
+          # python3-pil decodes the screenshots the live Firefox gates sample:
+          # native/poc/sample-pixels.py reads a rectangle's dominant colour with
+          # Pillow. Without it the theme gate cannot read a single pixel.
+          sudo apt-get install -y xvfb scrot xdotool python3-pil fonts-dejavu-core fontconfig unzip zip
+          bash tools/install-typography-fonts.sh
+          font_config="$RUNNER_TEMP/native-fonts.conf"
+          cat > "$font_config" <<EOF
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+          <fontconfig>
+            <include>/etc/fonts/fonts.conf</include>
+            <dir>${XDG_DATA_HOME:-$HOME/.local/share}/fonts/maple-nf-cn-v7.9</dir>
+          </fontconfig>
+          EOF
+          echo "FONTCONFIG_FILE=$font_config" >> "$GITHUB_ENV"
+      - name: Firefox
+        uses: browser-actions/setup-firefox@v1
+        id: firefox
+        with:
+          firefox-version: latest
+      - name: compile native styles
+        run: npm run native:build
+      - name: coverage and routing
+        run: |
+          npm run native:coverage
+          npm run native:routing
+      - name: native protocol and installation contracts
+        run: |
+          npm run native:unit
+          npm run native:protocol
+          npm run native:host
+          npm run native:install
+      - name: installed runtime lifecycle
+        env:
+          FIREFOX: ${{ steps.firefox.outputs.firefox-path }}
+          NATIVE_EVIDENCE_DIR: ${{ runner.temp }}/native-evidence
+        run: |
+          set +e
+          npm run native:installed
+          result=$?
+          if [ "$result" -eq 2 ]; then
+            echo "::warning::Installed systemd integration BLOCKED; see installed.json evidence"
+          elif [ "$result" -ne 0 ]; then
+            exit "$result"
+          fi
+      - name: live Firefox gates
+        env:
+          FIREFOX: ${{ steps.firefox.outputs.firefox-path }}
+          NATIVE_EVIDENCE_DIR: ${{ runner.temp }}/native-evidence
+        run: npm run native:browser
+      - name: upload native evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-evidence
+          path: ${{ runner.temp }}/native-evidence/
+
   browser:
     name: browser gates
     needs: static
@@ -94,22 +164,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: install Chrome
-        id: chrome
-        uses: browser-actions/setup-chrome@v1
-        with:
-          chrome-version: stable
-      # The tools resolve the browser from CHROME (tools/lib/cdp.mjs); the job
-      # environment must not reference a step output, so pass it through.
-      - name: point CHROME at the installed browser
-        run: echo "CHROME=${{ steps.chrome.outputs.chrome-path }}" >> "$GITHUB_ENV"
+      - name: install Chrome, typography fonts and zbar (screenshot redaction)
+        uses: ./.github/actions/setup-typography
       - name: install dependencies
         run: npm ci
-      # The gates below capture screenshots (live rendered, Stylus install, the
-      # benchmark), and every capture is redacted as it is taken, which needs
-      # zbarimg (docs/design/decisions/0022-evidence-privacy.md).
-      - name: install zbar (screenshot redaction)
-        run: sudo apt-get update -qq && sudo apt-get install -y -q zbar-tools
+      - name: build
+        run: npm run build
+      - name: check generated styles
+        run: npm run check
       - name: validation matrix
         run: npm run test:validate
       - name: injection benchmark

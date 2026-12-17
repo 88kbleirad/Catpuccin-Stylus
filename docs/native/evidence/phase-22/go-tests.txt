@@ -1,0 +1,17 @@
++ go -C native/go vet ./...
++ go -C native/go vet -tags production ./...
++ go -C native/go test ./...
+?   	github.com/88kbleirad/Catpuccin-Stylus/native/cmd/catpuccin-stylus	[no test files]
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/chrome	(cached)
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/client	0.062s
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/config	(cached)
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/daemon	0.535s
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/host	0.102s
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/install	0.222s
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/logging	(cached)
+?   	github.com/88kbleirad/Catpuccin-Stylus/native/internal/notify	[no test files]
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/protocol	(cached)
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/state	(cached)
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/systemd	(cached)
+?   	github.com/88kbleirad/Catpuccin-Stylus/native/internal/version	[no test files]
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/vocabulary	(cached)

@@ -1,0 +1,27 @@
+# Phase 17 — the test harness's lifecycle, measured
+
+`npm run native:firefox` starts its own Firefox through web-ext and stops it on the way out
+(the runner's trap). What is left when the gates stop, measured on this machine while the
+phase's evidence was captured:
+
+* Stopping the supervised runner (`o2ctl services stop poc17`) and killing the Xvfb it
+  started leaves **0** product processes: no `firefox-bin`, no `catpuccin-stylus-host`, no
+  `catpuccin-stylus daemon`. Measured: 23 such processes before, 0 after.
+* Every browser start leaks one **profile copy** under `$TMPDIR`
+  (`/data/tmp/copy-<6>`, ~139 MiB each). It is web-ext's clone of the profile the runner
+  handed it, not a file the runner writes. Measured: `$TMPDIR` held 596 MiB in four copies
+  after a gate set, and during a long loop the filesystem ran out of space — the gate then
+  fails with `ENOSPC` in a probe write, which is a harness limitation with nothing to do
+  with the extension.
+* `npm run native:check` leaves its sandboxes behind as well (`/data/tmp/catp15-*`, ~22 MiB
+  each, one per systemd gate run).
+* The two-profile gate (`tools/native/verify-profiles.mjs`) SIGTERMs the daemon it finds in
+  `$POC_ROOT/daemon.pid` — the runner's — starts its own, and that one is stopped when the
+  gate exits (its `process.exit(0)` does not keep it). The environment is therefore left
+  with a browser and a host but **no daemon**, which is what the phase-17 capture does by
+  running this gate last. Its closing note ("the environment … is left as the runner
+  started it") is accurate about the browser only.
+
+None of this affects what the gates assert; all of it affects how many times they can run
+in one environment, which is why the phase-17 capture is one pass of the set plus five
+repeats of the rapid-switch gate in a fresh runner.

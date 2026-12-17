@@ -1,0 +1,8 @@
+flavors.json: 4 flavors × 26 colors, 15 accents, order latte/frappe/macchiato/mocha
+Building web extension from /data/tmp/catpuccin-extension-ecPfgA/source
+(node:895594) Warning: Accessing non-existent property 'BrowserType' of module exports inside circular dependency
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:895594) Warning: Accessing non-existent property 'server' of module exports inside circular dependency
+(node:895594) Warning: Accessing non-existent property 'BrowserLauncher' of module exports inside circular dependency
+Your web extension is ready: /data/tmp/catpuccin-extension-ecPfgA/artifacts/catpuccin-stylus-native-0.2.0-unsigned.xpi
+production extension OK: /data/tmp/catpuccin-xpi-hCS8MY/catpuccin-stylus-native-0.2.0-unsigned.xpi; six allowlisted files, frozen ID/version, canonical ZIP, none-declaration, no network transport, eleven debug requests refused, exact refusal categories that echo nothing, and a minimized extension→host frame set

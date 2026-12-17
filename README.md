@@ -8,6 +8,18 @@ form-value text surfaces, for the four websites listed below.
 `src/` is the single source of truth; every installable file in `dist/` is
 generated from it (`npm run build`). Do not edit `dist/` by hand.
 
+## Native Linux candidate
+
+A separate native Firefox channel provides terminal theme selection and browser chrome
+configuration without replacing Stylus. Native version **0.2.0** is a local release
+candidate: permanent Firefox installation is **BLOCKED pending authorized Mozilla
+signing**, and release approval requires successful remote CI for the final commit.
+See [native installation, upgrade and rollback](docs/native/release.md) for archive
+verification, prerequisites, the initial Firefox restart, permissions, diagnostics and
+compatibility limits. Linux arm64 cross-compilation is not runtime verification;
+authenticated surfaces remain NOT VERIFIED. Use one theme engine per domain when
+assessing native behavior.
+
 ## Requirements
 
 * **Stylus** — the extension that hosts the styles. The browser gates run it from
@@ -16,9 +28,10 @@ generated from it (`npm run build`). Do not edit `dist/` by hand.
   anything: the font is **not** bundled and nothing is fetched at runtime. Install
   instructions per platform are in [docs/design/typography.md](docs/design/typography.md)
   §9. Without it the stack falls back to a system monospace.
-* **Chromium on `PATH`** (`CHROME`) and network access, only for the browser
-  gates (`verify:live`, `verify:live:rendered`, `verify:install`). Using the
-  styles needs neither.
+* **Chromium on `PATH`** (or set `CHROME`) for browser gates. The Linux
+  `verify:typography` and `test:validate` gates require Fontconfig, Maple Mono NF CN
+  Regular, Bold and Italic and fallback fonts. See [test setup](docs/design/typography.md#8-validation).
+  Live and installation gates also need network access.
 * **Node 22 or newer** to develop: the build and every gate are Node ESM
   (`package.json`), and the browser tools drive Chrome over CDP with the global
   `WebSocket` (`tools/lib/cdp.mjs`). `less` and `postcss` are the only
@@ -264,8 +277,10 @@ the 8 rendered variants with their token tables are in
   example `success` text on a raised surface, 2.17:1 in Latte). They are recorded,
   not adjusted: the mission requires the official palette values
   ([docs/testing/validation-report.md](docs/testing/validation-report.md) §4).
-* **Firefox is only exercised visually**: computed values, geometry and contrast
-  are Chromium measurements ([docs/testing/validation-report.md](docs/testing/validation-report.md) §1).
+* **The Stylus validation matrix uses Chromium for computed values, geometry and
+  contrast** ([docs/testing/validation-report.md](docs/testing/validation-report.md) §1).
+  The separate native channel has scoped real-Firefox evidence documented in its
+  [compatibility and installation guide](docs/native/release.md).
 
 ## Maintenance
 

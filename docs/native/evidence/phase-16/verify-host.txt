@@ -1,0 +1,39 @@
+# Phase 16 — the host at the process level
+
+Command: node tools/native/verify-host.mjs
+
+```
+  ok the module builds one binary                           true
+
+1. every byte on stdout is a frame
+  -- the host is invoked as /var/tmp/catp16/tmp/catp16-link-OZrDMl/catpuccin-stylus-host
+  ok the host exits cleanly on EOF                          0
+  ok stdout is consumed exactly by frames                   198
+  ok the daemon being unreachable is not a crash            true
+  ok a message without a type is refused                    true
+  ok …with a reason that names the problem                  type
+  ok no state is invented while the daemon is away          true
+  -- stderr carried 4 diagnostic line(s); stdout carried frames only
+
+2. a frame the host cannot read stops it, with the limit named
+  ok an oversized announcement is fatal                     true
+  ok …and the limit is named                                at most
+
+3. debug messages are refused unless the host was asked for them
+  ok the refusal is explicit                                debug messages are disabled
+
+4. the manifest Firefox reads allows exactly one extension
+  ok the host name matches what the extension asks for      catpuccin_stylus
+  ok the transport is stdio                                 stdio
+  ok the path is absolute                                   true
+  ok exactly one extension may connect                      1
+  ok …and it is the extension's own id                      catpuccin-stylus@local
+  ok the id matches the extension manifest                  catpuccin-stylus@local
+  ok the uninstall removes the manifest                     true
+
+5. the vocabulary the host reads is the repository's own
+  ok the routing table carries adapters                     true
+  ok every adapter has a status                             true
+  ok the flavour order still comes from the generator       latte,frappe,macchiato,mocha
+
+verify-host OK — 20 assertion(s)

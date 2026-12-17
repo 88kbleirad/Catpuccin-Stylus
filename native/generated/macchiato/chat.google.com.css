@@ -1,0 +1,970 @@
+
+:root,
+html {
+  color-scheme: dark !important;
+}
+:root {
+  color-scheme: dark;
+  --pkw-background: #1e2030;
+  --pkw-outline: #363a4f;
+  --pkw-outline-variant: #363a4f;
+  --pkw-on-surface-variant: #cad3f5;
+}
+:root ::selection {
+  background-color: rgba(198, 160, 246, 0.3);
+}
+:root input::placeholder,
+:root textarea::placeholder {
+  color: #a5adcb !important;
+}
+:root input,
+:root textarea {
+  caret-color: #cad3f5;
+}
+:root * {
+  text-shadow: none !important;
+}
+:root {
+  color-scheme: dark !important;
+}
+html {
+  scrollbar-color: #5b6078 #1e2030;
+}
+/*--- P12 (v4.3). INTEL TỪ DUMP CSS GMAIL — token gm3 ĐẦY ĐỦ
+       (cả biến -rgb cho rgba()) đặt universal: HTML người gửi không
+       tiêu thụ var gm3 nên an toàn với nội dung thư. ---*/
+* {
+  --gm3-sys-color-background: #24273a !important;
+  --gm3-sys-color-background-rgb: 36, 39, 58 !important;
+  --gm3-sys-color-on-background: #cad3f5 !important;
+  --gm3-sys-color-on-background-rgb: 202, 211, 245 !important;
+  --gm3-sys-color-surface: #24273a !important;
+  --gm3-sys-color-surface-rgb: 36, 39, 58 !important;
+  --gm3-sys-color-surface-dim: #1e2030 !important;
+  --gm3-sys-color-surface-dim-rgb: 30, 32, 48 !important;
+  --gm3-sys-color-surface-bright: #494d64 !important;
+  --gm3-sys-color-surface-bright-rgb: 73, 77, 100 !important;
+  --gm3-sys-color-surface-container-lowest: #181926 !important;
+  --gm3-sys-color-surface-container-lowest-rgb: 24, 25, 38 !important;
+  --gm3-sys-color-surface-container-low: #1e2030 !important;
+  --gm3-sys-color-surface-container-low-rgb: 30, 32, 48 !important;
+  --gm3-sys-color-surface-container: #252536 !important;
+  --gm3-sys-color-surface-container-rgb: 37, 37, 54 !important;
+  --gm3-sys-color-surface-container-high: #363a4f !important;
+  --gm3-sys-color-surface-container-high-rgb: 54, 58, 79 !important;
+  --gm3-sys-color-surface-container-highest: #494d64 !important;
+  --gm3-sys-color-surface-container-highest-rgb: 73, 77, 100 !important;
+  --gm3-sys-color-surface-variant: #363a4f !important;
+  --gm3-sys-color-surface-variant-rgb: 54, 58, 79 !important;
+  --gm3-sys-color-on-surface: #cad3f5 !important;
+  --gm3-sys-color-on-surface-rgb: 202, 211, 245 !important;
+  --gm3-sys-color-on-surface-variant: #a5adcb !important;
+  --gm3-sys-color-on-surface-variant-rgb: 165, 173, 203 !important;
+  --gm3-sys-color-surface-tint: #c6a0f6 !important;
+  --gm3-sys-color-surface-tint-rgb: 198, 160, 246 !important;
+  --gm3-sys-color-outline: #6e738d !important;
+  --gm3-sys-color-outline-rgb: 110, 115, 141 !important;
+  --gm3-sys-color-outline-variant: #494d64 !important;
+  --gm3-sys-color-outline-variant-rgb: 73, 77, 100 !important;
+  --gm3-sys-color-hairline: #494d64 !important;
+  --gm3-sys-color-hairline-rgb: 73, 77, 100 !important;
+  --gm3-sys-color-primary: #c6a0f6 !important;
+  --gm3-sys-color-primary-rgb: 198, 160, 246 !important;
+  --gm3-sys-color-primary-variant: #9c81c0 !important;
+  --gm3-sys-color-primary-variant-rgb: 156, 129, 192 !important;
+  --gm3-sys-color-on-primary: #181926 !important;
+  --gm3-sys-color-on-primary-rgb: 24, 25, 38 !important;
+  --gm3-sys-color-primary-container: #4e4466 !important;
+  --gm3-sys-color-primary-container-rgb: 78, 68, 102 !important;
+  --gm3-sys-color-on-primary-container: #b7bdf8 !important;
+  --gm3-sys-color-on-primary-container-rgb: 183, 189, 248 !important;
+  --gm3-sys-color-secondary: #8aadf4 !important;
+  --gm3-sys-color-secondary-rgb: 138, 173, 244 !important;
+  --gm3-sys-color-secondary-container: #3c4867 !important;
+  --gm3-sys-color-secondary-container-rgb: 60, 72, 103 !important;
+  --gm3-sys-color-on-secondary-container: #7dc4e4 !important;
+  --gm3-sys-color-on-secondary-container-rgb: 125, 196, 228 !important;
+  --gm3-sys-color-tertiary: #f5bde6 !important;
+  --gm3-sys-color-tertiary-rgb: 245, 189, 230 !important;
+  --gm3-sys-color-on-tertiary: #181926 !important;
+  --gm3-sys-color-tertiary-container: #5a4c62 !important;
+  --gm3-sys-color-on-tertiary-container: #f0c6c6 !important;
+  --gm3-sys-color-error: #ed8796 !important;
+  --gm3-sys-color-error-rgb: 237, 135, 150 !important;
+  --gm3-sys-color-on-error: #181926 !important;
+  --gm3-sys-color-error-container: #5a3d50 !important;
+  --gm3-sys-color-on-error-container: #ee99a0 !important;
+  --gm3-sys-color-inverse-surface: #cad3f5 !important;
+  --gm3-sys-color-inverse-on-surface: #181926 !important;
+  --gm3-sys-color-inverse-primary: #b7bdf8 !important;
+  --gm3-sys-color-scrim: #181926 !important;
+  --gm3-sys-color-shadow: #181926 !important;
+  --gm3-sys-color-shadow-color: #181926 !important;
+  --gm3-sys-color-textfield-primary: #c6a0f6 !important;
+  --gm3-sys-color-textfield-surface: #363a4f !important;
+  --gm3-sys-color-textfield-surface-variant: #494d64 !important;
+}
+/*--- P13 (v4.5). GOOGLE CHAT TÍCH HỢP (#chat/home & chat.google.com) ---
+       Bảo đảm đồng bộ toàn diện Catppuccin Mocha cho Google Chat nhúng trong
+       Gmail và khi truy cập chat.google.com độc lập.
+       - Nền tổng thể: Base @base
+       - Sidebar / Điều hướng: Mantle @mantle, hover Surface0 @surface0
+       - Khung hội thoại & Feed: Base @base, viền Surface0 @surface0
+       - Ô soạn thảo (Composer): Surface0 @surface0, viền Surface1 @surface1
+       - Nút New Chat & Nút Gửi: Mauve @mauve / Surface0 @surface0
+       - Chữ chính: Text @text, chữ phụ: Subtext0 @subtext0 / Subtext1 @subtext1
+       - Đường viền: Surface0 @surface0 / Surface1 @surface1
+    -------------------------------------------------------------------------*/
+/*13.0 — Bổ sung Tokens MD3 / GM3 / Material Web cho Google Chat*/
+:root,
+html,
+body,
+c-wiz {
+  color-scheme: dark !important;
+  --md-sys-color-background: #24273a !important;
+  --md-sys-color-on-background: #cad3f5 !important;
+  --md-sys-color-surface: #24273a !important;
+  --md-sys-color-surface-dim: #1e2030 !important;
+  --md-sys-color-surface-bright: #363a4f !important;
+  --md-sys-color-surface-container-lowest: #181926 !important;
+  --md-sys-color-surface-container-low: #1e2030 !important;
+  --md-sys-color-surface-container: #24273a !important;
+  --md-sys-color-surface-container-high: #363a4f !important;
+  --md-sys-color-surface-container-highest: #363a4f !important;
+  --md-sys-color-surface-variant: #363a4f !important;
+  --md-sys-color-on-surface: #cad3f5 !important;
+  --md-sys-color-on-surface-variant: #b8c0e0 !important;
+  --md-sys-color-outline: #5b6078 !important;
+  --md-sys-color-outline-variant: #494d64 !important;
+  --md-sys-color-primary: #c6a0f6 !important;
+  --md-sys-color-on-primary: #181926 !important;
+  --md-sys-color-primary-container: #363a4f !important;
+  --md-sys-color-on-primary-container: #cad3f5 !important;
+  --md-sys-color-inverse-surface: #363a4f !important;
+  --md-sys-color-inverse-on-surface: #cad3f5 !important;
+  --md-sys-color-secondary: #8aadf4 !important;
+  --md-sys-color-secondary-container: #3c4867 !important;
+  --md-sys-color-on-secondary-container: #cad3f5 !important;
+  --gm3-sys-color-inverse-surface: #363a4f !important;
+  --gm3-sys-color-inverse-on-surface: #cad3f5 !important;
+  --gm3-sys-color-primary-container: #363a4f !important;
+  --gm3-sys-color-on-primary-container: #cad3f5 !important;
+  --mat-sys-color-surface: #24273a !important;
+  --mat-sys-color-on-surface: #cad3f5 !important;
+  --mat-sys-color-surface-container: #24273a !important;
+  --mat-sys-color-surface-container-low: #1e2030 !important;
+  --mat-sys-color-surface-container-high: #363a4f !important;
+  --mat-sys-color-primary: #c6a0f6 !important;
+  --mat-sys-color-on-primary: #181926 !important;
+  --google-neutral-0: #24273a !important;
+  --google-neutral-100: #cad3f5 !important;
+  --google-neutral-800: #1e2030 !important;
+  --google-neutral-900: #181926 !important;
+  --mdc-theme-background: #24273a !important;
+  --mdc-theme-surface: #24273a !important;
+  --mdc-theme-on-surface: #cad3f5 !important;
+  --mdc-theme-primary: #c6a0f6 !important;
+  --mdc-theme-on-primary: #181926 !important;
+  --mdc-theme-text-primary-on-background: #cad3f5 !important;
+  --mdc-theme-text-secondary-on-background: #b8c0e0 !important;
+  --mdc-theme-text-hint-on-background: #a5adcb !important;
+}
+/*13.1 — Nền tổng thể Iframe Chat & Root Container*/
+html,
+body {
+  background-color: #24273a !important;
+  color: #cad3f5 !important;
+}
+iframe[src*="chat.google.com"],
+iframe[src*="/chat"],
+iframe[name*="chat"],
+iframe[title*="Chat" i],
+iframe[title*="Spaces" i],
+iframe#chat-full-page,
+div:has(> iframe[src*="chat"]) {
+  background-color: #24273a !important;
+  color-scheme: dark !important;
+  border-color: #363a4f !important;
+}
+/*13.2 — Cột 1: SIDEBAR / ĐIỀU HƯỚNG TRÁI (Shortcuts, DMs, Spaces, Apps)*/
+nav,
+aside,
+[role="navigation"],
+[data-navigation-drawer],
+[role="complementary"] [role="tree"],
+nav[aria-label*="Chat" i] {
+  background-color: #1e2030 !important;
+  color: #cad3f5 !important;
+  border-right: 1px solid #363a4f !important;
+}
+/*--- Ô TÌM KIẾM GMAIL & GOOGLE CHAT: VUÔNG VỨC, SURFACE0, CHUẨN KÍCH THƯỚC ---*/
+header form[role="search"],
+form[role="search"],
+.gb_he,
+.gb_we,
+.gb_hd,
+.gb_Kc .gb_hd {
+  background-color: #363a4f !important;
+  border: 1px solid #494d64 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  height: 44px !important;
+  max-height: 44px !important;
+  min-height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+header form[role="search"]:focus-within,
+form[role="search"]:focus-within,
+.gb_hd:focus-within,
+.gb_hd.gb_id {
+  background-color: #363a4f !important;
+  border-color: #c6a0f6 !important;
+  box-shadow: 0 0 0 1px #c6a0f6 !important;
+}
+header form[role="search"] *,
+form[role="search"] *,
+.gb_hd * {
+  box-shadow: none !important;
+}
+header form[role="search"] input,
+form[role="search"] input,
+.gb_hd input,
+input[aria-label*="Search" i],
+input[aria-label*="Tìm kiếm" i] {
+  background-color: transparent !important;
+  color: #cad3f5 !important;
+  border: none !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  caret-color: #c6a0f6 !important;
+  font-size: 15px !important;
+}
+header form[role="search"] input::placeholder,
+form[role="search"] input::placeholder,
+.gb_hd input::placeholder,
+input[aria-label*="Search" i]::placeholder,
+input[aria-label*="Tìm kiếm" i]::placeholder {
+  color: #a5adcb !important;
+  opacity: 1 !important;
+}
+header form[role="search"] button,
+form[role="search"] button,
+.gb_hd button,
+header form[role="search"] [role="button"],
+form[role="search"] [role="button"] {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  height: 36px !important;
+  color: #cad3f5 !important;
+  padding: 4px 8px !important;
+}
+header form[role="search"] button:hover,
+form[role="search"] button:hover,
+.gb_hd button:hover {
+  background-color: #494d64 !important;
+}
+header form[role="search"] svg,
+form[role="search"] svg,
+.gb_hd svg {
+  color: #cad3f5 !important;
+  fill: currentColor !important;
+  stroke: none !important;
+}
+/*Nút "New chat" — VUÔNG VỨC (§Unified Square), nổi bật Mauve, icon & chữ Crust @crust rõ nét*/
+:is(nav, aside, [role="navigation"]) button:not([role="treeitem"]):not([role="tab"]):not([role="switch"]):not([aria-label*="Search" i]),
+:is(nav, aside, [role="navigation"]) > div:first-child button,
+button[data-action-id="new-chat"] {
+  background-color: #c6a0f6 !important;
+  color: #181926 !important;
+  border: none !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35) !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  font-weight: 500 !important;
+}
+:is(nav, aside, [role="navigation"]) button:not([role="treeitem"]):not([role="tab"]):not([role="switch"]):not([aria-label*="Search" i]):hover,
+:is(nav, aside, [role="navigation"]) > div:first-child button:hover,
+button[data-action-id="new-chat"]:hover {
+  background-color: #b7bdf8 !important;
+}
+:is(nav, aside, [role="navigation"]) button:not([role="treeitem"]):not([role="tab"]):not([role="switch"]):not([aria-label*="Search" i]) *,
+button[data-action-id="new-chat"] * {
+  color: #181926 !important;
+}
+:is(nav, aside, [role="navigation"]) button:not([role="treeitem"]):not([role="tab"]):not([role="switch"]):not([aria-label*="Search" i]) svg,
+button[data-action-id="new-chat"] svg {
+  color: #181926 !important;
+  fill: none !important;
+  stroke: #181926 !important;
+  display: inline-block !important;
+}
+:is(nav, aside, [role="navigation"]) button:not([role="treeitem"]):not([role="tab"]):not([role="switch"]):not([aria-label*="Search" i]) svg path,
+button[data-action-id="new-chat"] svg path {
+  fill: none !important;
+  stroke: #181926 !important;
+}
+/*Thẻ gợi ý Direct messages & Spaces trong sidebar: nền trong suốt, không pill, chữ gọn gàng*/
+:is(nav, aside, [role="navigation"]) div:has(> a[href*="chat/"]),
+:is(nav, aside, [role="navigation"]) div:has(> a[href*="space/"]),
+:is(nav, aside, [role="navigation"]) div:has(> a[aria-label*="chat" i]),
+div:has(> a[aria-label*="Start a chat" i]),
+div:has(> a[aria-label*="Create or find a space" i]) {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  min-height: auto !important;
+  padding: 4px 8px !important;
+}
+:is(nav, aside, [role="navigation"]) div:has(> a[aria-label*="chat" i]) span,
+:is(nav, aside, [role="navigation"]) div:has(> a[aria-label*="chat" i]) p {
+  color: #b8c0e0 !important;
+}
+/*Tiêu đề nhóm mục điều hướng (Shortcuts, Direct messages, Spaces, Apps)*/
+nav [role="heading"],
+aside [role="heading"],
+[role="navigation"] [role="heading"],
+div[aria-label*="Shortcuts" i],
+div[aria-label*="Direct messages" i],
+div[aria-label*="Spaces" i],
+div[aria-label*="Apps" i] {
+  color: #a5adcb !important;
+}
+/*Các hàng mục nav (Home, Mentions, Starred, người dùng, phòng họp) — VUÔNG VỨC*/
+nav [role="treeitem"],
+nav [role="listitem"],
+aside [role="treeitem"],
+aside [role="listitem"],
+[role="navigation"] [role="treeitem"],
+[role="navigation"] [role="listitem"],
+[role="complementary"] [role="treeitem"] {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #cad3f5 !important;
+}
+/*Căn lề padding vuông góc cho phần tử con để tránh tràn viền sang cột giữa*/
+nav [role="treeitem"] > div,
+aside [role="treeitem"] > div,
+[role="navigation"] [role="treeitem"] > div,
+nav [role="treeitem"] [role="presentation"],
+[role="navigation"] [role="treeitem"] [role="presentation"] {
+  margin: 1px 4px !important;
+}
+nav [role="treeitem"]:hover > div,
+aside [role="treeitem"]:hover > div,
+[role="navigation"] [role="treeitem"]:hover > div {
+  background-color: #363a4f !important;
+}
+/*Mục đang chọn (Home) — VUÔNG VỨC*/
+nav [role="treeitem"][aria-selected="true"] > div,
+nav [role="treeitem"][aria-current="true"] > div,
+aside [role="treeitem"][aria-selected="true"] > div,
+[role="navigation"] [role="treeitem"][aria-selected="true"] > div,
+nav [role="treeitem"][aria-selected="true"] [role="presentation"],
+[role="navigation"] [role="treeitem"][aria-selected="true"] [role="presentation"] {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+  box-shadow: inset 3px 0 0 #c6a0f6 !important;
+}
+nav [role="treeitem"][aria-selected="true"]:not(:has(> div)),
+[role="navigation"] [role="treeitem"][aria-selected="true"]:not(:has(> div)) {
+  background-color: #363a4f !important;
+  margin: 1px 4px !important;
+  width: calc(100% - 8px) !important;
+  box-shadow: inset 3px 0 0 #c6a0f6 !important;
+}
+nav [role="treeitem"] svg,
+aside [role="treeitem"] svg,
+[role="navigation"] [role="treeitem"] svg {
+  color: #cad3f5 !important;
+}
+/*Đoạn text gợi ý trong sidebar*/
+nav span,
+aside span,
+[role="navigation"] span {
+  color: #b8c0e0;
+}
+/*Liên kết hành động ("Start a chat", "Create or find a space")*/
+nav a,
+aside a,
+[role="navigation"] a {
+  color: #8aadf4 !important;
+}
+nav a:hover,
+aside a:hover,
+[role="navigation"] a:hover {
+  color: #b7bdf8 !important;
+  text-decoration: underline !important;
+}
+/*13.3 — Cột 2: DANH SÁCH HỘI THOẠI & FEED TRANG CHỦ (Home Feed)*/
+[role="main"],
+[role="feed"],
+c-wiz[role="main"],
+div[data-active-view="feed"],
+div:has(> [role="feed"]) {
+  background-color: #24273a !important;
+  color: #cad3f5 !important;
+}
+/*Tiêu đề thanh trên (Home, Unread, Thread, sắp xếp)*/
+[role="main"] [role="heading"],
+[role="feed"] [role="heading"],
+h1,
+h2,
+[role="banner"] {
+  color: #cad3f5 !important;
+}
+[role="switch"],
+.mdc-switch__track {
+  background-color: #363a4f !important;
+  border: 1px solid #5b6078 !important;
+}
+[role="switch"] > *,
+[role="switch"] [class*="handle"],
+[role="switch"] [class*="thumb"],
+.mdc-switch__handle,
+.mdc-switch__shadow {
+  background-color: #cad3f5 !important;
+}
+[role="switch"][aria-checked="true"],
+.mdc-switch--selected .mdc-switch__track {
+  background-color: #c6a0f6 !important;
+}
+[role="switch"][aria-checked="true"] > *,
+[role="switch"][aria-checked="true"] [class*="handle"],
+.mdc-switch--selected .mdc-switch__handle {
+  background-color: #181926 !important;
+}
+/*Nút Thread và nút sắp xếp ở đầu Feed — VUÔNG VỨC*/
+div:has(> [role="feed"]) button,
+[role="main"] header button,
+div:has(> [role="switch"]) ~ button,
+div:has(> [role="switch"]) button:not([role="switch"]) {
+  background-color: #363a4f !important;
+  border: 1px solid #494d64 !important;
+  color: #cad3f5 !important;
+}
+div:has(> [role="feed"]) button:hover,
+[role="main"] header button:hover {
+  background-color: #494d64 !important;
+}
+div:has(> [role="feed"]) button svg,
+[role="main"] header button svg {
+  color: #cad3f5 !important;
+  stroke: currentColor !important;
+}
+div:has(> [role="feed"]) button svg path,
+[role="main"] header button svg path {
+  stroke: currentColor !important;
+}
+/*Các thẻ hàng trong feed (như Google Drive, tin nhắn mới)*/
+[role="feed"] > *,
+[role="feed"] [role="article"],
+[role="feed"] [role="listitem"],
+div[data-topic-id],
+div[data-thread-id] {
+  background-color: #24273a !important;
+  border-bottom: 1px solid #363a4f !important;
+  color: #cad3f5 !important;
+}
+[role="feed"] > *:hover,
+[role="feed"] [role="article"]:hover,
+[role="feed"] [role="listitem"]:hover,
+div[data-topic-id]:hover,
+div[data-thread-id]:hover {
+  background-color: #363a4f !important;
+}
+[role="feed"] [aria-selected="true"] {
+  background-color: #363a4f !important;
+  box-shadow: inset 3px 0 0 #c6a0f6 !important;
+}
+/*Tên người gửi, tên Bot/App*/
+[role="feed"] strong,
+[role="feed"] b,
+[role="feed"] [style*="font-weight"] {
+  color: #cad3f5 !important;
+}
+/*Đoạn trích nội dung và ngày tháng*/
+[role="feed"] span {
+  color: #b8c0e0;
+}
+[role="feed"] time,
+[role="feed"] [aria-label*="time" i],
+[role="feed"] [aria-label*="date" i] {
+  color: #a5adcb !important;
+}
+/*Huy hiệu App (Google Drive App)*/
+[role="feed"] span[aria-label*="App" i],
+span[aria-label*="App" i] {
+  background-color: #494d64 !important;
+  color: #cad3f5 !important;
+}
+/*13.4 — Cột 3: KHUNG XEM TRƯỚC / TRẠNG THÁI TRỐNG ("No conversation selected")*/
+[role="region"],
+[role="complementary"]:not([role="navigation"]),
+div:has(> button[aria-label*="close" i]),
+div:has(> button[aria-label*="Đóng" i]) {
+  background-color: #24273a !important;
+  border-left: 1px solid #363a4f !important;
+  color: #cad3f5 !important;
+}
+/*Tiêu đề & mô tả trạng thái chưa chọn hội thoại*/
+[role="region"] [role="heading"],
+[role="region"] h2,
+[role="region"] h3,
+[role="region"] div[style*="font-weight"] {
+  color: #cad3f5 !important;
+}
+[role="region"] p,
+[role="region"] span {
+  color: #a5adcb !important;
+}
+/*Nút đóng X*/
+button[aria-label*="close" i],
+button[aria-label*="Đóng" i] {
+  color: #cad3f5 !important;
+}
+button[aria-label*="close" i]:hover,
+button[aria-label*="Đóng" i]:hover {
+  background-color: #363a4f !important;
+}
+/*Làm rõ nét hình minh họa "No conversation selected"*/
+[role="region"] svg,
+[role="complementary"] svg {
+  background: transparent !important;
+  filter: drop-shadow(0 0 1px #a5adcb) !important;
+}
+[role="region"] svg path[stroke="#202124"],
+[role="region"] svg path[stroke="#1f1f1f"],
+[role="region"] svg path[stroke="#000"],
+[role="region"] svg path[stroke="black"],
+[role="region"] svg [stroke="#202124"],
+[role="region"] svg [stroke="#1f1f1f"],
+[role="region"] svg [stroke="#000"],
+[role="region"] svg [stroke="black"] {
+  stroke: #8aadf4 !important;
+}
+[role="region"] svg path[fill="#202124"],
+[role="region"] svg path[fill="#1f1f1f"],
+[role="region"] svg path[fill="#000"],
+[role="region"] svg path[fill="black"] {
+  fill: #494d64 !important;
+}
+/*13.5 — KHUNG HỘI THOẠI CHI TIẾT (Transcript, Tin nhắn, Bong bóng)*/
+[role="log"],
+[role="log"] > *,
+div[data-message-id],
+div[jsname="pa3q8e"] {
+  background-color: #24273a !important;
+  color: #cad3f5 !important;
+}
+/*Tin nhắn hover*/
+div[data-message-id]:hover {
+  background-color: rgba(54, 58, 79, 0.45) !important;
+}
+/*Tên người gửi tin*/
+div[data-message-id] [role="heading"],
+div[data-message-id] span[style*="font-weight"] {
+  color: #c6a0f6 !important;
+}
+/*Nội dung tin nhắn & link*/
+div[data-message-id] [dir="ltr"],
+div[data-message-id] [dir="auto"] {
+  color: #cad3f5 !important;
+}
+[role="log"] a,
+div[data-message-id] a {
+  color: #8aadf4 !important;
+}
+/*Thời gian tin nhắn*/
+div[data-message-id] time {
+  color: #a5adcb !important;
+}
+/*Bong bóng tin nhắn*/
+div[data-message-id] [style*="background-color: rgb(234, 240, 246)"],
+div[data-message-id] [style*="background-color: #eaf0f6"],
+div[data-message-id] [style*="background-color: rgb(240, 244, 249)"] {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+}
+div[data-message-id] [style*="background-color: rgb(194, 231, 255)"],
+div[data-message-id] [style*="background-color: #c2e7ff"] {
+  background-color: rgba(198, 160, 246, 0.25) !important;
+  color: #cad3f5 !important;
+}
+/*Card bot / App trong tin nhắn (Google Drive card, webhook cards, add-on cards...)*/
+div[data-message-id] [role="region"],
+div[data-message-id] [data-card-id],
+div[data-card-id],
+div[class*="card" i]:not([role="navigation"]),
+div[data-message-id] div:has(> a[href*="support.google.com"]),
+div[data-message-id] div:has(> a):not([role="toolbar"]):not([role="toolbar"] *),
+div[data-message-id] div:has(> button[aria-label*="Drive" i]),
+div:has(> a[href*="support.google.com"]) {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+  border: 1px solid #494d64 !important;
+  box-shadow: none !important;
+}
+/*Toàn bộ chữ bên trong Card rõ nét Text @text*/
+div[data-message-id] [role="region"] *,
+div[data-message-id] [data-card-id] *,
+div[data-card-id] *,
+div:has(> a[href*="support.google.com"]) * {
+  color: #cad3f5 !important;
+}
+/*Link "Learn more" / trợ giúp bên trong Card*/
+div[data-message-id] a,
+div[data-card-id] a,
+a[href*="support.google.com"] {
+  color: #8aadf4 !important;
+  text-decoration: underline !important;
+  font-weight: 500 !important;
+}
+div[data-message-id] a:hover,
+div[data-card-id] a:hover,
+a[href*="support.google.com"]:hover {
+  color: #b7bdf8 !important;
+}
+/*Nút hành động đính kèm Card ("Drive settings")*/
+div[data-message-id] button:not([role="toolbar"] button),
+div[data-message-id] [role="button"]:not([aria-label*="Action" i]):not([role="toolbar"] *) {
+  background-color: #363a4f !important;
+  border: 1px solid #494d64 !important;
+  color: #cad3f5 !important;
+  padding: 6px 14px !important;
+}
+div[data-message-id] button:not([role="toolbar"] button):hover,
+div[data-message-id] [role="button"]:not([aria-label*="Action" i]):hover {
+  background-color: #494d64 !important;
+  border-color: #c6a0f6 !important;
+  color: #cad3f5 !important;
+}
+div[data-message-id] button:not([role="toolbar"] button) *,
+div[data-message-id] [role="button"]:not([aria-label*="Action" i]) * {
+  color: #cad3f5 !important;
+}
+/*Thông báo hệ thống trong Transcript (Tạo chat, History is on/off, thông báo ngày)*/
+[role="log"] [role="presentation"],
+[role="log"] [aria-live="polite"],
+[role="log"] div:not([data-message-id]) span,
+[role="log"] div:not([data-message-id]) p,
+[role="log"] div:has(> svg):has(> span),
+div[aria-label*="history" i],
+div[aria-label*="lịch sử" i] {
+  color: #b8c0e0 !important;
+}
+[role="log"] div:not([data-message-id]) svg {
+  color: #b8c0e0 !important;
+  fill: currentColor !important;
+}
+/*Thanh hành động khi hover tin nhắn (Emoji, Thread, Quote...)*/
+div[data-message-id] [role="toolbar"],
+div[aria-label*="Action bar" i],
+div[aria-label*="Message actions" i] {
+  background-color: #363a4f !important;
+  border: 1px solid #494d64 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+}
+div[data-message-id] [role="toolbar"] button,
+div[aria-label*="Action bar" i] button {
+  color: #cad3f5 !important;
+}
+div[data-message-id] [role="toolbar"] button:hover,
+div[aria-label*="Action bar" i] button:hover {
+  background-color: #494d64 !important;
+}
+/*Huy hiệu cảm xúc (Emoji reaction chips)*/
+div[data-reaction-key],
+button:has(> [data-emoji]) {
+  background-color: #363a4f !important;
+  border: 1px solid #494d64 !important;
+  color: #cad3f5 !important;
+}
+div[data-reaction-key]:hover {
+  background-color: #494d64 !important;
+}
+/*Phân cách ngày trong transcript*/
+div[role="separator"],
+div:has(> time)[style*="text-align: center"],
+div:has(> span)[style*="text-align: center"] {
+  border-color: #363a4f !important;
+}
+div[role="separator"] span,
+div:has(> time)[style*="text-align: center"] span,
+div:has(> span)[style*="text-align: center"] span {
+  background-color: #363a4f !important;
+  color: #a5adcb !important;
+  border: 1px solid #494d64 !important;
+}
+/*13.6 — HỘP SOẠN THẢO TIN NHẮN (Message Composer)*/
+footer,
+[role="contentinfo"],
+div:has(> textarea),
+div:has(> [contenteditable="true"]) {
+  background-color: #1e2030 !important;
+  border-top: 1px solid #363a4f !important;
+}
+textarea,
+[contenteditable="true"] {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+  border: 1px solid #494d64 !important;
+  caret-color: #c6a0f6 !important;
+}
+textarea::placeholder,
+[contenteditable="true"]::placeholder,
+[data-placeholder] {
+  color: #a5adcb !important;
+}
+/*Nút Send / Gửi tin*/
+button[aria-label*="Send" i],
+button[aria-label*="Gửi" i] {
+  background-color: #c6a0f6 !important;
+  color: #181926 !important;
+}
+button[aria-label*="Send" i] svg,
+button[aria-label*="Gửi" i] svg {
+  fill: #181926 !important;
+  stroke: #181926 !important;
+}
+button[aria-label*="Send" i][disabled],
+button[aria-label*="Gửi" i][disabled] {
+  background-color: #363a4f !important;
+  color: #6e738d !important;
+  opacity: 0.6;
+}
+button[aria-label*="Send" i][disabled] svg,
+button[aria-label*="Gửi" i][disabled] svg {
+  fill: #6e738d !important;
+}
+/*13.7 — MENU POPUP, DROPDOWN, EMOJI PICKER, SEARCH AUTOCOMPLETE*/
+[role="dialog"],
+[role="menu"],
+[role="listbox"],
+div[aria-modal="true"],
+div[jsname="V67aGc"] {
+  background-color: #1e2030 !important;
+  border: 1px solid #494d64 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+  color: #cad3f5 !important;
+}
+[role="menuitem"],
+[role="option"] {
+  color: #cad3f5 !important;
+}
+[role="menuitem"]:hover,
+[role="option"]:hover,
+[role="menuitem"][aria-selected="true"],
+[role="option"][aria-selected="true"] {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+}
+/*13.8 — ICON & SVG TRONG GOOGLE CHAT*/
+button svg,
+[role="button"] svg,
+.google-symbols,
+.material-icons,
+.material-icons-extended {
+  color: #cad3f5 !important;
+}
+button:hover svg,
+[role="button"]:hover svg {
+  color: #c6a0f6 !important;
+}
+button svg path[fill="none"] {
+  fill: none !important;
+  stroke: currentColor !important;
+}
+/*13.9 — LƯỚI AN TOÀN TOÀN DIỆN CHO CHAT & MEET: ĐÈ CÁC NỀN TRẮNG VÀ CHỮ TỐI INLINE*/
+[style*="background-color: rgb(255, 255, 255)"],
+[style*="background-color: #ffffff"],
+[style*="background-color: white"],
+[style*="background: rgb(255, 255, 255)"],
+[style*="background: #ffffff"],
+[style*="background: white"],
+[style*="background-color: rgb(248, 250, 253)"],
+[style*="background-color: #f8fafd"],
+[style*="background-color: rgb(205, 214, 244)"],
+[style*="background-color: #cad3f5"],
+[style*="background: rgb(205, 214, 244)"],
+[style*="background: #cad3f5"],
+[style*="background-color: rgb(234, 238, 248)"],
+[style*="background-color: #eaeff8"],
+[style*="background-color: rgb(240, 244, 249)"],
+[style*="background-color: #f0f4f9"],
+[style*="background-color: rgb(227, 233, 244)"],
+[style*="background-color: #e3e9f4"],
+[style*="background-color: rgb(241, 243, 244)"],
+[style*="background-color: #f1f3f4"] {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+}
+[style*="color: rgb(31, 31, 31)"],
+[style*="color: #1f1f1f"],
+[style*="color: rgb(68, 71, 70)"],
+[style*="color: #444746"],
+[style*="color: rgb(0, 0, 0)"],
+[style*="color: #000"],
+[style*="color: rgb(95, 99, 104)"],
+[style*="color: #5f6368"],
+[style*="color: rgb(112, 117, 122)"],
+[style*="color: #70757a"],
+[style*="color: rgb(128, 134, 139)"],
+[style*="color: #80868b"] {
+  color: #b8c0e0 !important;
+}
+/*--- 1. Token mau he thong GM3: ca dang hex va dang RGB ---*/
+* {
+  --gm3-sys-color-primary-fixed: #c6a0f6 !important;
+  --gm3-sys-color-primary-fixed-rgb: 198, 160, 246 !important;
+  --gm3-sys-color-primary-fixed-dim: #aa8bcf !important;
+  --gm3-sys-color-primary-fixed-dim-rgb: 170, 139, 207 !important;
+  --gm3-sys-color-on-primary-fixed: #181926 !important;
+  --gm3-sys-color-on-primary-fixed-rgb: 24, 25, 38 !important;
+  --gm3-sys-color-on-primary-fixed-variant: #9379b5 !important;
+  --gm3-sys-color-on-primary-fixed-variant-rgb: 147, 121, 181 !important;
+  --gm3-sys-color-secondary-variant: #6b8bc2 !important;
+  --gm3-sys-color-secondary-variant-rgb: 107, 139, 194 !important;
+  --gm3-sys-color-on-secondary: #181926 !important;
+  --gm3-sys-color-on-secondary-rgb: 24, 25, 38 !important;
+  --gm3-sys-color-secondary-fixed: #8aadf4 !important;
+  --gm3-sys-color-secondary-fixed-rgb: 138, 173, 244 !important;
+  --gm3-sys-color-secondary-fixed-dim: #7397d2 !important;
+  --gm3-sys-color-secondary-fixed-dim-rgb: 115, 151, 210 !important;
+  --gm3-sys-color-on-secondary-fixed: #181926 !important;
+  --gm3-sys-color-on-secondary-fixed-rgb: 24, 25, 38 !important;
+  --gm3-sys-color-on-secondary-fixed-variant: #6583b7 !important;
+  --gm3-sys-color-on-secondary-fixed-variant-rgb: 101, 131, 183 !important;
+  --gm3-sys-color-on-tertiary-rgb: 24, 25, 38 !important;
+  --gm3-sys-color-tertiary-container-rgb: 90, 76, 98 !important;
+  --gm3-sys-color-on-tertiary-container-rgb: 240, 198, 198 !important;
+  --gm3-sys-color-tertiary-fixed: #f5bde6 !important;
+  --gm3-sys-color-tertiary-fixed-rgb: 245, 189, 230 !important;
+  --gm3-sys-color-tertiary-fixed-dim: #cca2c2 !important;
+  --gm3-sys-color-tertiary-fixed-dim-rgb: 204, 162, 194 !important;
+  --gm3-sys-color-on-tertiary-fixed: #181926 !important;
+  --gm3-sys-color-on-tertiary-fixed-rgb: 24, 25, 38 !important;
+  --gm3-sys-color-on-tertiary-fixed-variant: #b18daa !important;
+  --gm3-sys-color-on-tertiary-fixed-variant-rgb: 177, 141, 170 !important;
+  --gm3-sys-color-on-error-rgb: 24, 25, 38 !important;
+  --gm3-sys-color-error-container-rgb: 90, 61, 80 !important;
+  --gm3-sys-color-on-error-container-rgb: 238, 153, 160 !important;
+  --gm3-sys-color-inverse-surface-rgb: 202, 211, 245 !important;
+  --gm3-sys-color-inverse-on-surface-rgb: 24, 25, 38 !important;
+  --gm3-sys-color-inverse-primary-rgb: 183, 189, 248 !important;
+  --gm3-sys-color-scrim-rgb: 24, 25, 38 !important;
+  --gm3-sys-color-shadow-rgb: 24, 25, 38 !important;
+  --gm3-sys-color-shadow-color-rgb: 24, 25, 38 !important;
+  --gm3-sys-color-textfield-primary-rgb: 198, 160, 246 !important;
+  --gm3-sys-color-textfield-surface-rgb: 54, 58, 79 !important;
+  --gm3-sys-color-textfield-surface-variant-rgb: 73, 77, 100 !important;
+}
+/*--- 2. Be mat chinh cua Gmail ---*/
+body {
+  scrollbar-color: #5b6078 #1e2030;
+}
+[role="banner"] {
+  background-color: #1e2030 !important;
+}
+[role="complementary"] {
+  background-color: #1e2030 !important;
+  color: #cad3f5 !important;
+}
+/*--- 6. Menu, hop thoai, popover ---*/
+[role="dialog"],
+[role="menu"],
+[role="listbox"] {
+  border-color: #494d64 !important;
+}
+/*--- 6. Menu, hop thoai, popover ---*/
+[role="alertdialog"] {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+  border-color: #494d64 !important;
+}
+/*--- 10. Thanh cong cu va thanh chan trang (ban 1.2.1) ---
+       Hai thanh nay (thanh cong cu tren danh sach thu va thanh
+       "Last account activity" o cuoi trang) dung gam xam than trung
+       tinh cua Google (do tu anh chup: #2b2b2c va #2d2d30), khong di
+       qua lop token GM3 da remap. Chung mang vai tro landmark rieng:
+       toolbar cho thanh cong cu va contentinfo cho chan trang.*/
+[role="toolbar"] {
+  background-color: #1e2030 !important;
+  color: #cad3f5 !important;
+}
+[role="contentinfo"] {
+  color: #a5adcb !important;
+}
+/*--- 9. Trang thai chung ---*/
+::selection {
+  background: #5b6078;
+  color: #fff;
+}
+input {
+  caret-color: #c6a0f6 !important;
+}
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-corner,
+::-webkit-slider-thumb,
+::-webkit-slider-runnable-track,
+::-webkit-progress-bar,
+::-webkit-progress-value,
+::-moz-range-thumb,
+::-moz-range-track,
+::-moz-progress-bar,
+::file-selector-button {
+  border-radius: 0 !important;
+}
+:root:root,
+:root:root *,
+:root:root *::before,
+:root:root *::after {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+:root:root::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-corner,
+:root:root *::-webkit-slider-thumb,
+:root:root *::-webkit-slider-runnable-track,
+:root:root *::-webkit-progress-bar,
+:root:root *::-webkit-progress-value,
+:root:root *::-moz-range-thumb,
+:root:root *::-moz-range-track,
+:root:root *::-moz-progress-bar,
+:root:root *::file-selector-button {
+  border-radius: 0 !important;
+}
+code,
+pre,
+kbd,
+samp,
+pre [contenteditable],
+code [contenteditable],
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="tel"],
+input[type="number"] {
+  font-family: "Maple Mono NF CN", "Maple Mono NF", "Maple Mono CN", "Maple Mono", "Maple Mono NL", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC", "Sarasa Mono SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Malgun Gothic", monospace !important;
+}

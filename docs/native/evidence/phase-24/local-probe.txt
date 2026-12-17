@@ -1,0 +1,49 @@
+Phase 24 — local measurements (this project's development container)
+
+== platform ==
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+systemd 257 (257.13-1~deb13u1)
+uname: 6.18.60-instabox
+apparmor_restrict_unprivileged_userns: absent (no restriction)
+
+== what a user service already starts with ==
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	000001ffffffffff
+NoNewPrivs:	0
+Seccomp:	0
+Seccomp_filters:	0
+
+== a capability directive on a user service ==
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=218/CAPABILITIES
+
+== the shipped file-system block, its writable path an existing directory ==
+tmp=private root=ro,relatime
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+
+== the same block, its writable path under the private /tmp (the trap) ==
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=226/NAMESPACE
+
+== the portable set (privilege + seccomp + UMask), same manager ==
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+
+== the installed gate's own record (npm run native:release-installed, archive rebuilt from this tree) ==
+INSTALLED_HOST_SANDBOX {"set":"full","observed":"tmp=private root=ro,relatime","reason":""}
+  -- this platform's host user manager answers full where the gate's private manager answered privileges
+
+== and what the gate asserted about the unit it installed ==
+  ok install recorded which sandbox this platform can apply true
+  ok the record names the directives the probe asked for    true
+  ok the installed unit drops the file-system mounts this platform answers with true
+  ok the installed unit keeps the privilege and seccomp restrictions true
+  ok the installed unit marks nothing it stripped           true
+
+== the lifecycle summary ==
+REACHABLE_LIFECYCLE PASS — 406 assertions
+INSTALLED_FULL_CHAIN PASS
+INSTALLED_SYSTEMD_CLEANUP PASS: {"transientUnit":"catpuccin-installed-1435113-1797498841180.service","transientLoadState":"not-found","privateTreeRemoved":true}

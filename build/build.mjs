@@ -40,8 +40,11 @@ export { RAW_EXPERIMENTAL_URL, RAW_HOST, RAW_ROOT, RAW_URL, REPO_NAME, REPO_OWNE
 // package.json and adds a CHANGELOG entry, nothing else.
 export const VERSION = JSON.parse(await readFile(join(ROOT, "package.json"), "utf8")).version;
 
-const FLAVORS = ["latte", "frappe", "macchiato", "mocha"];
-const ACCENTS = [
+// The two vocabularies the collection lets a user choose from, exported so the
+// native side generates its own tables from them instead of restating either list
+// (native/build/build-flavors.mjs writes them into native/shared/flavors.json).
+export const FLAVORS = ["latte", "frappe", "macchiato", "mocha"];
+export const ACCENTS = [
   "rosewater",
   "flamingo",
   "pink",

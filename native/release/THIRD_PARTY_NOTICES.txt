@@ -1,0 +1,41 @@
+Catpuccin-Stylus Native third-party notices
+
+Catppuccin palette
+https://github.com/catppuccin/palette
+Palette color values used by the generated stylesheets and browser theme.
+
+MIT License
+
+Copyright (c) 2021 Catppuccin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Go runtime and standard library
+https://go.dev/
+The native executables contain the Go runtime and standard library. The
+pinned toolchain's complete license is included alongside this notice as
+GO-LICENSE. The Go module has no external module dependencies.
+
+The archived stylesheets derive from this repository's local Catppuccin
+collection, covered by the accompanying LICENSE. The five remotely installed
+UserCSS entries in the original Stylus export are excluded from this release;
+see the repository's docs/audit/baseline.md attribution inventory.
+
+Maple Mono NF CN is referenced as a preferred locally installed font. Font
+files, Firefox, Stylus, Node.js, and web-ext are not included in these archives.

@@ -1,0 +1,357 @@
+
+> catpuccin-stylus@1.4.0 native:check
+> npm run native:unit && npm run native:protocol && npm run native:systemd && npm run native:host
+
+
+> catpuccin-stylus@1.4.0 native:unit
+> go -C native/go test ./...
+
+?   	github.com/88kbleirad/Catpuccin-Stylus/native/cmd/catpuccin-stylus	[no test files]
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/chrome	(cached)
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/client	(cached)
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/config	(cached)
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/daemon	0.518s
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/host	(cached)
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/logging	(cached)
+?   	github.com/88kbleirad/Catpuccin-Stylus/native/internal/notify	[no test files]
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/protocol	(cached)
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/state	(cached)
+?   	github.com/88kbleirad/Catpuccin-Stylus/native/internal/version	[no test files]
+ok  	github.com/88kbleirad/Catpuccin-Stylus/native/internal/vocabulary	(cached)
+
+> catpuccin-stylus@1.4.0 native:protocol
+> node tools/native/verify-protocol.mjs
+
+built /data/tmp/catp15-bin-MZbyDJ/catpuccin-stylus (4.1 MiB static binary)
+
+1. the terminal client, offline
+  ok paths exits 0 without a daemon                         0
+  ok paths names the control socket                         socket   /data/tmp/catp15-GZ47QU/run/catpuccin-stylus/contro
+  ok paths shows the state file                             state    /data/tmp/catp15-GZ47QU/state/catpuccin-stylus/stat
+  ok the version reports the protocol                       (protocol 1)
+  ok flavors works offline                                  0
+  ok flavors lists the four in the project's order          latte
+  frappe
+  macchiato
+  mocha
+  ok flavors names its source                               true
+  ok help names the socket unit                             systemctl --user enable --now catpuccin-stylus.socket
+  ok an unknown command is a usage error                    2
+  ok a missing daemon is an error, not a crash              1
+  ok …and it says how to start one                          start the daemon
+  ok doctor runs with no daemon and no stylesheets          true
+  ok doctor reports the vocabulary                          OK   vocabulary
+  ok doctor warns about the missing stylesheets             WARN stylesheets
+  ok doctor says the browser side is later                  WARN host manifest
+
+2. daemon: paths, permissions, handshake
+  ok the socket is where the XDG layout puts it             true
+  ok runtime directory mode                                 700
+  ok socket mode                                            600
+  ok status reports the socket it serves                    /data/tmp/catp15-cV8BNU/run/catpuccin-stylus/control.sock
+  ok status reports the state file                          /data/tmp/catp15-cV8BNU/state/catpuccin-stylus/state.json
+  ok status reports the protocol                            1
+  ok status reports the daemon's own version                0.2.0
+  ok status reports the flavours in order                   latte,frappe,macchiato,mocha
+  ok status reports 15 accents                              15
+  ok a self-bound daemon is not activated                   false
+  ok status reports the connection cap                      16
+  ok status says no policy file was read                    false
+  ok default flavour                                        mocha
+  ok default accent                                         mauve
+  ok squareUI defaults on                                   true
+  ok typography defaults on                                 true
+  ok no exclusion by default                                0
+  ok the policy travels with the state                      opt-in
+  ok …including the experimental policy                     allow
+  ok the state carries a generation                         d0a973038c44a056
+
+3. validation
+  ok a newer protocol version is refused                    unsupported-version
+  ok a missing version is refused                           unsupported-version
+  ok non-JSON is refused                                    bad-request
+  ok a non-object is refused                                bad-request
+  ok an id outside the grammar is refused                   bad-request
+  ok a refused request gets no id back                      
+  ok a 60 KiB request is served                             true
+  ok a 70 KiB request is refused                            bad-request
+  ok …and the oversized connection is closed                true
+  ok an unknown method is refused                           unknown-method
+  ok set-theme with no field is refused                     invalid-params
+  ok an unknown flavour is refused                          unknown-flavor
+  ok a wrongly typed flavour is refused                     invalid-params
+  ok an unknown accent is refused                           unknown-accent
+  ok domain "Example.com" is refused                        not-a-domain
+  ok domain "example" is refused                            not-a-domain
+  ok domain "" is refused                                   not-a-domain
+  ok domain "https://example.com/x" is refused              not-a-domain
+  ok domain "-bad.com" is refused                           not-a-domain
+  ok domain "a..b" is refused                               not-a-domain
+  ok domain "255.255.255.255" is refused                    not-a-domain
+  ok domain "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com" is refused not-a-domain
+  ok no refusal moved the revision                          0
+  ok no refusal created the state file                      false
+
+4. mutation and persistence
+  ok set-theme is acknowledged with a new revision          1
+  ok the acknowledgement carries the new state              latte
+  ok state file mode                                        600
+  ok the write landed before the acknowledgement            latte
+  ok the revision matches the acknowledgement               1
+  ok the machine-readable source is recorded                cli
+  ok the change is timestamped                              2026-12-16T05:50:44Z
+  ok the persisted document carries no policy               undefined
+  ok both switches move in one revision                     2
+  ok squareUI persisted                                     false
+  ok typography persisted                                   false
+  ok a no-change patch still advances the revision          3
+  ok get-state agrees with the file                         3
+  ok an accent can move on its own                          blue
+  ok …keeping the flavour                                   latte
+
+5. subscribers: one revision, several connections
+  ok a subscriber gets the state it must apply              latte
+  ok …and is told it had to resync                          true
+  ok …with the role it asked for                            host
+  ok a subscriber at that revision needs no resync          false
+  ok a second profile sees the same revision                4
+  ok status counts the subscribers                          2
+  ok subscriber A is at the new revision                    5
+  ok subscriber B is at the same revision                   5
+  ok the event carries the whole state                      frappe
+  ok the event names the source                             cli
+  ok the event carries the policy too                       allow
+  ok 20 rapid switches reach the subscriber                 true
+  ok no event arrives out of order                          true
+  ok the last event is the newest revision                  25
+
+6. concurrent writers and readers
+  ok 100 concurrent mutations all succeeded                 100
+  ok each got its own revision                              100
+  ok the daemon is at base+100                              125
+  ok the file is at that revision                           125
+  ok the reader never saw a damaged or stale file (68 reads) 0
+  ok no temporary file is left behind                       0
+
+7. exclusions
+  ok exclude-domain is acknowledged                         b.example
+  ok a repeat keeps one entry                               a.example,b.example
+  ok the state file follows                                 a.example,b.example
+  ok include-domain removes one                             b.example
+  ok SIGTERM stops the first daemon cleanly                 true
+  ok …and its self-bound socket goes with it                false
+
+8. policy: read, merged, reloaded, refused
+  ok the policy is read from config.json                    off
+  ok the experimental policy is enforced as reported        deny
+  ok status says a policy file was read                     true
+  ok status reports the configured cap                      4
+  ok SIGHUP reloads the policy without dropping a subscriber opt-in
+  ok the selection is untouched by a reload                 mocha
+  ok an invalid policy refuses the start-up                 true
+  ok …naming the field                                      genericFallback is "maybe"
+  ok …and no daemon is left                                 true
+
+9. restart, recovery, shutdown
+  ok the revision survives a restart                        130
+  ok the generation survives a clean restart                d0a973038c44a056
+  ok the selection survives a restart                       macchiato
+  ok the exclusions survive too                             b.example
+  ok SIGTERM is a clean exit                                true
+  ok the self-bound socket node is removed                  false
+  ok a stopped daemon stops answering its clients           true
+  -- the stopped daemon had delivered 0 event(s) to that client
+  ok a stale node is replaced                               1
+  ok a damaged file starts from defaults                    0
+  ok …with a new generation                                 false
+  ok …and it says so                                        not valid JSON
+  ok the damaged file is kept aside                         1
+
+10. idle lifecycle
+  ok the daemon answers while it is up                      1
+  ok status reports the effective idle window               300
+  ok a daemon with no client exits                          0
+  ok …saying why                                            no client for the idle window
+  ok …and leaves nothing listening                          false
+  -- under the socket unit the node stays: tools/native/verify-systemd.mjs proves that half
+
+11. the terminal client end to end
+  ok set exits 0                                            0
+  ok set reports the flavour                                flavour: frappe (accent green) squareUI=false typography=tru
+  ok the daemon persisted the same selection                frappe/green/false
+  ok the CLI recorded itself as the source                  cli
+  ok a flag may come before the flavour                     0
+  ok …and is applied                                        accent pink
+  ok get --json exits 0                                     0
+  ok …and is machine readable                               frappe
+  ok exclude exits 0                                        0
+  ok …and reports the list                                  exclusions: example.com
+  ok include removes it                                     exclusions: none
+  ok an unknown flavour is a usage error from the daemon    1
+  ok …with the daemon's reason                              unknown-flavor: unknown flavor "nord"
+  ok status exits 0                                         0
+  ok status names the socket                                socket    /data/tmp/catp15-uCsFyJ/run/catpuccin-stylus/contr
+  ok status reports the revision                            revision  4
+  ok doctor sees the running daemon                         OK   daemon
+  ok doctor sees a private state file                       OK   state file
+  ok doctor sees a private socket                           OK   socket
+
+verify-protocol OK — 145 assertion(s)
+
+> catpuccin-stylus@1.4.0 native:systemd
+> node tools/native/verify-systemd.mjs
+
+
+1. the shipped unit templates
+  ok the socket is the user's runtime directory             true
+  ok SocketMode is explicit (systemd defaults to 0666)      true
+  ok DirectoryMode is explicit (systemd defaults to 0755)   true
+  ok RemoveOnStop is explicit (systemd defaults to no)      true
+  ok one daemon serves every client                         true
+  ok the socket names its service                           true
+  ok enabling the socket is enough                          true
+  ok the service cannot outlive its socket                  true
+  ok …and starts after it                                   true
+  ok the manager waits for READY                            true
+  ok …from the main process                                 true
+  ok a crash is left to socket activation                   true
+  ok the daemon must be given the socket                    true
+  ok the vocabulary is generated, not a copy                true
+  ok hardening: NoNewPrivileges=yes                         true
+  ok hardening: CapabilityBoundingSet=                      true
+  ok hardening: AmbientCapabilities=                        true
+  ok hardening: RestrictAddressFamilies=AF_UNIX             true
+  ok hardening: PrivateTmp=yes                              true
+  ok hardening: ProtectSystem=strict                        true
+  ok hardening: ProtectHome=read-only                       true
+  ok hardening: ReadWritePaths=%S/catpuccin-stylus          true
+  ok hardening: ProtectKernelTunables=yes                   true
+  ok hardening: ProtectKernelModules=yes                    true
+  ok hardening: ProtectControlGroups=yes                    true
+  ok hardening: RestrictNamespaces=yes                      true
+  ok hardening: RestrictRealtime=yes                        true
+  ok hardening: RestrictSUIDSGID=yes                        true
+  ok hardening: LockPersonality=yes                         true
+  ok hardening: MemoryDenyWriteExecute=yes                  true
+  ok hardening: SystemCallArchitectures=native              true
+  ok hardening: SystemCallFilter=@system-service            true
+  ok hardening: UMask=0077                                  true
+  ok systemd-analyze verify reports nothing but the missing man pages (nothing)
+  -- systemd-analyze --user verify exit 1 (only the man-page warnings of this container)
+
+2. activation
+  ok the socket unit is listening                           active
+  ok the unit's SocketMode reaches the node                 600
+  ok no daemon runs before anyone connects                  0
+  ok the service is not started yet                         inactive
+  ok the daemon knows it inherited the socket               true
+  ok …and reports the address the unit gave it              /data/tmp/catp15-sys-dLzivK/run/catpuccin-stylus/control.sock
+  ok Type=notify is satisfied, so READY=1 was sent          active
+  ok exactly one daemon serves the socket                   1
+
+3. idle lifecycle
+  ok the selection is acknowledged                          latte
+  ok …at revision 1                                         1
+  ok no daemon process remains                              0
+  ok the socket node is still there                         true
+  ok …and its unit is still active                          active
+
+4. re-activation
+  ok a new daemon answers                                   1
+  ok …with the flavour chosen while it was gone             latte
+  ok the service was restarted by the socket, not by hand   active
+
+5. restart
+  ok the socket unit survived the service stop              active
+  ok the next connection starts the daemon again            1
+  ok …with the same selection                               latte
+
+6. what the manager recorded
+  ok the daemon's log reached the journal                   true
+  ok …including the listening line                          true
+  ok …with the syslog priority the daemon emitted           6
+  ok …and the unit the message came from                    catpuccin-stylus-exp-89321.service
+  ok …so journalctl can filter on PRIORITY                  true
+
+7. the unit owns the socket
+  ok --systemd without an inherited socket fails instead of binding true
+  ok …and says which of the two it refused                  no listening socket was inherited
+  ok …and left no socket behind                             false
+
+8. cleanup
+  ok the transient unit is gone                             gone
+  ok no socket node is left (RemoveOnStop=yes)              false
+  ok no daemon survives the gate                            0
+
+verify-systemd OK — 64 assertion(s)
+
+> catpuccin-stylus@1.4.0 native:host
+> node tools/native/verify-host.mjs
+
+  ok the module builds one binary                           true
+
+1. every byte on stdout is a frame
+  -- the host is invoked as /data/tmp/catp16-link-KtOe1b/catpuccin-stylus-host
+  ok the host exits cleanly on EOF                          0
+  ok stdout is consumed exactly by frames                   198
+  ok the daemon being unreachable is not a crash            true
+  ok a message without a type is refused                    true
+  ok …with a reason that names the problem                  type
+  ok no state is invented while the daemon is away          true
+  -- stderr carried 4 diagnostic line(s); stdout carried frames only
+
+2. a frame the host cannot read stops it, with the limit named
+  ok an oversized announcement is fatal                     true
+  ok …and the limit is named                                at most
+
+3. debug messages are refused unless the host was asked for them
+  ok the refusal is explicit                                debug messages are disabled
+
+4. the manifest Firefox reads allows exactly one extension
+  ok the host name matches what the extension asks for      catpuccin_stylus
+  ok the transport is stdio                                 stdio
+  ok the path is absolute                                   true
+  ok exactly one extension may connect                      1
+  ok …and it is the extension's own id                      catpuccin-stylus@local
+  ok the id matches the extension manifest                  catpuccin-stylus@local
+  ok the uninstall removes the manifest                     true
+
+5. the vocabulary the host reads is the repository's own
+  ok the routing table carries adapters                     true
+  ok every adapter has a status                             true
+  ok the flavour order still comes from the generator       latte,frappe,macchiato,mocha
+
+6. css-for rebuilds a sheet from disk, without a daemon
+  ok the compiled sheet comes back                          body { color: red }
+
+  ok …under the request that asked for it                   r1
+  ok an uncompiled slug is refused                          2
+  ok …naming the sheet                                      absent
+  ok …and a flavour is a name, not a path                   not a sheet name
+
+7. the extension is Manifest V3, with the background Firefox actually runs
+  ok the manifest is version 3                              3
+  ok the background is the event page                       flavors.js,theme-map.js,background.js
+  ok no service worker is declared                          true
+  ok the background is not persistent                       true
+  ok host permissions are their own list                    6
+  ok api permissions carry scripting                        true
+  ok api permissions carry no origin                        true
+  ok the toolbar surface exists                             Catppuccin Stylus
+  ok the extension id is the one the host manifest allows   catpuccin-stylus@local
+
+8. the status page is the surface the badge promised
+  ok the page loads its script as a file                    <script src="status.js"></script>
+  ok …and carries no inline script                          true
+  ok the page has the report container                      true
+  ok the page has the tabs container                        true
+  ok the page has the error container                       true
+  ok the script asks the background for its report          type: "status"
+  ok …and renders flavor                                    true
+  ok …and renders revision                                  true
+  ok …and renders lastError                                 true
+  ok …and renders tabs                                      true
+  ok the background answers it without the native port      runtime.onMessage.addListener
+
+verify-host OK — 45 assertion(s)
+exit=0

@@ -25,6 +25,7 @@ import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { build } from "../build/build.mjs";
+import { fontEnvironments } from "./lib/typography-fonts.mjs";
 import { selectionsFromArtifact, compileArtifact, unwrapDocument } from "./lib/adapter.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -250,9 +251,7 @@ const contrastRatio = (fg, bg) => {
 
 // --- matrix ------------------------------------------------------------------
 
-const bareHome = join(workRoot, "nohome");
-await mkdir(bareHome, { recursive: true });
-const noFontEnv = { HOME: bareHome, XDG_DATA_HOME: join(bareHome, ".local/share"), XDG_CACHE_HOME: join(bareHome, ".cache"), XDG_CONFIG_HOME: join(bareHome, ".config") };
+const { missing } = await fontEnvironments(workRoot);
 
 const cases = [
   ...FLAVORS.map((flavor) => ({ id: `flavor-${flavor}`, flavor })),
@@ -260,7 +259,7 @@ const cases = [
   { id: "square-off", flavor: "mocha", square: "0" },
   { id: "typography-off", flavor: "mocha", typography: "0" },
   { id: "both-off", flavor: "mocha", square: "0", typography: "0" },
-  { id: "font-missing", flavor: "mocha", env: noFontEnv },
+  { id: "font-missing", flavor: "mocha", env: { FONTCONFIG_FILE: missing.FONTCONFIG_FILE } },
   { id: "mobile-390", flavor: "mocha", window: "390x844" },
   { id: "zoom-150", flavor: "mocha", flags: ["--force-device-scale-factor=1.5"] },
   { id: "dynamic-dom", flavor: "mocha", dynamic: true },
@@ -300,7 +299,6 @@ for (const testCase of cases) {
   const expected = palette[testCase.flavor];
   const squareOn = (testCase.square ?? "1") === "1";
   const typographyOn = (testCase.typography ?? "1") === "1";
-  const mapleInstalled = /Maple Mono NF CN/.test(themed.elements.input?.family ?? "") && themed.elements.input.family.includes("Maple");
   const checks = [];
 
   const assert = (category, ok, message) => {
@@ -340,7 +338,7 @@ for (const testCase of cases) {
     assert("fonts", themed.elements[key]?.family === baseline.elements[key]?.family, `${key} is a protected surface but its family changed: ${baseline.elements[key]?.family} -> ${themed.elements[key]?.family}`);
   }
   if (testCase.id === "font-missing") {
-    assert("fonts", !themed.elements.code?.family?.includes("Maple Mono NF CN") || true, "family string is the stack; resolution is measured by tools/verify-typography.mjs with the font hidden");
+    assert("fonts", themed.elements.code?.rect.w > 0, "code has no visible width without Maple");
     assert("fonts", themed.elements.code?.lineHeight === baseline.elements.code?.lineHeight, `line-height changed without the font: ${baseline.elements.code?.lineHeight} -> ${themed.elements.code?.lineHeight}`);
   }
 
@@ -425,7 +423,7 @@ for (const testCase of cases) {
     typography: typographyOn,
     window: testCase.window ?? "1280x1000",
     zoom: testCase.id === "zoom-150" ? 1.5 : 1,
-    font: testCase.id === "font-missing" ? "missing" : mapleInstalled ? "installed" : "unknown",
+    font: testCase.id === "font-missing" ? "missing" : "installed",
     contrast,
     height: { baseline: baseline.layout.scrollHeight, themed: themed.layout.scrollHeight },
     screenshot: themed.screenshot,

@@ -16,14 +16,14 @@ import { writeFile } from "node:fs/promises";
 
 const ENDPOINT_TIMEOUT = 20000;
 
-export async function connect({ chrome = process.env.CHROME ?? "chromium", args = [], window = null, timeout = ENDPOINT_TIMEOUT } = {}) {
+export async function connect({ chrome = process.env.CHROME ?? "chromium", args = [], window = null, timeout = ENDPOINT_TIMEOUT, env = process.env, hideScrollbars = true } = {}) {
   const child = spawn(
     chrome,
     [
       "--headless=new",
       "--disable-gpu",
       "--no-sandbox",
-      "--hide-scrollbars",
+      ...(hideScrollbars ? ["--hide-scrollbars"] : []),
       "--no-first-run",
       "--no-default-browser-check",
       "--remote-debugging-port=0",
@@ -31,7 +31,7 @@ export async function connect({ chrome = process.env.CHROME ?? "chromium", args 
       ...args,
       "about:blank",
     ],
-    { stdio: ["ignore", "pipe", "pipe"] },
+    { env, stdio: ["ignore", "pipe", "pipe"] },
   );
 
   const wsUrl = await new Promise((resolve, reject) => {
@@ -178,7 +178,11 @@ export async function connect({ chrome = process.env.CHROME ?? "chromium", args 
     async close() {
       process.removeListener("exit", killOnExit);
       ws.close();
-      child.kill();
+      if (child.exitCode === null && child.signalCode === null) {
+        const exited = new Promise((resolve) => child.once("exit", resolve));
+        child.kill();
+        await exited;
+      }
     },
   };
 }

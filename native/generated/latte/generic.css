@@ -1,0 +1,30 @@
+
+html,
+body {
+  background-color: #eff1f5 !important;
+  color: #4c4f69 !important;
+}
+a:link,
+a:visited {
+  color: #8839ef !important;
+}
+::selection {
+  background-color: rgba(136, 57, 239, 0.35) !important;
+  color: #4c4f69 !important;
+}
+code,
+pre,
+kbd,
+samp,
+pre [contenteditable],
+code [contenteditable],
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="tel"],
+input[type="number"] {
+  font-family: "Maple Mono NF CN", "Maple Mono NF", "Maple Mono CN", "Maple Mono", "Maple Mono NL", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC", "Sarasa Mono SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Malgun Gothic", monospace !important;
+}

@@ -1,0 +1,982 @@
+
+:root,
+.cds-root,
+.cds-root[data-mode="light"],
+.cds-root[data-mode="dark"],
+.cds-root[data-mode="system"],
+[data-theme="claude"],
+.dark {
+  --cds-gray-0: #c3cbed !important;
+  --cds-hsl-gray-0: 228 53.4% 84.6% !important;
+  --cds-gray-10: #c1c9eb !important;
+  --cds-hsl-gray-10: 228 50.5% 83.8% !important;
+  --cds-gray-20: #bfc7e8 !important;
+  --cds-hsl-gray-20: 228 47.9% 83% !important;
+  --cds-gray-30: #bdc5e6 !important;
+  --cds-hsl-gray-30: 228 45.5% 82.2% !important;
+  --cds-gray-40: #bbc3e4 !important;
+  --cds-hsl-gray-40: 228 43.4% 81.4% !important;
+  --cds-gray-50: #b9c2e2 !important;
+  --cds-hsl-gray-50: 228 41.3% 80.6% !important;
+  --cds-gray-60: #b7c0e0 !important;
+  --cds-hsl-gray-60: 228 39.5% 79.9% !important;
+  --cds-gray-70: #b5bede !important;
+  --cds-hsl-gray-70: 228 37.8% 79.1% !important;
+  --cds-gray-80: #b4bcdc !important;
+  --cds-hsl-gray-80: 228 36.2% 78.3% !important;
+  --cds-gray-90: #b2bada !important;
+  --cds-hsl-gray-90: 228 34.7% 77.5% !important;
+  --cds-gray-100: #b0b8d7 !important;
+  --cds-hsl-gray-100: 228 33.3% 76.7% !important;
+  --cds-gray-150: #a6aecd !important;
+  --cds-hsl-gray-150: 228 27.6% 72.8% !important;
+  --cds-gray-200: #9da4c2 !important;
+  --cds-hsl-gray-200: 229 23.4% 68.9% !important;
+  --cds-gray-250: #949ab8 !important;
+  --cds-hsl-gray-250: 229 20.1% 64.9% !important;
+  --cds-gray-300: #8a90ad !important;
+  --cds-hsl-gray-300: 229 17.4% 61% !important;
+  --cds-gray-350: #8187a2 !important;
+  --cds-hsl-gray-350: 230 15.3% 57.1% !important;
+  --cds-gray-400: #777d98 !important;
+  --cds-hsl-gray-400: 230 13.5% 53.1% !important;
+  --cds-gray-450: #6e738d !important;
+  --cds-hsl-gray-450: 230 12.4% 49.2% !important;
+  --cds-gray-500: #646982 !important;
+  --cds-hsl-gray-500: 231 12.7% 45.1% !important;
+  --cds-gray-550: #5b5f76 !important;
+  --cds-hsl-gray-550: 231 13% 41% !important;
+  --cds-gray-600: #51556b !important;
+  --cds-hsl-gray-600: 231 13.5% 36.9% !important;
+  --cds-gray-650: #484b5f !important;
+  --cds-hsl-gray-650: 232 14% 32.7% !important;
+  --cds-gray-700: #3e4154 !important;
+  --cds-hsl-gray-700: 232 14.8% 28.6% !important;
+  --cds-gray-750: #353748 !important;
+  --cds-hsl-gray-750: 233 15.7% 24.5% !important;
+  --cds-gray-800: #2b2d3d !important;
+  --cds-hsl-gray-800: 234 17.1% 20.4% !important;
+  --cds-gray-810: #292b3b !important;
+  --cds-hsl-gray-810: 234 17.4% 19.6% !important;
+  --cds-gray-820: #272938 !important;
+  --cds-hsl-gray-820: 234 17.8% 18.7% !important;
+  --cds-gray-830: #252736 !important;
+  --cds-hsl-gray-830: 234 18.2% 17.9% !important;
+  --cds-gray-840: #232534 !important;
+  --cds-hsl-gray-840: 234 18.7% 17.1% !important;
+  --cds-gray-850: #222331 !important;
+  --cds-hsl-gray-850: 235 19.1% 16.3% !important;
+  --cds-gray-860: #20212f !important;
+  --cds-hsl-gray-860: 235 19.7% 15.5% !important;
+  --cds-gray-870: #1e1f2d !important;
+  --cds-hsl-gray-870: 235 20.3% 14.6% !important;
+  --cds-gray-880: #1c1d2b !important;
+  --cds-hsl-gray-880: 235 21% 13.8% !important;
+  --cds-gray-890: #1a1b28 !important;
+  --cds-hsl-gray-890: 235 21.7% 13% !important;
+  --cds-gray-900: #181926 !important;
+  --cds-hsl-gray-900: 236 22.6% 12.2% !important;
+  --cds-red-0: #cdcded !important;
+  --cds-hsl-red-0: 240 48.1% 86.7% !important;
+  --cds-red-10: #cecbeb !important;
+  --cds-hsl-red-10: 244 45.1% 86% !important;
+  --cds-red-20: #cecaea !important;
+  --cds-hsl-red-20: 248 42.5% 85.4% !important;
+  --cds-red-30: #cfc8e8 !important;
+  --cds-hsl-red-30: 253 40.1% 84.7% !important;
+  --cds-red-40: #d0c7e6 !important;
+  --cds-hsl-red-40: 257 37.9% 84% !important;
+  --cds-red-50: #d0c5e4 !important;
+  --cds-hsl-red-50: 262 35.9% 83.3% !important;
+  --cds-red-60: #d1c4e2 !important;
+  --cds-hsl-red-60: 267 34% 82.6% !important;
+  --cds-red-70: #d2c2e0 !important;
+  --cds-hsl-red-70: 272 32.3% 81.9% !important;
+  --cds-red-80: #d3c0de !important;
+  --cds-hsl-red-80: 277 30.7% 81.2% !important;
+  --cds-red-90: #d3bfdc !important;
+  --cds-hsl-red-90: 282 29.2% 80.6% !important;
+  --cds-red-100: #d4bdda !important;
+  --cds-hsl-red-100: 287 27.9% 79.9% !important;
+  --cds-red-150: #d8b6d0 !important;
+  --cds-hsl-red-150: 313 30.1% 77.9% !important;
+  --cds-red-200: #dbaec7 !important;
+  --cds-hsl-red-200: 327 38.7% 77.1% !important;
+  --cds-red-250: #dfa6bd !important;
+  --cds-hsl-red-250: 336 46.7% 76.2% !important;
+  --cds-red-300: #e29eb3 !important;
+  --cds-hsl-red-300: 342 54.2% 75.4% !important;
+  --cds-red-350: #e697a9 !important;
+  --cds-hsl-red-350: 346 61.2% 74.6% !important;
+  --cds-red-400: #e98fa0 !important;
+  --cds-hsl-red-400: 349 67.7% 73.8% !important;
+  --cds-red-450: #ed8796 !important;
+  --cds-hsl-red-450: 351 73.9% 72.9% !important;
+  --cds-red-500: #d57b8a !important;
+  --cds-hsl-red-500: 350 52.1% 65.9% !important;
+  --cds-red-550: #be6f7d !important;
+  --cds-hsl-red-550: 349 37.7% 58.9% !important;
+  --cds-red-600: #a66271 !important;
+  --cds-hsl-red-600: 347 27.5% 51.8% !important;
+  --cds-red-650: #8e5664 !important;
+  --cds-hsl-red-650: 345 24.6% 44.8% !important;
+  --cds-red-700: #774a58 !important;
+  --cds-hsl-red-700: 341 23.3% 37.8% !important;
+  --cds-red-750: #5f3e4b !important;
+  --cds-hsl-red-750: 335 21.3% 30.7% !important;
+  --cds-red-800: #47313f !important;
+  --cds-hsl-red-800: 323 18.1% 23.7% !important;
+  --cds-red-810: #432f3c !important;
+  --cds-hsl-red-810: 319 17.3% 22.3% !important;
+  --cds-red-820: #3e2d3a !important;
+  --cds-hsl-red-820: 314 16.3% 20.9% !important;
+  --cds-red-830: #392a37 !important;
+  --cds-hsl-red-830: 307 15.1% 19.5% !important;
+  --cds-red-840: #342835 !important;
+  --cds-hsl-red-840: 298 14.3% 18.2% !important;
+  --cds-red-850: #302532 !important;
+  --cds-hsl-red-850: 287 15.1% 17.2% !important;
+  --cds-red-860: #2b2330 !important;
+  --cds-hsl-red-860: 277 15.9% 16.2% !important;
+  --cds-red-870: #26202d !important;
+  --cds-hsl-red-870: 267 16.9% 15.3% !important;
+  --cds-red-880: #211e2b !important;
+  --cds-hsl-red-880: 256 18% 14.3% !important;
+  --cds-red-890: #1d1b28 !important;
+  --cds-hsl-red-890: 246 19.2% 13.3% !important;
+  --cds-red-900: #181926 !important;
+  --cds-hsl-red-900: 236 22.6% 12.2% !important;
+  --cds-orange-0: #cdd0ec !important;
+  --cds-hsl-orange-0: 236 43.7% 86.5% !important;
+  --cds-orange-10: #cecfe9 !important;
+  --cds-hsl-orange-10: 239 38% 86.2% !important;
+  --cds-orange-20: #cfcee7 !important;
+  --cds-hsl-orange-20: 243 33.8% 85.6% !important;
+  --cds-orange-30: #d0cde4 !important;
+  --cds-hsl-orange-30: 248 30.4% 85% !important;
+  --cds-orange-40: #d1cce2 !important;
+  --cds-hsl-orange-40: 253 27.2% 84.3% !important;
+  --cds-orange-50: #d2cbdf !important;
+  --cds-hsl-orange-50: 259 24.2% 83.7% !important;
+  --cds-orange-60: #d3cadd !important;
+  --cds-hsl-orange-60: 267 21.5% 83.1% !important;
+  --cds-orange-70: #d4cadb !important;
+  --cds-hsl-orange-70: 275 19% 82.4% !important;
+  --cds-orange-80: #d4c9d8 !important;
+  --cds-hsl-orange-80: 285 16.7% 81.8% !important;
+  --cds-orange-90: #d5c8d6 !important;
+  --cds-hsl-orange-90: 298 14.5% 81.1% !important;
+  --cds-orange-100: #d6c7d3 !important;
+  --cds-hsl-orange-100: 311 15.7% 81% !important;
+  --cds-orange-150: #dbc3c7 !important;
+  --cds-hsl-orange-150: 348 24.7% 81.1% !important;
+  --cds-orange-200: #dfbebb !important;
+  --cds-hsl-orange-200: 5 35.8% 80.5% !important;
+  --cds-orange-250: #e3baaf !important;
+  --cds-hsl-orange-250: 13 48.6% 79% !important;
+  --cds-orange-300: #e8b6a3 !important;
+  --cds-hsl-orange-300: 16 59.7% 77.5% !important;
+  --cds-orange-350: #ecb297 !important;
+  --cds-hsl-orange-350: 19 69.4% 75.9% !important;
+  --cds-orange-400: #f1ad8b !important;
+  --cds-hsl-orange-400: 20 77.9% 74.4% !important;
+  --cds-orange-450: #f5a97f !important;
+  --cds-hsl-orange-450: 21 85.5% 72.9% !important;
+  --cds-orange-500: #dc9975 !important;
+  --cds-hsl-orange-500: 21 59.9% 66.2% !important;
+  --cds-orange-550: #c4896b !important;
+  --cds-hsl-orange-550: 20 42.9% 59.4% !important;
+  --cds-orange-600: #ab7961 !important;
+  --cds-hsl-orange-600: 19 30.7% 52.7% !important;
+  --cds-orange-650: #936957 !important;
+  --cds-hsl-orange-650: 18 25.3% 45.9% !important;
+  --cds-orange-700: #7a594e !important;
+  --cds-hsl-orange-700: 15 22.4% 39.2% !important;
+  --cds-orange-750: #624944 !important;
+  --cds-hsl-orange-750: 11 18.1% 32.4% !important;
+  --cds-orange-800: #49393a !important;
+  --cds-hsl-orange-800: 357 12.4% 25.5% !important;
+  --cds-orange-810: #443638 !important;
+  --cds-hsl-orange-810: 352 11.8% 23.9% !important;
+  --cds-orange-820: #3f3336 !important;
+  --cds-hsl-orange-820: 345 11.1% 22.3% !important;
+  --cds-orange-830: #3a2f34 !important;
+  --cds-hsl-orange-830: 336 10.4% 20.7% !important;
+  --cds-orange-840: #352c32 !important;
+  --cds-hsl-orange-840: 323 9.5% 19.2% !important;
+  --cds-orange-850: #312930 !important;
+  --cds-hsl-orange-850: 305 8.4% 17.6% !important;
+  --cds-orange-860: #2c262e !important;
+  --cds-hsl-orange-860: 283 9.7% 16.4% !important;
+  --cds-orange-870: #27232c !important;
+  --cds-hsl-orange-870: 267 11.9% 15.4% !important;
+  --cds-orange-880: #221f2a !important;
+  --cds-hsl-orange-880: 254 14.4% 14.4% !important;
+  --cds-orange-890: #1d1c28 !important;
+  --cds-hsl-orange-890: 244 17.3% 13.4% !important;
+  --cds-orange-900: #181926 !important;
+  --cds-hsl-orange-900: 236 22.6% 12.2% !important;
+  --cds-yellow-0: #cdd3ee !important;
+  --cds-hsl-yellow-0: 229 49.6% 86.9% !important;
+  --cds-yellow-10: #ced3ec !important;
+  --cds-hsl-yellow-10: 229 45.2% 86.7% !important;
+  --cds-yellow-20: #ced3eb !important;
+  --cds-hsl-yellow-20: 230 40.9% 86.5% !important;
+  --cds-yellow-30: #cfd3e9 !important;
+  --cds-hsl-yellow-30: 231 36.8% 86.3% !important;
+  --cds-yellow-40: #d0d3e7 !important;
+  --cds-hsl-yellow-40: 231 32.7% 86.1% !important;
+  --cds-yellow-50: #d1d3e5 !important;
+  --cds-hsl-yellow-50: 232 28.8% 85.9% !important;
+  --cds-yellow-60: #d1d3e4 !important;
+  --cds-hsl-yellow-60: 234 25% 85.7% !important;
+  --cds-yellow-70: #d2d3e2 !important;
+  --cds-hsl-yellow-70: 235 21.3% 85.5% !important;
+  --cds-yellow-80: #d3d3e0 !important;
+  --cds-hsl-yellow-80: 238 17.7% 85.3% !important;
+  --cds-yellow-90: #d4d3de !important;
+  --cds-hsl-yellow-90: 241 14.4% 85% !important;
+  --cds-yellow-100: #d4d3dd !important;
+  --cds-hsl-yellow-100: 246 11.8% 84.7% !important;
+  --cds-yellow-150: #d8d3d4 !important;
+  --cds-hsl-yellow-150: 355 5.5% 83.8% !important;
+  --cds-yellow-200: #dcd3cb !important;
+  --cds-hsl-yellow-200: 31 19% 82.9% !important;
+  --cds-yellow-250: #dfd4c2 !important;
+  --cds-hsl-yellow-250: 36 31.5% 81.9% !important;
+  --cds-yellow-300: #e3d4b9 !important;
+  --cds-hsl-yellow-300: 38 42.6% 80.8% !important;
+  --cds-yellow-350: #e7d4b1 !important;
+  --cds-hsl-yellow-350: 39 52.6% 79.8% !important;
+  --cds-yellow-400: #ead4a8 !important;
+  --cds-hsl-yellow-400: 40 61.7% 78.8% !important;
+  --cds-yellow-450: #eed49f !important;
+  --cds-hsl-yellow-450: 40 69.9% 77.8% !important;
+  --cds-yellow-500: #d6bf92 !important;
+  --cds-hsl-yellow-500: 40 45.7% 70.5% !important;
+  --cds-yellow-550: #beaa84 !important;
+  --cds-hsl-yellow-550: 39 31.1% 63.2% !important;
+  --cds-yellow-600: #a79677 !important;
+  --cds-hsl-yellow-600: 39 21.4% 55.9% !important;
+  --cds-yellow-650: #8f8169 !important;
+  --cds-hsl-yellow-650: 38 15.2% 48.6% !important;
+  --cds-yellow-700: #776c5c !important;
+  --cds-hsl-yellow-700: 36 13% 41.4% !important;
+  --cds-yellow-750: #5f574e !important;
+  --cds-hsl-yellow-750: 32 9.8% 34.1% !important;
+  --cds-yellow-800: #484341 !important;
+  --cds-hsl-yellow-800: 15 4.9% 26.8% !important;
+  --cds-yellow-810: #433e3e !important;
+  --cds-hsl-yellow-810: 3 3.6% 25.3% !important;
+  --cds-yellow-820: #3e3a3c !important;
+  --cds-hsl-yellow-820: 340 3.2% 23.6% !important;
+  --cds-yellow-830: #393639 !important;
+  --cds-hsl-yellow-830: 309 2.9% 21.8% !important;
+  --cds-yellow-840: #353236 !important;
+  --cds-hsl-yellow-840: 277 4% 20.4% !important;
+  --cds-yellow-850: #302e33 !important;
+  --cds-hsl-yellow-850: 261 5.8% 19.1% !important;
+  --cds-yellow-860: #2b2a31 !important;
+  --cds-hsl-yellow-860: 252 7.9% 17.7% !important;
+  --cds-yellow-870: #26252e !important;
+  --cds-hsl-yellow-870: 246 10.3% 16.4% !important;
+  --cds-yellow-880: #22212b !important;
+  --cds-hsl-yellow-880: 241 13.1% 15% !important;
+  --cds-yellow-890: #1d1d29 !important;
+  --cds-hsl-yellow-890: 238 17.2% 13.6% !important;
+  --cds-yellow-900: #181926 !important;
+  --cds-hsl-yellow-900: 236 22.6% 12.2% !important;
+  --cds-green-0: #c7d4ed !important;
+  --cds-hsl-green-0: 220 51.9% 85.6% !important;
+  --cds-green-10: #c6d4eb !important;
+  --cds-hsl-green-10: 218 48.5% 85% !important;
+  --cds-green-20: #c6d4e9 !important;
+  --cds-hsl-green-20: 216 45.3% 84.5% !important;
+  --cds-green-30: #c5d4e7 !important;
+  --cds-hsl-green-30: 214 42.3% 84% !important;
+  --cds-green-40: #c4d4e5 !important;
+  --cds-hsl-green-40: 211 39.5% 83.5% !important;
+  --cds-green-50: #c3d4e4 !important;
+  --cds-hsl-green-50: 208 36.8% 82.9% !important;
+  --cds-green-60: #c3d4e2 !important;
+  --cds-hsl-green-60: 206 34.4% 82.4% !important;
+  --cds-green-70: #c2d5e0 !important;
+  --cds-hsl-green-70: 202 32% 81.9% !important;
+  --cds-green-80: #c1d5de !important;
+  --cds-hsl-green-80: 199 29.8% 81.3% !important;
+  --cds-green-90: #c0d5dc !important;
+  --cds-hsl-green-90: 195 27.8% 80.8% !important;
+  --cds-green-100: #c0d5da !important;
+  --cds-hsl-green-100: 191 25.8% 80.3% !important;
+  --cds-green-150: #bcd6d0 !important;
+  --cds-hsl-green-150: 166 23.7% 78.8% !important;
+  --cds-green-200: #b8d6c6 !important;
+  --cds-hsl-green-200: 147 27% 78.2% !important;
+  --cds-green-250: #b5d7bc !important;
+  --cds-hsl-green-250: 133 30.2% 77.6% !important;
+  --cds-green-300: #b1d8b2 !important;
+  --cds-hsl-green-300: 122 33.1% 77% !important;
+  --cds-green-350: #add9a9 !important;
+  --cds-hsl-green-350: 114 38.4% 75.5% !important;
+  --cds-green-400: #aad99f !important;
+  --cds-hsl-green-400: 109 43.7% 73.7% !important;
+  --cds-green-450: #a6da95 !important;
+  --cds-hsl-green-450: 105 48.3% 72% !important;
+  --cds-green-500: #96c589 !important;
+  --cds-hsl-green-500: 106 33.9% 65.3% !important;
+  --cds-green-550: #86af7c !important;
+  --cds-hsl-green-550: 108 24.1% 58.7% !important;
+  --cds-green-600: #779a70 !important;
+  --cds-hsl-green-600: 110 17.1% 52.1% !important;
+  --cds-green-650: #678464 !important;
+  --cds-hsl-green-650: 114 14% 45.5% !important;
+  --cds-green-700: #576f57 !important;
+  --cds-hsl-green-700: 121 12% 38.8% !important;
+  --cds-green-750: #47594b !important;
+  --cds-hsl-green-750: 132 11.2% 31.5% !important;
+  --cds-green-800: #38443f !important;
+  --cds-hsl-green-800: 155 10% 24.2% !important;
+  --cds-green-810: #34403c !important;
+  --cds-hsl-green-810: 162 9.7% 22.7% !important;
+  --cds-green-820: #313b3a !important;
+  --cds-hsl-green-820: 171 9.3% 21.3% !important;
+  --cds-green-830: #2e3737 !important;
+  --cds-hsl-green-830: 182 9.1% 19.9% !important;
+  --cds-green-840: #2b3335 !important;
+  --cds-hsl-green-840: 193 10.3% 18.8% !important;
+  --cds-green-850: #282e32 !important;
+  --cds-hsl-green-850: 202 11.7% 17.7% !important;
+  --cds-green-860: #252a30 !important;
+  --cds-hsl-green-860: 210 13.3% 16.6% !important;
+  --cds-green-870: #21262d !important;
+  --cds-hsl-green-870: 218 15.1% 15.5% !important;
+  --cds-green-880: #1e222b !important;
+  --cds-hsl-green-880: 224 17.2% 14.4% !important;
+  --cds-green-890: #1b1d28 !important;
+  --cds-hsl-green-890: 230 19.7% 13.3% !important;
+  --cds-green-900: #181926 !important;
+  --cds-hsl-green-900: 236 22.6% 12.2% !important;
+  --cds-aqua-0: #c5d3f2 !important;
+  --cds-hsl-aqua-0: 221 62.4% 86% !important;
+  --cds-aqua-10: #c4d3f1 !important;
+  --cds-hsl-aqua-10: 219 61.1% 85.6% !important;
+  --cds-aqua-20: #c2d3f0 !important;
+  --cds-hsl-aqua-20: 218 59.9% 85.1% !important;
+  --cds-aqua-30: #c1d3ef !important;
+  --cds-hsl-aqua-30: 216 58.8% 84.7% !important;
+  --cds-aqua-40: #c0d3ee !important;
+  --cds-hsl-aqua-40: 215 57.7% 84.3% !important;
+  --cds-aqua-50: #bfd3ed !important;
+  --cds-hsl-aqua-50: 213 56.7% 83.9% !important;
+  --cds-aqua-60: #bdd3ec !important;
+  --cds-hsl-aqua-60: 212 55.7% 83.4% !important;
+  --cds-aqua-70: #bcd3eb !important;
+  --cds-hsl-aqua-70: 210 54.8% 83% !important;
+  --cds-aqua-80: #bbd3eb !important;
+  --cds-hsl-aqua-80: 209 53.9% 82.6% !important;
+  --cds-aqua-90: #b9d4ea !important;
+  --cds-hsl-aqua-90: 207 53.1% 82.2% !important;
+  --cds-aqua-100: #b8d4e9 !important;
+  --cds-hsl-aqua-100: 206 52.3% 81.7% !important;
+  --cds-aqua-150: #b2d4e4 !important;
+  --cds-hsl-aqua-150: 200 48.8% 79.6% !important;
+  --cds-aqua-200: #abd4e0 !important;
+  --cds-hsl-aqua-200: 194 46% 77.5% !important;
+  --cds-aqua-250: #a5d4dc !important;
+  --cds-hsl-aqua-250: 188 43.6% 75.4% !important;
+  --cds-aqua-300: #9ed4d7 !important;
+  --cds-hsl-aqua-300: 183 41.7% 73.2% !important;
+  --cds-aqua-350: #98d5d3 !important;
+  --cds-hsl-aqua-350: 178 41.7% 71.5% !important;
+  --cds-aqua-400: #91d5ce !important;
+  --cds-hsl-aqua-400: 174 44.4% 70.2% !important;
+  --cds-aqua-450: #8bd5ca !important;
+  --cds-hsl-aqua-450: 171 46.8% 69% !important;
+  --cds-aqua-500: #7ec0b8 !important;
+  --cds-hsl-aqua-500: 172 34.4% 62.4% !important;
+  --cds-aqua-550: #71aba6 !important;
+  --cds-hsl-aqua-550: 174 25.6% 55.8% !important;
+  --cds-aqua-600: #659693 !important;
+  --cds-hsl-aqua-600: 176 19.8% 49.2% !important;
+  --cds-aqua-650: #588181 !important;
+  --cds-hsl-aqua-650: 180 19.1% 42.6% !important;
+  --cds-aqua-700: #4b6d6f !important;
+  --cds-hsl-aqua-700: 184 19.2% 36.5% !important;
+  --cds-aqua-750: #3e585d !important;
+  --cds-hsl-aqua-750: 190 19.6% 30.4% !important;
+  --cds-aqua-800: #32434a !important;
+  --cds-hsl-aqua-800: 198 20.1% 24.3% !important;
+  --cds-aqua-810: #2f3f47 !important;
+  --cds-hsl-aqua-810: 201 20.2% 23.1% !important;
+  --cds-aqua-820: #2c3a43 !important;
+  --cds-hsl-aqua-820: 203 20.4% 21.9% !important;
+  --cds-aqua-830: #2a3640 !important;
+  --cds-hsl-aqua-830: 206 20.5% 20.7% !important;
+  --cds-aqua-840: #27323c !important;
+  --cds-hsl-aqua-840: 209 20.7% 19.5% !important;
+  --cds-aqua-850: #252e38 !important;
+  --cds-hsl-aqua-850: 212 20.9% 18.2% !important;
+  --cds-aqua-860: #222a35 !important;
+  --cds-hsl-aqua-860: 216 21.1% 17% !important;
+  --cds-aqua-870: #202631 !important;
+  --cds-hsl-aqua-870: 220 21.4% 15.8% !important;
+  --cds-aqua-880: #1d212d !important;
+  --cds-hsl-aqua-880: 224 21.7% 14.6% !important;
+  --cds-aqua-890: #1b1d2a !important;
+  --cds-hsl-aqua-890: 230 22.1% 13.4% !important;
+  --cds-aqua-900: #181926 !important;
+  --cds-hsl-aqua-900: 236 22.6% 12.2% !important;
+  --cds-blue-0: #c5d0f5 !important;
+  --cds-hsl-blue-0: 226 70.4% 86.6% !important;
+  --cds-blue-10: #c4cff5 !important;
+  --cds-hsl-blue-10: 226 70.9% 86.4% !important;
+  --cds-blue-20: #c2cef5 !important;
+  --cds-hsl-blue-20: 226 71.4% 86.1% !important;
+  --cds-blue-30: #c1cef5 !important;
+  --cds-hsl-blue-30: 225 71.9% 85.8% !important;
+  --cds-blue-40: #c0cdf5 !important;
+  --cds-hsl-blue-40: 225 72.4% 85.6% !important;
+  --cds-blue-50: #beccf5 !important;
+  --cds-hsl-blue-50: 225 72.8% 85.3% !important;
+  --cds-blue-60: #bdcbf5 !important;
+  --cds-hsl-blue-60: 225 73.2% 85.1% !important;
+  --cds-blue-70: #bccbf5 !important;
+  --cds-hsl-blue-70: 224 73.6% 84.8% !important;
+  --cds-blue-80: #bacaf5 !important;
+  --cds-hsl-blue-80: 224 74% 84.5% !important;
+  --cds-blue-90: #b9c9f5 !important;
+  --cds-hsl-blue-90: 224 74.4% 84.3% !important;
+  --cds-blue-100: #b8c8f5 !important;
+  --cds-hsl-blue-100: 224 74.8% 84% !important;
+  --cds-blue-150: #b1c4f5 !important;
+  --cds-hsl-blue-150: 223 76.4% 82.7% !important;
+  --cds-blue-200: #abc0f5 !important;
+  --cds-hsl-blue-200: 222 77.9% 81.4% !important;
+  --cds-blue-250: #a4bdf4 !important;
+  --cds-hsl-blue-250: 222 79.1% 80.1% !important;
+  --cds-blue-300: #9eb9f4 !important;
+  --cds-hsl-blue-300: 221 80.2% 78.8% !important;
+  --cds-blue-350: #97b5f4 !important;
+  --cds-hsl-blue-350: 221 81.2% 77.5% !important;
+  --cds-blue-400: #91b1f4 !important;
+  --cds-hsl-blue-400: 221 82% 76.2% !important;
+  --cds-blue-450: #8aadf4 !important;
+  --cds-hsl-blue-450: 220 82.8% 74.9% !important;
+  --cds-blue-500: #7d9ddd !important;
+  --cds-hsl-blue-500: 220 58.6% 67.9% !important;
+  --cds-blue-550: #718cc6 !important;
+  --cds-hsl-blue-550: 221 43% 61% !important;
+  --cds-blue-600: #647caf !important;
+  --cds-hsl-blue-600: 221 32.1% 54% !important;
+  --cds-blue-650: #576b98 !important;
+  --cds-hsl-blue-650: 222 27.2% 47% !important;
+  --cds-blue-700: #4b5b82 !important;
+  --cds-hsl-blue-700: 222 26.9% 40% !important;
+  --cds-blue-750: #3e4a6b !important;
+  --cds-hsl-blue-750: 223 26.5% 33.1% !important;
+  --cds-blue-800: #313a54 !important;
+  --cds-hsl-blue-800: 225 25.9% 26.1% !important;
+  --cds-blue-810: #2f374f !important;
+  --cds-hsl-blue-810: 226 25.7% 24.7% !important;
+  --cds-blue-820: #2c334b !important;
+  --cds-hsl-blue-820: 226 25.5% 23.3% !important;
+  --cds-blue-830: #2a3046 !important;
+  --cds-hsl-blue-830: 227 25.3% 21.9% !important;
+  --cds-blue-840: #272d41 !important;
+  --cds-hsl-blue-840: 227 25.1% 20.5% !important;
+  --cds-blue-850: #25293d !important;
+  --cds-hsl-blue-850: 228 24.8% 19.1% !important;
+  --cds-blue-860: #222638 !important;
+  --cds-hsl-blue-860: 229 24.5% 17.7% !important;
+  --cds-blue-870: #202334 !important;
+  --cds-hsl-blue-870: 230 24.2% 16.3% !important;
+  --cds-blue-880: #1d202f !important;
+  --cds-hsl-blue-880: 232 23.7% 14.9% !important;
+  --cds-blue-890: #1b1c2b !important;
+  --cds-hsl-blue-890: 233 23.2% 13.6% !important;
+  --cds-blue-900: #181926 !important;
+  --cds-hsl-blue-900: 236 22.6% 12.2% !important;
+  --cds-violet-0: #cacff5 !important;
+  --cds-hsl-violet-0: 233 68.6% 87.6% !important;
+  --cds-violet-10: #cacef5 !important;
+  --cds-hsl-violet-10: 234 68.7% 87.6% !important;
+  --cds-violet-20: #cacdf5 !important;
+  --cds-hsl-violet-20: 235 68.8% 87.6% !important;
+  --cds-violet-30: #c9ccf5 !important;
+  --cds-hsl-violet-30: 237 68.9% 87.6% !important;
+  --cds-violet-40: #c9cbf5 !important;
+  --cds-hsl-violet-40: 238 69% 87.6% !important;
+  --cds-violet-50: #c9caf5 !important;
+  --cds-hsl-violet-50: 239 69.1% 87.5% !important;
+  --cds-violet-60: #c9c9f5 !important;
+  --cds-hsl-violet-60: 241 69.4% 87.4% !important;
+  --cds-violet-70: #c9c8f5 !important;
+  --cds-hsl-violet-70: 242 70% 87.2% !important;
+  --cds-violet-80: #c9c7f5 !important;
+  --cds-hsl-violet-80: 243 70.5% 87% !important;
+  --cds-violet-90: #c9c6f5 !important;
+  --cds-hsl-violet-90: 244 71% 86.8% !important;
+  --cds-violet-100: #c9c4f5 !important;
+  --cds-hsl-violet-100: 245 71.5% 86.6% !important;
+  --cds-violet-150: #c8bff5 !important;
+  --cds-hsl-violet-150: 250 73.8% 85.6% !important;
+  --cds-violet-200: #c8baf5 !important;
+  --cds-hsl-violet-200: 254 75.8% 84.6% !important;
+  --cds-violet-250: #c8b5f6 !important;
+  --cds-hsl-violet-250: 257 77.5% 83.6% !important;
+  --cds-violet-300: #c7b0f6 !important;
+  --cds-hsl-violet-300: 260 79% 82.6% !important;
+  --cds-violet-350: #c7aaf6 !important;
+  --cds-hsl-violet-350: 263 80.4% 81.6% !important;
+  --cds-violet-400: #c6a5f6 !important;
+  --cds-hsl-violet-400: 265 81.6% 80.6% !important;
+  --cds-violet-450: #c6a0f6 !important;
+  --cds-hsl-violet-450: 267 82.7% 79.6% !important;
+  --cds-violet-500: #b391df !important;
+  --cds-hsl-violet-500: 266 54.8% 72.1% !important;
+  --cds-violet-550: #9f82c8 !important;
+  --cds-hsl-violet-550: 265 38.7% 64.7% !important;
+  --cds-violet-600: #8c73b1 !important;
+  --cds-hsl-violet-600: 264 28.2% 57.2% !important;
+  --cds-violet-650: #79649a !important;
+  --cds-hsl-violet-650: 263 21.1% 49.7% !important;
+  --cds-violet-700: #655582 !important;
+  --cds-hsl-violet-700: 262 21.1% 42.2% !important;
+  --cds-violet-750: #52466b !important;
+  --cds-hsl-violet-750: 259 21.1% 34.8% !important;
+  --cds-violet-800: #3f3754 !important;
+  --cds-hsl-violet-800: 256 21% 27.3% !important;
+  --cds-violet-810: #3b3450 !important;
+  --cds-hsl-violet-810: 255 21% 25.8% !important;
+  --cds-violet-820: #37314b !important;
+  --cds-hsl-violet-820: 254 21% 24.3% !important;
+  --cds-violet-830: #332e46 !important;
+  --cds-hsl-violet-830: 252 20.9% 22.8% !important;
+  --cds-violet-840: #2f2b42 !important;
+  --cds-hsl-violet-840: 251 20.9% 21.3% !important;
+  --cds-violet-850: #2b283d !important;
+  --cds-hsl-violet-850: 249 20.9% 19.8% !important;
+  --cds-violet-860: #272538 !important;
+  --cds-hsl-violet-860: 248 20.8% 18.3% !important;
+  --cds-violet-870: #242234 !important;
+  --cds-hsl-violet-870: 245 20.8% 16.8% !important;
+  --cds-violet-880: #201f2f !important;
+  --cds-hsl-violet-880: 243 20.8% 15.3% !important;
+  --cds-violet-890: #1c1c2b !important;
+  --cds-hsl-violet-890: 239 20.9% 13.8% !important;
+  --cds-violet-900: #181926 !important;
+  --cds-hsl-violet-900: 236 22.6% 12.2% !important;
+  --cds-magenta-0: #cdd1f4 !important;
+  --cds-hsl-magenta-0: 234 63.1% 88.1% !important;
+  --cds-magenta-10: #ced1f3 !important;
+  --cds-hsl-magenta-10: 236 61.8% 88.2% !important;
+  --cds-magenta-20: #cfd0f3 !important;
+  --cds-hsl-magenta-20: 238 60.4% 88.3% !important;
+  --cds-magenta-30: #d0d0f3 !important;
+  --cds-hsl-magenta-30: 240 59.1% 88.4% !important;
+  --cds-magenta-40: #d1cff3 !important;
+  --cds-hsl-magenta-40: 243 58.6% 88.2% !important;
+  --cds-magenta-50: #d2cff2 !important;
+  --cds-hsl-magenta-50: 245 58.1% 88.1% !important;
+  --cds-magenta-60: #d3cff2 !important;
+  --cds-hsl-magenta-60: 247 57.6% 87.9% !important;
+  --cds-magenta-70: #d4cef2 !important;
+  --cds-hsl-magenta-70: 249 57.1% 87.8% !important;
+  --cds-magenta-80: #d4cef1 !important;
+  --cds-hsl-magenta-80: 251 56.7% 87.6% !important;
+  --cds-magenta-90: #d5cdf1 !important;
+  --cds-hsl-magenta-90: 254 56.2% 87.5% !important;
+  --cds-magenta-100: #d6cdf1 !important;
+  --cds-hsl-magenta-100: 256 55.8% 87.3% !important;
+  --cds-magenta-150: #dbcaef !important;
+  --cds-hsl-magenta-150: 266 53.7% 86.6% !important;
+  --cds-magenta-200: #dfc8ee !important;
+  --cds-hsl-magenta-200: 277 51.9% 85.9% !important;
+  --cds-magenta-250: #e3c6ec !important;
+  --cds-hsl-magenta-250: 286 50.3% 85.1% !important;
+  --cds-magenta-300: #e8c4eb !important;
+  --cds-hsl-magenta-300: 296 48.8% 84.4% !important;
+  --cds-magenta-350: #ecc1e9 !important;
+  --cds-hsl-magenta-350: 304 53.2% 84.3% !important;
+  --cds-magenta-400: #f1bfe8 !important;
+  --cds-hsl-magenta-400: 311 63.2% 84.7% !important;
+  --cds-magenta-450: #f5bde6 !important;
+  --cds-hsl-magenta-450: 316 73.7% 85.1% !important;
+  --cds-magenta-500: #dcabd1 !important;
+  --cds-hsl-magenta-500: 314 41.8% 76.7% !important;
+  --cds-magenta-550: #c499bb !important;
+  --cds-hsl-magenta-550: 312 26.8% 68.3% !important;
+  --cds-magenta-600: #ab86a6 !important;
+  --cds-hsl-magenta-600: 309 18.1% 59.9% !important;
+  --cds-magenta-650: #937491 !important;
+  --cds-hsl-magenta-650: 304 12.4% 51.5% !important;
+  --cds-magenta-700: #7a627b !important;
+  --cds-hsl-magenta-700: 297 11.5% 43.4% !important;
+  --cds-magenta-750: #625066 !important;
+  --cds-hsl-magenta-750: 288 12.3% 35.6% !important;
+  --cds-magenta-800: #493d51 !important;
+  --cds-hsl-magenta-800: 276 13.5% 27.9% !important;
+  --cds-magenta-810: #443a4c !important;
+  --cds-hsl-magenta-810: 274 13.9% 26.3% !important;
+  --cds-magenta-820: #3f3648 !important;
+  --cds-hsl-magenta-820: 270 14.2% 24.8% !important;
+  --cds-magenta-830: #3a3344 !important;
+  --cds-hsl-magenta-830: 267 14.7% 23.2% !important;
+  --cds-magenta-840: #352f40 !important;
+  --cds-hsl-magenta-840: 264 15.1% 21.7% !important;
+  --cds-magenta-850: #312b3b !important;
+  --cds-hsl-magenta-850: 260 15.7% 20.1% !important;
+  --cds-magenta-860: #2c2837 !important;
+  --cds-hsl-magenta-860: 256 16.4% 18.6% !important;
+  --cds-magenta-870: #272433 !important;
+  --cds-hsl-magenta-870: 251 17.1% 17% !important;
+  --cds-magenta-880: #22202f !important;
+  --cds-hsl-magenta-880: 246 18.1% 15.5% !important;
+  --cds-magenta-890: #1d1d2a !important;
+  --cds-hsl-magenta-890: 241 19.2% 13.9% !important;
+  --cds-magenta-900: #181926 !important;
+  --cds-hsl-magenta-900: 236 22.6% 12.2% !important;
+}
+:root {
+  --cds-clay: #f5a97f !important;
+  --cds-clay-emphasized: #f3a184 !important;
+  --cds-hsl-clay: 21 85.5% 72.9% !important;
+  --cds-hsl-clay-emphasized: 16 82.5% 73.6% !important;
+}
+:root,
+.cds-root,
+.cds-root[data-mode="light"],
+.cds-root[data-mode="dark"],
+.cds-root[data-mode="system"],
+[data-theme="claude"],
+.dark {
+  --bg-000: 230 18.8% 26.1% !important;
+  --bg-100: 232 23.4% 18.4% !important;
+  --bg-200: 233 23.1% 15.3% !important;
+  --bg-300: 236 22.6% 12.2% !important;
+  --bg-400: 236 22.6% 12.2% !important;
+  --bg-500: 236 22.6% 12.2% !important;
+  --text-000: 227 68.3% 87.6% !important;
+  --text-100: 227 68.3% 87.6% !important;
+  --text-200: 228 39.2% 80% !important;
+  --text-300: 228 39.2% 80% !important;
+  --text-400: 227 26.8% 72.2% !important;
+  --text-500: 227 26.8% 72.2% !important;
+  --border-100: 230 12.4% 49.2% !important;
+  --border-200: 230 12.4% 49.2% !important;
+  --border-300: 230 12.4% 49.2% !important;
+  --border-400: 230 12.4% 49.2% !important;
+  --brand-000: 16 82.5% 73.6% !important;
+  --brand-100: 16 82.5% 73.6% !important;
+  --brand-200: 21 85.5% 72.9% !important;
+  --brand-900: 236 22.6% 12.2% !important;
+  --accent-brand: 21 85.5% 72.9% !important;
+  --accent-000: 234 82.3% 84.5% !important;
+  --accent-100: 220 82.8% 74.9% !important;
+  --accent-200: 220 82.8% 74.9% !important;
+  --accent-900: 224 26.1% 34.2% !important;
+  --accent-pro-000: 252 56.6% 87.6% !important;
+  --accent-pro-100: 270 73% 80.4% !important;
+  --accent-pro-200: 267 82.7% 79.6% !important;
+  --accent-pro-900: 253 20.6% 35.9% !important;
+  --danger-000: 355 71.4% 76.7% !important;
+  --danger-100: 351 73.9% 72.9% !important;
+  --danger-200: 351 73.9% 72.9% !important;
+  --danger-900: 313 15.5% 29.1% !important;
+  --success-000: 99 43% 74.7% !important;
+  --success-100: 105 48.3% 72% !important;
+  --success-200: 105 48.3% 72% !important;
+  --success-900: 168 10% 29.9% !important;
+  --warning-000: 37 68.6% 80.4% !important;
+  --warning-100: 40 69.9% 77.8% !important;
+  --warning-200: 40 69.9% 77.8% !important;
+  --warning-900: 346 2.5% 33.1% !important;
+  --oncolor-100: 236 22.6% 12.2% !important;
+  --oncolor-200: 236 22.6% 12.2% !important;
+  --oncolor-300: 236 22.6% 12.2% !important;
+}
+:root,
+.cds-root,
+.cds-root[data-mode="light"],
+.cds-root[data-mode="dark"],
+.cds-root[data-mode="system"],
+[data-theme="claude"],
+.dark {
+  --cds-page-bg: #1e2030 !important;
+  --cds-surface-0: #181926 !important;
+  --cds-surface-1: #1e2030 !important;
+  --cds-surface-2: #24273a !important;
+  --cds-surface-3: #363a4f !important;
+  --cds-surface-panel: #24273a !important;
+  --cds-surface-popover: #363a4f !important;
+  --cds-text-primary: #cad3f5 !important;
+  --cds-text-secondary: #b8c0e0 !important;
+  --cds-text-muted: #a5adcb !important;
+  --cds-text-accent: #8aadf4 !important;
+  --cds-text-danger: #ed8796 !important;
+  --cds-text-success: #a6da95 !important;
+  --cds-text-warning: #eed49f !important;
+  --cds-text-pro: #c6a0f6 !important;
+  --cds-fill-brand: var(--cds-clay-emphasized) !important;
+  --cds-fill-brand-hover: var(--cds-clay) !important;
+  --cds-backdrop: rgba(24, 25, 38, 0.6) !important;
+  --cds-shadow-color: rgba(24, 25, 38, 0.4) !important;
+  --cds-bg-user-message: #363a4f !important;
+  --accent-main-000: #8aadf4 !important;
+  --accent-main-100: #8aadf4 !important;
+  --accent-main-200: #8aadf4 !important;
+  --accent-main-900: #494d64 !important;
+  --cds-radius-sm: 0px !important;
+  --cds-radius-md: 0px !important;
+  --cds-radius-lg: 0px !important;
+  --cds-radius-xl: 0px !important;
+  --cds-radius-full: 0px !important;
+  --border-radius-sm: 0px !important;
+  --border-radius-md: 0px !important;
+  --border-radius-lg: 0px !important;
+  --border-radius-xl: 0px !important;
+  --radius-sm: 0px !important;
+  --radius-md: 0px !important;
+  --radius-lg: 0px !important;
+  --radius-xl: 0px !important;
+  --radius-full: 0px !important;
+  --radius: 0px !important;
+}
+html,
+body {
+  background-color: #1e2030 !important;
+  color: #cad3f5 !important;
+}
+aside,
+nav[aria-label] {
+  background-color: #181926 !important;
+}
+::selection {
+  background: #5b6078 !important;
+  color: #cad3f5 !important;
+}
+:focus-visible:not(input):not(textarea):not(select):not([contenteditable="true"]):not([contenteditable="plaintext-only"]) {
+  outline: 2px solid #b7bdf8 !important;
+}
+:root {
+  scrollbar-color: #494d64 #1e2030 !important;
+}
+::-webkit-scrollbar-track {
+  background: #1e2030;
+}
+::-webkit-scrollbar-thumb {
+  background: #494d64;
+  border: 2px solid #1e2030;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5b6078;
+}
+::-webkit-scrollbar-corner {
+  background: #1e2030;
+}
+pre {
+  background-color: #1e2030 !important;
+  border-color: #363a4f !important;
+  color: #cad3f5 !important;
+}
+:not(pre) > code {
+  background-color: #363a4f !important;
+  color: #f5bde6 !important;
+}
+pre code,
+pre .hljs {
+  background: transparent !important;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in {
+  color: #c6a0f6;
+}
+.hljs-string,
+.hljs-attr {
+  color: #a6da95;
+}
+.hljs-number,
+.hljs-literal {
+  color: #f5a97f;
+}
+.hljs-comment,
+.hljs-quote {
+  color: #6e738d;
+}
+.hljs-function,
+.hljs-title {
+  color: #8aadf4;
+}
+.hljs-variable,
+.hljs-template-variable {
+  color: #cad3f5;
+}
+.hljs-type,
+.hljs-class {
+  color: #eed49f;
+}
+[data-radix-popper-content-wrapper] > *,
+[role="dialog"],
+[role="menu"],
+[role="listbox"],
+[role="tooltip"] {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+  border-color: #494d64 !important;
+}
+[role="menuitem"]:hover,
+[role="menuitem"][data-highlighted],
+[role="option"]:hover,
+[role="option"][aria-selected="true"] {
+  background-color: #494d64 !important;
+  color: #cad3f5 !important;
+}
+[role="dialog"] button,
+[role="menu"] button {
+  color: #cad3f5 !important;
+}
+::placeholder {
+  color: #6e738d !important;
+  opacity: 1 !important;
+}
+input,
+select,
+textarea {
+  background-color: #363a4f !important;
+  color: #cad3f5 !important;
+  border-color: #494d64 !important;
+}
+[contenteditable="true"],
+[contenteditable="plaintext-only"] {
+  background-color: transparent !important;
+  color: #cad3f5 !important;
+  caret-color: #f4dbd6 !important;
+}
+a {
+  color: #8aadf4 !important;
+}
+a:hover {
+  color: #7dc4e4 !important;
+}
+hr {
+  border-color: #494d64 !important;
+}
+table,
+th,
+td {
+  border-color: #494d64 !important;
+}
+thead th {
+  background-color: #363a4f !important;
+}
+blockquote {
+  border-left-color: #5b6078 !important;
+  color: #b8c0e0 !important;
+}
+kbd {
+  background-color: #494d64 !important;
+  color: #cad3f5 !important;
+  border-color: #5b6078 !important;
+}
+[contenteditable="true"],
+[contenteditable="plaintext-only"],
+[role="textbox"],
+input,
+textarea,
+select,
+[contenteditable="true"]:focus,
+[contenteditable="true"]:focus-visible,
+[contenteditable="true"]:focus-within,
+[contenteditable="plaintext-only"]:focus,
+[contenteditable="plaintext-only"]:focus-visible,
+[role="textbox"]:focus,
+[role="textbox"]:focus-visible,
+input:focus,
+input:focus-visible,
+input:focus-within,
+textarea:focus,
+textarea:focus-visible,
+textarea:focus-within,
+select:focus,
+select:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: #494d64 !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+fieldset:has([contenteditable="true"]),
+fieldset:has([contenteditable="plaintext-only"]),
+form:has([contenteditable="true"]),
+form:has([contenteditable="plaintext-only"]),
+div:has(> [contenteditable="true"]),
+div:has(> [contenteditable="plaintext-only"]),
+div:has(> div > [contenteditable="true"]),
+div:has(> div > [contenteditable="plaintext-only"]) {
+  outline: none !important;
+  box-shadow: none !important;
+  --tw-shadow: 0 0 #0000 !important;
+  --tw-shadow-colored: 0 0 #0000 !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+  --tw-ring-color: transparent !important;
+}
+fieldset:has([contenteditable="true"]):focus-within,
+fieldset:has([contenteditable="plaintext-only"]):focus-within,
+div:has(> [contenteditable="true"]):focus-within,
+div:has(> [contenteditable="plaintext-only"]):focus-within {
+  border-color: #494d64 !important;
+  box-shadow: none !important;
+}
+:root,
+html {
+  color-scheme: dark !important;
+}
+:root,
+html,
+body,
+body * {
+  --radius-sm: 0px !important;
+  --radius-md: 0px !important;
+  --radius-lg: 0px !important;
+  --radius-xl: 0px !important;
+}
+:root:root,
+:root:root *,
+:root:root *::before,
+:root:root *::after {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+:root:root::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-corner,
+:root:root *::-webkit-slider-thumb,
+:root:root *::-webkit-slider-runnable-track,
+:root:root *::-webkit-progress-bar,
+:root:root *::-webkit-progress-value,
+:root:root *::-moz-range-thumb,
+:root:root *::-moz-range-track,
+:root:root *::-moz-progress-bar,
+:root:root *::file-selector-button {
+  border-radius: 0 !important;
+}
+code,
+pre,
+kbd,
+samp,
+pre [contenteditable],
+code [contenteditable],
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="tel"],
+input[type="number"] {
+  font-family: "Maple Mono NF CN", "Maple Mono NF", "Maple Mono CN", "Maple Mono", "Maple Mono NL", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC", "Sarasa Mono SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Malgun Gothic", monospace !important;
+}

@@ -1,0 +1,40 @@
+
+1. a second profile joins the same daemon
+  ok the daemon is the one the first browser uses           true
+  -- profile A: latte at revision 2433, generation 377c1084d5b80aec
+  ok both profiles report the same revision                 2433
+  ok both report the same generation                        377c1084d5b80aec
+  ok both report the same flavour                           latte
+  ok the daemon counts two subscribers                      true
+
+2. one change reaches both
+  ok profile A carries the committed revision               2434
+  ok profile B carries it too                               2434
+  ok profile A paints latte                                 latte
+  ok profile B paints latte                                 latte
+  -- both hosts were pushed by the daemon, not polled by the gate
+
+3. closing one profile leaves the other alone
+  ok the surviving profile still answers                    latte
+  ok …at the same revision                                  2434
+  ok a change made with one profile closed still reaches the survivor frappe
+
+4. a daemon restart preserves the state
+  ok the revision survived the restart                      2435
+  ok the generation survived too                            377c1084d5b80aec
+  ok the selection survived the restart                     frappe
+  ok the surviving profile converged on the same revision   2435
+  ok …and the same generation                               377c1084d5b80aec
+
+5. a relaunched profile converges too
+  ok the relaunched profile reports the committed revision  2435
+  ok …and the same flavour                                  frappe
+  ok profile A is at the newest revision                    2436
+  ok profile B is at the newest revision                    2436
+  ok both paint macchiato                                   macchiato/macchiato
+  ok closing the second browser left no host                0
+  ok …and no bridge socket                                  true
+  -- the second browser is stopped; the environment (daemon + first browser) is left as the runner started it
+  -- 1 host process(es) alive at the end of the gate (the supervised browser's is one of them)
+
+verify-profiles OK — 24 assertion(s)

@@ -1,0 +1,23 @@
+ok optional broad access starts ungranted: false
+ok dedicated GitHub remains routed: github.com
+ok generic fallback enabled: true
+ok native dialog discloses all websites: true
+ok native dialog choice label: Deny
+ok denial leaves broad access absent: false
+ok dedicated GitHub remains routed: github.com
+ok generic fallback enabled: true
+ok native dialog discloses all websites: true
+ok native dialog choice label: Allow
+ok permission granted: true
+ok dedicated GitHub remains routed: github.com
+ok generic fallback enabled: true
+ok dedicated GitHub remains routed: github.com
+ok generic fallback disabled: false
+ok dedicated GitHub remains routed: github.com
+ok generic fallback enabled: true
+ok Firefox permission switch initially on: true
+ok permission revoked through about:addons: false
+ok dedicated GitHub remains routed: github.com
+ok generic fallback enabled: true
+ok no outstanding extension error: 
+permission UI gate OK — 22 assertions; native Deny/Allow/about:addons revoke, fallback policy and dedicated routing

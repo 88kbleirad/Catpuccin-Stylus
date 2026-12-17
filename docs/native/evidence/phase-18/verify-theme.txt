@@ -1,0 +1,23 @@
+latte (windows: 2)
+  ok latte frame            #dce0e8
+  ok latte toolbar          #eff1f5
+  ok latte selected tab     #ccd0da
+frappe (windows: 2)
+  ok frappe frame           #232634
+  ok frappe toolbar         #303446
+  ok frappe selected tab    #414559
+macchiato (windows: 2)
+  ok macchiato frame        #181926
+  ok macchiato toolbar      #24273a
+  ok macchiato selected tab #363a4f
+mocha (windows: 2)
+  ok mocha frame            #11111b
+  ok mocha toolbar          #1e1e2e
+  ok mocha selected tab     #313244
+sidebar
+  ok mocha sidebar          #181825
+two windows (reported: 3)
+  ok window 1 frame         #232634
+  ok window 2 frame         #232634
+
+theme gate OK — 15 painted surface(s) match src/lib/palette.less; screenshots in /data/tmp/catppuccin-poc-shots-CcReBB

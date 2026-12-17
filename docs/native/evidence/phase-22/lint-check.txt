@@ -1,0 +1,21 @@
++ npm run lint
+
+> catpuccin-stylus@1.4.0 lint
+> node tools/lint.mjs
+
+lint OK — 57 script(s) parsed, 135 JSON file(s) parsed, 17 meta.json file(s) checked, 246 markdown link(s) resolved
++ npm run check
+
+> catpuccin-stylus@1.4.0 check
+> node build/check.mjs
+
+check OK — 17 site(s): chat.google.com, chatgpt.com, claude.ai, dictionary.cambridge.org, facebook.com, gemini.google.com, github.com, mail.google.com, meet.google.com, news.ycombinator.com, reddit.com, senglish.net, tiktok.com, vietnamlinuxfamily.net, web.telegram.org, x.com, youtube.com
++ npm run verify:evidence-privacy
+
+> catpuccin-stylus@1.4.0 verify:evidence-privacy
+> node tools/verify-evidence-privacy.mjs
+
+  note: docs/evidence/x-before.png: readable QR-Code carrying link (sha256 2769b1b55ee84ce8…, 40 bytes), left as captured
+  note: docs/evidence/x-latte-blue.png: readable QR-Code carrying link (sha256 2769b1b55ee84ce8…, 40 bytes), left as captured
+  note: docs/evidence/x.com/live-rendered-root-latte-mauve-sw1.png: readable QR-Code carrying link (sha256 2769b1b55ee84ce8…, 40 bytes), left as captured
+verify-evidence-privacy OK — 117 screenshot(s) and their metadata read back; 3 machine-readable symbol(s) inspected, none carrying a credential

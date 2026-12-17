@@ -1,0 +1,110 @@
+# Phase 17 — the Firefox facts the extension is written against
+
+Firefox 162.0, the build every Phase 17 gate runs (`/var/tmp/catp16/firefox/firefox`), read
+from its own `omni.ja` (the extension schemas under
+`chrome/toolkit/content/extensions/schemas/`) and from the sources it ships. Claims and
+their evidence, in the order they decided the design.
+
+## 1. The background this build runs
+
+```
+$ unzip -p omni.ja greprefs.js | grep backgroundServiceWorker
+  pref("extensions.backgroundServiceWorker.enabled", false, locked);
+```
+
+* `Schemas.sys.mjs` → `checkRequiredManifestBackgroundKeys`: with the pref off, a manifest
+  whose only background is `service_worker` is **refused**:
+  *"background.service_worker is currently disabled. Add background.scripts."*;
+* `Extension.sys.mjs` → `get workerBackground()`: `hasServiceWorker = background?.service_worker
+  && WebExtensionPolicy.backgroundServiceWorkerEnabled` — with the pref off, a manifest
+  that declares both keys still runs `background.scripts`;
+* `manifest.json` (schema) → `background.type` "Only supported for page/scripts; not for
+  service_worker yet, see bug 1775574".
+
+**Decision:** `background.scripts` (the event page), no `service_worker`, no `persistent`.
+
+## 2. An open native messaging port keeps the event page alive
+
+```
+$ unzip -p omni.ja chrome/toolkit/content/extensions/parent/ext-backgroundPage.js | grep -A3 hasActiveNativeAppPorts
+      if (
+        !disableResetIdleForTest &&
+        extension.backgroundContext?.hasActiveNativeAppPorts
+      ) {
+        extension.emit("background-script-reset-idle", { reason: "nativeapp" });
+```
+
+…with the comment above it: *"extensions non-persistent background scripts with a
+nativeMessaging port still open … are exempt from being terminated when the idle timeout
+expires."* The timeout is a pref: `extensions.background.idle.timeout`, default 30000 ms
+(same file). So the extension does not rely on the exemption — the port can still close
+(a crash, a disable/enable, an update) — but a port that stays open is why the gates do
+not race a suspension.
+
+## 3. What Manifest V3 refuses
+
+Measured through the debug bridge, in the background context *and* inside an injected
+function (the schema's `func` path): both report
+
+```
+call to Function() blocked by CSP
+```
+
+Measured through the debug bridge in Phase 17: `new Function("return 1+1")()` inside the
+background event page, and `func: (source) => (0, eval)(source)` inside a content script,
+both fail (the second reports the failure through the injection result's `error`). The
+background cannot build a function from a string, and an injected function cannot evaluate
+one.
+
+**Decision:** the gates' `debug-eval` hook injects a *file* — `scripting.executeScript({
+files: [...] })` compiles it as a content script and returns the file's completion value,
+which is what an eval returned in the Manifest V2 proof of concept. Measured: a file whose
+only statement is `document.readyState` returns `"complete"`.
+
+One trap, measured: **Firefox caches a compiled script by URL.** Re-writing the same file
+between two injections returns the *first* script's value, so the gate names each probe by
+the SHA-1 of its source (`.probe-<digest>.js`) and removes the files when it exits. A file
+that is added to the extension directory *after* the temporary install is still picked up
+(measured), which is why the probe does not have to exist before the browser starts.
+
+## 4. What `scripting` keeps and what it needs
+
+`scripting.json`:
+
+* `CSSInjection.origin`: `enum ["USER", "AUTHOR"]`, default `AUTHOR` — the value
+  `ext-scripting.js` lowercases before the layout code sees it
+  (`options.cssOrigin = details.origin.toLowerCase()`), so `USER` is what preserves the
+  Phase 13 cascade assertion;
+* `removeCSS`: *"the `css`, `files`, and `origin` properties must exactly match the
+  stylesheet inserted through `insertCSS`"* — the reason a record has to keep the bytes,
+  and the reason a sheet this context did not insert has to be rebuilt from disk;
+* `RegisteredContentScript.css` is a list of **files**, so a programmatic registration
+  cannot carry a stylesheet the host compiled at runtime; `insertCSS({css})` is the only
+  path that can, and it is per tab.
+
+## 5. What the extension cannot reach
+
+`scripting.executeScript` on the extension's own `moz-extension://` page is refused —
+*"Missing host permission for the tab"*: an extension cannot hold a host permission for
+its own origin. The same refusal is what makes the gate's error-surface test real (it
+injects into `about:blank`). Consequence: the status page's rendering is verified through
+its own `document.title` (`Catppuccin Stylus — <flavour> — needs attention`), which the
+`tabs` permission exposes, not by reading its DOM.
+
+## 6. `scripting.executeScript` can answer with a hole
+
+Measured in a browser that had accumulated ~60 tabs (the rapid-switch gate run in a loop):
+an injection whose frame went away between the request and the injection comes back as an
+array with an entry that is not an object, and reading `.error` on it throws inside the
+background context:
+
+```
+Error: can't access property "error", entry is undefined
+  at async evaluate (native/poc/verify-rapid-switch.mjs:83:37)
+```
+
+The extension's `debug-eval` handler now searches with `entry?.error` and maps with
+`entry?.result` (the hole is not a refusal: the frame it belonged to is gone), so the gate
+reads an absent result and retries instead of failing on a browser-internal type error.
+Reaching the state needs dozens of open tabs: it is a robustness fact about this API, not a
+defect the gates hit in one run.

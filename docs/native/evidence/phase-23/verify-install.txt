@@ -1,0 +1,180 @@
+
+1. a clean install writes its record and usable units
+  ok install exits 0                                        true
+  ok the install reports what it did                        installed
+  ok the record is inside the sandbox                       true
+  ok the record's schema                                    1
+  ok the record's status                                    installed
+  ok the record names the binary it installed               /data/tmp/catp19-D28dhF/home/.local/bin/catpuccin-stylus
+  ok the record lists what it owns                          true
+  ok every recorded path exists                             
+  ok every recorded path lies under the sandbox             
+  ok the record is the one the command reported             90
+  ok the socket unit listens on the sandbox socket          /data/tmp/catp19-D28dhF/home/run/catpuccin-stylus/control.sock
+  ok the socket unit declares the node mode                 0600
+  ok the socket unit declares the directory mode            0700
+  ok the socket unit asks for the node to be removed on stop yes
+  ok the service runs the installed binary                  true
+  ok the service names the state file inside the sandbox    true
+  ok the service names the sandbox flavour table            true
+  ok the units carry the sandbox home                       true
+  ok no specifier outside a comment                         
+  ok systemd-analyze accepts the installed units            true
+
+2. a dry run writes nothing
+  ok the dry run exits 0                                    true
+  ok the dry run prints a plan                              true
+  ok the plan names what it would write                     true
+  ok the tree is byte-identical afterwards                  
+  ok the dry run left no record                             false
+
+3. the installed binary works from the sandbox
+  ok install exits 0                                        true
+  ok the host link is the binary's name                     catpuccin-stylus
+  ok the installed binary exits 0                           0
+  ok the installed binary prints its version                catpuccin-stylus 0.2.0 (protocol 1)
+  ok paths exits 0                                          0
+  ok paths resolves the sandbox's data directory            /data/tmp/catp19-NKbRDQ/home/.local/share/catpuccin-stylus
+  ok paths resolves the sandbox's state file                /data/tmp/catp19-NKbRDQ/home/.local/state/catpuccin-stylus/state.json
+  ok paths resolves the sandbox's socket                    /data/tmp/catp19-NKbRDQ/home/run/catpuccin-stylus/control.sock
+  ok every resolved path is inside the sandbox              
+  ok the host link exits like a host                        0
+  ok the host writes nothing on stdout                      
+
+4. socket activation runs the installed unit's own ExecStart
+  ok install exits 0                                        true
+  ok the unit's ExecStart starts the installed binary       /data/tmp/catp19-ZuMX2i/home/.local/bin/catpuccin-stylus
+  ok the socket unit names the socket this gate connects to /data/tmp/catp19-ZuMX2i/home/run/catpuccin-stylus/control.sock
+  ok the unit declares a node mode                          true
+  ok the unit declares a directory mode                     true
+  -- systemd-socket-activate applies no SocketMode/DirectoryMode; the gate applied 600/700 from the unit
+  ok the socket node carries the unit's mode                600
+  ok the socket directory carries the unit's mode           700
+  ok the activated daemon answers status                    true
+  ok and it was started by the socket                       true
+  ok the vocabulary it validates against is the installed table latte,frappe,macchiato,mocha
+  ok latte is accepted                                      true
+  ok latte is one revision on                               1
+  ok latte is what the state says                           latte
+  ok frappe is accepted                                     true
+  ok frappe is one revision on                              2
+  ok frappe is what the state says                          frappe
+  ok macchiato is accepted                                  true
+  ok macchiato is one revision on                           3
+  ok macchiato is what the state says                       macchiato
+  ok mocha is accepted                                      true
+  ok mocha is one revision on                               4
+  ok mocha is what the state says                           mocha
+  ok the last flavour is what status reports                4
+  ok get-state shows the last flavour                       mocha
+  ok no process of the installation is left                 
+  ok the daemon logged its own clean stop                   true
+  ok the state persisted across the restart                 mocha
+  ok and so did the revision                                4
+  ok the restarted activator and daemon are running         true
+  ok no daemon survives the second kill                     
+
+5. a second install changes nothing
+  ok first install exits 0                                  true
+  ok the second install exits 0                             true
+  ok the second install reports nothing to do               already-installed
+  ok the second install writes nothing                      
+  ok it only keeps what is there                            true
+  ok the installed files' bytes did not change              {"/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/flavors.json":"beccd95462bc6f8ac9fd989a55bdfae19f3c835a1c34312a7b76223e062da624","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/routing.json":"a0dcab1a046115f0e2edc1cb13ebd42e11a3fd3341c672c9104880d0786db735","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generic.json":"fc0ea11bc814479f7bbd78ed9a4e69ebbc616f9f87c5c280592f41a09d41458e","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/chat.google.com.css":"4d7d5709b36b9c15e401df1d374bc3015483e34fbbdace6ae7000cfa59eedd62","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/chatgpt.com.css":"9cdda21f53cddaa40c29c126ba1a22916f474471c72c23819d413ed8f8a4cc58","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/claude.ai.css":"a040df72bb09e4eb6a5f1d3446bf74f1b7c47eb55ccb5a2cc91ec5d7e8dd4779","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/dictionary.cambridge.org.css":"935d7e0610094f524186f10b3b351637b39b47c499a790d6de16ae607fb83fdf","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/facebook.com.css":"fd4bf9e494c06b34a287d7043ed6930057499805f05b436e68e3bcc6784c6c93","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/gemini.google.com.css":"8202610d82ab50653da32b4c969d009fe5d86a833e7949b9ca4e7cac4bdc49f4","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/generic.css":"fa1818d933add436283abdf5664adeece65a1a3e073cfe0852950dc712a9df89","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/github.com.css":"7ea7d9032d209a51ae04c3375cef397bbce97787ae8670c55cb88d4dbcf831c6","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/mail.google.com.css":"10a0fa6ad393a99c86904dcf02f1c99bebd01b33601e47f6bb86eebb763a767c","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/meet.google.com.css":"19b1d24a8bc329e5e609f64950355fb53afc17c2ad219ae8e25ba7e683a8d27c","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/news.ycombinator.com.css":"1a3b50d12e1f9d7465b85c46446d00e8a59703a970bbcff9a761e303716d7e4b","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/reddit.com.css":"d5d5fe95627d274e018bf6b782ed18018ac7b3af58c65aede3c92c84e1da4538","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/senglish.net.css":"ee03e1427b0d4e1d3791017824a72b484ea98a9acf71bd597fbf60c62dcb6342","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/tiktok.com.css":"e64e7d84ab200c4fad5184125b0bf574bae8bb5c39a11e1425c48945c990c7aa","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/vietnamlinuxfamily.net.css":"7f7c971349dfee363c4e55b9dfad0b16d45fc40dcd8565606404882e77651563","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/web.telegram.org.css":"4dfb24174d8e56a5c68edb2a72b5a8bc0c95b69c746f8e4a51080f2e8a0ffe32","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/x.com.css":"2a7bc29cfb3dfb6d688d407731ff0178cfabb982303fa8ce7d9424b88dfd5e34","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/frappe/youtube.com.css":"45ded536d970749a98a6cb2d2060e9372b49e283bd611285635addff8a3dffb9","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/chat.google.com.css":"b4413cc24ebaa5d2782b1be85e71df2292b5e7433f3c6e4bad3758a73072d228","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/chatgpt.com.css":"151e17c52eb17287bd17c71cfc230586259aa3eaf2dfea65b8f65f03c1c8bac5","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/claude.ai.css":"5f4175df3b66034971b57a4a91d3a7ab2085e3fbc1f67cd5f940827183fff9a6","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/dictionary.cambridge.org.css":"6608c9c42c9c0f750ac92c4f7fd33c3665ff370e5cc47fdcb5eefa9360089e41","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/facebook.com.css":"667061ba5d38182fb87e69c86658ba76790cda840264b56fe5e0ffd4288f5363","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/gemini.google.com.css":"b61bbbfe05972a28abafa01ed5c6f7da1036ed54768d76b19e48ceacd69243b4","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/generic.css":"6347fd02f21d9717f027ad85668eee6a8dd7b46c99d23aa6775ad2b5c04299e1","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/github.com.css":"54b3d6f05229d62be61f0fab10a1933281daa3e1b919e1e61b6c720619c6a592","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/mail.google.com.css":"69f2151fddfcd9ea5c790219befc1dddeb2787025a3e9aa084b42451490908c1","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/meet.google.com.css":"341cc949ef22a107d48aad00857d6bddc06da09c458a303a57121c96b000a371","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/news.ycombinator.com.css":"2f798dfd2986db567cb31049362744bc80a8ad8ca644c5ab2b6ffdf3f4543531","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/reddit.com.css":"894c6cd62f9bcf2009912dbad85d8e94f5d6c8f8855d182ba5efc6b61ab61a8a","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/senglish.net.css":"a1e3c24c35a2fb45078c921de90ae55ee53e96be99a7e9cb55ebd31145cfe638","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/tiktok.com.css":"94ec8ff7cf5a464ad37c40f321756e925a2a177dde932cba84cd00cd5656a025","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/vietnamlinuxfamily.net.css":"341e7b743146d92ee79b3156fa1d96957b338a4babfbc55b2940e508912c9ab5","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/web.telegram.org.css":"90db1844d39ac9484ce74d35308461c6277891c6e41dd818395fe20497c5a238","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/x.com.css":"168302eb15ff29acc29d50a938023c2cc6e4096dde3b1dec38fbf17e29064e9a","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/latte/youtube.com.css":"c0f22696f5a33ab8bc10296781438ac857cac395767ff159e895a62acd7b7d91","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/chat.google.com.css":"72fdcf0afa2fff437e108329e77b7e896f39a1f9fc9f126746ce75616f3a3162","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/chatgpt.com.css":"cfec4da8e559ac4cdadcaecc7499a71b4d899022889464f72c8c37acd52394dc","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/claude.ai.css":"93bbe3dbe801b5b05df6ba4e2feae4aa91238b79115fce63a1bdbfe93064d7c0","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/dictionary.cambridge.org.css":"0998ca7b6ec0a644825b2fc1933debbcdfd1ed6c7b050015e3b7565537ebe05e","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/facebook.com.css":"73720f3775c22291ca0ee73868312bbf960e11a8900c80dd8b7a816f6886f954","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/gemini.google.com.css":"a6f6f07b6d4a42aad567c83b713be941cbd81b093614c634f730ae1aec64801f","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/generic.css":"208e37a73dd029dee52b915b136ad7a1b796878136a6bbaf5ae5228427925b36","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/github.com.css":"65a46a8643a4ec0a38dedc765002a1101c96a075e25f766e6dd778b54ac9ddaf","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/mail.google.com.css":"e92a626de523027c2fe052fcbc177f0abf0b7b61c269fd5ac353338a3bf1cccd","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/meet.google.com.css":"81d92c80cf4460898c92d3c09c2ff0f98e190e67f7dfa776c4e273b2c0b2a658","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/news.ycombinator.com.css":"71773e0bd1ea70267dde775471471ec6d95b5e906589374db78a6a7eb906fdb3","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/reddit.com.css":"8e8b5198edd9f2a7569b2118b986234468004cb1f6b0883e8d25dad7471bbd06","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/senglish.net.css":"fd47dacccd470f9516c62e5cc087bbea05320136c2e49769c1780458524f0a53","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/tiktok.com.css":"6e95e76d7d72299412ff3b6c03b7c12cf836d819574d4699251c9a415f01a052","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/vietnamlinuxfamily.net.css":"135d1013b8f164cf4079bf7e5324b295f357bd71e6b1b300a959a39b7e494fb1","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/web.telegram.org.css":"e59eb11d69b9b2e009755c4b7dc1e68245afaa47a7229db045b0707f9e2f728f","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/x.com.css":"1a49b767dd2096a746c2c24db10f042b0ce1e1aa6c271da77073c0cd54defbff","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/macchiato/youtube.com.css":"a0bbb1960f3f058effb935dba4a8a14e5e55790dd61249238710303b7d0868e5","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/chat.google.com.css":"73aa19b75ad4deebd4f57f86c2f77d45fd3083dee169c305769b579a1f6e5760","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/chatgpt.com.css":"43dabcd2fb9e056140b06fed3b4b70d069524945c27e317eba27737b5a46f76b","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/claude.ai.css":"2d51d209eb7dbca519d633c848e5112efb0c6b5b26600c81cee63658c525a604","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/dictionary.cambridge.org.css":"d8b5dcc02500794398e39b22db15e100bf25c3fa586ea8397d5db75fe5ec6252","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/facebook.com.css":"15c3a2600abdfe0102030f00f95d51a7865455cec15dcc879f83201743c57d4d","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/gemini.google.com.css":"6e5048d80c26282739dfb2e0b19a410efa0d9a883082462b8619389af88ec175","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/generic.css":"8521c653c6ced7edcd0fc0e9914e5735587548da5dc220d5ba79a81b31de749a","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/github.com.css":"e850735f00c5eccfc85b0a3eaaf243e70f09b4077a2f293cfa51604f974a8c6a","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/mail.google.com.css":"a84b68bbe0e449f99ec5c80cd2dbd45ec030beecede590aa7c3fdbe79212b353","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/meet.google.com.css":"670a6b0079409d39a559559cca6e7380987e6b498fe03d6a1d8649a7a25d94e4","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/news.ycombinator.com.css":"75707974c6d645e2a2000e7ab8e6fda473d56ef12aed309c20e5ae94b6209abd","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/reddit.com.css":"ac6f302814e99ed3acd113df31d4a87706a304c3d671ce4f0854d6fd54a672ea","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/senglish.net.css":"6b473ea05504f039e2bed8ac0f37e47f2d650b2ea0ea1486d4b8c68f03b674ab","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/tiktok.com.css":"965db37d9afe1d75fb958579c03570aef11ca2bb90ec57490522438b073d7393","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/vietnamlinuxfamily.net.css":"24d6f3f1c09cae60fbd594454242707f07a95da71c2f3c005ea5174e5466850f","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/web.telegram.org.css":"6687d0bfde638fa2b4270ae89c3f7df3d800532ad02124fd8c37c4d237fb4f5a","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/x.com.css":"514bd5c602cc92e1f58415dabebbbde0354405e706d633ebc463400cc09ce045","/data/tmp/catp19-4nlzGS/home/.local/share/catpuccin-stylus/generated/mocha/youtube.com.css":"df30996990867d2f23ab2e72b195ee81b835a7354f7df1fd077c853b0eb2de40","/data/tmp/catp19-4nlzGS/home/.local/bin/catpuccin-stylus":"0bd2ad49d1c4155ce119690cd1923db1e91e497397b25173c10f7084676808ad","/data/tmp/catp19-4nlzGS/home/.config/systemd/user/catpuccin-stylus.socket":"dfad47f5ca3dff321c1d2c4e95fda08eb64fb750661b97023db16d9ab04da71d","/data/tmp/catp19-4nlzGS/home/.config/systemd/user/catpuccin-stylus.service":"57f0b411869ecb65bb02baef50dcced51b3371311c340a8f65f6caa096db7f11","/data/tmp/catp19-4nlzGS/home/.mozilla/native-messaging-hosts/catpuccin_stylus.json":"b5b35dee53b3f14169a03a834a3602a87e8bf05f912ea6e19d85e8d807229f5a","/data/tmp/catp19-4nlzGS/home/.local/bin/catpuccin-stylus-host":"-> catpuccin-stylus"}
+
+6. a refusal is not a mutation
+  ok the install refuses files it did not write             1
+  ok the refusal says what it refused                       refused: 2 file(s)
+  ok the refusal names the binary                           true
+  ok the refusal names the manifest                         true
+  ok the refused install kept the binary                    54f945251720e640e2cee695b6a6c068574eda2a7c3f0322e006bd8d0262698a
+  ok the refused install kept the manifest                  3715bd1b5cd66c0249bd3e9643ce918d88658bfffad7576601ed04df74b77acc
+  ok the refused install left no record                     false
+  ok install --force exits 0                                true
+  ok --force installs                                       installed
+  ok --force keeps what it replaced                         2
+  ok the uninstall exits 0                                  0
+  ok the original binary is back                            54f945251720e640e2cee695b6a6c068574eda2a7c3f0322e006bd8d0262698a
+  ok the original manifest is back                          3715bd1b5cd66c0249bd3e9643ce918d88658bfffad7576601ed04df74b77acc
+  ok the backups it restored are gone                       
+
+7. an uninstall leaves nothing of its own
+  ok install exits 0                                        true
+  ok install leaves state.json alone                        d91a01e71e0838d73d956a737886738456540406825b7842ddbcdbbe702a81b6
+  ok install leaves config.json alone                       6d57ba420fffe4b9c2ceecb39248fc9e34839a6a7f959d58aa99792b3cac4d77
+  ok the uninstall exits 0                                  0
+  ok every path it created is gone                          
+  ok the record is gone                                     false
+  ok uninstall keeps state.json                             d91a01e71e0838d73d956a737886738456540406825b7842ddbcdbbe702a81b6
+  ok uninstall keeps config.json                            6d57ba420fffe4b9c2ceecb39248fc9e34839a6a7f959d58aa99792b3cac4d77
+  ok only the files the operator had remain                 home/.config/catpuccin-stylus/config.json, home/.local/state/catpuccin-stylus/state.json
+  ok reinstall exits 0                                      true
+  ok the purge exits 0                                      0
+  ok --purge removes state.json                             false
+  ok --purge removes config.json                            false
+  ok the purge leaves no file at all                        
+
+8. a failed install rolls back
+  ok the failed install exits non-zero                      true
+  ok and says why                                           true
+  ok the failed install left no record                      false
+  ok the failed install left no payload                     
+  ok the failed install left no unit files                  false,false
+  ok a directory in the binary's place is refused           true
+  ok the refusal names the obstacle                         a directory is in the way
+  ok the refusal leaves the directory                       true
+  ok and writes nothing else                                
+
+9. a reinstall follows the source, and a hand edit is refused
+  ok the source install exits 0                             true
+  ok the installed stylesheet is the source's               6347fd02f21d9717f027ad85668eee6a8dd7b46c99d23aa6775ad2b5c04299e1
+  ok the reinstall exits 0                                  true
+  ok the changed stylesheet is rewritten                    true
+  ok the installed file now carries the new bytes           8875e22e5f4f4920b5eaeef7bb9bed60c02350f655a0d5a04385233a6fb4e60f
+  ok and the old bytes are kept as a backup                 true
+  ok the backup is the file that was installed              6347fd02f21d9717f027ad85668eee6a8dd7b46c99d23aa6775ad2b5c04299e1
+  ok the edited sandbox installs                            true
+  ok a hand edit is refused                                 1
+  ok the refusal names the reason                           this file was installed here and has been changed since
+  ok the refused reinstall kept the edit                    /* edited by hand */
+
+  ok --force replaces it                                    0
+  ok the forced reinstall wrote the source's bytes          6347fd02f21d9717f027ad85668eee6a8dd7b46c99d23aa6775ad2b5c04299e1
+  ok and kept the edit as a backup                          true
+
+10. --home never asks the operator's manager
+  ok install exits 0                                        true
+  ok the operator's manager is exactly as it was            gone / not-found (exit 4)
+  ok and no such unit appeared                              true
+  ok the sandbox install asked systemd for nothing          
+  ok and it says the units are installed, not active        true
+
+11. the installed host link speaks the extension's protocol
+  ok the marked source installs                             true
+  ok the manifest points Firefox at the installed host link /data/tmp/catp19-Ededx3/home/.local/bin/catpuccin-stylus-host
+  ok the host hands over the installed generic sheet        184bb57f2234afd4d210081e1a5bc09f8bd365d786fd551503291f5f8ca5db75
+  ok and it carries the marker only the installation has    true
+  ok the routing table offers an adapter                    true
+  ok the github adapter is offered                          true
+  ok the adapter sheet is the installed file                2a1f5ae5311f3c449b62a88984aa9eb22efa0043f1f9ce629ddf81b5e43f60e0
+  ok every adapter sheet comes from the installed tree      true
+  ok the sheets belong to a new revision                    true
+  ok the host asked the extension to switch                 latte
+  ok the installed daemon carries the browser's choice      latte
+  ok and the daemon's revision is the one the sheets carry  1
+  ok the host wrote frames only                             0
+  ok no partial frame was left behind                       0
+  ok the host exits on its own                              0
+  ok no host process survives                               
+  ok the daemon still holds the browser's choice            latte
+  ok nothing of the installation is left running            
+
+12. the harness removes the trees it registered, on success and on failure
+  ok a successful run registers a tree under $TMPDIR        true
+  ok a successful run exits 0                               true
+  ok a successful run leaves no tree behind                 true
+  ok a failing run registers a tree under $TMPDIR           true
+  ok a failing run exits non-zero                           true
+  ok a failing run leaves no tree behind                    true
+
+verify-install OK — 152 assertion(s)

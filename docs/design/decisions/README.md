@@ -27,6 +27,7 @@ claim, evidence, mechanism, alternatives, verification and limitations.
 | [0020](0020-chatgpt-recovery.md) | chatgpt.com recovered: the live build's stable hooks instead of the baseline's dead vocabulary, the logged-out shell live-verified (canvas and ink, 84 → 0 radii), the app unmeasured, still `experimental` |
 | [0021](0021-repository-identity.md) | one place for the repository's coordinates, checked against git/CI and scanned across sources, docs and artifacts: the wrong-spelled repository name that made every install and update URL a 404 |
 | [0022](0022-evidence-privacy.md) | evidence privacy: the Telegram login QRs in four committed screenshots, redacted at capture time with opaque pixels, recorded by digest, and gated by `verify:evidence-privacy` |
+| [0023](0023-typography-reproducibility.md) | Verify rendered font faces in isolated Chromium runs and compare exact metrics on the recorded reference host. |
 
 Adding a record: copy the section headings of the newest one
 (`## Claim`, `## Evidence`, `## Mechanism`, `## Alternatives considered`,

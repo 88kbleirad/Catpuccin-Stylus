@@ -30,6 +30,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promis
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { extname, join, normalize } from "node:path";
+import { realpathSync } from "node:fs";
 import { connect, delay } from "./lib/cdp.mjs";
 import { EXPERIMENTAL_DIR, REPO_URL, RAW_EXPERIMENTAL_URL, RAW_URL, VERSION } from "../build/build.mjs";
 
@@ -202,6 +203,18 @@ const measureSite = async (chrome, site, label) => {
 // --- run ---------------------------------------------------------------------
 
 const extension = await stylusDir();
+// Which extension the browser is running is asserted, never assumed: a branded
+// Google Chrome shows chrome-extension:// targets of its own built-ins, and the
+// gate used to accept the first one it saw as Stylus (Phase 23; reproduced here
+// on Chrome 159). The id comes from the build itself — SHA-256 of the DER `key`
+// in the manifest, the first 16 bytes written as the letters a–p — and from the
+// path Chromium hashes when a build carries no key (`--stylus <dir>`).
+const manifest = JSON.parse(await readFile(join(extension, "manifest.json"), "utf8"));
+const extensionName = `${manifest.name} ${manifest.version}`;
+const idFromBytes = (bytes) => [...bytes.subarray(0, 16)].map((byte) => String.fromCharCode(97 + (byte >> 4)) + String.fromCharCode(97 + (byte & 15))).join("");
+const extensionId = manifest.key
+  ? idFromBytes(createHash("sha256").update(Buffer.from(manifest.key, "base64")).digest())
+  : idFromBytes(createHash("sha256").update(realpathSync(extension)).digest());
 const profile = await mkdtemp(join(tmpdir(), "catppuccin-profile-"));
 const updateDir = await mkdtemp(join(tmpdir(), "catppuccin-updates-"));
 const downloadDir = await mkdtemp(join(tmpdir(), "catppuccin-downloads-"));
@@ -225,21 +238,44 @@ const server = await serve([
 const launch = () =>
   connect({
     window: WINDOW,
-    args: [
-      `--user-data-dir=${profile}`,
-      `--load-extension=${extension}`,
-      `--disable-extensions-except=${extension}`,
-      "--lang=en-US",
-    ],
+    // Without --disable-extensions-except: branded Google Chrome compiles the
+    // loading half of that pair out but honours the disabling half, which then
+    // disables every extension, the loaded Stylus included.
+    args: [`--user-data-dir=${profile}`, `--load-extension=${extension}`, "--lang=en-US"],
   });
 
-const extensionId = async (chrome) => {
-  for (let i = 0; i < 40; i += 1) {
-    const target = (await chrome.targets()).find((t) => /^chrome-extension:\/\/[a-p]{32}\//.test(t.url));
-    if (target) return new URL(target.url).host;
-    await delay(250);
+// `--load-extension` is ignored by branded Google Chrome since 137 (the refusal
+// sits under GOOGLE_CHROME_BRANDING), where `Extensions.loadUnpacked` is the
+// route that loads the folder; on a build that honours the switch, the same call
+// answers "Method not available." Both routes are tried, and the extension is
+// then required as a live target of the derived id.
+const attach = async (chrome) => {
+  const { product } = await chrome.send("Browser.getVersion").catch(() => ({ product: "unknown" }));
+  const exposed = (await chrome.targets()).filter(({ url }) => url.startsWith("chrome-extension://")).map(({ url }) => new URL(url).host);
+  const loaded = await chrome.send("Extensions.loadUnpacked", { path: extension }).then(({ id }) => id).catch((error) => error.message);
+  const origin = `chrome-extension://${extensionId}/`;
+  let live = false;
+  for (let attempt = 0; attempt < 60 && !live; attempt += 1) {
+    live = (await chrome.targets()).some(({ url }) => url.startsWith(origin));
+    if (!live) await delay(250);
   }
-  throw new Error("the Stylus extension did not start (no chrome-extension:// target appeared)");
+  if (!live) {
+    fail(
+      "extension",
+      `${extensionName} (${extensionId}) is not running in ${product}: --load-extension is ignored by branded Google Chrome 137+, ` +
+        `Extensions.loadUnpacked answered ${JSON.stringify(loaded)}, and the browser exposed ${exposed.join(", ") || "no extension target"}`,
+    );
+  }
+  return {
+    browser: product,
+    source: extension,
+    name: extensionName,
+    id: extensionId,
+    live,
+    loadedVia: live ? (loaded === extensionId ? "Extensions.loadUnpacked" : "command line switch") : null,
+    loadUnpacked: loaded,
+    exposedBeforeLoad: exposed,
+  };
 };
 
 const managerStyles = (page) =>
@@ -260,8 +296,8 @@ const managerStyles = (page) =>
   );
 
 let chrome = await launch();
-const id = await extensionId(chrome);
-steps.push({ step: "extension", detail: `Stylus ${STYLUS.version} loaded from ${extension}, extension id ${id}` });
+steps.push({ step: "extension", detail: await attach(chrome) });
+const id = extensionId;
 
 const sites = SITES_FOR_CHANNEL.filter((site) => !ONLY || ONLY.split(",").includes(site.slug));
 const before = {};
@@ -354,20 +390,76 @@ if (MODE === "url" || MODE === "experimental") {
 
 // --- what the manager holds --------------------------------------------------
 
+// The evidence file is written on every way out, including a run that cannot see the
+// manager: a gate that fails before its report leaves only a stack trace, and remote CI
+// (Phase 23) showed exactly that — an empty list turned into a `TypeError` and the
+// recorded reason never reached the log.
+const writeReport = async () =>
+  writeFile(
+    join(EVIDENCE, `${MODE}-report.json`),
+    JSON.stringify(
+      {
+        mode: MODE,
+        ranAt: new Date().toISOString().slice(0, 10),
+        stylus: { version: STYLUS.version, sha256: STYLUS.sha256, source: STYLUS.url },
+        channel: CHANNEL,
+        artifact: { file: installEntry.artifact, version: VERSION, repo: REPO_URL, updateVersion: UPDATE_VERSION },
+        sites: sites.map((site) => site.url),
+        install: installEntry,
+        steps,
+        notes,
+        failures,
+      },
+      null,
+      2,
+    ) + "\n",
+  );
+const stop = async () => {
+  await chrome.close().catch(() => {});
+  await server.close();
+  if (KEEP) console.log(`profile kept at ${profile}`);
+  else {
+    for (const tree of [profile, updateDir, downloadDir]) await rm(tree, { recursive: true, force: true }).catch(() => {});
+  }
+};
+// One way to report a failure, on every way out.
+const reportFailure = () => {
+  for (const note of notes) console.log(`  note: ${note}`);
+  console.log(`install report: docs/evidence/install/${MODE}-report.json`);
+  if (!failures.length) return false;
+  console.error(`verify-install FAILED (${failures.length})`);
+  for (const failure of failures) console.error(`  - ${failure}`);
+  return true;
+};
+
 const manager = await chrome.newPage(`chrome-extension://${id}/manage.html`);
 await manager.waitUntil(`!!document.querySelector("#installed")`, { timeout: 15000 });
 await delay(1000);
 const installed = await managerStyles(manager);
 steps.push({ step: "installed", detail: installed });
-if (!installed.length) fail(MODE, "the manager lists no style after the install");
+if (!installed.length) {
+  fail(MODE, "the manager lists no style after the install");
+  // Record what the manager actually rendered, so a CI failure names its cause: the
+  // installer page that was reached (or not), the manager's own markup, and a screenshot.
+  steps.push({ step: "manager-html", detail: (await manager.evaluate(() => document.querySelector("#installed")?.outerHTML ?? "")).slice(0, 2000) });
+  await manager.screenshot(join(screenshotDir, "manager-empty.png")).catch(() => {});
+  await writeReport();
+  await stop();
+  reportFailure();
+  process.exit(1);
+}
 if (MODE === "url" || MODE === "experimental") {
-  // One artifact, one style — enabled, or it would not be applied at all.
+  // One artifact, one style — enabled, or it would not be applied at all. An empty list is
+  // already recorded above; dereferencing it here used to turn a reported failure into a
+  // `TypeError` that hid the reason (Phase 23 remote CI), so every assertion below is
+  // guarded and the recorded failure is what the run reports.
   if (installed.length !== 1) fail(MODE, `the manager lists ${installed.length} styles for one installed artifact`);
   // Stylus renders a long style name with a soft hyphen (`&shy;`) at its wrap
   // point, so the comparison ignores those and zero-width characters.
   const plain = (text) => String(text).replace(/[\u00ad\u200b\u200c\u200d]/g, "").trim();
-  installEntry.installedName = installed[0].name;
-  if (!plain(installed[0].name).includes(STYLE_NAME)) fail(MODE, `the installed style is ${plain(installed[0].name)}, expected ${STYLE_NAME}`);
+  const [first] = installed;
+  installEntry.installedName = first?.name ?? "";
+  if (first && !plain(first.name).includes(STYLE_NAME)) fail(MODE, `the installed style is ${plain(first.name)}, expected ${STYLE_NAME}`);
   if (installed.some((style) => !style.enabled)) fail(MODE, `an installed style is disabled: ${installed.filter((s) => !s.enabled).map((s) => s.name).join(", ")}`);
 } else {
   // The backup ships the unified style on and the per-site styles off, so an
@@ -509,7 +601,7 @@ steps.push({ step: "reconfigure", detail: latte });
 
 await chrome.close();
 chrome = await launch();
-await extensionId(chrome);
+steps.push({ step: "extension-after-restart", detail: await attach(chrome) });
 const persisted = await checkFlavor(chrome, "persisted-latte");
 steps.push({ step: "persistence", detail: persisted });
 
@@ -610,38 +702,12 @@ await server.close();
 
 // --- evidence ----------------------------------------------------------------
 
-const report = {
-  mode: MODE,
-  ranAt: new Date().toISOString().slice(0, 10),
-  stylus: { version: STYLUS.version, sha256: STYLUS.sha256, source: STYLUS.url },
-  channel: CHANNEL,
-  artifact: {
-    file: installEntry.artifact,
-    version: VERSION,
-    repo: REPO_URL,
-    updateVersion: UPDATE_VERSION,
-  },
-  sites: sites.map((site) => site.url),
-  install: installEntry,
-  steps,
-  notes,
-  failures,
-};
-await writeFile(join(EVIDENCE, `${MODE}-report.json`), JSON.stringify(report, null, 2) + "\n");
-
-if (!KEEP) {
-  await rm(profile, { recursive: true, force: true }).catch(() => {});
-  await rm(updateDir, { recursive: true, force: true }).catch(() => {});
-  await rm(downloadDir, { recursive: true, force: true }).catch(() => {});
-} else {
-  console.log(`profile kept at ${profile}`);
-}
-
-for (const note of notes) console.log(`  note: ${note}`);
-console.log(`install report: docs/evidence/install/${MODE}-report.json`);
-if (failures.length) {
-  console.error(`verify-install FAILED (${failures.length})`);
-  for (const failure of failures) console.error(`  - ${failure}`);
-  process.exit(1);
-}
+await writeReport();
+// `chrome` and `server` are already closed here; stop() tolerates being called twice and
+// removes the trees this run made.
+await chrome.close().catch(() => {});
+await server.close();
+if (KEEP) console.log(`profile kept at ${profile}`);
+else for (const tree of [profile, updateDir, downloadDir]) await rm(tree, { recursive: true, force: true }).catch(() => {});
+if (reportFailure()) process.exit(1);
 console.log(`verify-install OK — ${MODE} install of ${VERSION} (${CHANNEL} channel, ${installEntry.artifact}), ${sites.length} website(s), update from its own path, flavor change + restart verified`);

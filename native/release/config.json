@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "protocol": 1,
+  "goToolchain": "go1.24.13",
+  "extensionId": "catpuccin-stylus@local",
+  "strictMinVersion": "128.0",
+  "dataCollection": {
+    "required": ["none"]
+  },
+  "generic": {
+    "domains": ["lite.cnn.com", "example.com"],
+    "accent": "mauve"
+  },
+  "architectures": ["amd64", "arm64"],
+  "buildTags": ["production"]
+}

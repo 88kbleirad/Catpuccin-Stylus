@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Catppuccin Stylus</title>
+    <style>
+      body {
+        font: 13px/1.5 system-ui, sans-serif;
+        margin: 2rem auto;
+        max-width: 46rem;
+        padding: 0 1rem;
+      }
+      h1 {
+        font-size: 1.2rem;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #8884;
+        padding: 0.35rem 0.5rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      code {
+        font-family: ui-monospace, monospace;
+      }
+      #error {
+        border-left: 3px solid currentColor;
+        padding-left: 0.75rem;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Catppuccin Stylus</h1>
+    <p id="error" hidden></p>
+    <table>
+      <tbody id="report"></tbody>
+    </table>
+    <h2>Host access</h2>
+    <p id="access">…</p>
+    <p>Broader access lets the theme run on configured fallback domains. It does not add websites to that list.</p>
+    <button id="grant" type="button">Allow access to other HTTPS websites</button>
+    <h2>Tabs carrying one of this extension's sheets</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>tab</th>
+          <th>flavour</th>
+          <th>sheet</th>
+          <th>bytes</th>
+          <th>insertCSS calls</th>
+        </tr>
+      </thead>
+      <tbody id="tabs"></tbody>
+    </table>
+    <script src="status.js"></script>
+  </body>
+</html>

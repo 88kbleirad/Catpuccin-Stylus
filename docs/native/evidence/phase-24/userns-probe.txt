@@ -1,0 +1,43 @@
+Phase 24 — the file-system sandbox is measured, not assumed
+
+Runner output collected from the throwaway diagnostic workflow 'diag-userns.yml' (branch
+diag/userns-probe, runs 50004241881, 50004858738, 50005267969, 50005656756; the branch and
+the workflow were deleted after the run). Unedited, except that the repeated job prefix
+and the ANSI escapes of the echoed command lines are dropped.
+
+== the platform ==
+os: PRETTY_NAME="Ubuntu 26.04.1 LTS"
+systemd: systemd 259 (259.9-0ubuntu0.1)
+uid: 1001 groups: 1001 4 100 112 999
+XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unset
+kernel.unprivileged_userns_clone = 1
+kernel.apparmor_restrict_unprivileged_userns = 1
+/run/user/1001
+
+== the AppArmor profile systemd-executor transitions into ==
+     audit deny capability,
+     audit deny change_profile,
+     allow userns,
+
+== one directive at a time, in the runner's own user manager ==
+RESULT ambient-empty rc=0 status=0 
+RESULT caps-both rc=218 status=218 
+RESULT caps-keep-cap-sysadmin rc=218 status=218 
+RESULT no-new-privs rc=0 status=0 
+RESULT restrict-namespaces rc=0 status=0 
+RESULT memory-deny-write-execute rc=0 status=0 
+RESULT syscall-filter rc=0 status=0 
+RESULT restrict-address-families rc=0 status=0 
+RESULT full-no-caps rc=218 status=218 
+RESULT full-with-caps rc=218 status=218 
+EFFECT private-tmp /tmp SHARED with the unit
+EFFECT full-no-caps /tmp SHARED with the unit
+
+== bisecting the product unit's directive set (v4 = every restriction except the
+   kernel protections; v5 = the product set without the capability directives) ==
+RESULT v1-nnp-af-umask rc=0
+RESULT v2-simple-seccomp-restrict rc=0
+RESULT v3-seccomp-filters rc=0
+RESULT v4-file-namespacing rc=0
+RESULT v5-kernel-protection rc=218
+RESULT v6-caps-only rc=218

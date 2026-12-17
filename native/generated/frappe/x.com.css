@@ -1,0 +1,679 @@
+
+:root,
+html {
+  color-scheme: dark !important;
+}
+html,
+body {
+  background-color: #303446 !important;
+  color: #c6d0f5 !important;
+}
+:root,
+html,
+body,
+body * {
+  --x-bg-primary: #303446 !important;
+  --x-bg-secondary: #292c3c !important;
+  --x-bg-tertiary: #292c3c !important;
+  --x-bg-quaternary: #414559 !important;
+  --x-bg-modal: #414559 !important;
+  --x-bg-inputs: #414559 !important;
+  --x-bg-info: rgba(140, 170, 238, 0.12) !important;
+  --x-bg-destructive: rgba(231, 130, 132, 0.15) !important;
+  --x-brand-subtle: rgba(202, 158, 230, 0.12) !important;
+  --x-bg-gradient-from: transparent !important;
+  --x-bg-gradient-to: transparent !important;
+  --x-fg-primary: #c6d0f5 !important;
+  --x-fg-secondary: #b5bfe2 !important;
+  --x-fg-tertiary: rgba(198, 208, 245, 0.6) !important;
+  --x-fg-inverted: #232634 !important;
+  --x-btn-brand: #ca9ee6 !important;
+  --x-btn-brand-hover: #babbf1 !important;
+  --x-btn-brand-pressed: #85c1dc !important;
+  --x-btn-primary: #ca9ee6 !important;
+  --x-btn-primary-hover: #babbf1 !important;
+  --x-btn-primary-pressed: #85c1dc !important;
+  --x-btn-inverted: #51576d !important;
+  --x-btn-inverted-hover: #626880 !important;
+  --x-btn-inverted-pressed: #626880 !important;
+  --x-btn-secondary: #414559 !important;
+  --x-btn-secondary-hover: #51576d !important;
+  --x-btn-secondary-pressed: #626880 !important;
+  --x-btn-tertiary: rgba(198, 208, 245, 0.1) !important;
+  --x-btn-tertiary-hover: rgba(198, 208, 245, 0.16) !important;
+  --x-btn-tertiary-pressed: rgba(198, 208, 245, 0.22) !important;
+  --x-btn-tertiary-opaque: #414559 !important;
+  --x-btn-tertiary-opaque-hover: #51576d !important;
+  --x-btn-tertiary-opaque-pressed: #626880 !important;
+  --x-btn-ghost-hover: rgba(198, 208, 245, 0.08) !important;
+  --x-btn-ghost-pressed: rgba(198, 208, 245, 0.14) !important;
+  --x-btn-destructive: #e78284 !important;
+  --x-btn-destructive-hover: #ea999c !important;
+  --x-btn-destructive-pressed: rgba(231, 130, 132, 0.8) !important;
+  --x-border-normal: #51576d !important;
+  --x-border-divider: #414559 !important;
+  --x-border-hover: #626880 !important;
+  --x-border-active: #ca9ee6 !important;
+  --x-border-media: #51576d !important;
+  --x-border-elevated: #51576d !important;
+  --x-border-destructive: #e78284 !important;
+  --x-border-destructive-light: rgba(231, 130, 132, 0.3) !important;
+  --x-overlay-normal: rgba(35, 38, 52, 0.5) !important;
+  --x-overlay-strong: rgba(35, 38, 52, 0.75) !important;
+  --x-hover-faint: rgba(198, 208, 245, 0.04) !important;
+  --x-hover-subtle: rgba(198, 208, 245, 0.08) !important;
+  --x-tooltip-bg: #414559 !important;
+  --x-tooltip-fg: #c6d0f5 !important;
+  --x-segmented-control-thumb: #51576d !important;
+  --x-skeleton-shimmer: rgba(198, 208, 245, 0.06) !important;
+  --x-ring: #303446 !important;
+  --x-shadow-focus: 0 0 0 2px #ca9ee6 !important;
+  --x-shadow-sm: 0 0 2px rgba(35, 38, 52, 0.55), 0 2px 10px rgba(35, 38, 52, 0.45) !important;
+  --x-shadow-md: 0 0 2px rgba(35, 38, 52, 0.55), 0 2px 10px rgba(35, 38, 52, 0.45) !important;
+  --x-shadow-lg: 0 0 2px rgba(35, 38, 52, 0.55), 0 2px 10px rgba(35, 38, 52, 0.45) !important;
+  --x-shadow-popup: 0 0 2px rgba(35, 38, 52, 0.55), 0 2px 10px rgba(35, 38, 52, 0.45) !important;
+  --x-shadow-toast: 0 0 2px rgba(35, 38, 52, 0.55), 0 2px 10px rgba(35, 38, 52, 0.45) !important;
+  --x-bg-alpha-00: rgba(35, 38, 52, 0) !important;
+  --x-bg-alpha-01: rgba(35, 38, 52, 0.01) !important;
+  --x-bg-alpha-02: rgba(35, 38, 52, 0.02) !important;
+  --x-bg-alpha-03: rgba(35, 38, 52, 0.03) !important;
+  --x-bg-alpha-04: rgba(35, 38, 52, 0.04) !important;
+  --x-bg-alpha-05: rgba(35, 38, 52, 0.05) !important;
+  --x-bg-alpha-06: rgba(35, 38, 52, 0.06) !important;
+  --x-bg-alpha-07: rgba(35, 38, 52, 0.07) !important;
+  --x-bg-alpha-08: rgba(35, 38, 52, 0.08) !important;
+  --x-bg-alpha-09: rgba(35, 38, 52, 0.09) !important;
+  --x-bg-alpha-10: rgba(35, 38, 52, 0.1) !important;
+  --x-bg-alpha-100: #303446 !important;
+  --x-bg-alpha-15: rgba(35, 38, 52, 0.15) !important;
+  --x-bg-alpha-20: rgba(35, 38, 52, 0.2) !important;
+  --x-bg-alpha-30: rgba(35, 38, 52, 0.3) !important;
+  --x-bg-alpha-40: rgba(35, 38, 52, 0.4) !important;
+  --x-bg-alpha-50: rgba(35, 38, 52, 0.5) !important;
+  --x-bg-alpha-60: rgba(35, 38, 52, 0.6) !important;
+  --x-bg-alpha-70: rgba(35, 38, 52, 0.7) !important;
+  --x-bg-alpha-80: rgba(35, 38, 52, 0.8) !important;
+  --x-bg-alpha-85: rgba(35, 38, 52, 0.85) !important;
+  --x-bg-alpha-90: rgba(35, 38, 52, 0.9) !important;
+  --x-bg-alpha-95: rgba(35, 38, 52, 0.95) !important;
+  --x-black-00: rgba(35, 38, 52, 0) !important;
+  --x-black-01: rgba(35, 38, 52, 0.01) !important;
+  --x-black-02: rgba(35, 38, 52, 0.02) !important;
+  --x-black-03: rgba(35, 38, 52, 0.03) !important;
+  --x-black-04: rgba(35, 38, 52, 0.04) !important;
+  --x-black-05: rgba(35, 38, 52, 0.05) !important;
+  --x-black-06: rgba(35, 38, 52, 0.06) !important;
+  --x-black-07: rgba(35, 38, 52, 0.07) !important;
+  --x-black-08: rgba(35, 38, 52, 0.08) !important;
+  --x-black-09: rgba(35, 38, 52, 0.09) !important;
+  --x-black-10: rgba(35, 38, 52, 0.1) !important;
+  --x-black-15: rgba(35, 38, 52, 0.15) !important;
+  --x-black-20: rgba(35, 38, 52, 0.2) !important;
+  --x-black-30: rgba(35, 38, 52, 0.3) !important;
+  --x-black-40: rgba(35, 38, 52, 0.4) !important;
+  --x-black-50: rgba(35, 38, 52, 0.5) !important;
+  --x-black-60: rgba(35, 38, 52, 0.6) !important;
+  --x-black-70: rgba(35, 38, 52, 0.7) !important;
+  --x-black-80: rgba(35, 38, 52, 0.8) !important;
+  --x-black-85: rgba(35, 38, 52, 0.85) !important;
+  --x-black-90: rgba(35, 38, 52, 0.9) !important;
+  --x-black-95: rgba(35, 38, 52, 0.95) !important;
+  --x-fg-alpha-00: rgba(198, 208, 245, 0) !important;
+  --x-fg-alpha-01: rgba(198, 208, 245, 0.01) !important;
+  --x-fg-alpha-02: rgba(198, 208, 245, 0.02) !important;
+  --x-fg-alpha-03: rgba(198, 208, 245, 0.03) !important;
+  --x-fg-alpha-04: rgba(198, 208, 245, 0.04) !important;
+  --x-fg-alpha-05: rgba(198, 208, 245, 0.05) !important;
+  --x-fg-alpha-06: rgba(198, 208, 245, 0.06) !important;
+  --x-fg-alpha-07: rgba(198, 208, 245, 0.07) !important;
+  --x-fg-alpha-08: rgba(198, 208, 245, 0.08) !important;
+  --x-fg-alpha-09: rgba(198, 208, 245, 0.09) !important;
+  --x-fg-alpha-10: rgba(198, 208, 245, 0.1) !important;
+  --x-fg-alpha-100: #c6d0f5 !important;
+  --x-fg-alpha-15: rgba(198, 208, 245, 0.15) !important;
+  --x-fg-alpha-20: rgba(198, 208, 245, 0.2) !important;
+  --x-fg-alpha-30: rgba(198, 208, 245, 0.3) !important;
+  --x-fg-alpha-40: rgba(198, 208, 245, 0.4) !important;
+  --x-fg-alpha-50: rgba(198, 208, 245, 0.5) !important;
+  --x-fg-alpha-60: rgba(198, 208, 245, 0.6) !important;
+  --x-fg-alpha-70: rgba(198, 208, 245, 0.7) !important;
+  --x-fg-alpha-80: rgba(198, 208, 245, 0.8) !important;
+  --x-fg-alpha-85: rgba(198, 208, 245, 0.85) !important;
+  --x-fg-alpha-90: rgba(198, 208, 245, 0.9) !important;
+  --x-fg-alpha-95: rgba(198, 208, 245, 0.95) !important;
+  --x-white-00: rgba(198, 208, 245, 0) !important;
+  --x-white-01: rgba(198, 208, 245, 0.01) !important;
+  --x-white-02: rgba(198, 208, 245, 0.02) !important;
+  --x-white-03: rgba(198, 208, 245, 0.03) !important;
+  --x-white-04: rgba(198, 208, 245, 0.04) !important;
+  --x-white-05: rgba(198, 208, 245, 0.05) !important;
+  --x-white-06: rgba(198, 208, 245, 0.06) !important;
+  --x-white-07: rgba(198, 208, 245, 0.07) !important;
+  --x-white-08: rgba(198, 208, 245, 0.08) !important;
+  --x-white-09: rgba(198, 208, 245, 0.09) !important;
+  --x-white-10: rgba(198, 208, 245, 0.1) !important;
+  --x-white-15: rgba(198, 208, 245, 0.15) !important;
+  --x-white-20: rgba(198, 208, 245, 0.2) !important;
+  --x-white-30: rgba(198, 208, 245, 0.3) !important;
+  --x-white-40: rgba(198, 208, 245, 0.4) !important;
+  --x-white-50: rgba(198, 208, 245, 0.5) !important;
+  --x-white-60: rgba(198, 208, 245, 0.6) !important;
+  --x-white-70: rgba(198, 208, 245, 0.7) !important;
+  --x-white-80: rgba(198, 208, 245, 0.8) !important;
+  --x-white-85: rgba(198, 208, 245, 0.85) !important;
+  --x-white-90: rgba(198, 208, 245, 0.9) !important;
+  --x-white-95: rgba(198, 208, 245, 0.95) !important;
+  --x-neutral-000: #c6d0f5 !important;
+  --x-neutral-050: #b5bfe2 !important;
+  --x-neutral-100: #c6d0f5 !important;
+  --x-neutral-200: #b5bfe2 !important;
+  --x-neutral-300: #a5adce !important;
+  --x-neutral-400: #949cbb !important;
+  --x-neutral-500: #838ba7 !important;
+  --x-neutral-600: #737994 !important;
+  --x-neutral-700: #626880 !important;
+  --x-neutral-800: #51576d !important;
+  --x-neutral-900: #414559 !important;
+  --x-neutral-1000: #303446 !important;
+  --x-neutral-1100: #303446 !important;
+  --x-black: #303446 !important;
+  --x-white: #c6d0f5 !important;
+  --x-red-000: rgba(231, 130, 132, 0.1) !important;
+  --x-red-050: rgba(231, 130, 132, 0.14) !important;
+  --x-red-100: rgba(231, 130, 132, 0.16) !important;
+  --x-red-200: rgba(231, 130, 132, 0.2) !important;
+  --x-red-300: rgba(231, 130, 132, 0.24) !important;
+  --x-red-400: rgba(231, 130, 132, 0.3) !important;
+  --x-red-500: #e78284 !important;
+  --x-red-600: #e78284 !important;
+  --x-red-700: #e78284 !important;
+  --x-red-800: rgba(231, 130, 132, 0.85) !important;
+  --x-red-900: rgba(231, 130, 132, 0.7) !important;
+  --x-red-1000: rgba(231, 130, 132, 0.5) !important;
+  --x-red-1100: rgba(231, 130, 132, 0.35) !important;
+  --x-green-000: rgba(166, 209, 137, 0.1) !important;
+  --x-green-050: rgba(166, 209, 137, 0.14) !important;
+  --x-green-100: rgba(166, 209, 137, 0.16) !important;
+  --x-green-200: rgba(166, 209, 137, 0.2) !important;
+  --x-green-300: rgba(166, 209, 137, 0.24) !important;
+  --x-green-400: rgba(166, 209, 137, 0.3) !important;
+  --x-green-500: #a6d189 !important;
+  --x-green-600: #a6d189 !important;
+  --x-green-700: #a6d189 !important;
+  --x-green-800: rgba(166, 209, 137, 0.85) !important;
+  --x-green-900: rgba(166, 209, 137, 0.7) !important;
+  --x-green-1000: rgba(166, 209, 137, 0.5) !important;
+  --x-green-1100: rgba(166, 209, 137, 0.35) !important;
+  --x-blue-000: rgba(140, 170, 238, 0.1) !important;
+  --x-blue-050: rgba(140, 170, 238, 0.14) !important;
+  --x-blue-100: rgba(140, 170, 238, 0.16) !important;
+  --x-blue-200: rgba(140, 170, 238, 0.2) !important;
+  --x-blue-300: rgba(140, 170, 238, 0.24) !important;
+  --x-blue-400: rgba(140, 170, 238, 0.3) !important;
+  --x-blue-500: #8caaee !important;
+  --x-blue-600: #8caaee !important;
+  --x-blue-700: #8caaee !important;
+  --x-blue-800: rgba(140, 170, 238, 0.85) !important;
+  --x-blue-900: rgba(140, 170, 238, 0.7) !important;
+  --x-blue-1000: rgba(140, 170, 238, 0.5) !important;
+  --x-blue-1100: rgba(140, 170, 238, 0.35) !important;
+  --x-yellow-000: rgba(229, 200, 144, 0.1) !important;
+  --x-yellow-050: rgba(229, 200, 144, 0.14) !important;
+  --x-yellow-100: rgba(229, 200, 144, 0.16) !important;
+  --x-yellow-200: rgba(229, 200, 144, 0.2) !important;
+  --x-yellow-300: rgba(229, 200, 144, 0.24) !important;
+  --x-yellow-400: rgba(229, 200, 144, 0.3) !important;
+  --x-yellow-500: #e5c890 !important;
+  --x-yellow-600: #e5c890 !important;
+  --x-yellow-700: #e5c890 !important;
+  --x-yellow-800: rgba(229, 200, 144, 0.85) !important;
+  --x-yellow-900: rgba(229, 200, 144, 0.7) !important;
+  --x-yellow-1000: rgba(229, 200, 144, 0.5) !important;
+  --x-yellow-1100: rgba(229, 200, 144, 0.35) !important;
+  --x-orange-000: rgba(239, 159, 118, 0.1) !important;
+  --x-orange-050: rgba(239, 159, 118, 0.14) !important;
+  --x-orange-100: rgba(239, 159, 118, 0.16) !important;
+  --x-orange-200: rgba(239, 159, 118, 0.2) !important;
+  --x-orange-300: rgba(239, 159, 118, 0.24) !important;
+  --x-orange-400: rgba(239, 159, 118, 0.3) !important;
+  --x-orange-500: #ef9f76 !important;
+  --x-orange-600: #ef9f76 !important;
+  --x-orange-700: #ef9f76 !important;
+  --x-orange-800: rgba(239, 159, 118, 0.85) !important;
+  --x-orange-900: rgba(239, 159, 118, 0.7) !important;
+  --x-orange-1000: rgba(239, 159, 118, 0.5) !important;
+  --x-orange-1100: rgba(239, 159, 118, 0.35) !important;
+  --x-purple-000: rgba(202, 158, 230, 0.1) !important;
+  --x-purple-050: rgba(202, 158, 230, 0.14) !important;
+  --x-purple-100: rgba(202, 158, 230, 0.16) !important;
+  --x-purple-200: rgba(202, 158, 230, 0.2) !important;
+  --x-purple-300: rgba(202, 158, 230, 0.24) !important;
+  --x-purple-400: rgba(202, 158, 230, 0.3) !important;
+  --x-purple-500: #ca9ee6 !important;
+  --x-purple-600: #ca9ee6 !important;
+  --x-purple-700: #ca9ee6 !important;
+  --x-purple-800: rgba(202, 158, 230, 0.85) !important;
+  --x-purple-900: rgba(202, 158, 230, 0.7) !important;
+  --x-purple-1000: rgba(202, 158, 230, 0.5) !important;
+  --x-purple-1100: rgba(202, 158, 230, 0.35) !important;
+  --x-plum-000: rgba(202, 158, 230, 0.1) !important;
+  --x-plum-050: rgba(202, 158, 230, 0.14) !important;
+  --x-plum-100: rgba(202, 158, 230, 0.16) !important;
+  --x-plum-200: rgba(202, 158, 230, 0.2) !important;
+  --x-plum-300: rgba(202, 158, 230, 0.24) !important;
+  --x-plum-400: rgba(202, 158, 230, 0.3) !important;
+  --x-plum-500: #ca9ee6 !important;
+  --x-plum-600: #ca9ee6 !important;
+  --x-plum-700: #ca9ee6 !important;
+  --x-plum-800: rgba(202, 158, 230, 0.85) !important;
+  --x-plum-900: rgba(202, 158, 230, 0.7) !important;
+  --x-plum-1000: rgba(202, 158, 230, 0.5) !important;
+  --x-plum-1100: rgba(202, 158, 230, 0.35) !important;
+  --x-magenta-000: rgba(244, 184, 228, 0.1) !important;
+  --x-magenta-050: rgba(244, 184, 228, 0.14) !important;
+  --x-magenta-100: rgba(244, 184, 228, 0.16) !important;
+  --x-magenta-200: rgba(244, 184, 228, 0.2) !important;
+  --x-magenta-300: rgba(244, 184, 228, 0.24) !important;
+  --x-magenta-400: rgba(244, 184, 228, 0.3) !important;
+  --x-magenta-500: #f4b8e4 !important;
+  --x-magenta-600: #f4b8e4 !important;
+  --x-magenta-700: #f4b8e4 !important;
+  --x-magenta-800: rgba(244, 184, 228, 0.85) !important;
+  --x-magenta-900: rgba(244, 184, 228, 0.7) !important;
+  --x-magenta-1000: rgba(244, 184, 228, 0.5) !important;
+  --x-magenta-1100: rgba(244, 184, 228, 0.35) !important;
+  --x-teal-000: rgba(129, 200, 190, 0.1) !important;
+  --x-teal-050: rgba(129, 200, 190, 0.14) !important;
+  --x-teal-100: rgba(129, 200, 190, 0.16) !important;
+  --x-teal-200: rgba(129, 200, 190, 0.2) !important;
+  --x-teal-300: rgba(129, 200, 190, 0.24) !important;
+  --x-teal-400: rgba(129, 200, 190, 0.3) !important;
+  --x-teal-500: #81c8be !important;
+  --x-teal-600: #81c8be !important;
+  --x-teal-700: #81c8be !important;
+  --x-teal-800: rgba(129, 200, 190, 0.85) !important;
+  --x-teal-900: rgba(129, 200, 190, 0.7) !important;
+  --x-teal-1000: rgba(129, 200, 190, 0.5) !important;
+  --x-teal-1100: rgba(129, 200, 190, 0.35) !important;
+  --x-bg-sheets: #414559 !important;
+  --x-bg-transparent: transparent !important;
+  --x-bg-success: rgba(166, 209, 137, 0.15) !important;
+  --x-bg-warning: rgba(229, 200, 144, 0.15) !important;
+  --x-bg-subscribe: rgba(202, 158, 230, 0.15) !important;
+  --x-fg-on-color: #232634 !important;
+  --x-fg-on-brand: #232634 !important;
+  --x-fg-brand: #ca9ee6 !important;
+  --x-fg-destructive: #e78284 !important;
+  --x-fg-success: #a6d189 !important;
+  --x-fg-warning: #e5c890 !important;
+  --x-fg-subscribe: #ca9ee6 !important;
+  --x-brand-wash: rgba(202, 158, 230, 0.15) !important;
+  --color-background: 229 19% 23% !important;
+  --color-text: 227 70% 87% !important;
+  --color-border: 227 15% 37% !important;
+  --color-brand: #ca9ee6 !important;
+  --color-blue-500: 222 74% 74% !important;
+  --color-blue-200: 199 55% 69% !important;
+  --color-blue-100: 189 48% 73% !important;
+  --color-red-500: 359 68% 71% !important;
+  --color-green-500: 96 44% 68% !important;
+  --color-magenta-500: 316 73% 84% !important;
+  --color-gray-100: 227 44% 80% !important;
+  --color-gray-200: 228 29% 73% !important;
+  --color-gray-300: 228 22% 66% !important;
+  --color-gray-400: 227 17% 58% !important;
+  --color-gray-500: 229 13% 52% !important;
+  --color-drop-shadow: 35 38 52 !important;
+  --x-shadow-focus-destructive: 0 0 0 2px #e78284 !important;
+  --x-modal-bg: #303446 !important;
+  --x-toast-bg: #414559 !important;
+  --tw-ring-offset-color: #303446 !important;
+  --tw-ring-color: #ca9ee6 !important;
+  --tw-shadow: 0 2px 10px rgba(35, 38, 52, 0.55) !important;
+  --tw-shadow-color: rgba(35, 38, 52, 0.55) !important;
+  --tw-shadow-alpha: 100% !important;
+  --tw-drop-shadow: none !important;
+}
+:root {
+  --xm-base: #303446;
+  --xm-mantle: #292c3c;
+  --xm-crust: #232634;
+  --xm-mid: #414559;
+  --xm-surface0: #414559;
+  --xm-surface1: #51576d;
+  --xm-surface2: #626880;
+  --xm-overlay0: #737994;
+  --xm-overlay1: #838ba7;
+  --xm-overlay2: #949cbb;
+  --xm-subtext0: #a5adce;
+  --xm-subtext1: #b5bfe2;
+  --xm-text: #c6d0f5;
+  --xm-mauve: #ca9ee6;
+  --xm-lavender: #babbf1;
+  --xm-blue: #8caaee;
+  --xm-sapphire: #85c1dc;
+  --xm-red: #e78284;
+  --xm-green: #a6d189;
+  --xm-peach: #ef9f76;
+  --xm-yellow: #e5c890;
+}
+body,
+#react-root {
+  background-color: var(--xm-mantle) !important;
+  color: var(--xm-text) !important;
+}
+html {
+  scrollbar-color: var(--xm-surface2) var(--xm-crust) !important;
+}
+main[role="main"],
+[data-testid="primaryColumn"],
+[data-testid="sidebarColumn"] {
+  background-color: var(--xm-base) !important;
+  border-color: var(--xm-surface0) !important;
+}
+header[role="banner"] {
+  background-color: var(--xm-mantle) !important;
+  border-color: var(--xm-surface0) !important;
+}
+header[role="banner"] nav a:hover,
+header[role="banner"] [role="navigation"] a:hover {
+  background-color: var(--xm-surface0) !important;
+}
+header[role="banner"] a,
+header[role="banner"] [role="navigation"] a {
+  color: var(--xm-text) !important;
+}
+form[role="search"] {
+  background-color: var(--xm-surface0) !important;
+  border-color: var(--xm-surface1) !important;
+}
+[data-testid="SearchBox_Search_Input"] {
+  color: var(--xm-text) !important;
+  caret-color: #ca9ee6 !important;
+  background-color: transparent !important;
+}
+[data-testid="SearchBox_Search_Input"]::placeholder {
+  color: var(--xm-overlay2) !important;
+}
+form[role="search"] div {
+  background-color: transparent !important;
+}
+[data-testid="tweetTextarea_0"],
+[data-testid="tweetTextarea_0"] .public-DraftEditor-content {
+  color: var(--xm-text) !important;
+  caret-color: #ca9ee6 !important;
+}
+.public-DraftEditorPlaceholder-root {
+  color: var(--xm-overlay2) !important;
+}
+[data-testid="tweetText"] {
+  color: var(--xm-text) !important;
+}
+[data-testid="tweetText"] a,
+[data-testid="tweetText"] a:visited {
+  color: var(--xm-blue) !important;
+}
+[data-testid="User-Name"],
+[data-testid="User-Name"] a {
+  color: var(--xm-text) !important;
+}
+article[data-testid="tweet"] time {
+  color: var(--xm-subtext0) !important;
+}
+[data-testid="cellInnerDiv"] {
+  border-color: var(--xm-surface0) !important;
+}
+[data-testid="cellInnerDiv"]:hover {
+  background-color: var(--xm-mid) !important;
+}
+[data-testid="sidebarColumn"] section,
+[data-testid="sidebarColumn"] [role="region"] {
+  background-color: var(--xm-mantle) !important;
+  border-color: var(--xm-surface0) !important;
+}
+[data-testid="trend"]:hover,
+[data-testid="sidebarColumn"] a[role="link"]:hover {
+  background-color: var(--xm-surface0) !important;
+}
+[data-testid="sidebarColumn"] div:not([data-testid$="-follow"]):not([data-testid$="-unfollow"]) {
+  background-color: transparent !important;
+}
+[data-testid="sidebarColumn"] a[href*="premium"] {
+  background-color: var(--xm-mauve) !important;
+  color: var(--xm-crust) !important;
+}
+[data-testid="sidebarColumn"] a[href*="premium"]:hover {
+  background-color: var(--xm-lavender) !important;
+}
+[data-testid="tweetButton"],
+[data-testid="tweetButtonInline"],
+[data-testid="SideNav_NewTweet_Button"] {
+  background-color: var(--xm-mauve) !important;
+  color: var(--xm-crust) !important;
+}
+[data-testid="tweetButton"]:hover,
+[data-testid="tweetButtonInline"]:hover,
+[data-testid="SideNav_NewTweet_Button"]:hover {
+  background-color: var(--xm-lavender) !important;
+  color: var(--xm-crust) !important;
+}
+[data-testid$="-follow"] {
+  background-color: var(--xm-mauve) !important;
+  color: var(--xm-crust) !important;
+  border-color: transparent !important;
+}
+[data-testid$="-follow"]:hover {
+  background-color: var(--xm-lavender) !important;
+}
+[data-testid$="-unfollow"] {
+  background-color: var(--xm-surface0) !important;
+  color: var(--xm-text) !important;
+  border-color: var(--xm-surface1) !important;
+}
+[data-testid$="-unfollow"]:hover {
+  background-color: var(--xm-mid) !important;
+  color: var(--xm-red) !important;
+  border-color: var(--xm-red) !important;
+}
+:root:root [role="dialog"],
+:root:root [role="alertdialog"],
+:root:root [role="menu"],
+:root:root [role="listbox"],
+:root:root [data-testid="Dropdown"],
+:root:root [data-testid="sheetDialog"],
+:root:root [class*="xds-modal"],
+:root:root [class*="xds-sheet"] {
+  background-color: var(--xm-surface0) !important;
+  color: var(--xm-text) !important;
+  border-color: var(--xm-surface1) !important;
+  box-shadow: 0 4px 18px rgba(35, 38, 52, 0.65) !important;
+}
+:root:root [role="tooltip"] {
+  background-color: var(--xm-surface1) !important;
+  color: var(--xm-text) !important;
+}
+[role="menuitem"]:hover,
+[role="option"]:hover,
+[role="menuitem"][aria-selected="true"],
+[role="option"][aria-selected="true"] {
+  background-color: rgba(198, 208, 245, 0.08) !important;
+  color: var(--xm-text) !important;
+}
+[data-testid="mask"] {
+  background-color: rgba(35, 38, 52, 0.6) !important;
+}
+[data-testid="primaryColumn"] div:has([role="tablist"]) {
+  background-color: var(--xm-base) !important;
+}
+[data-testid="primaryColumn"] [role="tablist"] {
+  background-color: transparent !important;
+}
+[data-testid="primaryColumn"] [role="tablist"] [role="tab"] {
+  color: var(--xm-subtext0) !important;
+}
+[data-testid="primaryColumn"] [role="tablist"] [role="tab"][aria-selected="true"] {
+  color: var(--xm-text) !important;
+}
+[data-testid="primaryColumn"] div:has([data-testid="tweetButtonInline"]),
+[data-testid="primaryColumn"] div:has([data-testid="tweetTextarea_0"]) {
+  background-color: var(--xm-base) !important;
+}
+[data-testid="swipeToDismiss"],
+div:has([data-testid="swipeToDismiss"]) {
+  background-color: var(--xm-crust) !important;
+}
+div:has(article[data-testid="tweet"]):has([data-testid="tweetTextarea_0"]) {
+  background-color: var(--xm-base) !important;
+  border-color: var(--xm-surface0) !important;
+}
+body:has([data-testid="swipeToDismiss"]) button:not([data-testid="tweetButton"]):not([data-testid="tweetButtonInline"]) {
+  background-color: var(--xm-surface0) !important;
+  color: var(--xm-text) !important;
+}
+[role="progressbar"] {
+  background-color: transparent !important;
+}
+[style*="background-color: rgb(0, 0, 0)"],
+[style*="background-color: rgb(21, 32, 43)"],
+[style*="background-color: rgb(25, 39, 52)"] {
+  background-color: #303446 !important;
+}
+[style*="border-color: rgb(47, 51, 54)"],
+[style*="border-color: rgb(56, 68, 88)"] {
+  border-color: #51576d !important;
+}
+[style*="color: rgb(29, 155, 240)"],
+[style*="color: rgb(26, 140, 216)"] {
+  color: #ca9ee6 !important;
+}
+[style*="background-color: rgb(29, 155, 240)"],
+[style*="background-color: rgb(26, 140, 216)"] {
+  background-color: #ca9ee6 !important;
+  color: #232634 !important;
+}
+[style*="color: rgb(239, 243, 244)"],
+[style*="color: rgb(247, 249, 249)"] {
+  color: #c6d0f5 !important;
+}
+[style*="color: rgb(113, 118, 123)"],
+[style*="color: rgb(139, 148, 158)"] {
+  color: #a5adce !important;
+}
+[style*="color: rgb(249, 24, 128)"] {
+  color: #e78284 !important;
+}
+[style*="color: rgb(0, 186, 124)"] {
+  color: #a6d189 !important;
+}
+.r-kemksi,
+.r-cl2sl0,
+.r-5zmot {
+  background-color: #303446 !important;
+}
+.r-1hdo0pc,
+.r-g2wdr4,
+.r-1bnu78o {
+  background-color: #414559 !important;
+}
+.r-1roi411 {
+  border-color: #51576d !important;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+textarea,
+[role="textbox"],
+[contenteditable]:not([contenteditable="false"]) {
+  background-color: transparent !important;
+  color: var(--xm-text) !important;
+  caret-color: #ca9ee6 !important;
+}
+input::placeholder,
+textarea::placeholder,
+[contenteditable]::placeholder {
+  color: var(--xm-subtext0) !important;
+  opacity: 1 !important;
+}
+input:focus,
+textarea:focus,
+[role="textbox"]:focus,
+[contenteditable]:focus {
+  outline: 2px solid #ca9ee6 !important;
+  outline-offset: -2px !important;
+}
+[role="button"][aria-disabled="true"],
+[disabled] {
+  color: #737994 !important;
+}
+:where(a, button, [role="button"], input, textarea, [contenteditable], [tabindex]):focus-visible {
+  outline: 2px solid #ca9ee6 !important;
+  outline-offset: 1px !important;
+}
+:focus-visible {
+  outline-color: #ca9ee6 !important;
+}
+::selection {
+  background-color: rgba(202, 158, 230, 0.35) !important;
+  color: #c6d0f5 !important;
+}
+[role="separator"],
+hr {
+  border-color: var(--xm-surface0) !important;
+  background-color: var(--xm-surface0) !important;
+}
+::-webkit-scrollbar {
+  background-color: var(--xm-crust) !important;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--xm-surface2) !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--xm-surface1) !important;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #ca9ee6 !important;
+}
+:root,
+html,
+body,
+body * {
+  --x-radius-m: 0px !important;
+}
+:root:root,
+:root:root *,
+:root:root *::before,
+:root:root *::after {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+:root:root::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-thumb,
+:root:root *::-webkit-scrollbar-corner,
+:root:root *::-webkit-slider-thumb,
+:root:root *::-webkit-slider-runnable-track,
+:root:root *::-webkit-progress-bar,
+:root:root *::-webkit-progress-value,
+:root:root *::-moz-range-thumb,
+:root:root *::-moz-range-track,
+:root:root *::-moz-progress-bar,
+:root:root *::file-selector-button {
+  border-radius: 0 !important;
+}
+code,
+pre,
+kbd,
+samp,
+pre [contenteditable],
+code [contenteditable],
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="tel"],
+input[type="number"] {
+  font-family: "Maple Mono NF CN", "Maple Mono NF", "Maple Mono CN", "Maple Mono", "Maple Mono NL", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC", "Sarasa Mono SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Malgun Gothic", monospace !important;
+}
