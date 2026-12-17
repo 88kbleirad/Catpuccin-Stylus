@@ -2,8 +2,10 @@
 
 **Status: everything below is blocked on authorization or on an artifact that does not
 exist yet. Nothing was pushed, submitted, signed or published.** The repository is on
-`phase13/firefox-native-poc` at `1fe009a` plus the Phase 23 commits; no remote branch, pull
-request, submission, tag or release exists.
+`phase13/firefox-native-poc` at `450263e949` (`main` at `76ff20f` as the base, 18 commits
+ahead); no remote branch, pull request, submission, tag or release exists. That SHA is what
+a push should carry, and what remote CI has to be reported against — a later commit
+invalidates the CI evidence and must be tested again.
 
 This document is the procedure that runs the moment each authorization arrives, with the
 commands as written in the repository's own gates, so the operator does not have to
@@ -21,7 +23,9 @@ What will run on a pull request, from `.github/workflows/`:
 `Regression` and `Upstream` are scheduled workflows and do not run for a pull request;
 `Release` is manual dispatch only and must **not** be run — it publishes.
 
-Commands, in order, after the operator authorizes a push:
+Commands, in order, after the operator authorizes a push (the branch name is only a
+recommendation; [the pull-request preparation](../phase-21/pull-request.md) records the
+range, the title and the body to use):
 
 ```sh
 branch=release/native-0.2.0-declaration

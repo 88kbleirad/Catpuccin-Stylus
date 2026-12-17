@@ -2,19 +2,27 @@
 
 Prepared, not opened. Nothing was pushed, no branch was created, and no pull request
 exists. The compliance decision this document waited for was implemented in Phase 22
-(option C, [decision 0008](../../decisions/0008-protocol-minimization.md)); the branch below
-is ready to publish as soon as remote CI is allowed to run, and it now carries the Phase 22
-commits as well as the range named here.
+(option C, [decision 0008](../../decisions/0008-protocol-minimization.md)) and audited
+against the current published rules in Phase 23
+([audit](../phase-23/compliance.md)); the branch below is ready to publish as soon as remote
+CI is allowed to run, and it now carries the Phase 22 and Phase 23 commits as well as the
+range named here. Nothing about pushing, opening or merging this pull request has changed:
+it still needs the operator's explicit authorization.
 
 ## Branch
 
 | Item | Value |
 | --- | --- |
-| Current branch | `phase13/firefox-native-poc` at `700e4261a8` |
+| Current branch | `phase13/firefox-native-poc` at `450263e949` (Phase 23) |
 | Base | `main` at `76ff20f` (`origin/main`) |
-| Commits ahead of base | 14 |
-| Diff | 257 files, +91,909 / −514 |
+| Commits ahead of base | 18 |
+| Diff | 305 files, +100,015 / −515 |
 | Recommended release branch | `release/native-0.2.0` created at the current HEAD and pushed to `origin`; the existing `phase13/…` name predates the release candidate and would read as scratch work in review |
+
+The SHA to push, and the SHA remote CI must be reported against, is the HEAD above. Any
+later commit invalidates the CI evidence and has to be tested again: the gates in
+[the Phase 23 plan](../phase-23/plan.md) §1 name what to record (commit SHA, PR URL, both
+workflow run URLs and their conclusions).
 
 The branch name is a recommendation only: the commit range is what matters. Creating and
 pushing a branch, opening the pull request and enabling the release workflows are all
@@ -23,7 +31,7 @@ unauthorized actions that this phase stops short of.
 ## Commands, ready and deliberately not run
 
 ```sh
-git switch -c release/native-0.2.0 700e4261a8
+git switch -c release/native-0.2.0 450263e949
 git push -u origin release/native-0.2.0
 gh pr create --base main --head release/native-0.2.0 \
   --title "feat(native): ship the Catppuccin Stylus native Linux channel 0.2.0" \
