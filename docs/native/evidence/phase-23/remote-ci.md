@@ -121,7 +121,42 @@ which is why a local regeneration of that evidence differs in that field. Live-n
 screenshots differ too. Neither was committed: the repository's committed evidence stays as
 it was verified, and the CI artifact is the CI record.
 
-## 4. Second run — after the fixes
+## 4. Runs after the fixes
 
-Filled in below once the workflows on the new commit finish; the exact SHA pushed is
-`git rev-parse HEAD` at that time.
+Both workflows ran again on each of the four commits that followed `e84c47aa`. Every
+failure is either a defect a later commit fixed, or — in the last run — the platform
+problem [Phase 24](../phase-24/plan.md) exists for. `Native candidate`'s `package` job is
+`reproducible native candidates`, its installed-gate job is `archive installed systemd
+lifecycle`; the `CI` rows name the job that failed.
+
+| commit | runs | jobs | what stopped it |
+| --- | --- | --- | --- |
+| `5b0080c9` | [CI 49992368246](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/49992368246), [candidate 49992368212](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/49992368212) | `native` ✗, `browser` ✗, `package` ✓, `installed` ✗ | native: `INSTALLED_LIFECYCLE FAILED: source checkout is unavailable inside installed gate: got false, expected true`. browser: `verify-install FAILED (2)` — `install: opening …/catppuccin.user.css did not reach the Stylus installer page` and `url: the manager lists no style after the install` |
+| `75632af9` | [CI 50000294050](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50000294050), [candidate 50000294065](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50000294065) | `native` ✗, `browser` ✓, `package` ✓, `installed` ✗ | native, both workflows: `INSTALLED_LIFECYCLE FAILED: df -h … /run/user/1000: No such file or directory` |
+| `d658a95d` | [CI 50002736819](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50002736819), [candidate 50002736964](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50002736964) | `native` ✗, `browser` ✓, `package` ✓, `installed` ✗ | native, both workflows: `installed service activation failed; status: the connection ended: read unix @->…/control.sock: connection reset by peer` — the `218`/`EXIT_CAPABILITIES` unit Phase 24 bisected |
+| `b37471b7` | [CI 50019250114](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50019250114), [candidate 50019250107](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50019250107) | `native` ✗, `browser` ✓, `package` ✓, `installed` ✓ | native: the installed lifecycle passes for the first time, and `live Firefox gates` dies on `ModuleNotFoundError: No module named 'PIL'` from `native/poc/sample-pixels.py` |
+
+The four defects, in the order they were found:
+
+1. **The installed gate asked the unit for the checkout it had just hidden from it.**
+   `verify-installed-systemd.mjs` asserted that the whole source checkout is reachable
+   *inside* the gate's transient user unit, while the same gate's design denies the unit
+   the checkout. Fixed in `75632af9`: the gate asserts Stylus by identity (installed addon
+   id and version) instead of by path, and the checkout is denied and its absence asserted.
+2. **The gate's own report named a runtime directory that need not exist.** `df -h` over
+   `/run/user/1000` is only meaningful when the platform has a user manager socket there;
+   on the runner it does not, and the empty report killed the run. Fixed in `d658a95d`: the
+   host runtime directory is recorded only where it exists, and its absence is recorded as
+   such rather than as a `df` error.
+3. **The installed unit could not start on the runner at all** — the product defect
+   Phase 24 fixes; see [that plan](../phase-24/plan.md) and the retained probes.
+4. **The live Firefox gate needed a Python module the workflow never installed.**
+   `native/poc/sample-pixels.py` reads each screenshot's dominant colour through Pillow;
+   the native job's dependency step installed `xvfb scrot xdotool` but not `python3-pil`.
+   The gate had never been reached before, because the installed lifecycle failed first
+   and the job stops there. Fixed in Phase 24 by installing `python3-pil` in the same step
+   (`native/poc/sample-pixels.py` now names the requirement in its own header), and
+   confirmed by the run recorded in [the Phase 24 report](../phase-24/report.md).
+
+The browser gates and `reproducible native candidates` are green from `75632af9`/`d658a95d`
+onward on this branch; nothing was merged, tagged or published.

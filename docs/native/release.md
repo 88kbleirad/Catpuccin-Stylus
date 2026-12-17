@@ -198,8 +198,13 @@ catpuccin-stylus paths
 
 A service activation failure with `Result=resources` or namespace failure requires the
 user manager's journal and storage/runtime diagnostics; it does not justify relaxing
-unit hardening or changing host cgroup permissions. An unavailable profile, font or
-restricted web page should not be described as verified coverage.
+unit hardening or changing host cgroup permissions. What the *installer* does instead is
+measure the platform before it writes the unit: `install` starts one probe unit, records
+which half of the sandbox the manager actually applied (`Result.sandbox`, `doctor`'s
+`sandbox` line, [security.md](security.md) §4) and writes no directive the manager cannot
+enforce — Phase 24, after remote CI found the unit dying with `ExecMainStatus=218` on
+Ubuntu 26.04. An unavailable profile, font or restricted web page should not be described
+as verified coverage.
 
 ## Website scope, policy and permissions
 

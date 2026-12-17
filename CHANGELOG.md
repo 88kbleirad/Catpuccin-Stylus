@@ -54,6 +54,23 @@ unverified surface here — named as unmeasured in its `statusNote`.
 
 ### Changed
 
+- **The installed unit's sandbox is measured on the platform that will run it** (Phase 24):
+  `catpuccin-stylus install` starts one transient probe unit carrying the shipped
+  file-system directives and writes them into the service unit only when the manager
+  actually applied both mounts — observed in the probe unit's own `/proc/self/mountinfo`
+  (a private `/tmp` is its own mount, `ProtectSystem=strict` remounts `/` read-only), not
+  inferred from the manager's exit status, which reports success for a unit it leaves
+  unconfined. On a platform whose user manager cannot apply them, the unit is written
+  without that marked block, and the measured set plus the reason appear in the install
+  report, in `install.json` and in `doctor`'s `sandbox` line. `CapabilityBoundingSet=` and
+  `AmbientCapabilities=` are gone: a user service already starts with an empty `CapEff`, and
+  the capability drop is fatal (`218`, `EXIT_CAPABILITIES`) where unprivileged user
+  namespaces are restricted, as Ubuntu 26.04 ships them. The installed gate now probes the
+  platform's own user manager beside the delegated one it runs in and asserts the unit it
+  installed against the manager that will run it, so a directive the platform refused
+  cannot survive in a shipped unit. See [security.md §4](docs/native/security.md) and
+  [the Phase 24 evidence](docs/native/evidence/phase-24/report.md).
+
 - Native policy reloads now reach open Firefox tabs even when the selected theme's
   revision is unchanged. The installed runtime gate requires real production systemd
   socket activation, with a disposable delegated manager and private session bus;

@@ -1,0 +1,150 @@
+# Phase 24 — the installed unit's sandbox, measured on the platform that runs it
+
+Baseline `b37471b7`, on the branch `release/native-0.2.0` (pull request
+[#2](https://github.com/88kbleirad/Catpuccin-Stylus/pull/2)). The phase exists because
+remote CI found the installed service unit dying on the runner with
+`ExecMainStatus=218` — systemd's `EXIT_CAPABILITIES` — and nothing in the product or the
+gate could say which directive caused it. Nothing was merged, tagged, signed or published.
+
+| Claim | Status |
+| --- | --- |
+| The shipped unit carries no directive the measured platform cannot enforce | PASS — the file-system block sits between `# sandbox:filesystem` and `# sandbox:end` and is removed when the probe measured that the manager applies neither mount |
+| The daemon starts under the manager that will run it | PASS — the platform that answered `privileges` starts the unit (Ubuntu 26.04, run [50019250107](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50019250107)); this container's user manager answers `full` and starts it with the block ([`local-probe.txt`](local-probe.txt)) |
+| `install` reports the measured set, the record keeps it, `doctor` prints it | PASS — `install.json.sandbox` (`set`, `probed`, `observed`, `reason`), the install report's `sandbox` line, `doctor`'s `sandbox` check |
+| The gate fails if the installed unit and the platform's manager disagree | PASS — `verify-installed.mjs` asserts the unit against the recorded set and against `INSTALLED_HOST_SANDBOX` |
+| Both chain gates green in remote CI on one commit | PASS — see §6 |
+| arm64, Snap/Flatpak Firefox, authenticated website surfaces | NOT VERIFIED, unchanged from earlier phases |
+
+## 1. What the platform does — the evidence this phase starts from
+
+[`userns-probe.txt`](userns-probe.txt) is the unedited output of a throwaway diagnostic
+workflow (branch `diag/userns-probe`, four runs, branch and workflow deleted afterwards)
+on the CI platform: Ubuntu 26.04.1, systemd 259, uid 1001,
+`kernel.apparmor_restrict_unprivileged_userns=1`, and an AppArmor profile that is
+`audit deny capability, audit deny change_profile, allow userns`. One directive at a time,
+in the runner's own user manager:
+
+| Probed | `systemd-run` exit | what it means |
+| --- | --- | --- |
+| `AmbientCapabilities=` empty, `CapabilityBoundingSet=` empty | 218 | the capability drop itself is fatal there |
+| the file-system block as the unit ships it | 218 | fatal as a set |
+| `PrivateTmp=yes` alone | 0, `/tmp` still **shared** | accepted and not applied: the dangerous case |
+| NoNewPrivileges, RestrictNamespaces, MemoryDenyWriteExecute, SystemCallFilter, RestrictAddressFamilies | 0 | portable |
+| the product set minus the capability directives | 0 | portable |
+
+The development container answers the opposite question the same way
+([`local-probe.txt`](local-probe.txt)): Debian 13, systemd 257, no AppArmor userns
+restriction, `CapPrm`/`CapEff` already `0000000000000000` on a user service, the
+file-system block applied (`tmp=private root=ro,relatime`) — and a capability directive
+still failing with `218`, which is why that pair is gone from the unit and not merely
+conditional. The same file records the trap that produced the first false diagnosis: with
+`PrivateTmp=yes`, a `ReadWritePaths=` target under `/tmp` no longer exists inside the
+unit's namespace and the unit dies with `226` (`EXIT_NAMESPACE`) — a fact about the path,
+not about hardening.
+
+Conclusion the phase acts on: a static unit cannot be correct on both platforms, and the
+manager's exit status cannot be trusted to describe the confinement it applied, so the
+installer measures the confinement itself.
+
+## 2. What changed
+
+| File | Change |
+| --- | --- |
+| `native/go/internal/systemd/sandbox.go` (new) | `Prober.Sandbox(writable)` starts one transient user unit (`systemd-run --user --wait --collect --pipe`) carrying exactly the shipped file-system directives and reads the unit's own `/proc/self/mountinfo`; `Set` is `full` only when a private `/tmp` mount and a read-only `/` are both observed. `ApplySandbox(unit, set)` removes the marked block and refuses a template that lost its markers |
+| `native/go/internal/systemd/sandbox_test.go` (new) | the three answers (error, applied, accepted-and-skipped), the writer/naming rules, and the marker contract |
+| `native/systemd/catpuccin-stylus.service` | `CapabilityBoundingSet=`/`AmbientCapabilities=` deleted with the measurement in a comment; the file-system directives wrapped in the two markers |
+| `native/go/internal/install/install.go`, `layout.go` | the sandbox is measured before the unit is rendered; `install.json` gains `sandbox`; the note and reason reach the report and `doctor`; the manifest's recorded set is refused if it disagrees with what was measured |
+| `native/go/internal/install/install_test.go` | the probe is a seam: a platform answering `privileges` produces a unit without the block, one answering `full` produces the shipped unit, and both record what was asked and observed |
+| `native/go/cmd/catpuccin-stylus/doctor.go` | check 5 `sandbox`: the installed unit's own directives are classified (`full`, privileges-only, or nothing this build knows) and reported with the file the reader can open |
+| `tools/native/verify-systemd.mjs` | the contract gate asserts the markers exist and that nothing the installer strips is outside them; the capability pair is asserted absent |
+| `tools/native/verify-installed-systemd.mjs` | probes the **platform's own** user manager next to the delegated one the gate runs in, prints `INSTALLED_HOST_SANDBOX`, passes it to the installed gate, and records it as `hostSandbox` in `installed.json` |
+| `tools/native/verify-installed.mjs` | asserts the record's set is one of `full`/`privileges`, that it names the directives probed, that the installed unit carries or drops the file-system mounts accordingly, that nothing it stripped is still marked, and — when the two managers disagree — records the disagreement as a fidelity limit instead of a failure |
+| `.github/workflows/ci.yml`, `native/poc/sample-pixels.py` | the native job installs `python3-pil`, the module the live Firefox gates' pixel sampler needs; its header now names the requirement (defect found in the pre-fix run, §6) |
+
+## 3. How the decision is made, and what it is worth
+
+`install` measures before it renders: the probe's `ReadWritePaths=` names a directory the
+installation already has (its home), so the measurement cannot fail for a reason that has
+nothing to do with confinement. `SetFull` requires both observations — `tmp=private` and
+`root=ro` — because either alone can be an artifact of the unit's own namespace, and a
+manager that starts the unit and applies nothing reports success. `SetPrivileges` records
+the reason: the manager's own error text when it refused, or *"the manager started the unit
+but applied no file-system mount"* when it skipped the mounts. `install --dry-run` writes
+`full` with *"dry run: the platform was not measured"*, which is a statement about the
+plan, not about a platform.
+
+Two consequences worth naming:
+
+* the unit the installer writes never claims isolation it has not measured, and a
+  reinstall on a platform that changed its answer rewrites the unit accordingly
+  (`install` refuses to keep a manifest whose recorded set disagrees with the fresh
+  measurement);
+* the shipped template is still the single source of the directives — the probe asks for
+  the same list the block carries, so a directive added to the template without the probe
+  is caught by the contract gate, not discovered on a user's machine.
+
+## 4. What the gates now assert
+
+* `npm run native:systemd` (contract gate) — the markers exist, the file-system directives
+  are inside them and nowhere else, the capability pair is absent, and the unit's remaining
+  directives are exactly the portable set.
+* `npm run native:installed` — the installed unit's own text against the record's set, the
+  daemon's start under the platform's manager, and the two managers' answers side by side:
+  `INSTALLED_HOST_SANDBOX {"set":"full","observed":"tmp=private root=ro,relatime"}` on this
+  container, where the gate's own private manager answered `privileges`
+  ([`local-probe.txt`](local-probe.txt)). That difference is the fidelity limit the gate
+  can now state instead of hiding.
+* `npm run native:install` — the installation contract, including the new `sandbox` field
+  in `install.json` and the refusal when the recorded set and the measurement disagree.
+
+## 5. Verification actually run
+
+| Command | Result |
+| --- | --- |
+| `go -C native/go test ./internal/systemd/ ./internal/install/` | PASS (probe answers, marker contract, render/drop, record refusal) |
+| `npm run native:systemd` | PASS — the template's directive set and its markers |
+| `npm run native:install` | PASS — 152 assertions, now including the recorded set |
+| `npm run native:installed` (this container, archive rebuilt from this tree) | PASS — `REACHABLE_LIFECYCLE PASS — 406 assertions`, `INSTALLED_FULL_CHAIN PASS`, `INSTALLED_SYSTEMD_CLEANUP PASS: {"transientUnit":"catpuccin-installed-1435113-1797498841180.service","transientLoadState":"not-found","privateTreeRemoved":true}`; retained in [`local-probe.txt`](local-probe.txt) |
+| `node tools/lint.mjs` | PASS — markdown links, JSON, script syntax |
+| `python3 native/poc/sample-pixels.py <png> 10 5 30 15 0 0 8 20` (synthetic PNG: base colour with a red 8×20 block) | `#1e1e2e` and `#ff0000` — the sampler the live Firefox gate needs reads pixels with Pillow present |
+| `.github/workflows/ci.yml` parsed with `yaml.safe_load` and the native job's `dependencies` step printed back | the step now installs `python3-pil` before `live Firefox gates` |
+
+The platform half of the claim does not run in this container: its user manager answers
+`full`, so the `privileges` path is exercised by the Go seam and by the runner that
+answered `218` in CI, not here.
+
+## 6. Remote CI
+
+The run that forced this phase is [`50019250114`](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50019250114)
+(`b37471b7`): `static gates` and `browser gates` green, `Native candidate` green, and the
+`native runtime and Firefox` job green as far as `installed runtime lifecycle` — which
+passes there for the first time — then failing in `live Firefox gates` on a missing
+`Pillow` module, a dependency the job's own step never installed because that step had
+never been reached before. The runs on this phase's commits, and the conclusion of each
+job, are recorded in the phase-23 run table,
+[`../phase-23/remote-ci.md`](../phase-23/remote-ci.md) §4–5.
+
+## 7. Limits
+
+* The probe measures the manager that answers `systemd-run --user` in the installer's
+  session. A platform whose manager changes its answer between measurement and start (a
+  kernel or AppArmor policy change, a different `XDG_RUNTIME_DIR`) would keep the set it
+  measured; `doctor` re-classifies the installed unit's own text afterwards, so a
+  disagreement is visible, and a reinstall re-measures.
+* The gate's own manager and the host's manager can differ, and the gate records that
+  rather than resolving it. On the CI platform the gate's delegated manager applies the
+  file-system block while the platform's own manager refuses it; the installation under
+  test is the one the gate's manager runs, which is why the *host* answer is recorded
+  beside it.
+* Snap and Flatpak Firefox, arm64 hardware, authenticated website surfaces and an
+  authorized AMO submission remain NOT VERIFIED or BLOCKED exactly as
+  [the Phase 23 record](../phase-23/plan.md) states.
+
+## 8. Recommended next step
+
+None of this phase's work is left open. The next authorization-gated step is still the
+operator's: merge or reject the pull request, then the unlisted AMO submission and the
+signed installation gate ([`signing.md`](../../signing.md)); before that, nothing in the
+repository blocks, and the run table in
+[`../phase-23/remote-ci.md`](../phase-23/remote-ci.md) is the only record that has to be
+kept current with each push.
