@@ -67,8 +67,25 @@ const hostSandbox = (() => {
   ], { encoding: "utf8" });
   const observed = (probe.stdout ?? "").trim();
   if (probe.status === 0 && observed.includes("tmp=private") && observed.includes("root=ro"))
-    return { set: "full", observed, reason: "" };
-  return { set: "privileges", observed, reason: ((probe.stderr ?? "").trim().split("\n").pop() ?? "").slice(0, 200) || `no file-system mount applied (exit ${probe.status})` };
+    return { set: "full", observed, exit: probe.status, reason: "" };
+  // systemd-run prints the unit's result and, after it, a resource report whose last line
+  // is `Memory peak: …`. The informative line names the service's exit status
+  // (`… status=226/NAMESPACE`), so it is preferred over the report; a manager that refuses
+  // before starting the process leaves no stdout at all, which is why the reason says what
+  // was seen instead of claiming a sandbox was applied.
+  const message = (probe.stderr ?? "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const statusLine = message.find((line) => /status=\d+\/[A-Z]+/.test(line)) ?? message.at(-1) ?? "";
+  return {
+    set: "privileges",
+    observed,
+    exit: probe.status,
+    reason: observed
+      ? `the manager started the unit but applied no file-system mount (exit ${probe.status})`
+      : statusLine.slice(0, 200) || `the probe unit produced no observation and no message from systemd-run (exit ${probe.status})`,
+  };
 })();
 console.log(`INSTALLED_HOST_SANDBOX ${JSON.stringify(hostSandbox)}`);
 const unit = `catpuccin-installed-${process.pid}-${Date.now()}.service`;

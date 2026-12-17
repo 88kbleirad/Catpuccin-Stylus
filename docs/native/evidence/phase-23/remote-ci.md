@@ -160,3 +160,31 @@ The four defects, in the order they were found:
 
 The browser gates and `reproducible native candidates` are green from `75632af9`/`d658a95d`
 onward on this branch; nothing was merged, tagged or published.
+
+## 5. Phase 24 runs
+
+Phase 24's own commit (`fix(native): install the Pillow …`, `100fd41c`, pushed together with
+the record commit `989520b9`) ran both workflows on `989520b9`:
+
+| Workflow | Run | Jobs | Evidence lines |
+| --- | --- | --- | --- |
+| CI | [50026257473](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50026257473) | `static gates` ✓, `native runtime and Firefox` ✓, `browser gates` ✓ | `verify-install OK — 152 assertion(s)`, `PRIVATE_MANAGER PASS: new systemd --user with a gate-owned runtime and bus`, `REACHABLE_LIFECYCLE PASS — 406 assertions`, `INSTALLED_FULL_CHAIN PASS`, `INSTALLED_SYSTEMD_CLEANUP PASS`, `theme gate OK — 15 painted surface(s) match src/lib/palette.less`, `chrome gate OK — 125 assertions` |
+| Native candidate | [50026257414](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50026257414) | `reproducible native candidates` ✓, `archive installed systemd lifecycle` ✓ | `INSTALLED_HOST_SANDBOX {"set":"privileges","observed":"","reason":"                   Memory peak: 2.2M (swap: 0B)"}`, `INSTALLED_FULL_CHAIN PASS` |
+
+That is the first commit on which every job of both workflows is green. Two facts worth
+keeping from it:
+
+* the unit starts on the platform that answers `privileges` — the installed lifecycle
+  reported 406 assertions and a full chain PASS with an archive built from that commit;
+* the host sandbox line names the *right* answer on the runner — the platform's own user
+  manager cannot apply the file-system block there, while this container's can
+  ([`../phase-24/local-probe.txt`](../phase-24/local-probe.txt)) — but its `reason` field
+  was systemd-run's own resource report (`Memory peak: …`) instead of what happened: the
+  probe unit's observation came back empty because the manager never started its process.
+  A reproduction of that path (`systemd-run --user --wait --collect --pipe
+  --property=PrivateTmp=yes --property=ReadWritePaths=/nope /bin/sh -c …` → exit 226, empty
+  stdout, the resource report last on stderr) shows the informative line is the one
+  systemd-run prints before the report: `Main processes terminated with: code=exited,
+  status=226/NAMESPACE`. The commit that carries this row reads the `status=…` line out of
+  systemd-run's output and records the probe's exit status beside it, so the reason names
+  the manager's own answer instead of the report's tail.

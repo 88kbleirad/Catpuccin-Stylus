@@ -12,7 +12,7 @@ gate could say which directive caused it. Nothing was merged, tagged, signed or 
 | The daemon starts under the manager that will run it | PASS — the platform that answered `privileges` starts the unit (Ubuntu 26.04, run [50019250107](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50019250107)); this container's user manager answers `full` and starts it with the block ([`local-probe.txt`](local-probe.txt)) |
 | `install` reports the measured set, the record keeps it, `doctor` prints it | PASS — `install.json.sandbox` (`set`, `probed`, `observed`, `reason`), the install report's `sandbox` line, `doctor`'s `sandbox` check |
 | The gate fails if the installed unit and the platform's manager disagree | PASS — `verify-installed.mjs` asserts the unit against the recorded set and against `INSTALLED_HOST_SANDBOX` |
-| Both chain gates green in remote CI on one commit | PASS — see §6 |
+| Both chain gates green in remote CI on one commit | PASS — on `989520b9`: CI run [50026257473](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50026257473) (`static gates`, `native runtime and Firefox`, `browser gates`) and Native candidate run [50026257414](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50026257414) (packaging and the installed lifecycle), every job green — see §6 |
 | arm64, Snap/Flatpak Firefox, authenticated website surfaces | NOT VERIFIED, unchanged from earlier phases |
 
 ## 1. What the platform does — the evidence this phase starts from
@@ -57,7 +57,7 @@ installer measures the confinement itself.
 | `native/go/internal/install/install_test.go` | the probe is a seam: a platform answering `privileges` produces a unit without the block, one answering `full` produces the shipped unit, and both record what was asked and observed |
 | `native/go/cmd/catpuccin-stylus/doctor.go` | check 5 `sandbox`: the installed unit's own directives are classified (`full`, privileges-only, or nothing this build knows) and reported with the file the reader can open |
 | `tools/native/verify-systemd.mjs` | the contract gate asserts the markers exist and that nothing the installer strips is outside them; the capability pair is asserted absent |
-| `tools/native/verify-installed-systemd.mjs` | probes the **platform's own** user manager next to the delegated one the gate runs in, prints `INSTALLED_HOST_SANDBOX`, passes it to the installed gate, and records it as `hostSandbox` in `installed.json` |
+| `tools/native/verify-installed-systemd.mjs` | probes the **platform's own** user manager next to the delegated one the gate runs in, prints `INSTALLED_HOST_SANDBOX`, passes it to the installed gate, and records it as `hostSandbox` in `installed.json` — with the probe's exit status, and with the manager's own `status=…` line as the reason instead of the tail of systemd-run's resource report (§6) |
 | `tools/native/verify-installed.mjs` | asserts the record's set is one of `full`/`privileges`, that it names the directives probed, that the installed unit carries or drops the file-system mounts accordingly, that nothing it stripped is still marked, and — when the two managers disagree — records the disagreement as a fidelity limit instead of a failure |
 | `.github/workflows/ci.yml`, `native/poc/sample-pixels.py` | the native job installs `python3-pil`, the module the live Firefox gates' pixel sampler needs; its header now names the requirement (defect found in the pre-fix run, §6) |
 
@@ -108,6 +108,8 @@ Two consequences worth naming:
 | `node tools/lint.mjs` | PASS — markdown links, JSON, script syntax |
 | `python3 native/poc/sample-pixels.py <png> 10 5 30 15 0 0 8 20` (synthetic PNG: base colour with a red 8×20 block) | `#1e1e2e` and `#ff0000` — the sampler the live Firefox gate needs reads pixels with Pillow present |
 | `.github/workflows/ci.yml` parsed with `yaml.safe_load` and the native job's `dependencies` step printed back | the step now installs `python3-pil` before `live Firefox gates` |
+| `systemd-run --user --wait --collect --pipe --property=PrivateTmp=yes --property=ReadWritePaths=/nonexistent-xyz-1 /bin/sh -c 'echo hi'` (the host probe's own shape, against a path that cannot exist) | exit `226`, empty stdout, stderr ending in `Memory peak: 2M (swap: 0B)` — the input the corrected reason is read from; the parse over that output, and over the same output indented as the CI job wraps it, returns `Main processes terminated with: code=exited, status=226/NAMESPACE` |
+| `FIREFOX=<firefox> CATP_RELEASE_ARCHIVE=release/native/catpuccin-stylus-native-0.2.0-linux-amd64.tar.gz node tools/native/verify-installed-systemd.mjs` (the launcher the release gate wraps) | PASS — `INSTALLED_HOST_SANDBOX {"set":"full","observed":"tmp=private root=ro,relatime","exit":0,"reason":""}`, `PRIVATE_MANAGER PASS`, `REAL_EXTENSION PASS`, `REACHABLE_LIFECYCLE PASS — 406 assertions`, `INSTALLED_FULL_CHAIN PASS`, `INSTALLED_SYSTEMD_CLEANUP PASS` |
 
 The platform half of the claim does not run in this container: its user manager answers
 `full`, so the `privileges` path is exercised by the Go seam and by the runner that
@@ -120,9 +122,30 @@ The run that forced this phase is [`50019250114`](https://github.com/88kbleirad/
 `native runtime and Firefox` job green as far as `installed runtime lifecycle` — which
 passes there for the first time — then failing in `live Firefox gates` on a missing
 `Pillow` module, a dependency the job's own step never installed because that step had
-never been reached before. The runs on this phase's commits, and the conclusion of each
-job, are recorded in the phase-23 run table,
-[`../phase-23/remote-ci.md`](../phase-23/remote-ci.md) §4–5.
+never been reached before.
+
+On `989520b9`, which is that fix plus these records, every job of both workflows is green
+for the first time:
+
+| Workflow | Run | Jobs | what it printed |
+| --- | --- | --- | --- |
+| CI | [`50026257473`](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50026257473) | `static gates` ✓, `native runtime and Firefox` ✓, `browser gates` ✓ | `verify-install OK — 152 assertion(s)`, `PRIVATE_MANAGER PASS: new systemd --user with a gate-owned runtime and bus`, `REACHABLE_LIFECYCLE PASS — 406 assertions`, `INSTALLED_FULL_CHAIN PASS`, `INSTALLED_SYSTEMD_CLEANUP PASS`, `theme gate OK — 15 painted surface(s) match src/lib/palette.less`, `chrome gate OK — 125 assertions` |
+| Native candidate | [`50026257414`](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50026257414) | `reproducible native candidates` ✓, `archive installed systemd lifecycle` ✓ | `INSTALLED_HOST_SANDBOX {"set":"privileges","observed":"","reason":"                   Memory peak: 2.2M (swap: 0B)"}`, `INSTALLED_FULL_CHAIN PASS` |
+
+Two readings of that run:
+
+* the unit **starts** on the platform whose user manager answers `privileges`: the
+  installed lifecycle reported 406 assertions and `INSTALLED_FULL_CHAIN PASS` on an archive
+  built from that commit — the `218` (`EXIT_CAPABILITIES`) and `226` (`EXIT_NAMESPACE`)
+  family of startup failures is gone, not worked around;
+* the host sandbox line answers `privileges` there while this container's manager answers
+  `full` ([`local-probe.txt`](local-probe.txt)) — the difference the gate now states
+  instead of hiding. Its `reason` field was systemd-run's resource report
+  (`Memory peak: …`), which names nothing; the reproduction in §5 shows the informative
+  line is systemd-run's own `Main processes terminated with: code=exited,
+  status=226/NAMESPACE`, and the launcher now records that line plus the probe's exit
+  status. The full run table, per commit, is
+  [`../phase-23/remote-ci.md`](../phase-23/remote-ci.md) §4–5.
 
 ## 7. Limits
 
