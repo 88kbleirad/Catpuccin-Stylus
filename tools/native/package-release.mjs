@@ -6,6 +6,7 @@ import { dirname, join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
+import { comparePayload } from "./lib/payload.mjs";
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 export const RELEASE = JSON.parse(readFileSync(join(ROOT, "native/release/config.json"), "utf8"));
@@ -49,7 +50,11 @@ export function signedArtifact(path, evidencePath, candidate) {
   if (evidence.gate !== "installed" || evidence.signedIntegration !== "PASS") throw new Error("signed evidence is not a passing installed-gate run");
   const run = evidence.extension ?? {};
   if (run.signedState !== 2) throw new Error("signed evidence reports no verified Mozilla signature (AddonManager.SIGNEDSTATE_SIGNED is 2)");
-  if (run.isTemporary !== false) throw new Error("signed evidence reports a temporary installation");
+  // Firefox 128/162 no longer expose isTemporary on the AddonManager wrapper; the installed
+  // gate then proves permanence by the extension surviving a browser restart, which a
+  // temporary install never does.
+  const permanent = run.isTemporary === false || (run.isTemporary == null && typeof run.restartPersistence === "string" && run.restartPersistence.length > 0);
+  if (!permanent) throw new Error("signed evidence does not prove a permanent installation (no isTemporary=false and no restart persistence)");
   if (run.payloadMatchesCandidate !== true) throw new Error("signed evidence does not confirm the payload matches the reproducible candidate");
   if (run.sha256 !== sha256(body)) throw new Error("signed evidence was produced for a different artifact");
   const tree = mkdtempSync(join(tmpdir(), "catpuccin-signed-"));
@@ -59,9 +64,11 @@ export function signedArtifact(path, evidencePath, candidate) {
     command("unzip", ["-q", "-o", candidate, "-d", candidateTree], { encoding: null });
     const block = ["META-INF/mozilla.rsa", "META-INF/cose.sig"].find((name) => existsSync(join(tree, name)));
     if (!block) throw new Error("the supplied XPI carries no Mozilla signature block");
-    const difference = spawnSync("diff", ["-r", "-x", "META-INF", candidateTree, tree], { encoding: "utf8" });
-    if (difference.status !== 0) throw new Error(`the signed payload differs from the reproducible candidate:\n${difference.stdout ?? ""}`);
-    return { block, body, manifest: JSON.parse(command("unzip", ["-p", path, "manifest.json"], { encoding: "utf8" })) };
+    // AMO re-serializes manifest.json while signing; compare the manifest canonically and
+    // every other payload file byte-for-byte (see lib/payload.mjs).
+    const comparison = comparePayload(candidateTree, tree);
+    if (!comparison.ok) throw new Error(`the signed payload differs from the reproducible candidate:\n${comparison.problems.join("\n")}`);
+    return { block, body, manifest: JSON.parse(command("unzip", ["-p", path, "manifest.json"], { encoding: "utf8" })), manifestSerialization: comparison.manifest };
   } finally {
     rmSync(tree, { recursive: true, force: true });
     rmSync(candidateTree, { recursive: true, force: true });
@@ -145,7 +152,7 @@ export function packageRelease({ out = join(ROOT, "release/native"), extension, 
       artifacts.push({ name: XPI, size: body.length, sha256: sha256(body), signed: false, extensionId: RELEASE.extensionId });
     }
     if (signed) {
-      artifacts.push({ name: signedName, size: signed.body.length, sha256: sha256(signed.body), signed: true, signedState: 2, signatureBlock: signed.block, evidence: resolve(signedEvidence), extensionId: RELEASE.extensionId, reproducibleCandidate: { name: XPI, sha256: sha256(readFileSync(join(out, XPI))) } });
+      artifacts.push({ name: signedName, size: signed.body.length, sha256: sha256(signed.body), signed: true, signedState: 2, signatureBlock: signed.block, manifestSerialization: signed.manifestSerialization, evidence: resolve(signedEvidence), extensionId: RELEASE.extensionId, reproducibleCandidate: { name: XPI, sha256: sha256(readFileSync(join(out, XPI))) } });
     }
     const metadata = { schema: 1, application: "Catpuccin-Stylus Native", version: RELEASE.version, protocol: RELEASE.protocol, extensionId: RELEASE.extensionId, complete: !nativeOnly, goToolchain: RELEASE.goToolchain, cgoEnabled: false, trimpath: true, buildVcs: false, buildTags: RELEASE.buildTags, archiveTimestamp: 0, artifacts };
     const metadataBytes = Buffer.from(`${JSON.stringify(metadata, null, 2)}\n`);

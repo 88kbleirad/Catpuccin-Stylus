@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { comparePayload } from "./lib/payload.mjs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { gunzipSync } from "node:zlib";
@@ -69,7 +70,12 @@ export function verifyRelease(directory) {
   assert.equal(metadata.cgoEnabled, false);
   assert.equal(metadata.trimpath, true);
   assert.equal(metadata.buildVcs, false);
-  const expectedNames = [...RELEASE.architectures.map((arch) => `${STEM}-linux-${arch}.tar.gz`), XPI];
+  const signedName = `${STEM}-signed.xpi`;
+  const signedArtifacts = metadata.artifacts.filter((artifact) => artifact.signed === true);
+  assert.ok(signedArtifacts.length <= 1, "at most one signed artifact");
+  const signedEntry = signedArtifacts[0] ?? null;
+  if (signedEntry) assert.equal(signedEntry.name, signedName, "signed artifact name");
+  const expectedNames = [...RELEASE.architectures.map((arch) => `${STEM}-linux-${arch}.tar.gz`), XPI, ...(signedEntry ? [signedName] : [])];
   assert.deepEqual(metadata.artifacts.map((artifact) => artifact.name).sort(), expectedNames.sort(), "release artifact inventory");
   const sumLines = readFileSync(join(directory, "SHA256SUMS"), "utf8").trim().split("\n");
   const sums = new Map(sumLines.map((line) => {
@@ -79,6 +85,31 @@ export function verifyRelease(directory) {
   assert.equal(sums.size, sumLines.length, "unique checksum entries");
   assert.deepEqual([...sums.keys()].sort(), [...expectedNames, METADATA].sort(), "checksum inventory");
   for (const [name, hash] of sums) assert.equal(sha256(readFileSync(join(directory, name))), hash, `SHA256SUMS: ${name}`);
+  if (signedEntry) {
+    // The signed artifact is AMO's output: verify its signature block, the extension identity,
+    // and that its payload still equals the reproducible unsigned candidate (the manifest is
+    // re-serialized by AMO, so it is compared as canonical JSON).
+    assert.equal(signedEntry.signedState, 2, "signed artifact records a browser-verified Mozilla signature");
+    assert.ok(["META-INF/mozilla.rsa", "META-INF/cose.sig"].includes(signedEntry.signatureBlock), "signed artifact records a Mozilla signature block");
+    assert.equal(signedEntry.reproducibleCandidate?.name, XPI, "signed artifact names its reproducible candidate");
+    assert.equal(signedEntry.reproducibleCandidate?.sha256, sums.get(XPI), "signed artifact points at the shipped unsigned candidate");
+    const signedNames = command("unzip", ["-Z1", join(directory, signedName)]).trim().split("\n");
+    assert.ok(signedNames.includes(signedEntry.signatureBlock), "signed artifact carries the recorded signature block");
+    const signedManifest = JSON.parse(command("unzip", ["-p", join(directory, signedName), "manifest.json"]));
+    assert.equal(signedManifest.version, RELEASE.version, "signed extension version");
+    assert.equal(signedManifest.browser_specific_settings.gecko.id, RELEASE.extensionId, "signed extension stable ID");
+    const signedTree = mkdtempSync(join(tmpdir(), "catpuccin-signed-verify-"));
+    const candidateTree = mkdtempSync(join(tmpdir(), "catpuccin-unsigned-verify-"));
+    try {
+      command("unzip", ["-q", "-o", join(directory, signedName), "-d", signedTree]);
+      command("unzip", ["-q", "-o", join(directory, XPI), "-d", candidateTree]);
+      const comparison = comparePayload(candidateTree, signedTree);
+      assert.ok(comparison.ok, `signed payload equals the unsigned candidate: ${comparison.problems.join("; ")}`);
+    } finally {
+      rmSync(signedTree, { recursive: true, force: true });
+      rmSync(candidateTree, { recursive: true, force: true });
+    }
+  }
   const temp = mkdtempSync(join(tmpdir(), "catpuccin-release-verify-"));
   const versions = {};
   try {
@@ -86,7 +117,7 @@ export function verifyRelease(directory) {
       const bytes = readFileSync(join(directory, artifact.name));
       assert.equal(bytes.length, artifact.size, `size: ${artifact.name}`);
       assert.equal(sha256(bytes), artifact.sha256, `hash: ${artifact.name}`);
-      if (artifact.name === XPI) continue;
+      if (artifact.name === XPI || artifact.name === signedName) continue;
       assert.equal(artifact.os, "linux");
       assert.ok(RELEASE.architectures.includes(artifact.arch));
       const entries = tarEntries(bytes);
@@ -98,16 +129,17 @@ export function verifyRelease(directory) {
         assert.equal(actual.mode, Number.parseInt(entry.mode, 8), `entry mode: ${entry.path}`);
         assert.equal(actual.mode, entry.path === "bin/catpuccin-stylus" ? 0o755 : 0o644, `release file permission: ${entry.path}`);
       }
-      for (const name of ["bin/catpuccin-stylus", "share/catpuccin-stylus/systemd/catpuccin-stylus.service", "share/catpuccin-stylus/systemd/catpuccin-stylus.socket", "share/catpuccin-stylus/flavors.json", "share/catpuccin-stylus/routing.json", "share/catpuccin-stylus/generic.json", `share/catpuccin-stylus/extension/${XPI}`, ...["README.md", "LICENSE", "release.md", "THIRD_PARTY_NOTICES.txt", "GO-LICENSE"].map((name) => `share/doc/catpuccin-stylus/${name}`)]) assert.ok(entries.has(name), `required archive file: ${name}`);
+      for (const name of ["bin/catpuccin-stylus", "share/catpuccin-stylus/systemd/catpuccin-stylus.service", "share/catpuccin-stylus/systemd/catpuccin-stylus.socket", "share/catpuccin-stylus/flavors.json", "share/catpuccin-stylus/routing.json", "share/catpuccin-stylus/generic.json", `share/catpuccin-stylus/extension/${XPI}`, ...(signedEntry ? [`share/catpuccin-stylus/extension/${signedName}`] : []), ...["README.md", "LICENSE", "release.md", "THIRD_PARTY_NOTICES.txt", "GO-LICENSE"].map((name) => `share/doc/catpuccin-stylus/${name}`)]) assert.ok(entries.has(name), `required archive file: ${name}`);
       const share = "share/catpuccin-stylus";
       const table = JSON.parse(entries.get(`${share}/flavors.json`).bytes);
       const routing = JSON.parse(entries.get(`${share}/routing.json`).bytes);
       assert.deepEqual(table.order, ["latte", "frappe", "macchiato", "mocha"], "all four release flavors");
       const stylesheetPaths = table.order.flatMap((flavor) => [...routing.adapters.map((adapter) => adapter.slug), "generic"].map((slug) => `${share}/generated/${flavor}/${slug}.css`)).sort();
       assert.deepEqual([...entries.keys()].filter((path) => path.startsWith(`${share}/generated/`)), stylesheetPaths, "complete stylesheet inventory");
-      const allowed = new Set(["bin/catpuccin-stylus", `${share}/systemd/catpuccin-stylus.service`, `${share}/systemd/catpuccin-stylus.socket`, `${share}/flavors.json`, `${share}/routing.json`, `${share}/generic.json`, `${share}/extension/${XPI}`, ...stylesheetPaths, ...["README.md", "LICENSE", "release.md", "THIRD_PARTY_NOTICES.txt", "GO-LICENSE"].map((name) => `share/doc/catpuccin-stylus/${name}`)]);
+      const allowed = new Set(["bin/catpuccin-stylus", `${share}/systemd/catpuccin-stylus.service`, `${share}/systemd/catpuccin-stylus.socket`, `${share}/flavors.json`, `${share}/routing.json`, `${share}/generic.json`, `${share}/extension/${XPI}`, ...(signedEntry ? [`${share}/extension/${signedName}`] : []), ...stylesheetPaths, ...["README.md", "LICENSE", "release.md", "THIRD_PARTY_NOTICES.txt", "GO-LICENSE"].map((name) => `share/doc/catpuccin-stylus/${name}`)]);
       assert.deepEqual([...entries.keys()], [...allowed].sort(), "archive contains only production runtime and documentation files");
       assert.equal(sha256(entries.get(`share/catpuccin-stylus/extension/${XPI}`).bytes), sums.get(XPI), "bundled XPI equals standalone XPI");
+      if (signedEntry) assert.equal(sha256(entries.get(`share/catpuccin-stylus/extension/${signedName}`).bytes), sums.get(signedName), "bundled signed XPI equals standalone signed XPI");
       const binary = entries.get("bin/catpuccin-stylus").bytes;
       assert.equal(binary.subarray(0, 4).toString("hex"), "7f454c46", "ELF binary");
       assert.equal(binary[4], 2, "ELF64");
@@ -148,7 +180,7 @@ export function verifyRelease(directory) {
       } else versions[artifact.arch] = "cross-compiled; runtime unverified";
     }
     const extension = verifyExtension(join(directory, XPI));
-    return { version: RELEASE.version, goToolchain: RELEASE.goToolchain, binaries: versions, extension, artifacts: metadata.artifacts.map(({ name, size, sha256 }) => ({ name, size, sha256 })) };
+    return { version: RELEASE.version, goToolchain: RELEASE.goToolchain, binaries: versions, extension, signed: signedEntry ? { name: signedName, signatureBlock: signedEntry.signatureBlock, signedState: signedEntry.signedState, reproducibleCandidate: signedEntry.reproducibleCandidate, manifestSerialization: signedEntry.manifestSerialization } : null, artifacts: metadata.artifacts.map(({ name, size, sha256 }) => ({ name, size, sha256 })) };
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
@@ -170,7 +202,10 @@ function main() {
   if (reproduce) {
     const second = mkdtempSync(join(tmpdir(), "catpuccin-release-repeat-"));
     try {
-      packageRelease({ out: second, rebuild: true });
+      // A signed release reproduces only with the same signed input: the signed XPI is AMO's
+      // artifact (not reproducible from the repository) and is copied verbatim into the archives.
+      const signed = report.signed ? { signedXpi: join(out, report.signed.name), signedEvidence: JSON.parse(readFileSync(join(out, METADATA), "utf8")).artifacts.find((artifact) => artifact.signed === true).evidence } : {};
+      packageRelease({ out: second, rebuild: true, ...signed });
       verifyRelease(second);
       const names = [...report.artifacts.map((artifact) => artifact.name), METADATA, "SHA256SUMS"];
       for (const name of names) assert.ok(readFileSync(join(out, name)).equals(readFileSync(join(second, name))), `independent rebuild bytes: ${name}`);

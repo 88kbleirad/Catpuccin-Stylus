@@ -15,7 +15,7 @@ import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createServer } from "node:net";
 import { once } from "node:events";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { checked, expect, expectTrue, tempTree, track } from "./lib/harness.mjs";
 import { INSTALL_PERMANENT, marionette } from "./lib/marionette.mjs";
@@ -31,9 +31,11 @@ const candidates = [
   process.env.CATP_UNSIGNED_CONTROL ? resolve(process.env.CATP_UNSIGNED_CONTROL) : null,
   process.env.CATP_RELEASE_ROOT ? join(process.env.CATP_RELEASE_ROOT, "share/catpuccin-stylus/extension") : null,
   join(repository, "release/native"),
-].filter(Boolean).flatMap((directory) => {
-  if (!existsSync(directory)) return [];
-  return readdirSync(directory).filter((name) => name.endsWith("-unsigned.xpi")).map((name) => join(directory, name));
+].filter(Boolean).flatMap((entry) => {
+  // The documented interface passes the candidate's path; a build directory is accepted too.
+  if (!existsSync(entry)) return [];
+  if (!statSync(entry).isDirectory()) return [entry];
+  return readdirSync(entry).filter((name) => name.endsWith("-unsigned.xpi")).map((name) => join(entry, name));
 });
 const candidate = candidates[0];
 if (!candidate) {

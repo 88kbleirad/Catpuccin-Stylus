@@ -88,7 +88,14 @@ export const INSTALL_PERMANENT = `
     if (install.error) { done({ refused: install.error }); return; }
     install.promptHandler = () => {};
     install.addListener({
-      onInstallEnded: (installer, addon) => done({ id: addon.id, version: addon.version, signedState: addon.signedState, isTemporary: addon.isTemporary }),
+      // Neither the add-on object handed to onInstallEnded nor its AddonManager wrapper
+      // exposes isTemporary in Firefox 128/162 (only AddonManager.isTemporaryInstallID does),
+      // so temporariness is read through that API: true only for installTemporaryAddon.
+      onInstallEnded: (installer, addon) => {
+        AddonManager.getAddonByID(addon.id).then(
+          (current) => done({ id: addon.id, version: addon.version, signedState: addon.signedState, isTemporary: typeof AddonManager.isTemporaryInstallID === "function" ? AddonManager.isTemporaryInstallID(addon.id) : null, isActive: current ? current.isActive ?? null : null, location: current?.location?.name ?? null }),
+          (error) => done({ refused: String(error) }));
+      },
       onInstallFailed: (installer) => done({ refused: installer.error ?? installer.state }),
     });
     install.install();

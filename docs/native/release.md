@@ -4,10 +4,14 @@ Native version **0.2.0**, wire protocol **1**. The existing Stylus collection re
 version **1.4.0** with its existing `dist/` and `experimental/` channels. Native release
 files live separately under `release/native/`; they do not replace the Stylus artifacts.
 
-This is a local release candidate. The extension is currently **unsigned**; signed
-permanent Firefox installation and successful remote CI are release approval gates,
-not completed claims. Do not distribute the unsigned candidate as a permanently
-installable Firefox add-on or disable Firefox signing checks.
+Native 0.2.0 is signed through Mozilla's **unlisted** AMO channel (add-on `3171836`,
+signed XPI SHA-256 `e914e10a8586b78c86023dad2654fbc415cfa78aca12e77365badaa256718111`)
+and the signed archive passed the permanent-installation gates on Firefox 162.0.1 and
+128.0esr (Phase 25, 484 assertions each). The `…-unsigned.xpi` is the reproducible build
+kept for verification only: it carries no Mozilla signature and a release Firefox refuses
+it on the permanent path. Never disable Firefox signing checks. An unlisted signing is not
+a public AMO listing, and a signed upgrade from an earlier signed version is **NOT VERIFIED**
+(0.2.0 is the first signed release).
 
 ## Prerequisites and compatibility
 
@@ -19,7 +23,7 @@ not a TCP service. No root install is required. A desktop session normally provi
 | Target | Evidence scope |
 | --- | --- |
 | Linux amd64, Firefox 162 | Real installed production units and four-flavor chrome/content lifecycle passed in Phase 20.1; Phase 21 archive results are recorded in its evidence |
-| Linux amd64, Firefox 128 ESR | Installed archive lifecycle passed in Phase 21 (391 assertions) and again in Phase 22 with the declaration present; `Result=resources` did not reproduce after storage was reclaimed and its internal cause was never proven. Installability of a *signed* release on 128–139 is still blocked on an authorized AMO submission |
+| Linux amd64, Firefox 128 ESR | Installed archive lifecycle passed in Phase 21 (391 assertions) and again in Phase 22 with the declaration present; `Result=resources` did not reproduce after storage was reclaimed and its internal cause was never proven. Signed permanent installation passed on 128.0esr in Phase 25 (484 assertions) |
 | Linux arm64 | Release cross-compilation target; the binary builds and is aarch64, but runtime compatibility is **NOT VERIFIED** — it has not been executed on ARM hardware |
 | Firefox Snap / Flatpak | NOT VERIFIED; sandboxed Native Messaging paths and host execution may differ; do not assume standard-profile registration applies |
 | Authenticated websites | **NOT VERIFIED** without their authenticated DOM; public-page evidence does not establish logged-in support |
@@ -55,9 +59,11 @@ cd native-candidate
 ```
 
 The extracted root holds `bin/catpuccin-stylus`, runtime resources beneath
-`share/catpuccin-stylus`, extension candidate and license/notices. Use this extracted
-root when following the next instructions; no repository checkout, Node or Go compiler
-is required to install or run the release executable.
+`share/catpuccin-stylus`, extension files and license/notices. `share/catpuccin-stylus/extension/`
+contains the Mozilla-signed `catpuccin-stylus-native-0.2.0-signed.xpi` and the reproducible
+unsigned candidate `catpuccin-stylus-native-0.2.0-unsigned.xpi` (verification only). Use
+this extracted root when following the next instructions; no repository checkout, Node or
+Go compiler is required to install or run the release executable.
 
 ## Install for one user
 
@@ -96,17 +102,14 @@ this ID is frozen for the native channel and exactly matches the Native Messagin
 allowlist. Changing it would create a different add-on; it is not an upgrade mechanism.
 The installed candidate declares `strict_min_version` 128.0 and
 `"data_collection_permissions": {"required": ["none"]}`, and has installed-lifecycle
-evidence on Firefox 128 and 162. Since Firefox 140 the declaration is what shows the
-"doesn't collect data" install text; 128–139 ignore an unknown property in
-`browser_specific_settings.gecko`, which the installed gate exercises. Treating 128–139 as
-supported by a *signed* release still waits on the compliance boundary below, because
-signing itself requires an authorized AMO submission.
+evidence on Firefox 128 and 162, including the signed artifact. Since Firefox 140 the
+declaration is what shows the "doesn't collect data" install text; 128–139 ignore an
+unknown property in `browser_specific_settings.gecko`, which the installed gate exercises.
 
-A release Firefox requires a **Mozilla-signed XPI** for permanent installation. Once
-authorized signing has produced that file, open `about:addons`, choose the gear menu
-→ **Install Add-on From File**, and select the signed XPI (in the archive it is
-`share/catpuccin-stylus/extension/catpuccin-stylus-native-0.2.0-signed.xpi`). The current
-`…-unsigned.xpi` is for review and temporary developer validation only: it is the
+A release Firefox requires a **Mozilla-signed XPI** for permanent installation. The
+signed file is `share/catpuccin-stylus/extension/catpuccin-stylus-native-0.2.0-signed.xpi`;
+open `about:addons`, choose the gear menu → **Install Add-on From File**, and select it.
+The `…-unsigned.xpi` is for review and temporary developer validation only: it is the
 reproducible build, it does not carry a Mozilla signature, and a release Firefox refuses it
 on the permanent path — measured on Firefox 162.0 and 128.0esr by
 `npm run native:signature`, which requires exactly that refusal.
@@ -119,20 +122,21 @@ from source) and `catpuccin-stylus-native-0.2.0-signed.xpi` (`signed: true`,
 `signatureBlock`, `signedState: 2`, `evidence`, plus `reproducibleCandidate.sha256`). The
 packager accepts a signed file only with the verdict of a real browser run:
 `--signed-xpi <file> --signed-evidence <installed.json>`, where the evidence must report
-`signedState: 2`, `isTemporary: false`, `payloadMatchesCandidate: true` and a matching
-SHA-256, and the file itself must carry a `META-INF` signature block with a payload
-byte-identical to the candidate. Everything listed in
-[the signing runbook](signing.md) §3–4 applies before those flags may be used.
+`signedState: 2`, `payloadMatchesCandidate: true` and a matching SHA-256, permanence
+proved either by `isTemporary: false` or — Firefox 128/162 no longer expose `isTemporary`
+— by the extension surviving a browser restart (`restartPersistence`), and the file itself
+must carry a `META-INF` signature block whose payload equals the candidate (five files
+byte-identical; `manifest.json` is re-serialized by AMO and compared as canonical JSON).
+Everything listed in [the signing runbook](signing.md) §3–4 applies before those flags may
+be used.
 
-Signing has not been submitted, and it cannot be submitted yet. The operator must
-explicitly authorize an **unlisted** AMO submission for the frozen ID, possess an AMO
-developer account that may manage that ID, accept Mozilla's developer terms and provide
-the JWT issuer/secret securely outside the repository. Credentials must never be pasted
-into tracked files, build logs or release archives. A signed result still requires
-content/signature inspection and the final installed archive gate. An unlisted signing
-submission is not a public AMO listing; a public listing requires separate authorization.
-No signing command is run automatically by the candidate build or CI. The full procedure
-and the checks on the signed bytes are in [the signing runbook](signing.md).
+Signing was submitted through the **unlisted** channel on 2026-12-17 after explicit
+operator authorization (Phase 25): AMO validated and signed version 0.2.0 at
+`2026-12-17T15:37:41Z` (file id `5422049`), and the signed payload equals the candidate.
+The add-on stays unlisted; a public AMO listing requires separate authorization. Credentials
+are supplied outside the repository and must never be pasted into tracked files, build logs
+or release archives. No signing command is run automatically by the candidate build or CI.
+The full procedure and the checks on the signed bytes are in [the signing runbook](signing.md).
 
 ## Mozilla compliance boundary
 
@@ -315,7 +319,9 @@ node tools/native/package-release.mjs \
 sha256sum release/native/*
 ```
 
-Release approval requires successful remote CI for the exact proposed commit, approved
-unlisted signing, signature/content validation and a final signed-XPI installation gate —
+Release approval requires successful remote CI for the exact released commit, approved
+unlisted signing, signature/content validation and the final signed-XPI installation gate —
 the commands above, with the [Phase 23 plan](evidence/phase-23/plan.md) as the checklist.
-Until those exist, signed-extension integration and public distribution are **BLOCKED**.
+For 0.2.0 all of these exist and are recorded in [Phase 25](evidence/phase-25/report.md);
+the signed release artifacts are published from the tag `native-v0.2.0`. The unsigned
+candidate stays in `release/native/` (and in the archive) for reproduction only.

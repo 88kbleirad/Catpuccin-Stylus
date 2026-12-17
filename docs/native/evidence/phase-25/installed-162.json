@@ -1,0 +1,355 @@
+{
+  "gate": "installed",
+  "mode": "release-archive-systemd",
+  "fullChain": "PASS",
+  "signedIntegration": "PASS",
+  "signedIntegrationReason": "Permanent install through the browser's installer; the same path refused the unsigned candidate and the payload matches the reproducible build (manifest re-serialized by AMO, canonically equal)",
+  "checks": 484,
+  "launchUnit": "catpuccin-installed-1785436-1797526133200.service",
+  "archive": "/data/home/Catpuccin-Stylus/release/native/catpuccin-stylus-native-0.2.0-linux-amd64.tar.gz",
+  "archiveSHA256": "c2cf5872bd0d77575e9816a471e93ac7e1be2d55819d2a69449c63600e07adba",
+  "releaseRoot": "/data/home/.catp21-installed-Yw6JGf/release",
+  "repositoryUnavailable": true,
+  "repositoryProbe": {
+    "path": "/data/home/Catpuccin-Stylus",
+    "result": "EACCES"
+  },
+  "installerSource": "/data/home/.catp21-installed-Yw6JGf/release/share/catpuccin-stylus",
+  "extension": {
+    "path": "/data/home/amo/signing/catpuccin-stylus-native-0.2.0-signed.xpi",
+    "debugInterfaces": false,
+    "installMode": "permanent signed (browser-verified)",
+    "sha256": "e914e10a8586b78c86023dad2654fbc415cfa78aca12e77365badaa256718111",
+    "signedState": 2,
+    "isTemporary": null,
+    "payloadMatchesCandidate": true,
+    "signatureControl": {
+      "refused": -5
+    },
+    "version": "0.2.0",
+    "manifestSerialization": {
+      "candidateSha256": "6efcb1214395dad59b8b375141e3d618d43645a2cef60ca2c867b39e89491456",
+      "signedSha256": "c918ee2ff8ed595bf05d65d3c991ea5f97bc207e6d55a6781fc73a2566a491c4",
+      "canonicalEqual": true,
+      "reserializedByAMO": true
+    },
+    "restartPersistence": "moz-extension://baaf43b2-eab5-4176-b8eb-e28bd758356f/status.html"
+  },
+  "uid": 1000,
+  "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/catpuccin-installed-1785436-1797526133200.service",
+  "sessionBus": "s \"f27a3ec44d1723be92633a3e6b241275\"",
+  "hostRuntimeDirectory": true,
+  "filesystems": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/vdb         20G   19G  855M  96% /data\ntmpfs           2.0G  210M  1.8G  11% /tmp\ntmpfs           797M   40K  797M   1% /run/user/1000",
+  "manager": "PASS",
+  "installedUnits": {
+    "catpuccin-stylus.socket": {
+      "FragmentPath": "/data/home/.catp21-installed-Yw6JGf/home/.config/systemd/user/catpuccin-stylus.socket",
+      "ActiveState": "active",
+      "SocketMode": "0600",
+      "DirectoryMode": "0700",
+      "RemoveOnStop": "yes",
+      "Listen": "/data/home/.catp21-installed-Yw6JGf/home/run/catpuccin-stylus/control.sock (Stream)"
+    },
+    "catpuccin-stylus.service": {
+      "FragmentPath": "/data/home/.catp21-installed-Yw6JGf/home/.config/systemd/user/catpuccin-stylus.service",
+      "Type": "notify",
+      "NotifyAccess": "main",
+      "ActiveState": "active",
+      "MainPID": "1785515",
+      "ExecStart": "{ path=/data/home/.catp21-installed-Yw6JGf/home/.local/bin/catpuccin-stylus ; argv[]=/data/home/.catp21-installed-Yw6JGf/home/.local/bin/catpuccin-stylus daemon --systemd --socket /data/home/.catp21-installed-Yw6JGf/home/run/catpuccin-stylus/control.sock --state /data/home/.catp21-installed-Yw6JGf/home/.local/state/catpuccin-stylus/state.json --config /data/home/.catp21-installed-Yw6JGf/home/.config/catpuccin-stylus/config.json --flavors /data/home/.catp21-installed-Yw6JGf/home/.local/share/catpuccin-stylus/flavors.json ; ignore_errors=no ; start_time=[Thu 2026-12-17 16:48:53 UTC] ; stop_time=[n/a] ; pid=1785515 ; code=(null) ; status=0/0 }"
+    }
+  },
+  "missingFontDoctor": {
+    "exitCode": 0,
+    "report": [
+      {
+        "name": "executable",
+        "status": "ok",
+        "detail": "/data/home/.catp21-installed-Yw6JGf/home/.local/bin/catpuccin-stylus (3965076 byte(s), version 0.2.0, protocol 1)"
+      },
+      {
+        "name": "vocabulary",
+        "status": "ok",
+        "detail": "/data/home/.catp21-installed-Yw6JGf/home/.local/share/catpuccin-stylus/flavors.json (4 flavours, 15 accents)"
+      },
+      {
+        "name": "install record",
+        "status": "ok",
+        "detail": "/data/home/.catp21-installed-Yw6JGf/home/.local/share/catpuccin-stylus/install.json: catpuccin-stylus 0.2.0, 90 entries, socket /data/home/.catp21-installed-Yw6JGf/home/run/catpuccin-stylus/control.sock, systemd enabled=true active=true"
+      },
+      {
+        "name": "config dir",
+        "status": "warn",
+        "detail": "/data/home/.catp21-installed-Yw6JGf/home/.config/catpuccin-stylus has mode 775, expected 700; chmod 700 /data/home/.catp21-installed-Yw6JGf/home/.config/catpuccin-stylus"
+      },
+      {
+        "name": "state dir",
+        "status": "ok",
+        "detail": "/data/home/.catp21-installed-Yw6JGf/home/.local/state/catpuccin-stylus (0700)"
+      },
+      {
+        "name": "data dir",
+        "status": "ok",
+        "detail": "/data/home/.catp21-installed-Yw6JGf/home/.local/share/catpuccin-stylus (0700)"
+      },
+      {
+        "name": "runtime dir",
+        "status": "ok",
+        "detail": "/data/home/.catp21-installed-Yw6JGf/home/run/catpuccin-stylus (0700)"
+      },
+      {
+        "name": "state file",
+        "status": "warn",
+        "detail": "/data/home/.catp21-installed-Yw6JGf/home/.local/state/catpuccin-stylus/state.json does not exist yet; the first change creates it"
+      },
+      {
+        "name": "stylesheets",
+        "status": "ok",
+        "detail": "72 compiled stylesheet(s) under /data/home/.catp21-installed-Yw6JGf/home/.local/share/catpuccin-stylus/generated; all 75 recorded data file(s) match their SHA256"
+      },
+      {
+        "name": "sandbox",
+        "status": "warn",
+        "detail": "this platform's user manager cannot apply the file-system mounts, so the unit carries the privilege and seccomp restrictions only; `catpuccin-stylus install` records what it measured"
+      },
+      {
+        "name": "systemd user manager",
+        "status": "ok",
+        "detail": "systemctl --user is reachable (running)"
+      },
+      {
+        "name": "socket unit",
+        "status": "ok",
+        "detail": "catpuccin-stylus.socket is loaded, enabled and active"
+      },
+      {
+        "name": "service unit",
+        "status": "ok",
+        "detail": "catpuccin-stylus.service is active (socket-activated: the socket starts it with the next request)"
+      },
+      {
+        "name": "socket",
+        "status": "ok",
+        "detail": "/data/home/.catp21-installed-Yw6JGf/home/run/catpuccin-stylus/control.sock (0600, accepts connections)"
+      },
+      {
+        "name": "daemon",
+        "status": "ok",
+        "detail": "catpuccin-stylusd 0.2.0 on /data/home/.catp21-installed-Yw6JGf/home/run/catpuccin-stylus/control.sock (protocol 1, revision 0, 2 client(s), 0 subscriber(s))"
+      },
+      {
+        "name": "host manifest",
+        "status": "ok",
+        "detail": "/data/home/.catp21-installed-Yw6JGf/home/.mozilla/native-messaging-hosts/catpuccin_stylus.json (name catpuccin_stylus, stdio, host /data/home/.catp21-installed-Yw6JGf/home/.local/bin/catpuccin-stylus-host, allows catpuccin-stylus@local); a manifest is not proof the extension is installed, only that Firefox will spawn this host when it asks"
+      },
+      {
+        "name": "chrome sheet",
+        "status": "ok",
+        "detail": "installed in profile"
+      },
+      {
+        "name": "typography",
+        "status": "warn",
+        "detail": "the system resolves \"Maple Mono NF CN\" to \"\"; install the Maple Mono NF CN font (your package manager, or MapleMono-NF-CN.zip from https://github.com/subframe7536/maple-font/releases) into ~/.local/share/fonts, then run `fc-cache -f`"
+      },
+      {
+        "name": "extension",
+        "status": "unverified",
+        "detail": "the daemon counts 2 client(s) and 0 subscriber(s), but a subscriber cannot be identified as the extension, so neither a manifest nor a count is proof it is connected; `catpuccin-stylus status` with the browser open is what settles it"
+      }
+    ]
+  },
+  "firefox": "Mozilla Firefox 162.0.1",
+  "rendering": {
+    "latte": {
+      "chrome": "rgb(239, 241, 245)",
+      "website": {
+        "url": "github.com",
+        "background": "rgb(239, 241, 245)",
+        "token": "#eff1f5"
+      },
+      "status": {
+        "rows": {
+          "flavour": "latte",
+          "accent": "mauve",
+          "native host": "catpuccin_stylus — connected",
+          "reconnections": "1",
+          "generation": "b55ccd05256e9555",
+          "revision": "2",
+          "policy": "generic fallback off, experimental adapters deny",
+          "host access": "23 granted of 23 declared pattern(s); opt-in https://*/*",
+          "stylesheets pushed": "11",
+          "generic fallback": "not pushed",
+          "excluded domains": "—"
+        },
+        "tabs": [
+          [
+            "2",
+            "latte",
+            "github.com",
+            "10620",
+            "1"
+          ]
+        ],
+        "error": "",
+        "url": "moz-extension://baaf43b2-eab5-4176-b8eb-e28bd758356f/status.html"
+      }
+    },
+    "frappe": {
+      "chrome": "rgb(48, 52, 70)",
+      "website": {
+        "url": "github.com",
+        "background": "rgb(48, 52, 70)",
+        "token": "#303446"
+      },
+      "status": {
+        "rows": {
+          "flavour": "frappe",
+          "accent": "mauve",
+          "native host": "catpuccin_stylus — connected",
+          "reconnections": "1",
+          "generation": "b55ccd05256e9555",
+          "revision": "3",
+          "policy": "generic fallback off, experimental adapters deny",
+          "host access": "23 granted of 23 declared pattern(s); opt-in https://*/*",
+          "stylesheets pushed": "11",
+          "generic fallback": "not pushed",
+          "excluded domains": "—"
+        },
+        "tabs": [
+          [
+            "2",
+            "frappe",
+            "github.com",
+            "10634",
+            "1"
+          ]
+        ],
+        "error": "",
+        "url": "moz-extension://baaf43b2-eab5-4176-b8eb-e28bd758356f/status.html"
+      }
+    },
+    "macchiato": {
+      "chrome": "rgb(36, 39, 58)",
+      "website": {
+        "url": "github.com",
+        "background": "rgb(36, 39, 58)",
+        "token": "#24273a"
+      },
+      "status": {
+        "rows": {
+          "flavour": "macchiato",
+          "accent": "mauve",
+          "native host": "catpuccin_stylus — connected",
+          "reconnections": "1",
+          "generation": "b55ccd05256e9555",
+          "revision": "4",
+          "policy": "generic fallback off, experimental adapters deny",
+          "host access": "23 granted of 23 declared pattern(s); opt-in https://*/*",
+          "stylesheets pushed": "11",
+          "generic fallback": "not pushed",
+          "excluded domains": "—"
+        },
+        "tabs": [
+          [
+            "2",
+            "macchiato",
+            "github.com",
+            "10637",
+            "1"
+          ]
+        ],
+        "error": "",
+        "url": "moz-extension://baaf43b2-eab5-4176-b8eb-e28bd758356f/status.html"
+      }
+    },
+    "mocha": {
+      "chrome": "rgb(30, 30, 46)",
+      "website": {
+        "url": "github.com",
+        "background": "rgb(30, 30, 46)",
+        "token": "#1e1e2e"
+      },
+      "status": {
+        "rows": {
+          "flavour": "mocha",
+          "accent": "mauve",
+          "native host": "catpuccin_stylus — connected",
+          "reconnections": "1",
+          "generation": "b55ccd05256e9555",
+          "revision": "5",
+          "policy": "generic fallback off, experimental adapters deny",
+          "host access": "23 granted of 23 declared pattern(s); opt-in https://*/*",
+          "stylesheets pushed": "11",
+          "generic fallback": "not pushed",
+          "excluded domains": "—"
+        },
+        "tabs": [
+          [
+            "2",
+            "mocha",
+            "github.com",
+            "10633",
+            "1"
+          ]
+        ],
+        "error": "",
+        "url": "moz-extension://baaf43b2-eab5-4176-b8eb-e28bd758356f/status.html"
+      }
+    }
+  },
+  "upgradeReinstall": [
+    {
+      "flavor": "latte",
+      "statePreserved": true,
+      "resourcesAvailable": true,
+      "browserPainted": true,
+      "uninstallRollback": true,
+      "reinstallPainted": true
+    },
+    {
+      "flavor": "frappe",
+      "statePreserved": true,
+      "resourcesAvailable": true,
+      "browserPainted": true,
+      "uninstallRollback": true,
+      "reinstallPainted": true
+    },
+    {
+      "flavor": "macchiato",
+      "statePreserved": true,
+      "resourcesAvailable": true,
+      "browserPainted": true,
+      "uninstallRollback": true,
+      "reinstallPainted": true
+    },
+    {
+      "flavor": "mocha",
+      "statePreserved": true,
+      "resourcesAvailable": true,
+      "browserPainted": true,
+      "uninstallRollback": true,
+      "reinstallPainted": true
+    }
+  ],
+  "renderedFlavors": [
+    "latte",
+    "frappe",
+    "macchiato",
+    "mocha"
+  ],
+  "reachableLifecycle": "PASS",
+  "privateManagerExited": true,
+  "childrenRemaining": 0,
+  "hostSandbox": {
+    "set": "full",
+    "observed": "tmp=private root=ro,relatime",
+    "exit": 0,
+    "reason": ""
+  },
+  "launchCleanup": {
+    "transientUnit": "catpuccin-installed-1785436-1797526133200.service",
+    "transientLoadState": "not-found",
+    "privateTreeRemoved": true
+  }
+}

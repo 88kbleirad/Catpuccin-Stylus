@@ -103,10 +103,15 @@ Assert, and record the results in the release evidence:
 
 - The manifest inside the signed XPI matches the reviewed candidate: same `id`, `version`,
   `strict_min_version`, `data_collection_permissions`, permissions and host permissions.
-- The six payload files are byte-identical to the candidate, so signing changed nothing but
-  the signature. For each entry:
-  `unzip -p "$signed" <name> | sha256sum` must equal
-  `unzip -p release/native/…-unsigned.xpi <name> | sha256sum`.
+- Signing changes nothing but the signature: the five other payload files are byte-identical
+  to the candidate, and `manifest.json` is equal on content. AMO **re-serializes**
+  `manifest.json` while signing (observed on 0.2.0: 1528 → 1600 bytes, same canonical JSON),
+  so comparing it byte-for-byte reports a payload change that is not one; it is compared as
+  canonical JSON (`jq -S`: candidate `6efcb121…`, signed `c918ee2f…`, equal). Every other
+  entry: `unzip -p "$signed" <name> | sha256sum` must equal
+  `unzip -p release/native/…-unsigned.xpi <name> | sha256sum`. `tools/native/lib/payload.mjs`
+  implements exactly this comparison and the gates record both manifest hashes under
+  `manifestSerialization`.
 - The signature files exist and identify Mozilla's signer:
 
   ```sh
@@ -133,9 +138,12 @@ signed file (`CATP_SIGNED_XPI`), installs it through the browser's own installer
 with `signedState: 2` (`AddonManager.SIGNEDSTATE_SIGNED`). It first repeats the control:
 the same path must refuse the reproducible unsigned candidate. The packager takes
 `--signed-xpi <file> --signed-evidence <installed.json>` and refuses unless that evidence is
-a passing installed-gate run (`signedState: 2`, `isTemporary: false`,
+a passing installed-gate run (`signedState: 2`, permanence proved either by `isTemporary:
+false` on browsers that still expose it or — Firefox 128/162 no longer do — by the extension
+surviving a browser restart (`restartPersistence`),
 `payloadMatchesCandidate: true`, matching SHA-256) **and** the artifact itself carries a
-`META-INF` signature block with a payload byte-identical to the freshly built candidate. It
+`META-INF` signature block with a payload equal to the freshly built candidate (every file
+byte-identical, the re-serialized manifest canonically equal). It
 then records the artifact as `signed: true` with its signature block, and keeps the
 unsigned candidate's hash as `reproducibleCandidate.sha256`. The whole signed path is
 listed in [the Phase 23 plan](evidence/phase-23/plan.md) §2.

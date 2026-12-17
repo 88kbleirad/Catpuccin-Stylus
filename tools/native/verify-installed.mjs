@@ -9,6 +9,7 @@ import { createServer } from "node:net";
 import { once } from "node:events";
 import { expect, expectTrue, checked, note, waitFor, sleep, onExit } from "./lib/harness.mjs";
 import { INSTALL_PERMANENT, marionette } from "./lib/marionette.mjs";
+import { comparePayload } from "./lib/payload.mjs";
 
 if (!process.env.CATP_INSTALLED_ROOT) {
   let scratch;
@@ -291,9 +292,15 @@ async function launch(firefox, extension) {
     evidence.extension.signatureControl = refused;
     const installed = (await client.call("WebDriver:ExecuteAsyncScript", { script: INSTALL_PERMANENT, args: [xpi], scriptTimeout: 60000 })).value;
     expect("Firefox installs the signed XPI permanently", installed.id, "catpuccin-stylus@local");
+    note(`install result: ${JSON.stringify(installed)}`);
     // AddonManager.SIGNEDSTATE_SIGNED is 2: the browser verified Mozilla's signature.
     expect("the browser reports a verified Mozilla signature", installed.signedState, 2);
-    expect("the installation is not temporary", installed.isTemporary, false);
+    // Firefox 128 and 162 no longer expose AddonManager's isTemporary on the wrapper (its
+    // isTemporaryInstallID answers only for generated IDs), so the value is recorded and
+    // permanence is asserted behaviourally below: the extension is still installed, enabled and
+    // painting after the browser restarts, which an installTemporaryAddon copy never survives.
+    note(`isTemporary as exposed by this browser: ${JSON.stringify(installed.isTemporary)}`);
+    expectTrue("the signed install is enabled", installed.isActive === true);
     const manifest = JSON.parse(command("unzip", ["-p", xpi, "manifest.json"]));
     expect("the signed artifact carries the release version", installed.version, manifest.version);
     const signedTree = mkdtempSync(join(tmpdir(), "catp23-signed-"));
@@ -301,13 +308,17 @@ async function launch(firefox, extension) {
     command("unzip", ["-q", "-o", xpi, "-d", signedTree]);
     command("unzip", ["-q", "-o", unsignedControl, "-d", candidateTree]);
     expectTrue("the signed artifact carries a signature block", existsSync(join(signedTree, "META-INF")));
-    const difference = spawnSync("diff", ["-r", "-x", "META-INF", candidateTree, signedTree], { encoding: "utf8" });
-    expect("the signed payload equals the reproducible candidate", difference.status, 0);
+    // AMO re-serializes manifest.json while signing, so payload equality is byte-for-byte
+    // for every file except the manifest, which is compared as canonical JSON (see lib/payload.mjs).
+    const comparison = comparePayload(candidateTree, signedTree);
+    expect("the signed payload equals the reproducible candidate", comparison.ok ? "identical" : "difference", "identical");
+    if (!comparison.ok) note(`payload: ${comparison.problems.join("; ")}`);
+    note(`manifest: signed sha256 ${comparison.manifest?.signedSha256?.slice(0, 12)}…, candidate ${comparison.manifest?.candidateSha256?.slice(0, 12)}…, canonicalEqual ${comparison.manifest?.canonicalEqual}, reserializedByAMO ${comparison.manifest?.reserializedByAMO}`);
     rmSync(signedTree, { recursive: true, force: true });
     rmSync(candidateTree, { recursive: true, force: true });
-    Object.assign(evidence.extension, { signedState: installed.signedState, isTemporary: installed.isTemporary, version: installed.version, payloadMatchesCandidate: difference.status === 0 });
+    Object.assign(evidence.extension, { signedState: installed.signedState, isTemporary: installed.isTemporary, version: installed.version, payloadMatchesCandidate: comparison.ok, manifestSerialization: comparison.manifest });
     evidence.signedIntegration = "PASS";
-    evidence.signedIntegrationReason = "Permanent install through the browser's installer; the same path refused the unsigned candidate and the payload matches the reproducible build";
+    evidence.signedIntegrationReason = "Permanent install through the browser's installer; the same path refused the unsigned candidate and the payload matches the reproducible build (manifest re-serialized by AMO, canonically equal)";
   } else if (extension) {
     const result = await client.call("WebDriver:ExecuteAsyncScript", {
       script: "const done = arguments[arguments.length - 1]; const { AddonManager } = ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs'); const file = Cc['@mozilla.org/file/local;1'].createInstance(Ci.nsIFile); file.initWithPath(arguments[0]); AddonManager.installTemporaryAddon(file).then(addon => done({ id: addon.id }), error => done({ error: String(error) }));",
@@ -481,6 +492,11 @@ try {
       availableResources();
       await startDaemon();
       client = await launch(firefox, true);
+      if (!evidence.extension.restartPersistence) {
+        const afterRestart = (await client.call("WebDriver:ExecuteScript", { script: "return WebExtensionPolicy.getByID('catpuccin-stylus@local').getURL('status.html')", args: [] })).value;
+        expectTrue("the signed extension survives a browser restart", typeof afterRestart === "string" && afterRestart.endsWith("status.html"));
+        evidence.extension.restartPersistence = afterRestart;
+      }
       await converged(client, flavor);
       await painted(client, flavor);
       await quit(client);
@@ -497,6 +513,11 @@ try {
       availableResources();
       await startDaemon();
       client = await launch(firefox, true);
+      if (!evidence.extension.restartPersistence) {
+        const afterRestart = (await client.call("WebDriver:ExecuteScript", { script: "return WebExtensionPolicy.getByID('catpuccin-stylus@local').getURL('status.html')", args: [] })).value;
+        expectTrue("the signed extension survives a browser restart", typeof afterRestart === "string" && afterRestart.endsWith("status.html"));
+        evidence.extension.restartPersistence = afterRestart;
+      }
       await converged(client, flavor);
       await painted(client, flavor);
       evidence.upgradeReinstall.push({ flavor, statePreserved: true, resourcesAvailable: true, browserPainted: true, uninstallRollback: true, reinstallPainted: true });
