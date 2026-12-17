@@ -1,0 +1,51 @@
+{
+  "version": "0.2.0",
+  "goToolchain": "go1.24.13",
+  "binaries": {
+    "amd64": "catpuccin-stylus 0.2.0 (protocol 1)",
+    "arm64": "cross-compiled; runtime unverified"
+  },
+  "extension": {
+    "version": "0.2.0",
+    "extensionId": "catpuccin-stylus@local",
+    "signed": false
+  },
+  "signed": {
+    "name": "catpuccin-stylus-native-0.2.0-signed.xpi",
+    "signatureBlock": "META-INF/mozilla.rsa",
+    "signedState": 2,
+    "reproducibleCandidate": {
+      "name": "catpuccin-stylus-native-0.2.0-unsigned.xpi",
+      "sha256": "04964b5040e1e69e32e7b3de80e6c1a8beaa567caccf06c27062a58aa5653b1a"
+    },
+    "manifestSerialization": {
+      "candidateSha256": "6efcb1214395dad59b8b375141e3d618d43645a2cef60ca2c867b39e89491456",
+      "signedSha256": "c918ee2ff8ed595bf05d65d3c991ea5f97bc207e6d55a6781fc73a2566a491c4",
+      "canonicalEqual": true,
+      "reserializedByAMO": true
+    }
+  },
+  "artifacts": [
+    {
+      "name": "catpuccin-stylus-native-0.2.0-linux-amd64.tar.gz",
+      "size": 2235035,
+      "sha256": "03e8684be702dab1113a5e0ac741642ad456c606460ce3f6534fb4b2228185ec"
+    },
+    {
+      "name": "catpuccin-stylus-native-0.2.0-linux-arm64.tar.gz",
+      "size": 2108647,
+      "sha256": "394c49a20aad0bf7a378c32b094abcc40d60a6f60418add7fb8e7f64907196fa"
+    },
+    {
+      "name": "catpuccin-stylus-native-0.2.0-unsigned.xpi",
+      "size": 13225,
+      "sha256": "04964b5040e1e69e32e7b3de80e6c1a8beaa567caccf06c27062a58aa5653b1a"
+    },
+    {
+      "name": "catpuccin-stylus-native-0.2.0-signed.xpi",
+      "size": 21561,
+      "sha256": "e914e10a8586b78c86023dad2654fbc415cfa78aca12e77365badaa256718111"
+    }
+  ],
+  "reproducible": true
+}

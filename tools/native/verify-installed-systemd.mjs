@@ -35,7 +35,7 @@ for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.once(signal, () =>
 process.once("exit", revealRepository);
 const gateDirectory = join(root, "gate");
 mkdirSync(join(gateDirectory, "lib"), { recursive: true });
-for (const path of ["verify-installed.mjs", "lib/harness.mjs", "lib/marionette.mjs"])
+for (const path of ["verify-installed.mjs", "lib/harness.mjs", "lib/marionette.mjs", "lib/payload.mjs"])
   copyFileSync(join(toolDirectory, path), join(gateDirectory, path));
 const release = join(root, "release");
 mkdirSync(release);

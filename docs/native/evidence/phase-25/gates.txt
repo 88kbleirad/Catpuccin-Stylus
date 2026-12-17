@@ -1,0 +1,50 @@
+# Gate output (head-lines) — 2026-12-17
+
+## sig-162
+FIREFOX Mozilla Firefox 162.0.1
+SIGNATURE ENFORCEMENT PASS — Mozilla Firefox 162.0.1; the browser's own installer refused the unsigned candidate (-5)
+
+## sig-128
+FIREFOX Mozilla Firefox 128.0esr
+SIGNATURE ENFORCEMENT PASS — Mozilla Firefox 128.0esr; the browser's own installer refused the unsigned candidate (-5)
+
+## installed-162
+INSTALLED_HOST_SANDBOX {"set":"full","observed":"tmp=private root=ro,relatime","exit":0,"reason":""}
+INSTALLED_SYSTEMD_LAUNCH catpuccin-installed-1785436-1797526133200.service: systemd-run --user --wait --collect --pipe --property=Delegate=yes; dbus-run-session; source checkout /data/home/Catpuccin-Stylus mode 0775 -> 0000 for the unit
+PRIVATE_MANAGER PASS: new systemd --user with a gate-owned runtime and bus
+FIREFOX Mozilla Firefox 162.0.1
+REAL_EXTENSION PASS: Firefox spawned the installed native host and painted chrome and dedicated CSS
+REACHABLE_LIFECYCLE PASS — 484 assertions
+INSTALLED_FULL_CHAIN PASS
+INSTALLED_SYSTEMD_CLEANUP PASS: {"transientUnit":"catpuccin-installed-1785436-1797526133200.service","transientLoadState":"not-found","privateTreeRemoved":true}
+
+## installed-128
+INSTALLED_HOST_SANDBOX {"set":"full","observed":"tmp=private root=ro,relatime","exit":0,"reason":""}
+INSTALLED_SYSTEMD_LAUNCH catpuccin-installed-1793479-1797526497481.service: systemd-run --user --wait --collect --pipe --property=Delegate=yes; dbus-run-session; source checkout /data/home/Catpuccin-Stylus mode 0775 -> 0000 for the unit
+PRIVATE_MANAGER PASS: new systemd --user with a gate-owned runtime and bus
+FIREFOX Mozilla Firefox 128.0esr
+REAL_EXTENSION PASS: Firefox spawned the installed native host and painted chrome and dedicated CSS
+REACHABLE_LIFECYCLE PASS — 484 assertions
+INSTALLED_FULL_CHAIN PASS
+INSTALLED_SYSTEMD_CLEANUP PASS: {"transientUnit":"catpuccin-installed-1793479-1797526497481.service","transientLoadState":"not-found","privateTreeRemoved":true}
+
+## release-installed-162
+INSTALLED_HOST_SANDBOX {"set":"full","observed":"tmp=private root=ro,relatime","exit":0,"reason":""}
+INSTALLED_SYSTEMD_LAUNCH catpuccin-installed-1810872-1797527726255.service: systemd-run --user --wait --collect --pipe --property=Delegate=yes; dbus-run-session; source checkout /data/home/Catpuccin-Stylus mode 0775 -> 0000 for the unit
+PRIVATE_MANAGER PASS: new systemd --user with a gate-owned runtime and bus
+FIREFOX Mozilla Firefox 162.0.1
+REAL_EXTENSION PASS: Firefox spawned the installed native host and painted chrome and dedicated CSS
+REACHABLE_LIFECYCLE PASS — 484 assertions
+INSTALLED_FULL_CHAIN PASS
+INSTALLED_SYSTEMD_CLEANUP PASS: {"transientUnit":"catpuccin-installed-1810872-1797527726255.service","transientLoadState":"not-found","privateTreeRemoved":true}
+
+## release-installed-128
+INSTALLED_HOST_SANDBOX {"set":"full","observed":"tmp=private root=ro,relatime","exit":0,"reason":""}
+INSTALLED_SYSTEMD_LAUNCH catpuccin-installed-1817647-1797527770901.service: systemd-run --user --wait --collect --pipe --property=Delegate=yes; dbus-run-session; source checkout /data/home/Catpuccin-Stylus mode 0775 -> 0000 for the unit
+PRIVATE_MANAGER PASS: new systemd --user with a gate-owned runtime and bus
+FIREFOX Mozilla Firefox 128.0esr
+REAL_EXTENSION PASS: Firefox spawned the installed native host and painted chrome and dedicated CSS
+REACHABLE_LIFECYCLE PASS — 484 assertions
+INSTALLED_FULL_CHAIN PASS
+INSTALLED_SYSTEMD_CLEANUP PASS: {"transientUnit":"catpuccin-installed-1817647-1797527770901.service","transientLoadState":"not-found","privateTreeRemoved":true}
+
