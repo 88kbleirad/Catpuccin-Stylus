@@ -6,6 +6,9 @@
 Prints one "#rrggbb" per rectangle. Firefox paints the surfaces this harness
 checks with flat colours, so the dominant colour is the painted colour; the
 rectangles deliberately avoid text.
+
+Needs Python 3 with Pillow (Debian/Ubuntu package: python3-pil), the same
+requirement .github/workflows/ci.yml installs for the live Firefox gates.
 """
 import sys
 from collections import Counter

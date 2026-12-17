@@ -95,7 +95,10 @@ jobs:
         run: |
           npm ci
           sudo apt-get update
-          sudo apt-get install -y xvfb scrot xdotool fonts-dejavu-core fontconfig unzip zip
+          # python3-pil decodes the screenshots the live Firefox gates sample:
+          # native/poc/sample-pixels.py reads a rectangle's dominant colour with
+          # Pillow. Without it the theme gate cannot read a single pixel.
+          sudo apt-get install -y xvfb scrot xdotool python3-pil fonts-dejavu-core fontconfig unzip zip
           bash tools/install-typography-fonts.sh
           font_config="$RUNNER_TEMP/native-fonts.conf"
           cat > "$font_config" <<EOF
