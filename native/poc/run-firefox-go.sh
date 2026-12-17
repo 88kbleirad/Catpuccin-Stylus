@@ -181,7 +181,12 @@ stop_browser() {
 trap stop_browser EXIT
 trap 'exit 0' TERM INT
 
+# --verbose is what puts the browser's own stderr into this script's output: web-ext
+# forwards Firefox's stderr only at debug level (lib/firefox/index.js), and a native
+# messaging host's stderr is the browser's stderr. Without it a gate that loses the
+# host leaves an evidence file with web-ext's start-up lines and nothing about the loss.
 npm exec --yes web-ext -- run \
+  --verbose \
   --source-dir "$CATPPUCCIN_STYLUS_TEST_EXTENSION" \
   --firefox "$FIREFOX" \
   --firefox-profile "$POC_ROOT/profile" \

@@ -162,19 +162,57 @@ and reaches the end of the gate that flaked (`live production coverage OK — 31
 assertions`), which is the evidence that the commit is not the cause. The run table is in
 [`../phase-23/remote-ci.md`](../phase-23/remote-ci.md) §5.
 
-What the artifact shows, and what it does not:
+What the artifact shows, and what it does not — re-read against the artifact itself
+(`native-evidence` of attempt 1, artifact `17103822813`):
 
-* the bridge socket belongs to the native host, which exits with the browser's port, so its
-  disappearance means Firefox or its host went away. Neither process's stderr is kept in
-  the artifact, so the cause is **not established** — the rerun is the evidence that it is
-  not the commit.
-* the coverage gate's last assertions ran against a GitHub page that had not rendered its
-  own content: `existing media geometry fonts and filters preserved` recorded
-  `svg 12×12`, `system-ui, sans-serif` where the green run recorded `Mona Sans VF,
-  -apple-system …` and a `234×14` image. The assertion compares before and after, so a
-  blank page satisfies it. That is a property of a Phase 13 PoC gate, not of this phase's
-  work; it is named here rather than quietly relied on, and fixing it is a change to a
-  different gate's semantics.
+* the bridge socket belongs to the native host — not to Firefox — and the host removes it on
+  the way out. `connect ENOENT …/run/bridge.sock` therefore means the host ran its own
+  shutdown, which is what distinguishes it from a host killed outright: that leaves the
+  socket file behind and the connection pending (§6.2, measured both ways). Why it exited is
+  **not established** — the rerun is the evidence that it is not the commit.
+* the artifact does keep the runner's own output (`runner.txt`, 5541 bytes on the failing
+  attempt), but that file carries web-ext's start-up lines and **nothing from the browser**:
+  web-ext prints Firefox's stdout and stderr only at debug level
+  (`node_modules/web-ext/lib/firefox/index.js`), and a native messaging host's stderr is the
+  browser's stderr. The failing attempt's `verify-coverage.mjs.txt` therefore ends with the
+  socket error and a stack pointing at the gate's own `finally` (line 176) — 60.07 s after
+  its last `ok` line, which is two 30 s `wait` windows: the body's `settled()` timed out on
+  the dead bridge, and the `finally`'s `settled()` then replaced that error with the same
+  message. Both defects are fixed in §6.2.
+* a correction to an earlier revision of this record: the values it quoted as *"a GitHub page
+  that had not rendered its own content"* — `svg 12×12`, `system-ui, sans-serif` — are the
+  **synthetic** `#coverage-media` fixture the gate builds on example.com, printed by the line
+  directly above them (`ok SVG canvas emoji media and focus preserved`). The failing attempt
+  never reached the GitHub assertion; the green attempt reached it with GitHub's own
+  rendering (an `IMG` `234×14` and `Mona Sans VF, -apple-system …`), which is what that
+  assertion compares against itself. The gate's shape does mean that a page rendering no
+  `svg,img,video,canvas` at all would satisfy it, and that limitation is named here instead
+  of being hidden — but the artifact does not show it happening.
+
+### 6.2 The two gate defects the flake exposed, and what the artifact now carries
+
+Neither defect is the cause of the bridge loss; both are the reason it could not be read.
+Three files changed, no assertion weakened:
+
+| File | Change |
+| --- | --- |
+| `native/poc/verify-coverage.mjs` | every bridge call settles (`send` resolves, rejects or hits a 15 s deadline on all paths); the cleanup in `finally` reports a bridge it could not reach instead of throwing over the failure the gate already had; the theme switch is labelled (`set-theme <flavor>: …`) |
+| `tools/native/verify-browser.mjs` | a failing gate writes `verify-coverage.mjs.environment.json` (`bridgeSocket`, `browserExited`, every process of the environment with `role`/`state`/`parent`) and copies the runner's `daemon.log` beside the gate log, before the work tree is removed |
+| `native/poc/run-firefox-go.sh` | `web-ext run --verbose`, which is what makes the browser's own stdout and stderr reach the artifact (`Firefox stdout:`/`Firefox stderr:`); a native messaging host's stderr is the browser's stderr |
+
+Measured on this container (Firefox 162, the host killed under the gate on purpose):
+
+| Reproduction | Before | After |
+| --- | --- | --- |
+| host `SIGTERM` — the CI shape: the host's own shutdown removes its socket | the gate's `finally` reported `no pending paints: connect ENOENT …`, replacing the step that lost the bridge | `Error: restored generated sheet: connect ENOENT …` — the step, and its cause — followed by `cleanup did not finish: connect ENOENT …` |
+| host `SIGKILL` — the socket file stays behind | `Detected unsettled top-level await`, exit 13: no error, no step, nothing about the bridge | the deadline settles it: `Error: timeout: set-theme` |
+| a failing gate's files | the runner's output, which carried web-ext's start-up lines and nothing from the browser | that plus the environment snapshot (`bridgeSocket: "gone"`, `browserExited: false`, the daemon and the host with their state), the daemon's own log, and the browser's `stderr` |
+| the seven browser gates in one session, with CI's font config | — | `css` 105, `theme` 15, `rapid-switch` 32, `coverage` 31, `permissions` 22, `chrome` 125, `profiles` 28 — 358 assertions, PASS |
+
+The `--verbose` half costs little: the whole seven-gate session's `runner.txt` is 13.7 KB, with
+5 `Firefox stderr` and 3 `Firefox stdout` lines. The CI cause of the loss is still **not
+established**; what changed is that the next one arrives with the browser's own output and the
+environment's state instead of a stack pointing at the gate's cleanup.
 
 ## 7. Limits
 

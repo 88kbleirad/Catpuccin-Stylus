@@ -17,16 +17,28 @@ process.on("exit", () => { for (const path of files) rmSync(path, { force: true 
 const send = (request) => new Promise((resolve, reject) => {
   const socket = connect(process.env.CATPPUCCIN_STYLUS_SOCKET);
   let buffer = "";
-  socket.setTimeout(15000, () => socket.destroy(new Error(`timeout: ${request.type}`)));
+  let settled = false;
+  // Every path has to settle the promise. A socket timeout is not enough on its own: when
+  // the host is killed its socket file stays behind, the connection stays pending, the
+  // event loop drains and Node ends the gate as an unsettled top-level await — exit 13,
+  // with the step that lost the bridge missing from the log (measured 2026-12-17 by
+  // killing the host under this gate).
+  const settle = (error, reply) => {
+    if (settled) return;
+    settled = true;
+    clearTimeout(deadline);
+    socket.destroy();
+    if (error) reject(error); else resolve(reply);
+  };
+  const deadline = setTimeout(() => settle(new Error(`timeout: ${request.type}`)), 15000);
   socket.on("connect", () => socket.write(`${JSON.stringify(request)}\n`));
   socket.on("data", (chunk) => {
     buffer += chunk;
     if (!buffer.includes("\n")) return;
-    socket.destroy();
     const reply = JSON.parse(buffer.slice(0, buffer.indexOf("\n")));
-    if (reply.type === "error") reject(new Error(reply.reason)); else resolve(reply);
+    if (reply.type === "error") settle(new Error(reply.reason)); else settle(undefined, reply);
   });
-  socket.on("error", reject);
+  socket.on("error", (error) => settle(error));
 });
 const probe = async (tabId, code) => {
   const file = `.probe-${createHash("sha1").update(code).digest("hex").slice(0, 12)}.js`;
@@ -35,6 +47,11 @@ const probe = async (tabId, code) => {
   return (await send({ type: "debug-eval", tabId, file })).result[0];
 };
 const state = () => send({ type: "debug-tab-state" });
+// The bare bridge calls carry the request type and nothing else, so a failure on the wire
+// reads as `context canceled` with no way to tell which step lost it. This names the step.
+const switchTheme = (flavor) => send({ type: "set-theme", flavor }).catch((error) => {
+  throw new Error(`set-theme ${flavor}: ${error.message}`);
+});
 const record = async (tabId) => (await state()).injected.find((entry) => entry.tabId === tabId);
 const wait = async (label, predicate, timeout = 30000) => {
   const until = performance.now() + timeout;
@@ -43,6 +60,9 @@ const wait = async (label, predicate, timeout = 30000) => {
     try { if (await predicate()) return; } catch (error) { last = error; }
     await new Promise((resolve) => setTimeout(resolve, 50));
   }
+  // The label names the step, the cause is whatever the bridge said: a step that is retried
+  // because the socket went away must not report "condition not reached" as if the page
+  // were the problem.
   throw new Error(`${label}: ${last?.message ?? "condition not reached"}`);
 };
 let checked = 0;
@@ -66,7 +86,7 @@ try {
   const convergence = [];
   for (const flavor of Object.keys(palette)) {
     const start = performance.now();
-    await send({ type: "set-theme", flavor });
+    await switchTheme(flavor);
     await wait(`${flavor} across windows`, async () => (await record(a))?.flavor === flavor && (await record(b))?.flavor === flavor);
     convergence.push({ flavor, milliseconds: Math.round(performance.now() - start) });
     for (const id of [a, b]) {
@@ -78,7 +98,7 @@ try {
   // Real navigation and a concurrent switch must converge on the new document.
   await Promise.all([
     send({ type: "debug-navigate", tabId: b, url: "https://example.com/?navigated=1" }),
-    send({ type: "set-theme", flavor: "latte" }),
+    switchTheme("latte"),
   ]);
   await wait("destination document", () => probe(b, "location.search === '?navigated=1' && document.readyState === 'complete'"), 60000);
   await wait("navigation + switch", async () => (await record(b))?.flavor === "latte");
@@ -170,8 +190,16 @@ try {
   console.log(JSON.stringify({ convergence, processes }));
   console.log(`live production coverage OK — ${checked} assertions`);
 } finally {
-  for (const id of opened) await send({ type: "debug-close-tab", tabId: id }).catch(() => {});
-  await send({ type: "remove-exclusion", domain: "example.com" }).catch(() => {});
-  await send({ type: "remove-exclusion", domain: "github.com" }).catch(() => {});
-  await settled();
+  // Cleanup talks to the same bridge the gate may have just lost, so it must never throw
+  // over the failure the gate is already reporting: a `connect ENOENT` raised here would
+  // name the cleanup instead of the step whose socket went away (this is what the CI run
+  // of 2026-12-17 10:27 did, and why the step that lost the bridge was not in the log).
+  try {
+    for (const id of opened) await send({ type: "debug-close-tab", tabId: id });
+    await send({ type: "remove-exclusion", domain: "example.com" });
+    await send({ type: "remove-exclusion", domain: "github.com" });
+    await settled();
+  } catch (error) {
+    console.log(`cleanup did not finish: ${error.message}`);
+  }
 }
