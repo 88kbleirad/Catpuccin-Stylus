@@ -1,8 +1,10 @@
 # Pull request preparation
 
 Prepared, not opened. Nothing was pushed, no branch was created, and no pull request
-exists. The branch is ready to publish as soon as the compliance decision in
-[the compliance review](compliance.md) is implemented and remote CI is allowed to run.
+exists. The compliance decision this document waited for was implemented in Phase 22
+(option C, [decision 0008](../../decisions/0008-protocol-minimization.md)); the branch below
+is ready to publish as soon as remote CI is allowed to run, and it now carries the Phase 22
+commits as well as the range named here.
 
 ## Branch
 

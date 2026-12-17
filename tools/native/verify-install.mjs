@@ -716,7 +716,7 @@ await step("11. the installed host link speaks the extension's protocol", async 
     host.stderr.on("data", (chunk) => logs.push(chunk.toString()));
     const port = extensionPort(host);
 
-    port.send({ type: "hello", flavor: "mocha", exclusions: [] });
+    port.send({ type: "hello" });
     // The extension asks for a flavour; the host carries it to the installed daemon and
     // then hands the extension the sheets that belong to it.
     port.send({ type: "set-theme", flavor: "latte" });

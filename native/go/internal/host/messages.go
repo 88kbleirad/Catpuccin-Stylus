@@ -6,8 +6,9 @@ import (
 )
 
 // The message types of the two protocols the host joins. The left column is what the
-// extension sends and expects (unchanged since Phase 13); the right column is what the
-// daemon speaks (docs/native/ipc-protocol.md).
+// extension sends and expects; the right column is what the daemon speaks
+// (docs/native/ipc-protocol.md). The extension sends only `hello`, commands and the
+// request id it answers, never a site.
 const (
 	MessageHello           = "hello"
 	MessageSetTheme        = "set-theme"
@@ -18,11 +19,6 @@ const (
 	MessageAck             = "ack"
 	MessageState           = "state"
 	MessageError           = "error"
-	// MessageCSSFor is the one request the extension makes of the host: the compiled
-	// sheet for a flavour and a slug, so a sheet inserted before the background context
-	// was suspended can be removed by the exact bytes that were inserted.
-	MessageCSSFor = "css-for"
-	MessageCSS    = "css"
 
 	// DebugPrefix marks the test-only messages the Phase 13 gates use. They are refused
 	// unless the host was started with --allow-debug (or CATPPUCCIN_STYLUS_DEBUG=1), so a

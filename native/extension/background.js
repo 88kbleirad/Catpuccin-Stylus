@@ -1,7 +1,9 @@
 // The collection's browser side: a Manifest V3 event page. It owns the Chrome — the
 // Catppuccin flavour of the browser UI through browser.theme.update() — and the per-tab
 // record of the one stylesheet it inserted, which the native host compiles and pushes.
-// It never compiles anything: the stylesheets come from generated/ through the host.
+// It never compiles anything: the stylesheets come from generated/ through the host, and
+// the only thing it ever sends back is the request id the host asked it to answer, plus a
+// refusal category when it cannot.
 //
 // Three properties this file has to keep, each of them a gate:
 //
@@ -25,8 +27,6 @@ const DEFAULTS = { flavor: "mocha", accent: "mauve", exclusions: [] };
 // claimed until the gate measured twelve switches at 7 to 12 insertions
 // (native/poc/verify-rapid-switch.mjs prints the count).
 const BURST_MS = 120;
-// A round trip to the host that loses its answer must not hold a tab's pass open.
-const CALL_TIMEOUT_MS = 5000;
 // The custom property the sheet stamps itself with. `:root` in a user-origin sheet wins
 // over any author rule, including an inline style, so the value read back is ours.
 const MARKER = "--catppuccin-stylus-sheet";
@@ -38,6 +38,8 @@ const sheetKey = (tabId) => `sheet:${tabId}`;
 // A background context does not survive a suspension, and inserted CSS does. Everything
 // below is therefore a cache: records is what this context inserted, and recovering says
 // that a tab without a record has to be asked what it carries before anything is inserted.
+// The session journal behind `sheetKey` is what keeps the removal bytes for a tab whose
+// record went with the context; a record without them cannot be removed and is reported.
 let push = null;
 const records = new Map();
 const inserts = new Map();
@@ -54,9 +56,6 @@ let reconnectDelay = 1000;
 let reconnects = 0;
 let state = { ...DEFAULTS };
 let lastError = null;
-
-const pendingCalls = new Map();
-let requestSeq = 0;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -164,21 +163,6 @@ const markerOf = async (tabId) => {
   return { flavor, slug, identity };
 };
 
-const callHost = (message) =>
-  new Promise((resolve) => {
-    if (!port) return resolve(null);
-    const request = `bg${++requestSeq}`;
-    const timer = setTimeout(() => {
-      pendingCalls.delete(request);
-      resolve(null);
-    }, CALL_TIMEOUT_MS);
-    pendingCalls.set(request, (reply) => {
-      clearTimeout(timer);
-      resolve(reply);
-    });
-    port.postMessage({ ...message, request });
-  });
-
 // --- the per-tab decision -------------------------------------------------------
 const hostMatches = (domains, host) => (domains ?? []).some((domain) => host === domain || host.endsWith(`.${domain}`));
 
@@ -226,28 +210,18 @@ const codeFor = async (tab) => {
   return sheetWanted(push.flavor, "generic", push.generic.css);
 };
 
-// removeCSS is keyed by the exact bytes that were inserted and cannot be asked "what did
-// I put here". A record without its bytes is therefore rebuilt from the host's compiled
-// sheet — and only used when its identity still matches what the page carries.
+// removeCSS is keyed by the exact bytes that were inserted and cannot be asked "what did I
+// put here", so a record without its bytes cannot be removed: the tab keeps the sheet it has
+// and the user reloads it (the badge and the status page say so). The bytes normally come
+// from the session journal written before every insert (`background.js` below), which
+// survives a suspension; only a journal that was evicted or predates the journal (a record
+// adopted from a page's marker) reaches this path. The extension asks the host for nothing,
+// which is what keeps a tab's flavour and domain inside the browser.
 const dropSheet = async (tabId, record) => {
-  if (!record) return { removed: false };
-  let code = record.code;
-  let orphan = false;
-  if (!code) {
-    const reply = await callHost({ type: "css-for", flavor: record.flavor, slug: record.slug });
-    const css = reply?.type === "css" ? reply.css : null;
-    if (css) {
-      const identity = `${record.flavor}/${record.slug}/${await digest(css)}`;
-      if (identity === record.identity) code = `${css}\n:root{${MARKER}:${identity}}\n`;
-      else orphan = true;
-    } else {
-      orphan = true;
-    }
-  }
-  if (code) {
-    await browser.scripting.removeCSS({ target: { tabId }, css: code, origin: "USER" });
-  }
-  return { removed: Boolean(code), orphan };
+  if (!record) return { removed: false, orphan: false };
+  if (!record.code) return { removed: false, orphan: true };
+  await browser.scripting.removeCSS({ target: { tabId }, css: record.code, origin: "USER" });
+  return { removed: true, orphan: false };
 };
 
 const applyToTab = async (tab) => {
@@ -342,16 +316,19 @@ const applyAllTabs = async () => {
 };
 
 const applyTheme = async (flavor) => {
-  if (!CATPPUCCIN_FLAVOR_NAMES.includes(flavor)) return { ok: false, reason: `unknown flavor ${flavor}` };
+  if (!CATPPUCCIN_FLAVOR_NAMES.includes(flavor)) return { ok: false, reason: "unknown flavor" };
   const theme = catppuccinTheme(flavor, CATPPUCCIN_FLAVORS[flavor], state.accent);
   await browser.theme.update(theme);
   return { ok: true, theme };
 };
 
-// --- the two protocols: messages from the host, replies to our own calls --------
-// A live theme switch must not restart Firefox and must not reload a page, so the
-// theme is applied from the running background page and acked with what the
-// browser reports afterwards.
+// --- the host protocol: the host asks and this process answers -------------------
+// A live theme switch must not restart Firefox and must not reload a page, so the theme is
+// applied from the running background page. Every message carries the host's request id and
+// every answer echoes it back; an answer carries nothing else, because the host settles the
+// call from that id alone and a tab's URL, its applied state and the selected flavour have no
+// reason to cross to another process. A refusal carries a fixed category, never interpolated
+// content: the reason is diagnostic material for a program that only logs it.
 let handle = async (message) => {
   if (!message || typeof message !== "object") return { type: "error", request: null, reason: "message must be an object" };
   switch (message.type) {
@@ -362,7 +339,11 @@ let handle = async (message) => {
       return { type: "ack", request: message.request ?? null };
     }
     // The terminal side compiles the collection's adapters and pushes the result here;
-    // the extension owns the per-tab decision and the removal bookkeeping.
+    // the extension owns the per-tab decision and the removal bookkeeping. The push also
+    // carries the daemon's exclusion list, and it is the whole list: the daemon is the
+    // source of truth for it, so the extension adopts what it sent instead of merging into
+    // what it had, which is what lets a domain the daemon no longer excludes stop being
+    // excluded without either side telling the other what the browser used to hold.
     case "inject-css": {
       push = {
         flavor: message.flavor,
@@ -374,6 +355,9 @@ let handle = async (message) => {
         revision: message.revision ?? null,
         resynced: Boolean(message.resynced),
       };
+      if (Array.isArray(message.exclusions)) {
+        await persist({ exclusions: message.exclusions.filter((entry) => typeof entry === "string") });
+      }
       // The daemon's history was lost or the host just met this context: what is in the
       // tabs cannot be assumed to match the records, so every pass asks the page again.
       if (push.resynced) recovering = true;
@@ -382,22 +366,8 @@ let handle = async (message) => {
       lastPass = await applyAllTabs();
       return { type: "ack", request: message.request ?? null };
     }
-    case "set-exclusion": {
-      const domain = String(message.domain ?? "").toLowerCase();
-      if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(domain)) return { type: "error", request: message.request ?? null, reason: "not a domain" };
-      const exclusions = [...new Set([...state.exclusions, domain])].sort();
-      await persist({ exclusions });
-      lastPass = await applyAllTabs();
-      return { type: "ack", request: message.request ?? null };
-    }
-    case "remove-exclusion": {
-      const exclusions = state.exclusions.filter((entry) => entry !== String(message.domain ?? "").toLowerCase());
-      await persist({ exclusions });
-      lastPass = await applyAllTabs();
-      return { type: "ack", request: message.request ?? null };
-    }
     default:
-      return { type: "error", request: message.request ?? null, reason: `unknown message type ${String(message.type)}` };
+      return { type: "error", request: message.request ?? null, reason: "unknown message type" };
   }
 };
 
@@ -416,17 +386,9 @@ const connect = () => {
   reconnects += 1;
   port.onMessage.addListener((message) => {
     reconnectDelay = 1000;
-    // The host answers a css-for on the same port, so a reply to our own call is settled
-    // here and never echoed back.
-    if (message?.request && pendingCalls.has(message.request)) {
-      const settle = pendingCalls.get(message.request);
-      pendingCalls.delete(message.request);
-      settle(message);
-      return;
-    }
-    // The host marks every request with its own id, and a reply it did not ask for is read as
-    // an unsolicited message — which would make two processes answer each other's answers. So
-    // a message without a request id is recorded and never answered.
+    // The host marks every request with its own id, and a message without one is read as an
+    // unsolicited message — which would make two processes answer each other's answers. So a
+    // message without a request id is recorded and never answered.
     if (!message?.request) {
       note(`unsolicited message of type ${String(message?.type)}`, "the native host");
       return;
@@ -434,13 +396,16 @@ const connect = () => {
     Promise.resolve(handle(message))
       .then((reply) => port?.postMessage(reply))
       .catch((error) => {
+        // The detail stays in this process (the badge and the status page); the host, which
+        // only logs a refusal, gets the category.
         note(error, `handling ${String(message?.type)}`);
-        port?.postMessage({ type: "error", reason: String(error?.message ?? error), request: message?.request ?? null });
+        port?.postMessage({ type: "error", reason: "the message failed", request: message?.request ?? null });
       });
   });
-  // The host answers a hello with the compiled stylesheets, so a browser restart
-  // restores the websites too, not only the browser colours.
-  port.postMessage({ type: "hello", flavor: state.flavor, exclusions: state.exclusions });
+  // The host answers a hello with the compiled stylesheets and the daemon's exclusion list,
+  // so a browser restart restores the websites too, not only the browser colours. The hello
+  // is a notification: this process sends the host no settings and no browsing data.
+  port.postMessage({ type: "hello" });
   port.onDisconnect.addListener(() => {
     port = null;
     // The browser may start before the terminal host has a socket; retry with a

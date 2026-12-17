@@ -156,31 +156,37 @@ Retry schedule (host side, inherited from the verified Phase 13 behaviour): star
 
 ## 7. The two protocols are not the same protocol
 
-The host↔extension channel keeps the Phase 13 message set
-(`hello`, `set-theme`, `get-state`, `inject-css`, `set-exclusion`, `remove-exclusion`
-and the `debug-*` hooks), because that is the part the gates proved on a live browser.
-Since Phase 16 that host is the Go binary (`catpuccin-stylus-host`, a name-dispatched
-symlink to the same executable — [decision 0004](decisions/0004-native-host.md)); it holds
-no state and refuses `debug-*` unless it was started with `--allow-debug`. The host is
-the translator:
+The host↔extension channel keeps the Phase 13 command names, because that is the part the
+gates proved on a live browser, but since Phase 22 the extension sends no data with them
+([decision 0008](decisions/0008-protocol-minimization.md)). Since Phase 16 the host is the
+Go binary (`catpuccin-stylus-host`, a name-dispatched symlink to the same executable —
+[decision 0004](decisions/0004-native-host.md)); it holds no state and refuses `debug-*`
+unless it was started with `--allow-debug`. The host is the translator:
 
 | extension message | daemon call | back to the extension |
 | --- | --- | --- |
-| `hello {flavor, exclusions}` | `subscribe {role: "host", profile, since}` | on the reply: `inject-css` for the current flavour |
+| `hello` | `subscribe {role: "host", profile, since}` | on the reply: `inject-css` for the current flavour |
 | `set-theme {flavor}` | `set-theme {flavor, source: "host"}` | `ack`; the CSS follows as a `state` event |
 | `get-state` | `get-state` | `state` |
 | `set-exclusion {domain}` | `exclude-domain {domain}` | the `state` event drives a re-push |
 | `remove-exclusion {domain}` | `include-domain {domain}` | same |
-| `css-for {flavor, slug}` | — (reads `generated/`) | `css {flavor, slug, css}` |
 
-`css-for` is Phase 17's one addition, and the only request that travels extension → host:
-`scripting.removeCSS` is keyed by the exact bytes that were inserted, and a background
-context that was terminated no longer holds them, so the extension asks for the compiled
-sheet by name and checks its hash against the identity the page reports. The host reads
-`generated/<flavor>/<slug>.css` and holds no state for it. It is also the only extension
-message that names a site the user visited, so
-[the minimization review](evidence/phase-21/protocol-necessity.md) treats removing it as
-the remaining step towards a declaration without browsing activity.
+`hello` is a notification: it says the extension is listening so the host can push the
+daemon's state, and it carries no flavour and no exclusion list. The two exclusion commands
+are accepted for a terminal or a debug bridge that drives a daemon-side change; the running
+extension never sends them, and the host no longer pushes them either — the daemon's whole
+exclusion list travels in `inject-css` (below), so a domain the daemon stopped excluding
+disappears from the browser without the browser reporting what it held.
+
+The Phase 17 `css-for {flavor, slug}` request is **removed**. It existed because
+`scripting.removeCSS` is keyed by the exact bytes that were inserted and a terminated
+background context no longer held them; the extension now keeps those bytes in the session
+journal it writes before every insert, which survives a suspension. A record whose journal
+is missing cannot be removed exactly: the tab keeps the sheet, the badge and the status page
+ask for a reload, and no site name is asked of the host. So the extension makes **no
+request** of the host at all, and nothing it sends names a site, a flavour or a setting.
+[The minimization review](evidence/phase-21/protocol-necessity.md) records the field-level
+analysis and [decision 0008](decisions/0008-protocol-minimization.md) the decision.
 
 **An acknowledgement carries the `request` it answers and nothing else.** The host settles
 a pending call from that field and reads no other part of the reply (`settle` in
@@ -193,14 +199,19 @@ program. What a pass decided stays in the extension's memory (`lastPass`,
 through the test assembly as a test-only field
 (`native/extension/test/background-test.js`), which the production XPI does not contain.
 
-**Every reply echoes the `request` it answers**, in both directions. The extension makes
-that request, so a reply it cannot pair is a reply it would read as an unsolicited message.
+**Every reply echoes the `request` it answers.** The host's id is the only thing the
+extension echoes: an answer is `{type: "ack", request: <id>}`, a refusal is
+`{type: "error", request: <id>, reason: <category>}` where the category is a fixed string
+("message must be an object", "unknown message type", "unknown flavor", "the message
+failed") rather than interpolated content. The detail of a failure stays in the extension's own badge and
+status page. The host→extension direction is not minimized the same way: it is the native
+application talking to the add-on, and its `error` frames still carry the daemon's text.
 
 **The push carries what the extension needs to decide, not only the sheets**:
 
 ```json
 {"type": "inject-css", "flavor": "mocha", "generation": "9f1c…", "revision": 12,
- "resynced": false, "covered": ["github.com", "…"],
+ "resynced": false, "exclusions": ["excluded.example"], "covered": ["github.com", "…"],
  "policy": {"genericFallback": "opt-in", "experimentalAdapters": "allow"},
  "adapters": [{"slug": "github.com", "domains": ["github.com"], "status": "supported", "css": "…"}],
  "generic": {"domains": ["example.com"], "css": "…"}}
@@ -210,7 +221,9 @@ that request, so a reply it cannot pair is a reply it would read as an unsolicit
 sent; `covered` names every domain the routing table carries, **including the adapters the
 policy filtered out**, which is how the generic fallback is refused where a dedicated
 adapter exists; `resynced` says the extension has to re-derive what the tabs carry instead
-of trusting its own bookkeeping (Phase 17, [decision 0005](decisions/0005-extension-mv3.md)).
+of trusting its own bookkeeping (Phase 17, [decision 0005](decisions/0005-extension-mv3.md));
+`exclusions` is the daemon's whole exclusion list, which the extension adopts as its own
+copy (Phase 22, [decision 0008](decisions/0008-protocol-minimization.md)).
 
 The daemon never carries a stylesheet: `inject-css` is built by the host from
 `native/generated/<flavor>/…`, exactly as the PoC did, so the browser still never

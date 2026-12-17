@@ -1,0 +1,206 @@
+
+> catpuccin-stylus@1.4.0 native:package
+> node tools/native/package-release.mjs
+
+  latte/generic.css 788 bytes (, accent mauve)
+  frappe/generic.css 789 bytes (, accent mauve)
+  macchiato/generic.css 789 bytes (, accent mauve)
+  mocha/generic.css 789 bytes (, accent mauve)
+build-css: routing.json carries 17 adapter(s), 27 domain(s)
+build-css: 68 compiled file(s) for 17 adapter(s) under /data/tmp/catpuccin-release-Diovzo/data/generated/<flavor>/
+  latte/chat.google.com.css 34612 bytes (accent mauve)
+  frappe/chat.google.com.css 34560 bytes (accent mauve)
+  macchiato/chat.google.com.css 34560 bytes (accent mauve)
+  mocha/chat.google.com.css 34555 bytes (accent mauve)
+  latte/chatgpt.com.css 3881 bytes (accent mauve)
+  frappe/chatgpt.com.css 3881 bytes (accent mauve)
+  macchiato/chatgpt.com.css 3881 bytes (accent mauve)
+  mocha/chatgpt.com.css 3881 bytes (accent mauve)
+  latte/claude.ai.css 37698 bytes (accent blue)
+  frappe/claude.ai.css 37741 bytes (accent blue)
+  macchiato/claude.ai.css 37764 bytes (accent blue)
+  mocha/claude.ai.css 37733 bytes (accent blue)
+  latte/dictionary.cambridge.org.css 10890 bytes (accent lavender)
+  frappe/dictionary.cambridge.org.css 10889 bytes (accent lavender)
+  macchiato/dictionary.cambridge.org.css 10889 bytes (accent lavender)
+  mocha/dictionary.cambridge.org.css 10889 bytes (accent lavender)
+  latte/facebook.com.css 113512 bytes (accent blue)
+  frappe/facebook.com.css 113558 bytes (accent blue)
+  macchiato/facebook.com.css 113558 bytes (accent blue)
+  mocha/facebook.com.css 113558 bytes (accent blue)
+  latte/gemini.google.com.css 115846 bytes (accent blue)
+  frappe/gemini.google.com.css 115969 bytes (accent blue)
+  macchiato/gemini.google.com.css 115969 bytes (accent blue)
+  mocha/gemini.google.com.css 115969 bytes (accent blue)
+  latte/github.com.css 10560 bytes (accent blue)
+  frappe/github.com.css 10573 bytes (accent blue)
+  macchiato/github.com.css 10573 bytes (accent blue)
+  mocha/github.com.css 10573 bytes (accent blue)
+  latte/mail.google.com.css 58170 bytes (accent mauve)
+  frappe/mail.google.com.css 58104 bytes (accent mauve)
+  macchiato/mail.google.com.css 58103 bytes (accent mauve)
+  mocha/mail.google.com.css 58097 bytes (accent mauve)
+  latte/meet.google.com.css 18327 bytes (accent mauve)
+  frappe/meet.google.com.css 18303 bytes (accent mauve)
+  macchiato/meet.google.com.css 18303 bytes (accent mauve)
+  mocha/meet.google.com.css 18299 bytes (accent mauve)
+  latte/news.ycombinator.com.css 2834 bytes (accent mauve)
+  frappe/news.ycombinator.com.css 2834 bytes (accent mauve)
+  macchiato/news.ycombinator.com.css 2834 bytes (accent mauve)
+  mocha/news.ycombinator.com.css 2834 bytes (accent mauve)
+  latte/reddit.com.css 30492 bytes (accent blue)
+  frappe/reddit.com.css 30547 bytes (accent blue)
+  macchiato/reddit.com.css 30547 bytes (accent blue)
+  mocha/reddit.com.css 30547 bytes (accent blue)
+  latte/senglish.net.css 13077 bytes (accent blue)
+  frappe/senglish.net.css 13085 bytes (accent blue)
+  macchiato/senglish.net.css 13087 bytes (accent blue)
+  mocha/senglish.net.css 13070 bytes (accent blue)
+  latte/tiktok.com.css 76351 bytes (accent blue)
+  frappe/tiktok.com.css 76350 bytes (accent blue)
+  macchiato/tiktok.com.css 76350 bytes (accent blue)
+  mocha/tiktok.com.css 76350 bytes (accent blue)
+  latte/vietnamlinuxfamily.net.css 5479 bytes (accent mauve)
+  frappe/vietnamlinuxfamily.net.css 5478 bytes (accent mauve)
+  macchiato/vietnamlinuxfamily.net.css 5478 bytes (accent mauve)
+  mocha/vietnamlinuxfamily.net.css 5478 bytes (accent mauve)
+  latte/web.telegram.org.css 13247 bytes (accent mauve)
+  frappe/web.telegram.org.css 13275 bytes (accent mauve)
+  macchiato/web.telegram.org.css 13275 bytes (accent mauve)
+  mocha/web.telegram.org.css 13275 bytes (accent mauve)
+  latte/x.com.css 26378 bytes (accent mauve)
+  frappe/x.com.css 26415 bytes (accent mauve)
+  macchiato/x.com.css 26416 bytes (accent mauve)
+  mocha/x.com.css 26416 bytes (accent mauve)
+  latte/youtube.com.css 45495 bytes (accent blue)
+  frappe/youtube.com.css 45494 bytes (accent blue)
+  macchiato/youtube.com.css 45494 bytes (accent blue)
+  mocha/youtube.com.css 45494 bytes (accent blue)
+flavors.json: 4 flavors × 26 colors, 15 accents, order latte/frappe/macchiato/mocha
+flavors.json: 4 flavors × 26 colors, 15 accents, order latte/frappe/macchiato/mocha
+Building web extension from /data/tmp/catpuccin-extension-5712b0/source
+(node:771503) Warning: Accessing non-existent property 'BrowserType' of module exports inside circular dependency
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:771503) Warning: Accessing non-existent property 'server' of module exports inside circular dependency
+(node:771503) Warning: Accessing non-existent property 'BrowserLauncher' of module exports inside circular dependency
+Your web extension is ready: /data/tmp/catpuccin-extension-5712b0/artifacts/catpuccin-stylus-native-0.2.0-unsigned.xpi
+/data/home/Catpuccin-Stylus/release/native/catpuccin-stylus-native-0.2.0-unsigned.xpi
+Packaged Native 0.2.0 with go1.24.13: catpuccin-stylus-native-0.2.0-linux-amd64.tar.gz, catpuccin-stylus-native-0.2.0-linux-arm64.tar.gz, catpuccin-stylus-native-0.2.0-unsigned.xpi
+
+> catpuccin-stylus@1.4.0 native:release-check
+> node tools/native/verify-release.mjs --reproduce
+
+  latte/generic.css 788 bytes (, accent mauve)
+  frappe/generic.css 789 bytes (, accent mauve)
+  macchiato/generic.css 789 bytes (, accent mauve)
+  mocha/generic.css 789 bytes (, accent mauve)
+build-css: routing.json carries 17 adapter(s), 27 domain(s)
+build-css: 68 compiled file(s) for 17 adapter(s) under /data/tmp/catpuccin-release-XjclKY/data/generated/<flavor>/
+  latte/chat.google.com.css 34612 bytes (accent mauve)
+  frappe/chat.google.com.css 34560 bytes (accent mauve)
+  macchiato/chat.google.com.css 34560 bytes (accent mauve)
+  mocha/chat.google.com.css 34555 bytes (accent mauve)
+  latte/chatgpt.com.css 3881 bytes (accent mauve)
+  frappe/chatgpt.com.css 3881 bytes (accent mauve)
+  macchiato/chatgpt.com.css 3881 bytes (accent mauve)
+  mocha/chatgpt.com.css 3881 bytes (accent mauve)
+  latte/claude.ai.css 37698 bytes (accent blue)
+  frappe/claude.ai.css 37741 bytes (accent blue)
+  macchiato/claude.ai.css 37764 bytes (accent blue)
+  mocha/claude.ai.css 37733 bytes (accent blue)
+  latte/dictionary.cambridge.org.css 10890 bytes (accent lavender)
+  frappe/dictionary.cambridge.org.css 10889 bytes (accent lavender)
+  macchiato/dictionary.cambridge.org.css 10889 bytes (accent lavender)
+  mocha/dictionary.cambridge.org.css 10889 bytes (accent lavender)
+  latte/facebook.com.css 113512 bytes (accent blue)
+  frappe/facebook.com.css 113558 bytes (accent blue)
+  macchiato/facebook.com.css 113558 bytes (accent blue)
+  mocha/facebook.com.css 113558 bytes (accent blue)
+  latte/gemini.google.com.css 115846 bytes (accent blue)
+  frappe/gemini.google.com.css 115969 bytes (accent blue)
+  macchiato/gemini.google.com.css 115969 bytes (accent blue)
+  mocha/gemini.google.com.css 115969 bytes (accent blue)
+  latte/github.com.css 10560 bytes (accent blue)
+  frappe/github.com.css 10573 bytes (accent blue)
+  macchiato/github.com.css 10573 bytes (accent blue)
+  mocha/github.com.css 10573 bytes (accent blue)
+  latte/mail.google.com.css 58170 bytes (accent mauve)
+  frappe/mail.google.com.css 58104 bytes (accent mauve)
+  macchiato/mail.google.com.css 58103 bytes (accent mauve)
+  mocha/mail.google.com.css 58097 bytes (accent mauve)
+  latte/meet.google.com.css 18327 bytes (accent mauve)
+  frappe/meet.google.com.css 18303 bytes (accent mauve)
+  macchiato/meet.google.com.css 18303 bytes (accent mauve)
+  mocha/meet.google.com.css 18299 bytes (accent mauve)
+  latte/news.ycombinator.com.css 2834 bytes (accent mauve)
+  frappe/news.ycombinator.com.css 2834 bytes (accent mauve)
+  macchiato/news.ycombinator.com.css 2834 bytes (accent mauve)
+  mocha/news.ycombinator.com.css 2834 bytes (accent mauve)
+  latte/reddit.com.css 30492 bytes (accent blue)
+  frappe/reddit.com.css 30547 bytes (accent blue)
+  macchiato/reddit.com.css 30547 bytes (accent blue)
+  mocha/reddit.com.css 30547 bytes (accent blue)
+  latte/senglish.net.css 13077 bytes (accent blue)
+  frappe/senglish.net.css 13085 bytes (accent blue)
+  macchiato/senglish.net.css 13087 bytes (accent blue)
+  mocha/senglish.net.css 13070 bytes (accent blue)
+  latte/tiktok.com.css 76351 bytes (accent blue)
+  frappe/tiktok.com.css 76350 bytes (accent blue)
+  macchiato/tiktok.com.css 76350 bytes (accent blue)
+  mocha/tiktok.com.css 76350 bytes (accent blue)
+  latte/vietnamlinuxfamily.net.css 5479 bytes (accent mauve)
+  frappe/vietnamlinuxfamily.net.css 5478 bytes (accent mauve)
+  macchiato/vietnamlinuxfamily.net.css 5478 bytes (accent mauve)
+  mocha/vietnamlinuxfamily.net.css 5478 bytes (accent mauve)
+  latte/web.telegram.org.css 13247 bytes (accent mauve)
+  frappe/web.telegram.org.css 13275 bytes (accent mauve)
+  macchiato/web.telegram.org.css 13275 bytes (accent mauve)
+  mocha/web.telegram.org.css 13275 bytes (accent mauve)
+  latte/x.com.css 26378 bytes (accent mauve)
+  frappe/x.com.css 26415 bytes (accent mauve)
+  macchiato/x.com.css 26416 bytes (accent mauve)
+  mocha/x.com.css 26416 bytes (accent mauve)
+  latte/youtube.com.css 45495 bytes (accent blue)
+  frappe/youtube.com.css 45494 bytes (accent blue)
+  macchiato/youtube.com.css 45494 bytes (accent blue)
+  mocha/youtube.com.css 45494 bytes (accent blue)
+flavors.json: 4 flavors × 26 colors, 15 accents, order latte/frappe/macchiato/mocha
+flavors.json: 4 flavors × 26 colors, 15 accents, order latte/frappe/macchiato/mocha
+Building web extension from /data/tmp/catpuccin-extension-eHB5Yz/source
+(node:771826) Warning: Accessing non-existent property 'BrowserType' of module exports inside circular dependency
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:771826) Warning: Accessing non-existent property 'server' of module exports inside circular dependency
+(node:771826) Warning: Accessing non-existent property 'BrowserLauncher' of module exports inside circular dependency
+Your web extension is ready: /data/tmp/catpuccin-extension-eHB5Yz/artifacts/catpuccin-stylus-native-0.2.0-unsigned.xpi
+/data/tmp/catpuccin-release-repeat-iuzRa2/catpuccin-stylus-native-0.2.0-unsigned.xpi
+{
+  "version": "0.2.0",
+  "goToolchain": "go1.24.13",
+  "binaries": {
+    "amd64": "catpuccin-stylus 0.2.0 (protocol 1)",
+    "arm64": "cross-compiled; runtime unverified"
+  },
+  "extension": {
+    "version": "0.2.0",
+    "extensionId": "catpuccin-stylus@local",
+    "signed": false
+  },
+  "artifacts": [
+    {
+      "name": "catpuccin-stylus-native-0.2.0-linux-amd64.tar.gz",
+      "size": 2207686,
+      "sha256": "67aac988ed506b7309d659b5c67a63a3ed19c7489552f30ba896b037f31ed271"
+    },
+    {
+      "name": "catpuccin-stylus-native-0.2.0-linux-arm64.tar.gz",
+      "size": 2082745,
+      "sha256": "e1925931684c30d48ef6fa180ecd684a16999873f627cbb85aa5be801437aabb"
+    },
+    {
+      "name": "catpuccin-stylus-native-0.2.0-unsigned.xpi",
+      "size": 13225,
+      "sha256": "04964b5040e1e69e32e7b3de80e6c1a8beaa567caccf06c27062a58aa5653b1a"
+    }
+  ],
+  "reproducible": true
+}

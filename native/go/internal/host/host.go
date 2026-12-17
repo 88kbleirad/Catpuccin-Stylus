@@ -9,7 +9,6 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
-	"regexp"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -53,9 +52,6 @@ type Host struct {
 	pending map[string]chan message
 	latest  protocol.StateView
 	applied *protocol.StateView
-	// exclusions is what the extension currently knows, seeded from its hello and
-	// reconciled against the daemon on every push.
-	exclusions []string
 
 	requestSeq atomic.Uint64
 	ready      chan struct{}
@@ -211,9 +207,8 @@ func (h *Host) handle(payload []byte, respond func(message)) {
 		return
 	}
 	if request, ok := incoming["request"]; ok {
-		// Every reply echoes the request it answers. The extension matches a reply to the call
-		// it made with that id — css-for is the one request that travels the other way — and a
-		// reply without it would be read as an unsolicited message instead.
+		// Every reply echoes the request it answers: the extension answers a command with the
+		// host's id, and a reply without it would be read as an unsolicited message instead.
 		answer := respond
 		respond = func(out message) {
 			if _, set := out["request"]; !set {
@@ -237,9 +232,11 @@ func (h *Host) dispatch(incoming message, respond func(message)) {
 	kind, _ := messageType(incoming)
 	switch kind {
 	case MessageHello:
-		flavor, _ := stringField(incoming, "flavor")
-		first := h.markReady(stringSlice(incoming["exclusions"]))
-		h.logger.Info("the extension is up", "flavor", flavor, "first", first)
+		// hello is a notification, not a report: it says the extension is listening so the
+		// host can push the daemon's state. The extension sends no settings and no browsing
+		// data with it, and the host has nothing to restore from it.
+		first := h.markReady()
+		h.logger.Info("the extension is up", "first", first)
 		if !first {
 			// The extension was reloaded while the host kept its subscription: repaint from
 			// the state we already hold.
@@ -308,16 +305,10 @@ func (h *Host) dispatch(incoming message, respond func(message)) {
 			respond(errorMessage("debug messages are disabled"))
 			return
 		}
-		// The debug hook the Phase 13 gates speak, kept faithful to the real path: a push
-		// reconciles the exclusions the extension holds and only then offers the sheets, so
-		// a gate never measures a page against a decision the extension has not heard yet.
+		// The debug hook the Phase 13 gates speak, kept faithful to the real path: the push
+		// carries the daemon's exclusion list and the compiled sheets together, so a gate
+		// never measures a page against a decision the extension has not heard yet.
 		view := h.current()
-		if view.State != nil {
-			if err := h.syncExclusions(view.State.Exclusions); err != nil {
-				respond(errorMessage(err.Error()))
-				return
-			}
-		}
 		flavor, _ := stringField(incoming, "flavor")
 		if flavor == "" && view.State != nil {
 			flavor = view.State.Theme.Flavor
@@ -333,20 +324,6 @@ func (h *Host) dispatch(incoming message, respond func(message)) {
 			return
 		}
 		respond(reply)
-
-	case MessageCSSFor:
-		// The extension asks for one compiled sheet to remove a stylesheet it inserted
-		// before its background context went away: the sheet is a pure function of the
-		// installed collection, so the host rebuilds it from disk rather than keeping a
-		// history it would have to police.
-		flavor, _ := stringField(incoming, "flavor")
-		slug, _ := stringField(incoming, "slug")
-		css, err := h.sheetFor(flavor, slug)
-		if err != nil {
-			respond(errorMessage(err.Error()))
-			return
-		}
-		respond(message{"type": MessageCSS, "flavor": flavor, "slug": slug, "css": css})
 
 	default:
 		if strings.HasPrefix(kind, DebugPrefix) {
@@ -498,9 +475,6 @@ func (h *Host) pushState(view protocol.StateView, resynced bool, force bool) err
 	}
 
 	state := view.State
-	if err := h.syncExclusions(state.Exclusions); err != nil {
-		return err
-	}
 	payload, err := h.injectPayload(state.Theme.Flavor, view, resynced)
 	if err != nil {
 		return err
@@ -525,42 +499,6 @@ func (h *Host) pushState(view protocol.StateView, resynced bool, force bool) err
 	return nil
 }
 
-// syncExclusions reconciles the extension's per-tab decision with the daemon's list: a
-// domain the daemon excludes and the extension does not know about is added, one the
-// daemon dropped is removed.
-func (h *Host) syncExclusions(wanted []string) error {
-	h.mu.Lock()
-	known := append([]string{}, h.exclusions...)
-	h.mu.Unlock()
-
-	have := map[string]bool{}
-	for _, domain := range known {
-		have[domain] = true
-	}
-	want := map[string]bool{}
-	for _, domain := range wanted {
-		want[domain] = true
-		if have[domain] {
-			continue
-		}
-		if _, err := h.ask(message{"type": MessageSetExclusion, "domain": domain}); err != nil {
-			return err
-		}
-	}
-	for _, domain := range known {
-		if want[domain] {
-			continue
-		}
-		if _, err := h.ask(message{"type": MessageRemoveExclusion, "domain": domain}); err != nil {
-			return err
-		}
-	}
-	h.mu.Lock()
-	h.exclusions = append([]string{}, wanted...)
-	h.mu.Unlock()
-	return nil
-}
-
 // injectPayload compiles nothing: it hands the extension the stylesheets the build
 // produced, filtered by the policy the daemon broadcast.
 //
@@ -568,6 +506,11 @@ func (h *Host) syncExclusions(wanted []string) error {
 // domains every adapter in the routing table covers (so the generic fallback can be
 // refused where a dedicated adapter exists even when the policy kept that adapter out of
 // the payload), and the (generation, revision) pair the sheets belong to.
+//
+// The daemon's exclusion list travels with the push and is the whole list, not a delta:
+// the daemon is its source of truth, so the extension replaces its own copy with it. That
+// is what keeps a domain the daemon stopped excluding from staying excluded in a profile
+// without the extension having to report what it held.
 func (h *Host) injectPayload(flavor string, view protocol.StateView, resynced bool) (message, error) {
 	if flavor == "" {
 		return nil, errors.New("no flavour to inject")
@@ -614,6 +557,10 @@ func (h *Host) injectPayload(flavor string, view protocol.StateView, resynced bo
 		h.logger.Info("the policy keeps experimental adapters out", "skipped", skipped, "policy", policy.ExperimentalAdapters)
 	}
 
+	exclusions := []string{}
+	if view.State != nil {
+		exclusions = append(exclusions, view.State.Exclusions...)
+	}
 	payload := message{
 		"type":       MessageInjectCSS,
 		"flavor":     flavor,
@@ -622,6 +569,7 @@ func (h *Host) injectPayload(flavor string, view protocol.StateView, resynced bo
 		"resynced":   resynced,
 		"adapters":   adapters,
 		"covered":    covered,
+		"exclusions": exclusions,
 	}
 	if policy != nil {
 		payload["policy"] = message{
@@ -651,34 +599,10 @@ func (h *Host) injectPayload(flavor string, view protocol.StateView, resynced bo
 	return payload, nil
 }
 
-// sheetFor reads one compiled stylesheet off disk. It serves the extension's css-for
-// request, which exists because a sheet is inserted by exact bytes and removed by exact
-// bytes: a background context that was suspended no longer holds the bytes it inserted,
-// while the file it came from is still on disk under the same name.
-func (h *Host) sheetFor(flavor, slug string) (string, error) {
-	for _, part := range []string{flavor, slug} {
-		if !sheetName.MatchString(part) {
-			return "", fmt.Errorf("not a sheet name: %q", part)
-		}
-	}
-	css, err := os.ReadFile(filepath.Join(h.options.DataDir, "generated", flavor, slug+".css"))
-	if err != nil {
-		return "", fmt.Errorf("no compiled stylesheet %s.css for flavour %q in %s", slug, flavor, h.options.DataDir)
-	}
-	return string(css), nil
-}
-
-// sheetName is the shape of a flavour or a slug the build produces: a lowercase DNS-ish
-// name. It is what keeps a css-for request from naming a file outside generated/.
-var sheetName = regexp.MustCompile(`^[a-z0-9][a-z0-9.-]*$`)
-
 // --- helpers ------------------------------------------------------------------
 
-func (h *Host) markReady(seed []string) bool {
+func (h *Host) markReady() bool {
 	h.mu.Lock()
-	if h.exclusions == nil {
-		h.exclusions = append([]string{}, seed...)
-	}
 	first := h.applied == nil
 	h.mu.Unlock()
 	h.readyOnce.Do(func() { close(h.ready) })
@@ -700,18 +624,4 @@ func (h *Host) callDaemon(method string, params any, out any) error {
 	}
 	defer connection.Close()
 	return connection.Call(ctx, method, params, out)
-}
-
-func stringSlice(raw any) []string {
-	values, ok := raw.([]any)
-	if !ok {
-		return nil
-	}
-	out := make([]string, 0, len(values))
-	for _, value := range values {
-		if text, ok := value.(string); ok {
-			out = append(out, text)
-		}
-	}
-	return out
 }

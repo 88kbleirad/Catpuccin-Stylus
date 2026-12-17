@@ -1,0 +1,763 @@
+INSTALLED_SYSTEMD_LAUNCH catpuccin-installed-779076-1797482362047.service: systemd-run --user --wait --collect --pipe --property=Delegate=yes; dbus-run-session
+Running as unit: catpuccin-installed-779076-1797482362047.service; invocation ID: 185a469721d045e2baad09eb59e74424
+  ok source checkout is unavailable inside installed gate   true
+  ok release binary reports native version 0.2.0            catpuccin-stylus 0.2.0 (protocol 1)
+  ok installed gate runs without root                       true
+PRIVATE_MANAGER PASS: new systemd --user with a gate-owned runtime and bus
+  ok clean install records the real profile                 true
+  ok registered host points to installed host               /data/home/.catp21-installed-AcM9uQ/home/.local/bin/catpuccin-stylus-host
+  ok registered host authorizes the real extension          catpuccin-stylus@local
+  ok installed flavors.json is available                    true
+  ok installed routing.json is available                    true
+  ok installed generic.json is available                    true
+  ok installed latte dedicated stylesheet is available      true
+  ok installed frappe dedicated stylesheet is available     true
+  ok installed macchiato dedicated stylesheet is available  true
+  ok installed mocha dedicated stylesheet is available      true
+  ok installed socket is active                             active
+  ok installed SocketMode property                          0600
+  ok installed DirectoryMode property                       0700
+  ok actual installed socket mode                           600
+  ok actual installed socket directory mode                 700
+  ok service remains inactive before first connection       inactive
+  ok no installed daemon exists before activation           0
+  ok daemon inherited the production socket                 true
+  ok production service waits for READY=1                   notify
+  ok production service accepts main-process readiness      main
+  ok production service reached ready state                 active
+  ok production service has a live main process             true
+  ok production service executes installed systemd daemon   true
+  ok missing Maple font produces an actionable doctor warning warn
+  ok missing-font warning names Maple and installation action true
+  ok reinstall preserves committed state                    {
+  "schema": 1,
+  "generation": "a427392ca8296888",
+  "revision": 1,
+  "updatedAt": "2026-12-17T04:39:22Z",
+  "updatedBy": "cli",
+  "theme": {
+    "flavor": "latte",
+    "accent": "mauve"
+  },
+  "ui": {
+    "squareUI": true,
+    "typography": true
+  },
+  "exclusions": []
+}
+
+  ok reinstall preserves original chrome rollback record    {
+  "schema": 1,
+  "sheetSha256": "818b6bec403b2879531027f0ed8b591a4f0315511c762ac53cd428cc7e5e7ef8",
+  "installedAt": "2026-12-17T04:39:22Z",
+  "backup": "userChrome.css.catppuccin-backup-20261217T043922Z",
+  "createdUserJS": false,
+  "addedPref": true,
+  "prefWasEnabled": false,
+  "prefsJSCaptured": true,
+  "prefsJSValue": false,
+  "userJSBefore": "// gate-owned unrelated preferences\nuser_pref(\"marionette.port\", 46833);\nuser_pref(\"browser.shell.checkDefaultBrowser\", false);\n"
+}
+
+  ok reinstall preserves policy bytes                       {"schema":1,"genericFallback":"off","experimentalAdapters":"deny","idleExitMs":0,"maxClients":16,"logLevel":"info"}
+
+FIREFOX Mozilla Firefox 162.0
+  ok Firefox uses the exact installer profile               /data/home/.catp21-installed-AcM9uQ/home/profile
+  ok Firefox installs the production unsigned XPI temporarily catpuccin-stylus@local
+  ok production status page has an extension URL            true
+  ok Firefox applies managed stylesheet preference          true
+  ok Firefox spawned the registered installed native host   true
+  ok installed latte chrome palette is rendered             rgb(239, 241, 245)
+  ok installed latte dedicated website CSS is rendered      rgb(239, 241, 245)
+  ok production status page reports latte dedicated CSS     true
+REAL_EXTENSION PASS: Firefox spawned the installed native host and painted chrome and dedicated CSS
+  ok systemd restart replaced daemon process                true
+  ok systemd restart completed READY=1                      active
+  ok daemon restart preserves state                         {
+  "schema": 1,
+  "generation": "a427392ca8296888",
+  "revision": 1,
+  "updatedAt": "2026-12-17T04:39:22Z",
+  "updatedBy": "cli",
+  "theme": {
+    "flavor": "latte",
+    "accent": "mauve"
+  },
+  "ui": {
+    "squareUI": true,
+    "typography": true
+  },
+  "exclusions": []
+}
+
+  ok daemon restart preserves selected flavor               latte
+  ok installed latte chrome palette is rendered             rgb(239, 241, 245)
+  ok installed latte dedicated website CSS is rendered      rgb(239, 241, 245)
+  ok production status page reports latte dedicated CSS     true
+  ok latte same-version archive upgrade preserves committed state {
+  "schema": 1,
+  "generation": "a427392ca8296888",
+  "revision": 2,
+  "updatedAt": "2026-12-17T04:39:25Z",
+  "updatedBy": "cli",
+  "theme": {
+    "flavor": "latte",
+    "accent": "mauve"
+  },
+  "ui": {
+    "squareUI": true,
+    "typography": true
+  },
+  "exclusions": []
+}
+
+  ok latte upgrade preserves original rollback record       {
+  "schema": 1,
+  "sheetSha256": "818b6bec403b2879531027f0ed8b591a4f0315511c762ac53cd428cc7e5e7ef8",
+  "installedAt": "2026-12-17T04:39:22Z",
+  "backup": "userChrome.css.catppuccin-backup-20261217T043922Z",
+  "createdUserJS": false,
+  "addedPref": true,
+  "prefWasEnabled": false,
+  "prefsJSCaptured": true,
+  "prefsJSValue": false,
+  "userJSBefore": "// gate-owned unrelated preferences\nuser_pref(\"marionette.port\", 46833);\nuser_pref(\"browser.shell.checkDefaultBrowser\", false);\n"
+}
+
+  ok latte upgrade preserves policy                         {"schema":1,"genericFallback":"off","experimentalAdapters":"deny","idleExitMs":0,"maxClients":16,"logLevel":"info"}
+
+  ok installed flavors.json is available                    true
+  ok installed routing.json is available                    true
+  ok installed generic.json is available                    true
+  ok installed latte dedicated stylesheet is available      true
+  ok installed frappe dedicated stylesheet is available     true
+  ok installed macchiato dedicated stylesheet is available  true
+  ok installed mocha dedicated stylesheet is available      true
+  ok installed socket is active                             active
+  ok installed SocketMode property                          0600
+  ok installed DirectoryMode property                       0700
+  ok actual installed socket mode                           600
+  ok actual installed socket directory mode                 700
+  ok daemon inherited the production socket                 true
+  ok production service waits for READY=1                   notify
+  ok production service accepts main-process readiness      main
+  ok production service reached ready state                 active
+  ok production service has a live main process             true
+  ok production service executes installed systemd daemon   true
+  ok Firefox uses the exact installer profile               /data/home/.catp21-installed-AcM9uQ/home/profile
+  ok Firefox installs the production unsigned XPI temporarily catpuccin-stylus@local
+  ok production status page has an extension URL            true
+  ok installed latte chrome palette is rendered             rgb(239, 241, 245)
+  ok installed latte dedicated website CSS is rendered      rgb(239, 241, 245)
+  ok production status page reports latte dedicated CSS     true
+  ok latte uninstall rolls back original userChrome         /* pre-existing user chrome */
+:root { --gate-user-setting: 7; }
+
+  ok latte uninstall rolls back original user.js            // gate-owned unrelated preferences
+user_pref("marionette.port", 46833);
+user_pref("browser.shell.checkDefaultBrowser", false);
+
+  ok latte uninstall restores persisted false preference    true
+  ok latte uninstall preserves state                        {
+  "schema": 1,
+  "generation": "a427392ca8296888",
+  "revision": 2,
+  "updatedAt": "2026-12-17T04:39:25Z",
+  "updatedBy": "cli",
+  "theme": {
+    "flavor": "latte",
+    "accent": "mauve"
+  },
+  "ui": {
+    "squareUI": true,
+    "typography": true
+  },
+  "exclusions": []
+}
+
+  ok latte uninstall preserves policy                       {"schema":1,"genericFallback":"off","experimentalAdapters":"deny","idleExitMs":0,"maxClients":16,"logLevel":"info"}
+
+  ok uninstall leaves no installed processes                0
+  ok uninstall removes manager-owned socket node            false
+  ok production integration creates no host debug socket    false
+  ok uninstall removes catpuccin-stylus.service             false
+  ok uninstall unloads catpuccin-stylus.service             not-found
+  ok uninstall deactivates catpuccin-stylus.service         inactive
+  ok uninstall removes catpuccin-stylus.socket              false
+  ok uninstall unloads catpuccin-stylus.socket              not-found
+  ok uninstall deactivates catpuccin-stylus.socket          inactive
+  ok uninstall removes socket enablement                    false
+  ok latte install after uninstall preserves state          {
+  "schema": 1,
+  "generation": "a427392ca8296888",
+  "revision": 2,
+  "updatedAt": "2026-12-17T04:39:25Z",
+  "updatedBy": "cli",
+  "theme": {
+    "flavor": "latte",
+    "accent": "mauve"
+  },
+  "ui": {
+    "squareUI": true,
+    "typography": true
+  },
+  "exclusions": []
+}
+
+  ok installed flavors.json is available                    true
+  ok installed routing.json is available                    true
+  ok installed generic.json is available                    true
+  ok installed latte dedicated stylesheet is available      true
+  ok installed frappe dedicated stylesheet is available     true
+  ok installed macchiato dedicated stylesheet is available  true
+  ok installed mocha dedicated stylesheet is available      true
+  ok installed socket is active                             active
+  ok installed SocketMode property                          0600
+  ok installed DirectoryMode property                       0700
+  ok actual installed socket mode                           600
+  ok actual installed socket directory mode                 700
+  ok daemon inherited the production socket                 true
+  ok production service waits for READY=1                   notify
+  ok production service accepts main-process readiness      main
+  ok production service reached ready state                 active
+  ok production service has a live main process             true
+  ok production service executes installed systemd daemon   true
+  ok Firefox uses the exact installer profile               /data/home/.catp21-installed-AcM9uQ/home/profile
+  ok Firefox installs the production unsigned XPI temporarily catpuccin-stylus@local
+  ok production status page has an extension URL            true
+  ok installed latte chrome palette is rendered             rgb(239, 241, 245)
+  ok installed latte dedicated website CSS is rendered      rgb(239, 241, 245)
+  ok production status page reports latte dedicated CSS     true
+  ok installed frappe chrome palette is rendered            rgb(48, 52, 70)
+  ok installed frappe dedicated website CSS is rendered     rgb(48, 52, 70)
+  ok production status page reports frappe dedicated CSS    true
+  ok frappe same-version archive upgrade preserves committed state {
+  "schema": 1,
+  "generation": "a427392ca8296888",
+  "revision": 3,
+  "updatedAt": "2026-12-17T04:39:33Z",
+  "updatedBy": "cli",
+  "theme": {
+    "flavor": "frappe",
+    "accent": "mauve"
+  },
+  "ui": {
+    "squareUI": true,
+    "typography": true
+  },
+  "exclusions": []
+}
+
+  ok frappe upgrade preserves original rollback record      {
+  "schema": 1,
+  "sheetSha256": "818b6bec403b2879531027f0ed8b591a4f0315511c762ac53cd428cc7e5e7ef8",
+  "installedAt": "2026-12-17T04:39:31Z",
+  "backup": "userChrome.css.catppuccin-backup-20261217T043931Z",
+  "createdUserJS": false,
+  "addedPref": true,
+  "prefWasEnabled": false,
+  "prefsJSCaptured": true,
+  "prefsJSValue": false,
+  "userJSBefore": "// gate-owned unrelated preferences\nuser_pref(\"marionette.port\", 46833);\nuser_pref(\"browser.shell.checkDefaultBrowser\", false);\n"
+}
+
+  ok frappe upgrade preserves policy                        {"schema":1,"genericFallback":"off","experimentalAdapters":"deny","idleExitMs":0,"maxClients":16,"logLevel":"info"}
+
+  ok installed flavors.json is available                    true
+  ok installed routing.json is available                    true
+  ok installed generic.json is available                    true
+  ok installed latte dedicated stylesheet is available      true
+  ok installed frappe dedicated stylesheet is available     true
+  ok installed macchiato dedicated stylesheet is available  true
+  ok installed mocha dedicated stylesheet is available      true
+  ok installed socket is active                             active
+  ok installed SocketMode property                          0600
+  ok installed DirectoryMode property                       0700
+  ok actual installed socket mode                           600
+  ok actual installed socket directory mode                 700
+  ok daemon inherited the production socket                 true
+  ok production service waits for READY=1                   notify
+  ok production service accepts main-process readiness      main
+  ok production service reached ready state                 active
+  ok production service has a live main process             true
+  ok production service executes installed systemd daemon   true
+  ok Firefox uses the exact installer profile               /data/home/.catp21-installed-AcM9uQ/home/profile
+  ok Firefox installs the production unsigned XPI temporarily catpuccin-stylus@local
+  ok production status page has an extension URL            true
+  ok installed frappe chrome palette is rendered            rgb(48, 52, 70)
+  ok installed frappe dedicated website CSS is rendered     rgb(48, 52, 70)
+  ok production status page reports frappe dedicated CSS    true
+  ok frappe uninstall rolls back original userChrome        /* pre-existing user chrome */
+:root { --gate-user-setting: 7; }
+
+  ok frappe uninstall rolls back original user.js           // gate-owned unrelated preferences
+user_pref("marionette.port", 46833);
+user_pref("browser.shell.checkDefaultBrowser", false);
+
+  ok frappe uninstall restores persisted false preference   true
+  ok frappe uninstall preserves state                       {
+  "schema": 1,
+  "generation": "a427392ca8296888",
+  "revision": 3,
+  "updatedAt": "2026-12-17T04:39:33Z",
+  "updatedBy": "cli",
+  "theme": {
+    "flavor": "frappe",
+    "accent": "mauve"
+  },
+  "ui": {
+    "squareUI": true,
+    "typography": true
+  },
+  "exclusions": []
+}
+
+  ok frappe uninstall preserves policy                      {"schema":1,"genericFallback":"off","experimentalAdapters":"deny","idleExitMs":0,"maxClients":16,"logLevel":"info"}
+
+  ok uninstall leaves no installed processes                0
+  ok uninstall removes manager-owned socket node            false
+  ok production integration creates no host debug socket    false
+  ok uninstall removes catpuccin-stylus.service             false
+  ok uninstall unloads catpuccin-stylus.service             not-found
+  ok uninstall deactivates catpuccin-stylus.service         inactive
+  ok uninstall removes catpuccin-stylus.socket              false
+  ok uninstall unloads catpuccin-stylus.socket              not-found
+  ok uninstall deactivates catpuccin-stylus.socket          inactive
+  ok uninstall removes socket enablement                    false
+  ok frappe install after uninstall preserves state         {
+  "schema": 1,
+  "generation": "a427392ca8296888",
+  "revision": 3,
+  "updatedAt": "2026-12-17T04:39:33Z",
+  "updatedBy": "cli",
+  "theme": {
+    "flavor": "frappe",
+    "accent": "mauve"
+  },
+  "ui": {
+    "squareUI": true,
+    "typography": true
+  },
+  "exclusions": []
+}
+
+  ok installed flavors.json is available                    true
+  ok installed routing.json is available                    true
+  ok installed generic.json is available                    true
+  ok installed latte dedicated stylesheet is available      true
+  ok installed frappe dedicated stylesheet is available     true
+  ok installed macchiato dedicated stylesheet is available  true
+  ok installed mocha dedicated stylesheet is available      true
+  ok installed socket is active                             active
+  ok installed SocketMode property                          0600
+  ok installed DirectoryMode property                       0700
+  ok actual installed socket mode                           600
+  ok actual installed socket directory mode                 700
+  ok daemon inherited the production socket                 true
+  ok production service waits for READY=1                   notify
+  ok production service accepts main-process readiness      main
+  ok production service reached ready state                 active
+  ok production service has a live main process             true
+  ok production service executes installed systemd daemon   true
+  ok Firefox uses the exact installer profile               /data/home/.catp21-installed-AcM9uQ/home/profile
+  ok Firefox installs the production unsigned XPI temporarily catpuccin-stylus@local
+  ok production status page has an extension URL            true
+  ok installed frappe chrome palette is rendered            rgb(48, 52, 70)
+  ok installed frappe dedicated website CSS is rendered     rgb(48, 52, 70)
+  ok production status page reports frappe dedicated CSS    true
+  ok installed macchiato chrome palette is rendered         rgb(36, 39, 58)
+  ok installed macchiato dedicated website CSS is rendered  rgb(36, 39, 58)
+  ok production status page reports macchiato dedicated CSS true
+  ok macchiato same-version archive upgrade preserves committed state {
+  "schema": 1,
+  "generation": "a427392ca8296888",
+  "revision": 4,
+  "updatedAt": "2026-12-17T04:39:41Z",
+  "updatedBy": "cli",
+  "theme": {
+    "flavor": "macchiato",
+    "accent": "mauve"
+  },
+  "ui": {
+    "squareUI": true,
+    "typography": true
+  },
+  "exclusions": []
+}
+
+  ok macchiato upgrade preserves original rollback record   {
+  "schema": 1,
+  "sheetSha256": "818b6bec403b2879531027f0ed8b591a4f0315511c762ac53cd428cc7e5e7ef8",
+  "installedAt": "2026-12-17T04:39:38Z",
+  "backup": "userChrome.css.catppuccin-backup-20261217T043938Z",
+  "createdUserJS": false,
+  "addedPref": true,
+  "prefWasEnabled": false,
+  "prefsJSCaptured": true,
+  "prefsJSValue": false,
+  "userJSBefore": "// gate-owned unrelated preferences\nuser_pref(\"marionette.port\", 46833);\nuser_pref(\"browser.shell.checkDefaultBrowser\", false);\n"
+}
+
+  ok macchiato upgrade preserves policy                     {"schema":1,"genericFallback":"off","experimentalAdapters":"deny","idleExitMs":0,"maxClients":16,"logLevel":"info"}
+
+  ok installed flavors.json is available                    true
+  ok installed routing.json is available                    true
+  ok installed generic.json is available                    true
+  ok installed latte dedicated stylesheet is available      true
+  ok installed frappe dedicated stylesheet is available     true
+  ok installed macchiato dedicated stylesheet is available  true
+  ok installed mocha dedicated stylesheet is available      true
+  ok installed socket is active                             active
+  ok installed SocketMode property                          0600
+  ok installed DirectoryMode property                       0700
+  ok actual installed socket mode                           600
+  ok actual installed socket directory mode                 700
+  ok daemon inherited the production socket                 true
+  ok production service waits for READY=1                   notify
+  ok production service accepts main-process readiness      main
+  ok production service reached ready state                 active
+  ok production service has a live main process             true
+  ok production service executes installed systemd daemon   true
+  ok Firefox uses the exact installer profile               /data/home/.catp21-installed-AcM9uQ/home/profile
+  ok Firefox installs the production unsigned XPI temporarily catpuccin-stylus@local
+  ok production status page has an extension URL            true
+  ok installed macchiato chrome palette is rendered         rgb(36, 39, 58)
+  ok installed macchiato dedicated website CSS is rendered  rgb(36, 39, 58)
+  ok production status page reports macchiato dedicated CSS true
+  ok macchiato uninstall rolls back original userChrome     /* pre-existing user chrome */
+:root { --gate-user-setting: 7; }
+
+  ok macchiato uninstall rolls back original user.js        // gate-owned unrelated preferences
+user_pref("marionette.port", 46833);
+user_pref("browser.shell.checkDefaultBrowser", false);
+
+  ok macchiato uninstall restores persisted false preference true
+  ok macchiato uninstall preserves state                    {
+  "schema": 1,
+  "generation": "a427392ca8296888",
+  "revision": 4,
+  "updatedAt": "2026-12-17T04:39:41Z",
+  "updatedBy": "cli",
+  "theme": {
+    "flavor": "macchiato",
+    "accent": "mauve"
+  },
+  "ui": {
+    "squareUI": true,
+    "typography": true
+  },
+  "exclusions": []
+}
+
+  ok macchiato uninstall preserves policy                   {"schema":1,"genericFallback":"off","experimentalAdapters":"deny","idleExitMs":0,"maxClients":16,"logLevel":"info"}
+
+  ok uninstall leaves no installed processes                0
+  ok uninstall removes manager-owned socket node            false
+  ok production integration creates no host debug socket    false
+  ok uninstall removes catpuccin-stylus.service             false
+  ok uninstall unloads catpuccin-stylus.service             not-found
+  ok uninstall deactivates catpuccin-stylus.service         inactive
+  ok uninstall removes catpuccin-stylus.socket              false
+  ok uninstall unloads catpuccin-stylus.socket              not-found
+  ok uninstall deactivates catpuccin-stylus.socket          inactive
+  ok uninstall removes socket enablement                    false
+  ok macchiato install after uninstall preserves state      {
+  "schema": 1,
+  "generation": "a427392ca8296888",
+  "revision": 4,
+  "updatedAt": "2026-12-17T04:39:41Z",
+  "updatedBy": "cli",
+  "theme": {
+    "flavor": "macchiato",
+    "accent": "mauve"
+  },
+  "ui": {
+    "squareUI": true,
+    "typography": true
+  },
+  "exclusions": []
+}
+
+  ok installed flavors.json is available                    true
+  ok installed routing.json is available                    true
+  ok installed generic.json is available                    true
+  ok installed latte dedicated stylesheet is available      true
+  ok installed frappe dedicated stylesheet is available     true
+  ok installed macchiato dedicated stylesheet is available  true
+  ok installed mocha dedicated stylesheet is available      true
+  ok installed socket is active                             active
+  ok installed SocketMode property                          0600
+  ok installed DirectoryMode property                       0700
+  ok actual installed socket mode                           600
+  ok actual installed socket directory mode                 700
+  ok daemon inherited the production socket                 true
+  ok production service waits for READY=1                   notify
+  ok production service accepts main-process readiness      main
+  ok production service reached ready state                 active
+  ok production service has a live main process             true
+  ok production service executes installed systemd daemon   true
+  ok Firefox uses the exact installer profile               /data/home/.catp21-installed-AcM9uQ/home/profile
+  ok Firefox installs the production unsigned XPI temporarily catpuccin-stylus@local
+  ok production status page has an extension URL            true
+  ok installed macchiato chrome palette is rendered         rgb(36, 39, 58)
+  ok installed macchiato dedicated website CSS is rendered  rgb(36, 39, 58)
+  ok production status page reports macchiato dedicated CSS true
+  ok installed mocha chrome palette is rendered             rgb(30, 30, 46)
+  ok installed mocha dedicated website CSS is rendered      rgb(30, 30, 46)
+  ok production status page reports mocha dedicated CSS     true
+  ok mocha same-version archive upgrade preserves committed state {
+  "schema": 1,
+  "generation": "a427392ca8296888",
+  "revision": 5,
+  "updatedAt": "2026-12-17T04:39:48Z",
+  "updatedBy": "cli",
+  "theme": {
+    "flavor": "mocha",
+    "accent": "mauve"
+  },
+  "ui": {
+    "squareUI": true,
+    "typography": true
+  },
+  "exclusions": []
+}
+
+  ok mocha upgrade preserves original rollback record       {
+  "schema": 1,
+  "sheetSha256": "818b6bec403b2879531027f0ed8b591a4f0315511c762ac53cd428cc7e5e7ef8",
+  "installedAt": "2026-12-17T04:39:45Z",
+  "backup": "userChrome.css.catppuccin-backup-20261217T043945Z",
+  "createdUserJS": false,
+  "addedPref": true,
+  "prefWasEnabled": false,
+  "prefsJSCaptured": true,
+  "prefsJSValue": false,
+  "userJSBefore": "// gate-owned unrelated preferences\nuser_pref(\"marionette.port\", 46833);\nuser_pref(\"browser.shell.checkDefaultBrowser\", false);\n"
+}
+
+  ok mocha upgrade preserves policy                         {"schema":1,"genericFallback":"off","experimentalAdapters":"deny","idleExitMs":0,"maxClients":16,"logLevel":"info"}
+
+  ok installed flavors.json is available                    true
+  ok installed routing.json is available                    true
+  ok installed generic.json is available                    true
+  ok installed latte dedicated stylesheet is available      true
+  ok installed frappe dedicated stylesheet is available     true
+  ok installed macchiato dedicated stylesheet is available  true
+  ok installed mocha dedicated stylesheet is available      true
+  ok installed socket is active                             active
+  ok installed SocketMode property                          0600
+  ok installed DirectoryMode property                       0700
+  ok actual installed socket mode                           600
+  ok actual installed socket directory mode                 700
+  ok daemon inherited the production socket                 true
+  ok production service waits for READY=1                   notify
+  ok production service accepts main-process readiness      main
+  ok production service reached ready state                 active
+  ok production service has a live main process             true
+  ok production service executes installed systemd daemon   true
+  ok Firefox uses the exact installer profile               /data/home/.catp21-installed-AcM9uQ/home/profile
+  ok Firefox installs the production unsigned XPI temporarily catpuccin-stylus@local
+  ok production status page has an extension URL            true
+  ok installed mocha chrome palette is rendered             rgb(30, 30, 46)
+  ok installed mocha dedicated website CSS is rendered      rgb(30, 30, 46)
+  ok production status page reports mocha dedicated CSS     true
+  ok mocha uninstall rolls back original userChrome         /* pre-existing user chrome */
+:root { --gate-user-setting: 7; }
+
+  ok mocha uninstall rolls back original user.js            // gate-owned unrelated preferences
+user_pref("marionette.port", 46833);
+user_pref("browser.shell.checkDefaultBrowser", false);
+
+  ok mocha uninstall restores persisted false preference    true
+  ok mocha uninstall preserves state                        {
+  "schema": 1,
+  "generation": "a427392ca8296888",
+  "revision": 5,
+  "updatedAt": "2026-12-17T04:39:48Z",
+  "updatedBy": "cli",
+  "theme": {
+    "flavor": "mocha",
+    "accent": "mauve"
+  },
+  "ui": {
+    "squareUI": true,
+    "typography": true
+  },
+  "exclusions": []
+}
+
+  ok mocha uninstall preserves policy                       {"schema":1,"genericFallback":"off","experimentalAdapters":"deny","idleExitMs":0,"maxClients":16,"logLevel":"info"}
+
+  ok uninstall leaves no installed processes                0
+  ok uninstall removes manager-owned socket node            false
+  ok production integration creates no host debug socket    false
+  ok uninstall removes catpuccin-stylus.service             false
+  ok uninstall unloads catpuccin-stylus.service             not-found
+  ok uninstall deactivates catpuccin-stylus.service         inactive
+  ok uninstall removes catpuccin-stylus.socket              false
+  ok uninstall unloads catpuccin-stylus.socket              not-found
+  ok uninstall deactivates catpuccin-stylus.socket          inactive
+  ok uninstall removes socket enablement                    false
+  ok mocha install after uninstall preserves state          {
+  "schema": 1,
+  "generation": "a427392ca8296888",
+  "revision": 5,
+  "updatedAt": "2026-12-17T04:39:48Z",
+  "updatedBy": "cli",
+  "theme": {
+    "flavor": "mocha",
+    "accent": "mauve"
+  },
+  "ui": {
+    "squareUI": true,
+    "typography": true
+  },
+  "exclusions": []
+}
+
+  ok installed flavors.json is available                    true
+  ok installed routing.json is available                    true
+  ok installed generic.json is available                    true
+  ok installed latte dedicated stylesheet is available      true
+  ok installed frappe dedicated stylesheet is available     true
+  ok installed macchiato dedicated stylesheet is available  true
+  ok installed mocha dedicated stylesheet is available      true
+  ok installed socket is active                             active
+  ok installed SocketMode property                          0600
+  ok installed DirectoryMode property                       0700
+  ok actual installed socket mode                           600
+  ok actual installed socket directory mode                 700
+  ok daemon inherited the production socket                 true
+  ok production service waits for READY=1                   notify
+  ok production service accepts main-process readiness      main
+  ok production service reached ready state                 active
+  ok production service has a live main process             true
+  ok production service executes installed systemd daemon   true
+  ok Firefox uses the exact installer profile               /data/home/.catp21-installed-AcM9uQ/home/profile
+  ok Firefox installs the production unsigned XPI temporarily catpuccin-stylus@local
+  ok production status page has an extension URL            true
+  ok installed mocha chrome palette is rendered             rgb(30, 30, 46)
+  ok installed mocha dedicated website CSS is rendered      rgb(30, 30, 46)
+  ok production status page reports mocha dedicated CSS     true
+  ok Firefox actually persisted the managed preference      true
+  ok Firefox uses the exact installer profile               /data/home/.catp21-installed-AcM9uQ/home/profile
+  ok Firefox installs the production unsigned XPI temporarily catpuccin-stylus@local
+  ok production status page has an extension URL            true
+  ok installed mocha chrome palette is rendered             rgb(30, 30, 46)
+  ok installed mocha dedicated website CSS is rendered      rgb(30, 30, 46)
+  ok production status page reports mocha dedicated CSS     true
+  ok uninstall restores original userChrome bytes           /* pre-existing user chrome */
+:root { --gate-user-setting: 7; }
+
+  ok uninstall restores original user.js bytes              // gate-owned unrelated preferences
+user_pref("marionette.port", 46833);
+user_pref("browser.shell.checkDefaultBrowser", false);
+
+  ok uninstall restores persisted false preference          true
+  ok uninstall preserves unrelated Firefox preference       true
+  ok uninstall preserves unrelated chrome file              /* preserve exactly */
+
+  ok uninstall preserves unrelated systemd unit             # preserve unrelated unit
+
+  ok uninstall preserves policy                             {"schema":1,"genericFallback":"off","experimentalAdapters":"deny","idleExitMs":0,"maxClients":16,"logLevel":"info"}
+
+  ok uninstall preserves application state                  {
+  "schema": 1,
+  "generation": "a427392ca8296888",
+  "revision": 5,
+  "updatedAt": "2026-12-17T04:39:48Z",
+  "updatedBy": "cli",
+  "theme": {
+    "flavor": "mocha",
+    "accent": "mauve"
+  },
+  "ui": {
+    "squareUI": true,
+    "typography": true
+  },
+  "exclusions": []
+}
+
+  ok uninstall removes installed executable                 true
+  ok uninstall removes registered native host               true
+  ok Firefox uses the exact installer profile               /data/home/.catp21-installed-AcM9uQ/home/profile
+  ok next real Firefox startup sees restored effective false false
+  ok uninstall leaves no installed processes                0
+  ok uninstall removes manager-owned socket node            false
+  ok production integration creates no host debug socket    false
+  ok uninstall removes catpuccin-stylus.service             false
+  ok uninstall unloads catpuccin-stylus.service             not-found
+  ok uninstall deactivates catpuccin-stylus.service         inactive
+  ok uninstall removes catpuccin-stylus.socket              false
+  ok uninstall unloads catpuccin-stylus.socket              not-found
+  ok uninstall deactivates catpuccin-stylus.socket          inactive
+  ok uninstall removes socket enablement                    false
+  ok install after uninstall keeps prior state              {
+  "schema": 1,
+  "generation": "a427392ca8296888",
+  "revision": 5,
+  "updatedAt": "2026-12-17T04:39:48Z",
+  "updatedBy": "cli",
+  "theme": {
+    "flavor": "mocha",
+    "accent": "mauve"
+  },
+  "ui": {
+    "squareUI": true,
+    "typography": true
+  },
+  "exclusions": []
+}
+
+  ok install after uninstall keeps prior policy             {"schema":1,"genericFallback":"off","experimentalAdapters":"deny","idleExitMs":0,"maxClients":16,"logLevel":"info"}
+
+  ok installed flavors.json is available                    true
+  ok installed routing.json is available                    true
+  ok installed generic.json is available                    true
+  ok installed latte dedicated stylesheet is available      true
+  ok installed frappe dedicated stylesheet is available     true
+  ok installed macchiato dedicated stylesheet is available  true
+  ok installed mocha dedicated stylesheet is available      true
+  ok installed socket is active                             active
+  ok installed SocketMode property                          0600
+  ok installed DirectoryMode property                       0700
+  ok actual installed socket mode                           600
+  ok actual installed socket directory mode                 700
+  ok daemon inherited the production socket                 true
+  ok production service waits for READY=1                   notify
+  ok production service accepts main-process readiness      main
+  ok production service reached ready state                 active
+  ok production service has a live main process             true
+  ok production service executes installed systemd daemon   true
+  ok reinstalled daemon loads persisted flavor              mocha
+  ok Firefox uses the exact installer profile               /data/home/.catp21-installed-AcM9uQ/home/profile
+  ok Firefox installs the production unsigned XPI temporarily catpuccin-stylus@local
+  ok production status page has an extension URL            true
+  ok installed mocha chrome palette is rendered             rgb(30, 30, 46)
+  ok installed mocha dedicated website CSS is rendered      rgb(30, 30, 46)
+  ok production status page reports mocha dedicated CSS     true
+  ok second uninstall still restores original chrome        /* pre-existing user chrome */
+:root { --gate-user-setting: 7; }
+
+  ok second uninstall still restores original user.js       // gate-owned unrelated preferences
+user_pref("marionette.port", 46833);
+user_pref("browser.shell.checkDefaultBrowser", false);
+
+  ok uninstall leaves no installed processes                0
+  ok uninstall removes manager-owned socket node            false
+  ok production integration creates no host debug socket    false
+  ok uninstall removes catpuccin-stylus.service             false
+  ok uninstall unloads catpuccin-stylus.service             not-found
+  ok uninstall deactivates catpuccin-stylus.service         inactive
+  ok uninstall removes catpuccin-stylus.socket              false
+  ok uninstall unloads catpuccin-stylus.socket              not-found
+  ok uninstall deactivates catpuccin-stylus.socket          inactive
+  ok uninstall removes socket enablement                    false
+REACHABLE_LIFECYCLE PASS — 391 assertions
+INSTALLED_FULL_CHAIN PASS
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 42.470s
+CPU time consumed: 57.274s
+Memory peak: 975.8M (swap: 0B)
+INSTALLED_SYSTEMD_CLEANUP PASS: {"transientUnit":"catpuccin-installed-779076-1797482362047.service","transientLoadState":"not-found","privateTreeRemoved":true}

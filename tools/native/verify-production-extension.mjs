@@ -2,8 +2,10 @@
 // Inspect the actual unsigned XPI and drive its event page through the native port.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { mkdtempSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { runInNewContext } from "node:vm";
 import { EXTENSION_ID, RESOURCES } from "../../native/extension/resources.mjs";
@@ -20,11 +22,16 @@ export async function verifyProductionExtension(path) {
   const manifest = JSON.parse(files.get("manifest.json"));
   assert.equal(manifest.browser_specific_settings.gecko.id, EXTENSION_ID);
   assert.equal(manifest.version, release.version, "extension version matches the release contract");
+  assert.equal(manifest.browser_specific_settings.gecko.strict_min_version, release.strictMinVersion, "minimum Firefox version matches the release contract");
+  assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions, release.dataCollection, "data collection declaration matches the release contract");
   assert.deepEqual(manifest.background.scripts, ["flavors.js", "theme-map.js", "background.js"]);
   assert.equal(manifest.externally_connectable, undefined);
   for (const [name, source] of files) {
     if (!name.endsWith(".js")) continue;
     assert.doesNotMatch(source, /debug-(?:eval|restart|push|open|navigate|window|close|activate|tab|state|apply)|\.probe-|insertLog|background-test/, `${name} contains no harness hooks`);
+    // The minimized protocol has no extension→host request for a compiled sheet and no
+    // helper through which one could be made.
+    assert.doesNotMatch(source, /css-for|callHost/, `${name} sends no request for a compiled sheet`);
   }
 
   const effects = [];
@@ -42,7 +49,9 @@ export async function verifyProductionExtension(path) {
       connectNative: () => ({ postMessage: (message) => replies.push(message), onMessage: { addListener: (listener) => { nativeMessage = listener; } }, onDisconnect: event() }),
       onMessage: { addListener: (listener) => { pageMessage = listener; } }, onStartup: event(), onInstalled: event(),
     },
-    tabs: { onUpdated: event(), onRemoved: event(), create: forbidden("tabs.create"), update: forbidden("tabs.update"), remove: forbidden("tabs.remove"), query: forbidden("tabs.query") },
+    // A query is not a privileged effect: the push sweeps it, and an empty list is the
+    // modeled browser having no tabs. insertCSS and executeScript must still never run.
+    tabs: { onUpdated: event(), onRemoved: event(), create: forbidden("tabs.create"), update: forbidden("tabs.update"), remove: forbidden("tabs.remove"), query: async () => [] },
     windows: { create: forbidden("windows.create"), getLastFocused: forbidden("windows.getLastFocused") },
     scripting: { executeScript: forbidden("scripting.executeScript"), insertCSS: forbidden("scripting.insertCSS") },
     action: { onClicked: event(), setBadgeText: async () => {}, setBadgeBackgroundColor: async () => {}, setTitle: async () => {} },
@@ -62,13 +71,31 @@ export async function verifyProductionExtension(path) {
     assert.equal(pageMessage({ type }), undefined, `${type} is refused over runtime messaging`);
   }
   assert.equal(effects.length, 0, "debug requests have no privileged side effects");
+  // The frames this artifact posts to the native host stay inside the minimized protocol:
+  // the hello is a notification, an acknowledgement echoes the request id alone, and a
+  // refusal carries a fixed category. Nothing names a site, a flavour or a setting.
+  // The frames were built inside the extension's own realm, so they are compared as plain
+  // objects rather than by prototype identity.
+  assert.deepEqual({ ...replies[0] }, { type: "hello" }, "hello carries only its type");
+  nativeMessage({ type: "inject-css", flavor: "mocha", adapters: [], covered: [], exclusions: ["stale.example"], generation: "g", revision: 1, request: "prod-ack" });
+  await new Promise((done) => setImmediate(done));
+  const ack = replies.find((message) => message.request === "prod-ack");
+  assert.deepEqual({ ...ack }, { type: "ack", request: "prod-ack" }, "an acknowledgement carries the request id alone");
+  const allowed = new Set(["type", "request", "reason"]);
+  for (const reply of replies) {
+    assert.ok(Object.keys(reply).every((key) => allowed.has(key)), `no frame carries a field outside the protocol: ${JSON.stringify(reply)}`);
+    assert.doesNotMatch(JSON.stringify(reply), /https?:|stale\.example/, `no frame names a site: ${JSON.stringify(reply)}`);
+  }
   const status = await pageMessage({ type: "status" });
   assert.equal(status.type, "status", "production status page still works");
   assert.equal(status.report.host, "catpuccin_stylus");
-  console.log(`production extension OK: ${path}; six allowlisted files, frozen ID/version, canonical ZIP, eleven debug requests refused on both interfaces`);
+  console.log(`production extension OK: ${path}; six allowlisted files, frozen ID/version, canonical ZIP, none-declaration, eleven debug requests refused, and a minimized extension→host frame set`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   if (process.argv.length !== 2 && (process.argv.length !== 4 || process.argv[2] !== "--xpi")) throw new Error("usage: node tools/native/verify-production-extension.mjs [--xpi <file>]");
-  await verifyProductionExtension(process.argv[3] ? resolve(process.argv[3]) : await packageExtension());
+  // A candidate built for this check is a build output, not a distribution artifact: it goes
+  // to a temporary directory, never into dist/ (the Stylus release gate treats dist/ as a
+  // flat listing and a nested directory there is an EISDIR).
+  await verifyProductionExtension(process.argv[3] ? resolve(process.argv[3]) : await packageExtension(mkdtempSync(join(tmpdir(), "catpuccin-xpi-"))));
 }

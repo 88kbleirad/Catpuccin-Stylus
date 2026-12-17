@@ -19,7 +19,7 @@ not a TCP service. No root install is required. A desktop session normally provi
 | Target | Evidence scope |
 | --- | --- |
 | Linux amd64, Firefox 162 | Real installed production units and four-flavor chrome/content lifecycle passed in Phase 20.1; Phase 21 archive results are recorded in its evidence |
-| Linux amd64, Firefox 128 ESR | Installed archive lifecycle passed in Phase 21 (391 assertions); `Result=resources` did not reproduce after storage was reclaimed and its internal cause was never proven. Installability of a *signed* release on 128–139 is blocked by the compliance decision above |
+| Linux amd64, Firefox 128 ESR | Installed archive lifecycle passed in Phase 21 (391 assertions) and again in Phase 22 with the declaration present; `Result=resources` did not reproduce after storage was reclaimed and its internal cause was never proven. Installability of a *signed* release on 128–139 is still blocked on an authorized AMO submission |
 | Linux arm64 | Release cross-compilation target; the binary builds and is aarch64, but runtime compatibility is **NOT VERIFIED** — it has not been executed on ARM hardware |
 | Firefox Snap / Flatpak | NOT VERIFIED; sandboxed Native Messaging paths and host execution may differ; do not assume standard-profile registration applies |
 | Authenticated websites | **NOT VERIFIED** without their authenticated DOM; public-page evidence does not establish logged-in support |
@@ -94,9 +94,13 @@ unexamined default. The profile must be closed while changing/restoring these fi
 The stable extension ID is **`catpuccin-stylus@local`**. Despite its historical suffix,
 this ID is frozen for the native channel and exactly matches the Native Messaging
 allowlist. Changing it would create a different add-on; it is not an upgrade mechanism.
-The installed candidate declares `strict_min_version` 128.0 and has installed-lifecycle
-evidence on Firefox 128 and 162. That minimum version is itself an open item: see the
-compliance boundary below before treating 128–139 as supported by a signed release.
+The installed candidate declares `strict_min_version` 128.0 and
+`"data_collection_permissions": {"required": ["none"]}`, and has installed-lifecycle
+evidence on Firefox 128 and 162. Since Firefox 140 the declaration is what shows the
+"doesn't collect data" install text; 128–139 ignore an unknown property in
+`browser_specific_settings.gecko`, which the installed gate exercises. Treating 128–139 as
+supported by a *signed* release still waits on the compliance boundary below, because
+signing itself requires an authorized AMO submission.
 
 A release Firefox requires a **Mozilla-signed XPI** for permanent installation. Once
 authorized signing has produced that file, open `about:addons`, choose the gear menu
@@ -117,27 +121,30 @@ and the checks on the signed bytes are in [the signing runbook](signing.md).
 
 ## Mozilla compliance boundary
 
-Metadata alone does not make this candidate submittable, and nothing in this guide claims
-otherwise. Three requirements are open, each needing a product decision:
+The metadata blockers the Phase 21 review raised are resolved: the manifest declares
+`"required": ["none"]`, which is a statement about the frames the add-on sends rather than an
+argument about whether a local native application counts. Since Phase 22 the only frames
+the extension posts to the host are `{type: "hello"}`, `{type: "ack", request}` and
+`{type: "error", request, reason: <fixed category>}` — no tab URL, no applied status, no
+flavour, no exclusion list, no interpolated diagnostic text — while the daemon's exclusion
+list travels the other way inside `inject-css`
+([decision 0008](decisions/0008-protocol-minimization.md)). Nothing the add-on collects is
+handled outside the add-on and the browser, so no consent category applies and policy 6.2.2
+does not require an in-add-on experience on Firefox 139 and earlier.
 
-- **`data_collection_permissions` is absent.** AMO requires that key for extensions newly
-  submitted from 2025-11-03. The extension hands the domain of every tab it styles, the
-  exclusion list and its theme state to the native host, so `"required": ["none"]` would
-  be false: Mozilla's policy defines transmission as data handled outside the add-on or
-  the local browser, and it applies to data sent to a native application.
-- **`technicalAndInteraction` cannot be required.** Settings and usage data are sent to the
-  host unconditionally today, with no consent gate.
-- **Firefox 139 and earlier has no built-in consent.** Because the candidate declares 128.0
-  as its minimum, policy 6.2.2 would require a consent experience implemented inside the
-  add-on for those users.
+Two facts the operator must still carry into a submission:
 
-Every distribution in `release/native/` in this repository is **unsigned**: none has been
-signed, submitted to AMO or published, which is why the table above separates evidence
-scope from release approval. The review also found that the per-tab URL reports sent to the
-native host are never read by it, which policy 6.1.2 prohibits.
-[The compliance review](evidence/phase-21/compliance.md) records the evidence, the options
-and the exact patch each option needs. Until one is authorized and implemented, signed
-distribution is **BLOCKED**, and [the signing runbook](signing.md) lists what the operator
+- **`data_collection_permissions` is newer than the declared minimum.** `addons-linter`
+  reports `KEY_FIREFOX_UNSUPPORTED_BY_MIN_VERSION` and its Android twin for a 128.0 minimum;
+  `package-extension.mjs` allows exactly those two codes and no other diagnostic. Firefox
+  128 installs and runs the artifact; the installed gate measures it.
+- **Signed distribution is unsigned here.** Every distribution in `release/native/` in this
+  repository is **unsigned**: none has been signed, submitted to AMO or published, which is
+  why the table above separates evidence scope from release approval.
+[The compliance review](evidence/phase-21/compliance.md) records the original findings and
+[the Phase 22 report](evidence/phase-22/report.md) the resolution. Until an operator
+authorizes the submission, signed distribution is **BLOCKED**, and
+[the signing runbook](signing.md) lists what the operator
 must supply to reopen it.
 
 ## Select a theme and diagnose connection

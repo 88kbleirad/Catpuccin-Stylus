@@ -9,7 +9,12 @@ browser.scripting.insertCSS = async (details) => {
 };
 
 const productionHandle = handle;
-handle = async (message) => {
+// The debug hooks speak for the browser, and the gates read the browser's own refusal (an
+// illegal URL, a denied host permission) to tell a policy refusal from a broken gate. They
+// are test-only, so their failures keep the browser's message here. A production message
+// that fails still leaves as the fixed category the host receives: that is asserted against
+// the production files by tools/native/verify-routing.mjs and verify-production-extension.mjs.
+const debugHandle = async (message) => {
   switch (message?.type) {
     // Test hooks, not used by the CLI: read the exact object the browser reports and
     // paint a supplied colour set to identify which surface each key controls.
@@ -123,17 +128,30 @@ handle = async (message) => {
       }, 250);
       return { type: "debug", request: message.request ?? null, restarted: true, records: records.size };
     }
-    default: {
-      const reply = await productionHandle(message);
-      // Production acks carry the request id alone: a repaint's per-tab decision and the
-      // window count are not sent to the host. The gates were written against those fields,
-      // so this module — which is never packaged into the XPI — puts them back for the debug
-      // client. The pass itself comes from the variable production keeps in memory.
-      if (reply?.type === "ack") {
-        if (["inject-css", "set-exclusion", "remove-exclusion"].includes(message?.type)) reply.tabs = lastPass ?? [];
-        if (message?.type === "set-theme") reply.windows = (await browser.windows.getAll()).length;
-      }
-      return reply;
-    }
+    default:
+      return null;
   }
+};
+
+handle = async (message) => {
+  const kind = String(message?.type ?? "");
+  if (kind.startsWith("debug-")) {
+    return debugHandle(message).catch((error) => {
+      // A debug hook speaks for the browser, and the gates read a real failure off the same
+      // surface a user sees — the badge and the status page — so the failure is recorded the
+      // way production records one. Only the frame carries the browser's own detail here.
+      note(error, `handling ${kind}`);
+      return { type: "error", request: message?.request ?? null, reason: String(error?.message ?? error) };
+    });
+  }
+  const reply = await productionHandle(message);
+  // Production acks carry the request id alone: a repaint's per-tab decision and the
+  // window count are not sent to the host. The gates were written against those fields, so
+  // this module — which is never packaged into the XPI — puts them back for the debug
+  // client. The pass itself comes from the variable production keeps in memory.
+  if (reply?.type === "ack") {
+    if (["inject-css", "set-exclusion", "remove-exclusion"].includes(kind)) reply.tabs = lastPass ?? [];
+    if (kind === "set-theme") reply.windows = (await browser.windows.getAll()).length;
+  }
+  return reply;
 };

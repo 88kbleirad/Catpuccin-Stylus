@@ -29,13 +29,12 @@ unverified surface here — named as unmeasured in its `statusNote`.
   is a separate line from the Stylus **1.4.0** artifacts, keeps the frozen ID
   `catpuccin-stylus@local`, and installs from the extracted archive without a
   checkout. Permanent Firefox installation of the unsigned candidate is not
-  supported: distribution is BLOCKED pending a Mozilla data-collection decision and an
-  authorized unlisted AMO submission. The candidate has no
-  `data_collection_permissions` declaration, which AMO requires for new submissions from
-  2025-11-03, and the truthful declaration, the optional technical-data consent and the
-  Firefox ≤139 consent requirement are open decisions recorded with primary-source
-  evidence in [the compliance review](docs/native/evidence/phase-21/compliance.md). Read
-  [the native release guide](docs/native/release.md) and
+  supported: distribution is BLOCKED pending an authorized unlisted AMO submission. The
+  candidate declares `"data_collection_permissions": {"required": ["none"]}` — truthful
+  because the extension sends the native host no data at all (Phase 22) — and keeps
+  `strict_min_version` 128.0, so the compatibility contract is unchanged. Read
+  [the native release guide](docs/native/release.md), the original
+  [compliance review](docs/native/evidence/phase-21/compliance.md) and
   [the signing runbook](docs/native/signing.md).
 
 ### Changed
@@ -56,6 +55,19 @@ unverified surface here — named as unmeasured in its `statusNote`.
   purpose. The pass stays in the extension and reaches the browser gates only through the
   test assembly, which the production XPI does not contain. See
   [the protocol necessity audit](docs/native/evidence/phase-21/protocol-necessity.md).
+- **The extension sends the native host no data at all** (Phase 22). `hello` is now a bare
+  notification, the `css-for` request that named a tab's flavour and domain is removed (the
+  removal bytes come from the session journal, and a record without them keeps the existing
+  reload-request orphan path), and a refusal carries a fixed category instead of
+  interpolated text: the only frames that cross are `{type}`, `{type, request}` and
+  `{type, request, reason}`. The daemon's whole exclusion list travels the other way inside
+  `inject-css` and replaces the extension's copy, so a domain the daemon stopped excluding
+  still disappears from the browser. The manifest therefore declares
+  `"data_collection_permissions": {"required": ["none"]}` while keeping Firefox 128 support;
+  web-ext moved to the exact pin 10.10.0, because addons-linter 7.x rejected the declaration
+  as reserved and 10.x parses it (allowing only the two version-mismatch warnings a 128.0
+  minimum produces). See [decision 0008](docs/native/decisions/0008-protocol-minimization.md)
+  and [the Phase 22 report](docs/native/evidence/phase-22/report.md).
 
 - The chrome gate measures the selected tab's background rather than the first
   `.tab-background` in document order, and the coverage/switch gates inject their

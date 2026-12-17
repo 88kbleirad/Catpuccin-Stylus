@@ -13,6 +13,17 @@ fix changes product scope or the host protocol, so this review stops at the deci
 boundary instead of guessing. Sections below separate what is verified from what is
 blocked.
 
+> **Update (Phase 22).** Option C was chosen and implemented; F1–F4 are resolved and
+> F5 is fixed. The extension→host frame set is now `{type}`, `{type, request}` and
+> `{type, request, reason:<fixed category>}`, the manifest declares
+> `"data_collection_permissions": {"required": ["none"]}` with `strict_min_version` 128.0,
+> and the daemon's whole exclusion list travels to the extension inside `inject-css`.
+> See [decision 0008](../../decisions/0008-protocol-minimization.md) and
+> [the Phase 22 report](../phase-22/report.md). `css-for`, the last message that named a
+> site, is removed; the one behaviour given up is exact removal for a record whose session
+> journal is missing, which is the existing reload-request orphan path. Signed
+> installation, AMO submission and publication remain blocked on authorization.
+
 ## 1. Primary sources
 
 | Source | Published | Used for |

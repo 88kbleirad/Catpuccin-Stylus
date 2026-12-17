@@ -268,8 +268,9 @@ await waitUntil("the sheets to come back", async () => {
   expectTrue("the record came from the page, not from an insert", adopted.adopted === true, `adopted=${adopted.adopted}`);
   expect("the marker in the page is that identity", await evaluate(github, marker), identity);
 
-  // A later switch has to remove a sheet this context never inserted: it asks the host for
-  // the compiled sheet (css-for) and removes those exact bytes.
+  // A later switch has to remove a sheet this context never inserted: the session journal it
+  // wrote before that insert is where those exact bytes come from (Phase 22 removed the
+  // `css-for` request that used to ask the host to rebuild them).
   const next = NAMES[(NAMES.indexOf(identity.split("/")[0]) + 1) % NAMES.length];
   await send({ type: "set-theme", flavor: next });
   await send({ type: "push-css", flavor: next });

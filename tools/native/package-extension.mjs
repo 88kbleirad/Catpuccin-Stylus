@@ -1,5 +1,8 @@
 #!/usr/bin/env node
-// Local unsigned candidates only. web-ext is pinned independently of the Stylus build.
+// Local unsigned candidates only. web-ext is pinned independently of the Stylus build; the
+// pin moved to 10.10.0 because addons-linter 7.x validated the manifest against the
+// declared minimum Firefox and rejected `data_collection_permissions` as reserved, while
+// 10.x parses the declaration the AMO rules require.
 import { execFileSync } from "node:child_process";
 import { copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -8,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { inflateRawSync } from "node:zlib";
 import { EXTENSION_ID, RESOURCES } from "../../native/extension/resources.mjs";
 
-export const WEB_EXT_VERSION = "8.9.0";
+export const WEB_EXT_VERSION = "10.10.0";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const source = join(root, "native/extension");
 
@@ -65,8 +68,11 @@ export function canonicalZip(bytes) {
 
 export async function packageExtension(out = join(root, "dist/native")) {
   const manifest = JSON.parse(await readFile(join(source, "manifest.json"), "utf8"));
+  const contract = JSON.parse(await readFile(join(root, "native/release/config.json"), "utf8"));
   if (manifest.browser_specific_settings?.gecko?.id !== EXTENSION_ID) throw new Error(`extension ID must remain ${EXTENSION_ID}`);
   if (!/^\d+\.\d+\.\d+$/.test(manifest.version)) throw new Error("native manifest version must be a release version");
+  if (manifest.browser_specific_settings?.gecko?.strict_min_version !== contract.strictMinVersion) throw new Error("the Firefox minimum version differs from the release contract");
+  if (JSON.stringify(manifest.browser_specific_settings?.gecko?.data_collection_permissions) !== JSON.stringify(contract.dataCollection)) throw new Error("the data collection declaration differs from the release contract");
   const filename = `catpuccin-stylus-native-${manifest.version}-unsigned.xpi`;
   const stage = await mkdtemp(join(tmpdir(), "catpuccin-extension-"));
   try {
@@ -78,9 +84,19 @@ export async function packageExtension(out = join(root, "dist/native")) {
     const webExtRoot = join(root, "node_modules/web-ext");
     const installed = JSON.parse(await readFile(join(webExtRoot, "package.json"), "utf8"));
     if (installed.version !== WEB_EXT_VERSION) throw new Error(`run npm ci to install web-ext ${WEB_EXT_VERSION}`);
-    const webExt = (args) => execFileSync(process.execPath, [join(webExtRoot, "bin/web-ext.js"), ...args, "--no-config-discovery", "--no-input"], { cwd: stage, stdio: "inherit" });
-    webExt(["lint", "--source-dir", stagedSource, "--warnings-as-errors"]);
-    webExt(["build", "--source-dir", stagedSource, "--artifacts-dir", artifacts, "--filename", filename]);
+    const webExt = (args, options = {}) => execFileSync(process.execPath, [join(webExtRoot, "bin/web-ext.js"), ...args, "--no-config-discovery", "--no-input"], { cwd: stage, ...options });
+    // The linter scopes manifest keys to the declared minimum Firefox, and
+    // `data_collection_permissions` exists from 140 while this candidate keeps the 128.0
+    // the product's compatibility contract names. Those two version-mismatch warnings are
+    // therefore expected — and are the only ones allowed; any other diagnostic fails.
+    const lint = JSON.parse(webExt(["lint", "--source-dir", stagedSource, "--output", "json"], { stdio: ["ignore", "pipe", "pipe"] }).toString());
+    if (lint.summary?.errors) throw new Error(`web-ext lint reported ${lint.summary.errors} error(s): ${JSON.stringify(lint.errors)}`);
+    for (const warning of lint.warnings ?? []) {
+      if (!["KEY_FIREFOX_UNSUPPORTED_BY_MIN_VERSION", "KEY_FIREFOX_ANDROID_UNSUPPORTED_BY_MIN_VERSION"].includes(warning.code)) {
+        throw new Error(`web-ext lint reported ${warning.code}: ${warning.message}`);
+      }
+    }
+    webExt(["build", "--source-dir", stagedSource, "--artifacts-dir", artifacts, "--filename", filename], { stdio: "inherit" });
     const bytes = canonicalZip(await readFile(join(artifacts, filename)));
     const names = zipEntries(bytes).map((entry) => entry.name);
     if (JSON.stringify(names) !== JSON.stringify([...RESOURCES].sort())) throw new Error("XPI resources differ from release allowlist");

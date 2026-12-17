@@ -3,6 +3,40 @@
 One phase at a time; each phase ends with `npm run build && npm run check` plus
 evidence, and AGENTS.md requires a Vietnamese phase report.
 
+## Phase 22 — the data-collection declaration and the minimized protocol (done)
+
+The Phase 21 [compliance review](native/evidence/phase-21/compliance.md) and
+[protocol necessity audit](native/evidence/phase-21/protocol-necessity.md) left one
+question open: what the extension sends the native host, and whether a truthful AMO
+declaration can be made while Firefox 128 stays supported. Option C was implemented
+([decision 0008](native/decisions/0008-protocol-minimization.md)): `hello` is a bare
+notification, `css-for` — the last request that named a tab's flavour and domain — is
+removed (the removal bytes come from the session journal written before every insert, and a
+record without them keeps the existing reload-request orphan path), and a refusal carries a
+fixed category instead of interpolated text. The only frames that cross are `{type}`,
+`{type, request}` and `{type, request, reason}`; both `verify-routing` (loading the production
+file alone) and `verify-production-extension` assert that against the artifact.
+
+The daemon's exclusion list now travels the other way inside `inject-css` as the whole list,
+and the extension replaces its copy with it: the host's mirror and `syncExclusions` are
+deleted, yet a domain the daemon stopped excluding still disappears from a profile that held
+it, which the Go test and the routing gate both assert. The manifest declares
+`"data_collection_permissions": {"required": ["none"]}` with `strict_min_version` 128.0, and
+`native/release/config.json` carries both so packaging and verification refuse a drift. The
+development pin moved to web-ext 10.10.0, because addons-linter 7.x rejected the declaration
+as reserved and 10.x parses it; the only lint diagnostics allowed are the two
+version-mismatch warnings a 128.0 minimum produces for a key that exists from 140.
+
+Gates: `go test ./...` and `go vet` (default and `production`); `verify-host` 70,
+`verify-routing` 985, `verify-production-extension`, `verify-protocol` 146,
+`verify-systemd` 64, `verify-install` 152; the browser suite in one session on Firefox 162
+(css 105, theme 15, rapid-switch 32, coverage 31, permissions 22, chrome 125, profiles 28);
+the archive installed gate with the new candidate on Firefox 162 and 128.0esr (391
+assertions each, full chain and cleanup); `native:package` plus
+`native:release-check -- --reproduce` (`reproducible: true`). Evidence:
+[`docs/native/evidence/phase-22/`](native/evidence/phase-22/report.md). Signed installation
+and AMO submission remain **BLOCKED** on an operator authorization; remote CI was not run.
+
 ## Phase 19 — Linux installer, uninstaller and `doctor` (done)
 
 The native side stopped being a checkout. `catpuccin-stylus install` resolves the XDG

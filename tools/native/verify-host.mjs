@@ -87,7 +87,7 @@ section("1. every byte on stdout is a frame");
     ["--socket", noDaemon, "--data", join(REPO, "native", "shared"), "--verbose"],
     {
       input: [
-        { type: "hello", flavor: "mocha", exclusions: [] },
+        { type: "hello" },
         { type: "get-state" },
         { type: "nope" },
         { not: "a message" },
@@ -169,30 +169,25 @@ section("5. the vocabulary the host reads is the repository's own");
   expect("the flavour order still comes from the generator", flavors.order.join(","), "latte,frappe,macchiato,mocha");
 }
 
-section("6. css-for rebuilds a sheet from disk, without a daemon");
+section("6. a request that names a site has nowhere to go");
 {
-  // The one request the extension makes of the host. It needs no state, which is the point:
-  // a background context that was suspended can ask for the bytes it inserted earlier.
+  // Phase 22 removed the one extension→host request that named a flavour and a slug, so a
+  // host that is asked for a sheet by name refuses it like any other unknown message and
+  // reads no file. The extension keeps the removal bytes in its session journal instead.
   const data = tempTree("catp17-data-");
   writeFileSync(join(data, "routing.json"), JSON.stringify({ adapters: [{ slug: "site.example", domains: ["site.example"], status: "supported" }] }));
   mkdirSync(join(data, "generated", "mocha"), { recursive: true });
   writeFileSync(join(data, "generated", "mocha", "site.example.css"), "body { color: red }\n");
 
   const result = await runHost(["--socket", join(hostDir, "absent.sock"), "--data", data], {
-    input: [
-      { type: "css-for", flavor: "mocha", slug: "site.example", request: "r1" },
-      { type: "css-for", flavor: "mocha", slug: "absent", request: "r2" },
-      { type: "css-for", flavor: "..", slug: "site.example", request: "r3" },
-    ],
+    input: [{ type: "css-for", flavor: "mocha", slug: "site.example", request: "r1" }],
   });
   const { frames } = readFrames(result.stdout);
-  const sheet = frames.find((entry) => entry.type === "css");
-  expect("the compiled sheet comes back", sheet?.css, "body { color: red }\n");
-  expect("…under the request that asked for it", sheet?.request, "r1");
-  const refused = frames.filter((entry) => entry.type === "error");
-  expect("an uncompiled slug is refused", refused.length, 2);
-  expectMatch("…naming the sheet", JSON.stringify(refused[0]), /absent/);
-  expectMatch("…and a flavour is a name, not a path", JSON.stringify(refused[1]), /not a sheet name/);
+  const reply = frames.find((entry) => entry.request === "r1");
+  expect("the host answers the call it was given", reply?.type, "error");
+  expect("…with the unknown-type category", reply?.reason, "unknown message type css-for");
+  expect("no compiled sheet leaves the host", frames.some((entry) => entry.type === "css"), false);
+  expect("and the reply carries nothing but the protocol", Object.keys(reply ?? {}).sort().join(","), "reason,request,type");
 }
 
 section("7. the extension is Manifest V3, with the background Firefox actually runs");

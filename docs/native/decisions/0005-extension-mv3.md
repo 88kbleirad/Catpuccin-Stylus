@@ -59,6 +59,8 @@ behind", `native/poc/verify-css.mjs`).
 
 4. **A sheet the context did not insert is rebuilt, not guessed at.** The extension asks
    the host for it: `css-for {flavor, slug}` → `{type: "css", css}` reads
+   (removed in Phase 22 — [decision 0008](0008-protocol-minimization.md); the removal bytes
+   now come from the session journal, and a missing one is the orphan reload path)
    `generated/<flavor>/<slug>.css` (no state, no history — the sheet is a pure function of
    the installed collection). The answer is only used when its hash still matches the
    marker in the page; otherwise the extension reports an orphan sheet on the badge

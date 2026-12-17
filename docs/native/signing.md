@@ -6,10 +6,12 @@ made, no credentials exist in this repository, and no signed XPI exists. Signed
 installation and signed upgrade are **BLOCKED** until an operator authorizes the
 submission and supplies account access.
 
-Read [the compliance review](evidence/phase-21/compliance.md) first. It is a hard
-prerequisite: the current manifest has no `data_collection_permissions` declaration, and
-AMO requires one for extensions newly submitted from 2025-11-03. Submitting before that is
-decided and implemented would either be rejected or be an inaccurate declaration.
+Read [the compliance review](evidence/phase-21/compliance.md) and
+[the Phase 22 report](evidence/phase-22/report.md) first. The manifest now declares
+`"data_collection_permissions": {"required": ["none"]}`, which AMO requires for extensions
+newly submitted from 2025-11-03, and the extension→host frames carry no data that would
+make that declaration inaccurate. What is still missing is the operator's authorization,
+account access and the signed result itself.
 
 ## 1. Prerequisites
 
@@ -19,8 +21,8 @@ decided and implemented would either be rejected or be an inaccurate declaration
 | AMO developer account | Registered at `addons.mozilla.org/developers`, with the Firefox Add-on Distribution Agreement accepted for that account |
 | API credentials | Generated in the developer hub under **Manage API Keys**: a JWT **issuer** and **secret**. These are account-level secrets |
 | Add-on identity | The frozen ID `catpuccin-stylus@local` from `native/release/config.json`. An unlisted submission for a new ID creates the add-on in the account; it does not create a public listing |
-| Reviewed candidate | The exact `release/native/catpuccin-stylus-native-0.2.0-unsigned.xpi` whose SHA-256 is recorded in the Phase 21 report, with `verify-production-extension` passing |
-| Decision | The declaration option chosen in the compliance review (A, B or C), implemented and re-verified |
+| Reviewed candidate | The exact `release/native/catpuccin-stylus-native-0.2.0-unsigned.xpi` whose SHA-256 is recorded in the Phase 22 report, with `verify-production-extension` passing |
+| Decision | Option C of the compliance review, implemented and re-verified ([decision 0008](decisions/0008-protocol-minimization.md)) |
 
 Account access and credentials are the operator's. Do not paste an issuer, secret or
 `.env` file into the repository, a commit, a workflow, a shell history that is captured in

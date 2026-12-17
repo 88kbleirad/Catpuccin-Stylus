@@ -49,6 +49,8 @@ function verifyExtension(path) {
   const manifest = JSON.parse(command("unzip", ["-p", path, "manifest.json"]));
   assert.equal(manifest.version, RELEASE.version, "extension native version");
   assert.equal(manifest.browser_specific_settings.gecko.id, RELEASE.extensionId, "stable extension ID");
+  assert.equal(manifest.browser_specific_settings.gecko.strict_min_version, RELEASE.strictMinVersion, "minimum Firefox version");
+  assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions, RELEASE.dataCollection, "data collection declaration");
   const background = command("unzip", ["-p", path, "background.js"]);
   assert.ok(!background.includes('case "debug-') && !background.includes("debug-open-tab") && !background.includes("debug-eval"), "production extension debug dispatch absent");
   return { version: manifest.version, extensionId: manifest.browser_specific_settings.gecko.id, signed: false };

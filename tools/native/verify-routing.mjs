@@ -61,7 +61,8 @@ assert.equal(typeof handler, "function");
 const { gate } = context;
 const check = (label, actual, expected) => { assert.equal(actual, expected, label); checks++; };
 const payload = (flavor = "mocha", experimentalAdapters = "deny") => ({
-  type: "debug-push", flavor, policy: { experimentalAdapters, genericFallback: "opt-in" },
+  // The host carries the daemon's exclusion list with every push and it is the whole list.
+  type: "debug-push", flavor, exclusions: [], policy: { experimentalAdapters, genericFallback: "opt-in" },
   adapters: adapters.map((entry) => ({ ...entry, css: `body { --gate:${flavor}-${entry.slug} }` })),
   covered: adapters.flatMap((entry) => entry.domains),
   generic: { domains: ["unknown.test", "github.com", "chatgpt.com"], css: "body { --gate:generic }" },
@@ -91,9 +92,13 @@ for (const flavor of context.CATPPUCCIN_FLAVOR_NAMES) {
   }
 }
 const github = candidates.find((tab) => tab.url === "https://github.com/");
-await gate.handle({ type: "set-exclusion", domain: "github.com" });
+// The daemon's exclusion list is part of the push and is the whole list: the extension
+// adopts it instead of merging, which is what lets a domain the daemon no longer excludes
+// stop being excluded in a profile that still held it.
+const excluded = payload(); excluded.exclusions = ["github.com"];
+await gate.handle(excluded);
 for (const tab of candidates.filter((tab) => new URL(tab.url).hostname.endsWith("github.com"))) check("exclusion includes subdomains", sheets.get(tab.id).length, 0);
-await gate.handle({ type: "remove-exclusion", domain: "github.com" });
+await gate.handle(payload());
 check("include restores exactly one sheet", sheets.get(github.id).length, 1);
 const off = payload(); off.policy.genericFallback = "off";
 await gate.handle(off);
@@ -109,7 +114,9 @@ const changed = payload(); changed.adapters.find((entry) => entry.slug === "gith
 await gate.handle(changed);
 check("updated CSS removes the old sheet after suspension", sheets.get(github.id).includes(original), false);
 check("updated CSS leaves exactly one sheet", sheets.get(github.id).length, 1);
-// A legacy orphan without a byte journal must remain visible and must not stack.
+// An orphan without a byte journal must remain visible and must not stack. The extension
+// has no way to rebuild the removal bytes: it asks the host for nothing, so the tab keeps
+// what it has and the user reloads it.
 gate.reset(); gate.forgetBytes();
 await gate.handle(payload());
 check("orphan refuses another insertion", sheets.get(github.id).length, 1);
@@ -126,4 +133,52 @@ check("redirect destination receives generic", final.injected.find((entry) => en
 removed(github.id); tabs.delete(github.id);
 await new Promise((resolve) => setTimeout(resolve, 0));
 check("closed tab removes byte journal", session[`sheet:${github.id}`], undefined);
-console.log(`routing gate OK — ${checks} assertions: 17 adapters, four flavors, policy, subdomains, restrictions, navigation, changed CSS recovery and visible orphan refusal`);
+
+// --- no frame the shipped event page posts carries more than the protocol -----------------
+// The routing harness above loads the test assembly, which restores the pass for the gates.
+// This section loads the production file alone, records every frame it posts to the native
+// host, and holds it to the minimized protocol: a type, the request it answers, and a fixed
+// refusal category. No frame may name a site or carry a setting.
+{
+  const production = await readFile(new URL("../../native/extension/background.js", import.meta.url), "utf8");
+  const posted = [];
+  let nativeHandler;
+  const noop = () => ({ addListener() {} });
+  const productionBrowser = {
+    storage: { local: { get: async (defaults) => defaults, set: async () => {} }, session: { get: async () => ({}), set: async () => {}, remove: async () => {} } },
+    runtime: {
+      getManifest: () => ({ permissions: [], host_permissions: [], optional_host_permissions: [] }),
+      getURL: (path) => `moz-extension://frame/${path}`,
+      connectNative: () => ({ postMessage: (message) => posted.push(message), onMessage: { addListener(fn) { nativeHandler = fn; } }, onDisconnect: noop() }),
+      onMessage: noop(), onStartup: noop(), onInstalled: noop(),
+    },
+    permissions: { contains: async () => false, getAll: async () => ({ origins: [] }), onAdded: noop(), onRemoved: noop() },
+    tabs: { query: async () => [], get: async () => null, onUpdated: noop(), onRemoved: noop(), create: async () => ({ id: 1 }) },
+    windows: { getLastFocused: async () => ({ id: 1 }) },
+    theme: { update: async () => {}, getCurrent: () => ({ colors: {} }) },
+    action: { setBadgeText: async () => {}, setBadgeBackgroundColor: async () => {}, setTitle: async () => {}, onClicked: noop() },
+    scripting: { insertCSS: async () => {}, removeCSS: async () => {}, executeScript: async () => [] },
+  };
+  const productionContext = { browser: productionBrowser, crypto: webcrypto, TextEncoder, URL, setTimeout, clearTimeout, CATPPUCCIN_FLAVOR_NAMES: ["latte", "frappe", "macchiato", "mocha"], CATPPUCCIN_FLAVORS: { mocha: { red: "#f38ba8" } }, CATPPUCCIN_PROBE_KEYS: [], catppuccinTheme: () => ({}) };
+  runInNewContext(production, productionContext);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(typeof nativeHandler, "function", "the shipped event page registers a native port");
+  const answer = async (message) => {
+    nativeHandler(message);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    return posted.at(-1);
+  };
+  const keys = (message) => Object.keys(message ?? {}).sort().join(",");
+  check("the hello carries its type alone", keys(posted[0]), "type");
+  check("…which is the only frame before a command", posted.length, 1);
+  const ack = await answer({ type: "inject-css", flavor: "mocha", adapters: [], covered: [], exclusions: [], generation: "g", revision: 1, request: "host1" });
+  check("an acknowledgement carries the request id alone", keys(ack), "request,type");
+  const refusal = await answer({ type: "css-for", flavor: "mocha", slug: "github.com", request: "host2" });
+  check("a request naming a site is refused", refusal.reason, "unknown message type");
+  check("…with a fixed category and its request", keys(refusal), "reason,request,type");
+  for (const frame of posted) {
+    check(`frame ${JSON.stringify(frame)} stays inside the protocol`, Object.keys(frame).every((key) => ["type", "request", "reason"].includes(key)), true);
+    check(`frame ${JSON.stringify(frame)} names no site`, /(?:https?:|github\.com)/.test(JSON.stringify(frame)), false);
+  }
+}
+console.log(`routing gate OK — ${checks} assertions: 17 adapters, four flavors, policy, subdomains, restrictions, navigation, changed CSS recovery, visible orphan refusal and a minimized extension→host frame set`);

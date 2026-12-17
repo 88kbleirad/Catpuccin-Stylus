@@ -141,7 +141,6 @@ type fakeExtension struct {
 
 	frames     []message
 	exclusions []string
-	windows    int
 	debugValue any
 	arrived    chan message
 	broken     error
@@ -155,7 +154,6 @@ func newFakeExtension() *fakeExtension {
 		out:     extensionReads,
 		hostIn:  hostIn,
 		hostOut: hostOut,
-		windows: 1,
 		arrived: make(chan message, 128),
 	}
 }
@@ -206,33 +204,20 @@ func (f *fakeExtension) answer(incoming message, request any) message {
 	reply := message{"type": MessageAck, "request": request}
 	switch kind {
 	case MessageInjectCSS:
-		reply["flavor"] = incoming["flavor"]
-		if adapters, ok := incoming["adapters"].([]any); ok {
-			reply["styles"] = len(adapters)
-		}
-		reply["tabs"] = []any{}
-	case MessageSetTheme:
-		reply["flavor"] = incoming["flavor"]
+		// The daemon's exclusion list is the whole list, so the browser replaces its own
+		// copy with what the push carries — including dropping a domain the daemon no
+		// longer excludes.
 		f.mu.Lock()
-		reply["windows"] = f.windows
-		f.mu.Unlock()
-	case MessageSetExclusion:
-		f.mu.Lock()
-		f.exclusions = append(f.exclusions, fmt.Sprint(incoming["domain"]))
-		reply["exclusions"] = append([]string{}, f.exclusions...)
-		f.mu.Unlock()
-	case MessageRemoveExclusion:
-		domain := fmt.Sprint(incoming["domain"])
-		f.mu.Lock()
-		kept := []string{}
-		for _, existing := range f.exclusions {
-			if existing != domain {
-				kept = append(kept, existing)
+		if list, ok := incoming["exclusions"].([]any); ok {
+			f.exclusions = []string{}
+			for _, entry := range list {
+				f.exclusions = append(f.exclusions, fmt.Sprint(entry))
 			}
 		}
-		f.exclusions = kept
-		reply["exclusions"] = append([]string{}, f.exclusions...)
 		f.mu.Unlock()
+	case MessageSetTheme:
+		// Production acknowledgements carry the request id alone; the fields the old
+		// gates read are not part of the protocol any more.
 	case "debug-eval":
 		f.mu.Lock()
 		value := f.debugValue
@@ -381,12 +366,15 @@ func TestHelloPushesTheStateToTheExtension(t *testing.T) {
 	defer stopDaemon()
 	extension, _ := startHost(t, paths.Socket, stageData(t))
 
-	if err := extension.send(message{"type": MessageHello, "flavor": "mocha", "exclusions": []string{}}); err != nil {
+	if err := extension.send(message{"type": MessageHello}); err != nil {
 		t.Fatalf("hello: %v", err)
 	}
 	inject := extension.waitFor(t, MessageInjectCSS, 5*time.Second)
 	if inject["flavor"] != "mocha" {
 		t.Fatalf("the daemon's flavour must win, got %v", inject["flavor"])
+	}
+	if list, ok := inject["exclusions"].([]any); !ok || len(list) != 0 {
+		t.Fatalf("the push must carry the daemon's (empty) exclusion list, got %v", inject["exclusions"])
 	}
 	adapters, _ := inject["adapters"].([]any)
 	if len(adapters) != 1 {
@@ -409,7 +397,7 @@ func TestDaemonChangeReachesTheExtension(t *testing.T) {
 	defer stopDaemon()
 	extension, _ := startHost(t, paths.Socket, stageData(t))
 	connection := testClient(t, paths)
-	if err := extension.send(message{"type": MessageHello, "flavor": "mocha"}); err != nil {
+	if err := extension.send(message{"type": MessageHello}); err != nil {
 		t.Fatalf("hello: %v", err)
 	}
 	extension.waitFor(t, MessageInjectCSS, 5*time.Second)
@@ -434,12 +422,11 @@ func TestExtensionSetThemeWritesTheDaemon(t *testing.T) {
 	}
 	extension.waitFor(t, MessageInjectCSS, 5*time.Second)
 
-	if err := extension.send(message{"type": MessageSetTheme, "flavor": "frappe"}); err != nil {
+	if err := extension.send(message{"type": MessageSetTheme, "flavor": "frappe", "request": "cli1"}); err != nil {
 		t.Fatalf("set-theme: %v", err)
 	}
-	// The acknowledgement the extension answers with reaches the original caller only if
-	// the host forwarded it; the daemon is the writer either way. Frames from the daemon's
-	// own pushes may arrive in between, so wait for the forwarded one by flavour.
+	// The answer the host gives the caller is the extension's acknowledgement, and the only
+	// thing that pairs them is the request id: the acknowledgement carries nothing else.
 	forwarded := false
 	deadlineWait := time.After(5 * time.Second)
 	for !forwarded {
@@ -448,7 +435,10 @@ func TestExtensionSetThemeWritesTheDaemon(t *testing.T) {
 			if !ok {
 				t.Fatal("the host closed the stream")
 			}
-			if name, _ := messageType(frame); name == MessageSetTheme && frame["flavor"] == "frappe" {
+			if name, _ := messageType(frame); name == MessageAck && frame["request"] == "cli1" {
+				if len(frame) != 2 {
+					t.Fatalf("the forwarded acknowledgement must carry its request id alone, got %v", frame)
+				}
 				forwarded = true
 			}
 		case <-deadlineWait:
@@ -468,42 +458,53 @@ func TestExtensionSetThemeWritesTheDaemon(t *testing.T) {
 	}
 }
 
-func TestExclusionsAreReconciledBothWays(t *testing.T) {
+func TestExclusionsTravelWithThePush(t *testing.T) {
 	paths, stopDaemon := startDaemon(t)
 	defer stopDaemon()
 	extension, _ := startHost(t, paths.Socket, stageData(t))
 	connection := testClient(t, paths)
+	// The extension starts with a stale list of its own, as a profile that outlived the
+	// daemon's record would: the push has to replace it, not merge into it.
+	extension.mu.Lock()
+	extension.exclusions = []string{"old.example"}
+	extension.mu.Unlock()
 	if _, err := connection.SetExclusion(context.Background(), "new.example", true); err != nil {
 		t.Fatalf("exclude: %v", err)
 	}
-	// The extension starts with a stale list of its own, as a PoC-era profile would.
-	if err := extension.send(message{"type": MessageHello, "exclusions": []string{"old.example"}}); err != nil {
+	if err := extension.send(message{"type": MessageHello}); err != nil {
 		t.Fatalf("hello: %v", err)
 	}
-	deadline := time.Now().Add(5 * time.Second)
-	for {
-		added := framesOfType(extension.snapshot(), MessageSetExclusion)
-		removed := framesOfType(extension.snapshot(), MessageRemoveExclusion)
-		if len(added) > 0 && len(removed) > 0 {
-			if added[0]["domain"] != "new.example" {
-				t.Fatalf("the daemon's exclusion must be added, got %v", added[0])
-			}
-			if removed[0]["domain"] != "old.example" {
-				t.Fatalf("the extension's stale exclusion must be removed, got %v", removed[0])
-			}
+
+	wait := func(want string) {
+		t.Helper()
+		deadline := time.Now().Add(5 * time.Second)
+		for {
+			pushes := framesOfType(extension.snapshot(), MessageInjectCSS)
 			extension.mu.Lock()
 			current := strings.Join(extension.exclusions, ",")
 			extension.mu.Unlock()
-			if current != "new.example" {
-				t.Fatalf("the extension's list is %q, want new.example", current)
+			if len(pushes) > 0 && current == want {
+				// The daemon's list travels with the push; the host sends no per-domain
+				// exclusion commands, so the extension has nothing to report back either.
+				if added, removed := framesOfType(extension.snapshot(), MessageSetExclusion), framesOfType(extension.snapshot(), MessageRemoveExclusion); len(added) != 0 || len(removed) != 0 {
+					t.Fatalf("the host must not send per-domain exclusion commands: %v %v", added, removed)
+				}
+				return
 			}
-			return
+			if time.Now().After(deadline) {
+				t.Fatalf("the extension's list is %q, want %q: %v", current, want, extension.snapshot())
+			}
+			time.Sleep(10 * time.Millisecond)
 		}
-		if time.Now().After(deadline) {
-			t.Fatalf("the reconciliation never completed: %v", extension.snapshot())
-		}
-		time.Sleep(10 * time.Millisecond)
 	}
+	wait("new.example")
+
+	// A daemon-side removal reaches the browser the same way: the next push carries the
+	// whole list, so the domain the extension still held disappears without a report.
+	if _, err := connection.SetExclusion(context.Background(), "new.example", false); err != nil {
+		t.Fatalf("include: %v", err)
+	}
+	wait("")
 }
 
 func TestUnknownAndMalformedMessagesAreRefusedWithoutBreakingTheStream(t *testing.T) {
@@ -785,6 +786,7 @@ func TestInjectPayloadCarriesTheExtensionsDecisionInputs(t *testing.T) {
 		Generation: "5f2a",
 		Revision:   11,
 		Policy:     &config.Policy{GenericFallback: config.FallbackOptIn, ExperimentalAdapters: config.ExperimentalDeny},
+		State:      &state.State{Exclusions: []string{"excluded.example"}},
 	}
 
 	payload, err := host.injectPayload("mocha", view, true)
@@ -809,84 +811,10 @@ func TestInjectPayloadCarriesTheExtensionsDecisionInputs(t *testing.T) {
 	if len(adapters) != 1 || adapters[0]["status"] != "supported" {
 		t.Fatalf("every pushed adapter must name its status, got %v", adapters)
 	}
-}
-
-// css-for rebuilds one sheet by name, which is what lets the extension remove bytes it
-// inserted before its background context was suspended.
-func TestCSSForRebuildsOneSheet(t *testing.T) {
-	dataDir := stageData(t)
-	host := &Host{options: withDefaults(Options{DataDir: dataDir, Logger: quiet()}), logger: quiet()}
-
-	css, err := host.sheetFor("frappe", "supported.example")
-	if err != nil {
-		t.Fatalf("sheetFor: %v", err)
-	}
-	want, err := os.ReadFile(filepath.Join(dataDir, "generated", "frappe", "supported.example.css"))
-	if err != nil {
-		t.Fatalf("read: %v", err)
-	}
-	if css != string(want) {
-		t.Fatalf("css-for must answer with the compiled sheet, got %q", css)
-	}
-	if _, err := host.sheetFor("nord", "supported.example"); err == nil {
-		t.Fatal("a flavour with no compiled sheet must be an error")
-	}
-	if _, err := host.sheetFor("mocha", "absent.example"); err == nil {
-		t.Fatal("a slug with no compiled sheet must be an error")
-	}
-	for _, attempt := range []struct{ flavor, slug string }{
-		{"mocha", "../../../etc/passwd"},
-		{"..", "supported.example"},
-		{"mocha", ""},
-		{"", "supported.example"},
-	} {
-		if _, err := host.sheetFor(attempt.flavor, attempt.slug); err == nil {
-			t.Fatalf("css-for accepted %q/%q", attempt.flavor, attempt.slug)
-		}
-	}
-}
-
-// The extension pairs the answer with the call it made by the request id, so the host has to
-// echo it: without that, a css-for answer is indistinguishable from an unsolicited message.
-func TestCSSForEchoesTheRequestIdOverTheWire(t *testing.T) {
-	paths, stopDaemon := startDaemon(t)
-	defer stopDaemon()
-	extension, _ := startHost(t, paths.Socket, stageData(t))
-	if err := extension.send(message{"type": MessageHello}); err != nil {
-		t.Fatalf("hello: %v", err)
-	}
-	extension.waitFor(t, MessageInjectCSS, 5*time.Second)
-
-	if err := extension.send(message{"type": MessageCSSFor, "flavor": "mocha", "slug": "supported.example", "request": "bg7"}); err != nil {
-		t.Fatalf("css-for: %v", err)
-	}
-	reply := extension.waitFor(t, MessageCSS, 5*time.Second)
-	if reply["request"] != "bg7" {
-		t.Fatalf("the reply must echo the request it answers: %v", reply)
-	}
-	if !strings.Contains(fmt.Sprint(reply["css"]), "supported.example") {
-		t.Fatalf("the answer must be the compiled sheet: %v", reply["css"])
-	}
-}
-
-// css-for is the only request that travels the other way, so the arm that answers it is
-// tested the way the extension reaches it: through dispatch.
-func TestCSSForIsAnsweredThroughDispatch(t *testing.T) {
-	host := &Host{options: withDefaults(Options{DataDir: stageData(t), Logger: quiet()}), logger: quiet()}
-
-	var reply message
-	host.dispatch(message{"type": MessageCSSFor, "flavor": "latte", "slug": "generic", "request": "r1"}, func(out message) { reply = out })
-	if reply["type"] != MessageCSS || reply["flavor"] != "latte" || reply["slug"] != "generic" {
-		t.Fatalf("css-for must answer with the sheet it names, got %v", reply)
-	}
-	if !strings.Contains(fmt.Sprint(reply["css"]), "latte generic") {
-		t.Fatalf("the answer must be the compiled sheet, got %v", reply["css"])
-	}
-
-	reply = nil
-	host.dispatch(message{"type": MessageCSSFor, "flavor": "mocha", "slug": "absent.example"}, func(out message) { reply = out })
-	if reply["type"] != MessageError || !strings.Contains(fmt.Sprint(reply["reason"]), "absent.example") {
-		t.Fatalf("an uncompiled slug must be refused with a reason, got %v", reply)
+	// The daemon's exclusion list is the whole list: the extension replaces its local copy
+	// with it, so a domain the daemon no longer excludes cannot stay excluded.
+	if exclusions := payload["exclusions"].([]string); len(exclusions) != 1 || exclusions[0] != "excluded.example" {
+		t.Fatalf("the push must carry the daemon's exclusion list, got %v", exclusions)
 	}
 }
 

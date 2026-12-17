@@ -3,6 +3,10 @@
   "protocol": 1,
   "goToolchain": "go1.24.13",
   "extensionId": "catpuccin-stylus@local",
+  "strictMinVersion": "128.0",
+  "dataCollection": {
+    "required": ["none"]
+  },
   "architectures": ["amd64", "arm64"],
   "buildTags": ["production"]
 }

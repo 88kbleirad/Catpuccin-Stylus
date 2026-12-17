@@ -169,14 +169,17 @@ over removing `css-for`, and it is the only option that cannot keep Firefox 128.
 
 | Decision | Status |
 | --- | --- |
-| Remove unused per-tab URLs and applied-status data | **Done and verified** in this change |
-| Remove the remaining `hello` fields and `css-for`; declare `none` | **Awaiting approval** — changes the host protocol and deletes host code |
-| Raise `strict_min_version` to 140.0 (option A) or keep 128.0 (option C) | **Awaiting approval** — this is the product compatibility contract |
-| Any consent experience | **Not started, not authorized** — option C does not need one |
+| Remove unused per-tab URLs and applied-status data | **Done and verified** (Phase 21) |
+| Remove the remaining `hello` fields and `css-for`; declare `none` | **Done and verified** (Phase 22, [decision 0008](../../decisions/0008-protocol-minimization.md)) |
+| Raise `strict_min_version` to 140.0 (option A) or keep 128.0 (option C) | **Decided: option C** — 128.0 kept |
+| Any consent experience | **Not needed** — nothing the add-on collects crosses to the native application |
 | AMO submission, signing, publication | **Not attempted** — unchanged from the compliance review |
 
-Nothing beyond §3 was implemented: the manifest, `strict_min_version`, `hello`, `css-for` and
-the host's request handling are untouched, so the candidate still transmits
-`hello {flavor, exclusions}` and the `css-for` fallback, and still cannot state a truthful
-declaration. The exact patch for option C is the one described in §4, ready to apply on
-approval.
+§3 was implemented in Phase 21 and §4's option C in Phase 22. One correction the
+implementation made to §1's field analysis: with `hello.exclusions` gone, the host's mirror
+of the extension's list starts empty, so the per-domain reconciliation loop of §1 could no
+longer remove an entry the daemon had dropped. The exclusion list therefore travels as a
+whole list inside `inject-css` and the extension replaces its copy with it, which preserves
+exact reconciliation without either process reporting what the browser held. The manifest,
+`css-for` and the host's request handling were removed as §4 described; the remaining state
+is recorded in [the Phase 22 report](../phase-22/report.md).
