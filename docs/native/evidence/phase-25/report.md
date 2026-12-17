@@ -2,8 +2,9 @@
 
 Baseline: `92de16824b2dab5fb0bdc00c6fd9f8a75e1b9f6a` (merge of PR #2, Native 0.2.0), working tree
 clean, post-merge CI green ([50058582318](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50058582318),
-[50058582229](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50058582229)). Nothing in
-this phase is pushed: the artifact is signed and packaged, and publication waits for approval.
+[50058582229](https://github.com/88kbleirad/Catpuccin-Stylus/actions/runs/50058582229)). The
+gate fixes below are proposed in pull request #3; publication happens from tag `native-v0.2.0`
+after that PR's checks pass.
 
 ## 1. What was submitted
 
@@ -45,11 +46,30 @@ version `0.2.0`, `strict_min_version 128.0`, `data_collection_permissions.requir
 ## 3. Gates on the signed artifact
 
 Both browsers are standard Mozilla builds verified against Mozilla's published sums:
-Firefox **162.0.1** (`download.mozilla.org`, SHA-512 equal to `SHA512SUMS`, `gpg --verify`
-GOODSIG by "Mozilla Software Releases", fingerprint `14F26682…D98F0353`) and Firefox
-**128.0esr** (`ftp.mozilla.org`, SHA-512 equal to `SHA512SUMS`; the sums file's own detached
-signature verifies as `EXPKEYSIG` from the same fingerprint, i.e. signed by Mozilla's release
-key whose subkeys carry expiry markers).
+Firefox **162.0.1** (`download.mozilla.org`: SHA-512 equal to the published `SHA512SUMS`,
+whose detached signature verifies `GOODSIG` by "Mozilla Software Releases", primary
+fingerprint `14F26682D0916CDD81E37B6D61B7B526D98F0353`) and Firefox **128.0esr**
+(`ftp.mozilla.org`: SHA-512 equal to the published `SHA512SUMS`; its `EXPKEYSIG` is read
+below).
+
+### The 128.0esr `EXPKEYSIG`, read correctly
+
+`SHA512SUMS.asc` of 128.0esr reports `EXPKEYSIG E36D3B13F3D93274` and, in the same run,
+`VALIDSIG ADD7079479700DCADFDD5337E36D3B13F3D93274 2024-07-04 … 14F26682D0916CDD81E37B6D61B7B526D98F0353`,
+with no `BADSIG` and no `REVKEYSIG`. That is a **valid signature made by a key that has
+since expired**, not an invalid signature: the packet was created on 2024-07-04 by subkey
+`ADD7079…F3D93274` (created 2023-05-05, expires 2025-05-04), and gpg only reports the key's
+expiry after confirming the signature. `KEY`, the key material Mozilla publishes in that
+release directory, carries primary key `14F26682…D98F0353` — the primary key itself has no
+expiry date — and the release tarball's SHA-512 equals the published `SHA512SUMS` line
+exactly.
+
+The same primary key signs current releases: 162.0.1's `SHA512SUMS.asc` verifies
+`GOODSIG 678E455D76767AA3` with `VALIDSIG … 14F26682…D98F0353` (that subkey was created
+2026-08-05). The 128.0esr signature is therefore authentic and its `EXPKEYSIG` is historical
+key expiry. Limitation: verification is anchored on the fingerprint and the `KEY` file
+published under `ftp.mozilla.org/pub/firefox/releases/`; the local keyring has no web of
+trust, so gpg reports `unknown trust` for every such key regardless of authenticity.
 
 | Gate | 162.0.1 | 128.0esr | Evidence |
 | --- | --- | --- | --- |
