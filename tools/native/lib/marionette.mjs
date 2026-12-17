@@ -73,6 +73,28 @@ export async function marionette(port, timeout = 30000) {
   return { call, close: () => socket.destroy() };
 }
 
+// The browser's own installer, driven from a chrome context. A permanent install is the path
+// a user takes when they open an XPI file, so the browser's signature verification applies;
+// `installTemporaryAddon` bypasses it and is only for unsigned work. The confirmation dialog
+// is auto-accepted because a headless gate has no user — that is not a signature bypass:
+// `xpinstall.signatures.required` and the reported `signedState` stay in force.
+// Pass the XPI path in `args[0]`.
+export const INSTALL_PERMANENT = `
+  const done = arguments[arguments.length - 1];
+  const { AddonManager } = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
+  const file = Cc["@mozilla.org/file/local;1"].createInstance(Ci.nsIFile);
+  file.initWithPath(arguments[0]);
+  AddonManager.getInstallForFile(file).then((install) => {
+    if (install.error) { done({ refused: install.error }); return; }
+    install.promptHandler = () => {};
+    install.addListener({
+      onInstallEnded: (installer, addon) => done({ id: addon.id, version: addon.version, signedState: addon.signedState, isTemporary: addon.isTemporary }),
+      onInstallFailed: (installer) => done({ refused: installer.error ?? installer.state }),
+    });
+    install.install();
+  }, (error) => done({ refused: String(error) }));
+`;
+
 export async function chromeScript(client, script, timeoutMs = 30000) {
   await client.call("Marionette:SetContext", { value: "chrome" }, timeoutMs);
   const reply = await client.call("WebDriver:ExecuteAsyncScript", {

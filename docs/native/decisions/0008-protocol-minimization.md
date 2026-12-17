@@ -44,9 +44,12 @@ Two facts from the audit drive the decision:
    a reload, and no site name leaves the browser. That is the one behaviour given up, and
    it is the already-implemented, already-verified orphan path.
 4. **Refusal frames carry a fixed category.** An extension→host `error` carries
-   `{type, request, reason}` where `reason` is a fixed category ("message must be an
-   object", "unknown message type", "unknown flavor", "the message failed"), never
-   interpolated content.
+   `{type, request, reason}` where `reason` is a fixed category and never interpolated
+   content. The port reaches exactly three of them — `unknown flavor`, `unknown message
+   type`, `the message failed` (Phase 23
+   [compliance audit](../evidence/phase-23/compliance.md) §2); the handler's fourth literal,
+   `message must be an object`, guards its own boundary and is unreachable from the port,
+   because a frame without the host's request id is ignored as unsolicited.
    The detail stays in the extension's own badge and status page. The host→extension
    direction still carries the daemon's diagnostic text, because that direction is the
    native application talking to the add-on.

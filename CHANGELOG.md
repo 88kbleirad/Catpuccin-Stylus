@@ -18,6 +18,21 @@ unverified surface here — named as unmeasured in its `statusNote`.
 
 ### Added
 
+- **Phase 23 compliance, signature-enforcement and signed-artifact gates.** A published
+  compliance audit of the production XPI
+  ([audit](docs/native/evidence/phase-23/compliance.md)): every extension→host frame is
+  asserted against the artifact, the port's refusal vocabulary is exactly three fixed
+  categories and none echoes a value from an input, no packaged file opens a network
+  transport, and `required: ["none"]` is justified against the taxonomy and the
+  native-messaging clause of the Add-on Policies. `npm run native:signature` proves the
+  browser's own installer refuses the reproducible unsigned candidate (Firefox 162.0 and
+  128.0esr, `-5`), `verify-installed.mjs` can install a Mozilla-signed artifact permanently
+  and assert `signedState: 2` plus payload equality, and `package-release.mjs` takes
+  `--signed-xpi/--signed-evidence` and records a signed artifact distinctly from the
+  reproducible unsigned build. Remote CI, the AMO submission and the signed installation
+  gate remain blocked on operator authorization
+  ([plan](docs/native/evidence/phase-23/plan.md)).
+
 - **A native release candidate** (Phase 21): `npm run native:package` builds
   `catpuccin-stylus-native-0.2.0-linux-{amd64,arm64}.tar.gz` and an unsigned
   `catpuccin-stylus-native-0.2.0-unsigned.xpi` under `release/native/`, with an

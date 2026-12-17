@@ -3,6 +3,31 @@
 One phase at a time; each phase ends with `npm run build && npm run check` plus
 evidence, and AGENTS.md requires a Vietnamese phase report.
 
+## Phase 23 — final compliance, signing and remote CI (partial)
+
+The Phase 21 review's open questions are closed as far as they can be without an account or
+an authorization. [The compliance audit](native/evidence/phase-23/compliance.md) reads the
+artifact against the current published rules — MDN's `browser_specific_settings`, the
+Extension Workshop built-in-consent article, Add-on Policies §6 (including its
+native-messaging clause) and the pinned addons-linter rule — and shows that the port
+reaches exactly three fixed refusal categories, that no frame echoes a value from an input,
+that no packaged file opens a network transport, and that `required: ["none"]` is accurate,
+so the Firefox 139-and-earlier consent clause has no subject. Both whitelisted linter
+warnings are explained, and Firefox 128 with the declaration present is measured, not
+assumed.
+
+The signed path is implemented and every part of it that does not need an AMO artifact is
+verified: `native:signature` proves the browser's own installer refuses the reproducible
+unsigned candidate on Firefox 162.0 and 128.0esr (so a permanent install is evidence of a
+real signature, not of a bypass); `verify-installed.mjs` gains a permanent install mode that
+asserts `signedState: 2`, non-temporary installation and payload equality with the
+reproducible candidate, repeating the control first; `package-release.mjs` gains
+`--signed-xpi/--signed-evidence` and records a Mozilla artifact as `signed: true` while
+keeping the unsigned hash as provenance. Push, PR, AMO submission, signing and the signed
+installation gate stay **BLOCKED** on operator authorization and credentials, and the whole
+procedure is written out in [the Phase 23 plan](native/evidence/phase-23/plan.md). No
+product file changed in this phase.
+
 ## Phase 22 — the data-collection declaration and the minimized protocol (done)
 
 The Phase 21 [compliance review](native/evidence/phase-21/compliance.md) and

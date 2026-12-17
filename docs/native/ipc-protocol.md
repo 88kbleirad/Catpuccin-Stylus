@@ -202,8 +202,12 @@ through the test assembly as a test-only field
 **Every reply echoes the `request` it answers.** The host's id is the only thing the
 extension echoes: an answer is `{type: "ack", request: <id>}`, a refusal is
 `{type: "error", request: <id>, reason: <category>}` where the category is a fixed string
-("message must be an object", "unknown message type", "unknown flavor", "the message
-failed") rather than interpolated content. The detail of a failure stays in the extension's own badge and
+rather than interpolated content. The vocabulary the port can actually reach is exactly
+three categories — `unknown flavor`, `unknown message type`, `the message failed` (Phase 23
+[compliance audit](evidence/phase-23/compliance.md) §2). The handler also has a fourth
+literal, `message must be an object`, which the port never reaches: a frame without the
+host's request id is ignored as unsolicited, and the in-browser runtime listener answers
+only a status request. The detail of a failure stays in the extension's own badge and
 status page. The host→extension direction is not minimized the same way: it is the native
 application talking to the add-on, and its `error` frames still carry the daemon's text.
 

@@ -1,0 +1,176 @@
+built /data/tmp/catp15-bin-HC0T58/catpuccin-stylus (4.4 MiB static binary)
+
+1. the terminal client, offline
+  ok paths exits 0 without a daemon                         0
+  ok paths names the control socket                         socket   /data/tmp/catp15-rsyY6l/run/catpuccin-stylus/contro
+  ok paths shows the state file                             state    /data/tmp/catp15-rsyY6l/state/catpuccin-stylus/stat
+  ok the version reports the protocol                       (protocol 1)
+  ok flavors works offline                                  0
+  ok flavors lists the four in the project's order          latte
+  frappe
+  macchiato
+  mocha
+  ok flavors names its source                               true
+  ok help names the socket unit                             systemctl --user enable --now catpuccin-stylus.socket
+  ok an unknown command is a usage error                    2
+  ok a missing daemon is an error, not a crash              1
+  ok …and it says how to start one                          start the daemon
+  ok doctor runs with no daemon and no stylesheets          true
+  ok doctor reports the vocabulary it will be validated against PASS         vocabulary
+  ok doctor warns that nothing is installed yet             WARN         install record
+  ok doctor says the browser side is not registered yet     WARN         host manifest
+  ok doctor does not claim the extension is connected       NOT VERIFIED extension
+
+2. daemon: paths, permissions, handshake
+  ok the socket is where the XDG layout puts it             true
+  ok runtime directory mode                                 700
+  ok socket mode                                            600
+  ok status reports the socket it serves                    /data/tmp/catp15-u4tswA/run/catpuccin-stylus/control.sock
+  ok status reports the state file                          /data/tmp/catp15-u4tswA/state/catpuccin-stylus/state.json
+  ok status reports the protocol                            1
+  ok status reports the daemon's own version                0.2.0
+  ok status reports the flavours in order                   latte,frappe,macchiato,mocha
+  ok status reports 15 accents                              15
+  ok a self-bound daemon is not activated                   false
+  ok status reports the connection cap                      16
+  ok status says no policy file was read                    false
+  ok default flavour                                        mocha
+  ok default accent                                         mauve
+  ok squareUI defaults on                                   true
+  ok typography defaults on                                 true
+  ok no exclusion by default                                0
+  ok the policy travels with the state                      opt-in
+  ok …including the experimental policy (denied unless a policy allows it) deny
+  ok the state carries a generation                         bdb181d78bee0793
+
+3. validation
+  ok a newer protocol version is refused                    unsupported-version
+  ok a missing version is refused                           unsupported-version
+  ok non-JSON is refused                                    bad-request
+  ok a non-object is refused                                bad-request
+  ok an id outside the grammar is refused                   bad-request
+  ok a refused request gets no id back                      
+  ok a 60 KiB request is served                             true
+  ok a 70 KiB request is refused                            bad-request
+  ok …and the oversized connection is closed                true
+  ok an unknown method is refused                           unknown-method
+  ok set-theme with no field is refused                     invalid-params
+  ok an unknown flavour is refused                          unknown-flavor
+  ok a wrongly typed flavour is refused                     invalid-params
+  ok an unknown accent is refused                           unknown-accent
+  ok domain "Example.com" is refused                        not-a-domain
+  ok domain "example" is refused                            not-a-domain
+  ok domain "" is refused                                   not-a-domain
+  ok domain "https://example.com/x" is refused              not-a-domain
+  ok domain "-bad.com" is refused                           not-a-domain
+  ok domain "a..b" is refused                               not-a-domain
+  ok domain "255.255.255.255" is refused                    not-a-domain
+  ok domain "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com" is refused not-a-domain
+  ok no refusal moved the revision                          0
+  ok no refusal created the state file                      false
+
+4. mutation and persistence
+  ok set-theme is acknowledged with a new revision          1
+  ok the acknowledgement carries the new state              latte
+  ok state file mode                                        600
+  ok the write landed before the acknowledgement            latte
+  ok the revision matches the acknowledgement               1
+  ok the machine-readable source is recorded                cli
+  ok the change is timestamped                              2026-12-17T05:44:46Z
+  ok the persisted document carries no policy               undefined
+  ok both switches move in one revision                     2
+  ok squareUI persisted                                     false
+  ok typography persisted                                   false
+  ok a no-change patch still advances the revision          3
+  ok get-state agrees with the file                         3
+  ok an accent can move on its own                          blue
+  ok …keeping the flavour                                   latte
+
+5. subscribers: one revision, several connections
+  ok a subscriber gets the state it must apply              latte
+  ok …and is told it had to resync                          true
+  ok …with the role it asked for                            host
+  ok a subscriber at that revision needs no resync          false
+  ok a second profile sees the same revision                4
+  ok status counts the subscribers                          2
+  ok subscriber A is at the new revision                    5
+  ok subscriber B is at the same revision                   5
+  ok the event carries the whole state                      frappe
+  ok the event names the source                             cli
+  ok the event carries the policy too                       deny
+  ok 20 rapid switches reach the subscriber                 true
+  ok no event arrives out of order                          true
+  ok the last event is the newest revision                  25
+
+6. concurrent writers and readers
+  ok 100 concurrent mutations all succeeded                 100
+  ok each got its own revision                              100
+  ok the daemon is at base+100                              125
+  ok the file is at that revision                           125
+  ok the reader never saw a damaged or stale file (39 reads) 0
+  ok no temporary file is left behind                       0
+
+7. exclusions
+  ok exclude-domain is acknowledged                         b.example
+  ok a repeat keeps one entry                               a.example,b.example
+  ok the state file follows                                 a.example,b.example
+  ok include-domain removes one                             b.example
+  ok SIGTERM stops the first daemon cleanly                 true
+  ok …and its self-bound socket goes with it                false
+
+8. policy: read, merged, reloaded, refused
+  ok the policy is read from config.json                    off
+  ok the experimental policy is enforced as reported        deny
+  ok status says a policy file was read                     true
+  ok status reports the configured cap                      4
+  ok SIGHUP reloads the policy without dropping a subscriber opt-in
+  ok the selection is untouched by a reload                 mocha
+  ok an invalid policy refuses the start-up                 true
+  ok …naming the field                                      genericFallback is "maybe"
+  ok …and no daemon is left                                 true
+
+9. restart, recovery, shutdown
+  ok the revision survives a restart                        130
+  ok the generation survives a clean restart                bdb181d78bee0793
+  ok the selection survives a restart                       macchiato
+  ok the exclusions survive too                             b.example
+  ok SIGTERM is a clean exit                                true
+  ok the self-bound socket node is removed                  false
+  ok a stopped daemon stops answering its clients           true
+  -- the stopped daemon had delivered 0 event(s) to that client
+  ok a stale node is replaced                               1
+  ok a damaged file starts from defaults                    0
+  ok …with a new generation                                 false
+  ok …and it says so                                        not valid JSON
+  ok the damaged file is kept aside                         1
+
+10. idle lifecycle
+  ok the daemon answers while it is up                      1
+  ok status reports the effective idle window               300
+  ok a daemon with no client exits                          0
+  ok …saying why                                            no client for the idle window
+  ok …and leaves nothing listening                          false
+  -- under the socket unit the node stays: tools/native/verify-systemd.mjs proves that half
+
+11. the terminal client end to end
+  ok set exits 0                                            0
+  ok set reports the flavour                                flavour: frappe (accent green) squareUI=false typography=tru
+  ok the daemon persisted the same selection                frappe/green/false
+  ok the CLI recorded itself as the source                  cli
+  ok a flag may come before the flavour                     0
+  ok …and is applied                                        accent pink
+  ok get --json exits 0                                     0
+  ok …and is machine readable                               frappe
+  ok exclude exits 0                                        0
+  ok …and reports the list                                  exclusions: example.com
+  ok include removes it                                     exclusions: none
+  ok an unknown flavour is a usage error from the daemon    1
+  ok …with the daemon's reason                              unknown-flavor: unknown flavor "nord"
+  ok status exits 0                                         0
+  ok status names the socket                                socket    /data/tmp/catp15-B3MLd7/run/catpuccin-stylus/contr
+  ok status reports the revision                            revision  4
+  ok doctor sees the running daemon                         PASS         daemon
+  ok doctor sees a private state file                       PASS         state file
+  ok doctor sees a private socket                           PASS         socket
+
+verify-protocol OK — 146 assertion(s)

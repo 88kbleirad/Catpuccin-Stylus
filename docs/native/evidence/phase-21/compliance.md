@@ -13,6 +13,14 @@ fix changes product scope or the host protocol, so this review stops at the deci
 boundary instead of guessing. Sections below separate what is verified from what is
 blocked.
 
+> **Update (Phase 23).** The declaration was audited against the current published rules
+> (MDN, the built-in-consent article, Add-on Policies §6 with its native-messaging clause)
+> in [the Phase 23 audit](../phase-23/compliance.md): the port reaches exactly three fixed
+> refusal categories, no frame echoes an input, no packaged file opens a network transport,
+> and the Firefox-139-and-earlier consent clause has no subject. Both whitelisted linter
+> warnings are explained there. Signed installation, submission and publication remain
+> blocked on an operator authorization.
+>
 > **Update (Phase 22).** Option C was chosen and implemented; F1–F4 are resolved and
 > F5 is fixed. The extension→host frame set is now `{type}`, `{type, request}` and
 > `{type, request, reason:<fixed category>}`, the manifest declares

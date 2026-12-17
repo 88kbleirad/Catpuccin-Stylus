@@ -1,0 +1,10 @@
+{
+  "gate": "signature-enforcement",
+  "browser": "Mozilla Firefox 162.0",
+  "candidate": "/data/home/Catpuccin-Stylus/release/native/catpuccin-stylus-native-0.2.0-unsigned.xpi",
+  "candidateSHA256": "04964b5040e1e69e32e7b3de80e6c1a8beaa567caccf06c27062a58aa5653b1a",
+  "enforcing": true,
+  "refused": -5,
+  "addonAfterRefusal": null,
+  "checks": 6
+}

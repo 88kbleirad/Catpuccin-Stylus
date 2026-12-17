@@ -1,0 +1,9 @@
+FIREFOX Mozilla Firefox 162.0
+  -- Marionette session ready
+  ok this Firefox enforces add-on signatures                true
+  ok the extension is not installed beforehand              null
+  ok the permanent install refuses the unsigned candidate   true
+  ok no signed-in add-on appeared                           null
+  ok the refusal left nothing installed                     null
+  ok the refusal left no extension policy behind            true
+SIGNATURE ENFORCEMENT PASS — Mozilla Firefox 162.0; the browser's own installer refused the unsigned candidate (-5)

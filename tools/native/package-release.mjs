@@ -37,7 +37,38 @@ function copy(stage, source, target, mode = 0o644) {
   chmodSync(destination, mode);
 }
 
-export function packageRelease({ out = join(ROOT, "release/native"), extension, nativeOnly = false, rebuild = false } = {}) {
+// A Mozilla-signed artifact is accepted only with the verdict of a real browser run: the
+// installed gate installs it permanently (signature verification enforced) and reports
+// `signedState: 2`, which only a Mozilla-signed XPI produces. The checks below re-derive the
+// structural facts and the payload equality from the artifact itself, so a renamed unsigned
+// build cannot enter an archive as a signed one.
+export function signedArtifact(path, evidencePath, candidate) {
+  if (!existsSync(evidencePath)) throw new Error(`signed evidence not found: ${evidencePath} (run the installed gate with CATP_SIGNED_XPI)`);
+  const body = readFileSync(path);
+  const evidence = JSON.parse(readFileSync(evidencePath, "utf8"));
+  if (evidence.gate !== "installed" || evidence.signedIntegration !== "PASS") throw new Error("signed evidence is not a passing installed-gate run");
+  const run = evidence.extension ?? {};
+  if (run.signedState !== 2) throw new Error("signed evidence reports no verified Mozilla signature (AddonManager.SIGNEDSTATE_SIGNED is 2)");
+  if (run.isTemporary !== false) throw new Error("signed evidence reports a temporary installation");
+  if (run.payloadMatchesCandidate !== true) throw new Error("signed evidence does not confirm the payload matches the reproducible candidate");
+  if (run.sha256 !== sha256(body)) throw new Error("signed evidence was produced for a different artifact");
+  const tree = mkdtempSync(join(tmpdir(), "catpuccin-signed-"));
+  const candidateTree = mkdtempSync(join(tmpdir(), "catpuccin-unsigned-"));
+  try {
+    command("unzip", ["-q", "-o", path, "-d", tree], { encoding: null });
+    command("unzip", ["-q", "-o", candidate, "-d", candidateTree], { encoding: null });
+    const block = ["META-INF/mozilla.rsa", "META-INF/cose.sig"].find((name) => existsSync(join(tree, name)));
+    if (!block) throw new Error("the supplied XPI carries no Mozilla signature block");
+    const difference = spawnSync("diff", ["-r", "-x", "META-INF", candidateTree, tree], { encoding: "utf8" });
+    if (difference.status !== 0) throw new Error(`the signed payload differs from the reproducible candidate:\n${difference.stdout ?? ""}`);
+    return { block, body, manifest: JSON.parse(command("unzip", ["-p", path, "manifest.json"], { encoding: "utf8" })) };
+  } finally {
+    rmSync(tree, { recursive: true, force: true });
+    rmSync(candidateTree, { recursive: true, force: true });
+  }
+}
+
+export function packageRelease({ out = join(ROOT, "release/native"), extension, signedXpi, signedEvidence, nativeOnly = false, rebuild = false } = {}) {
   out = resolve(out);
   mkdirSync(out, { recursive: true });
   const goEnv = { ...process.env, GOTOOLCHAIN: RELEASE.goToolchain, GOENV: "off", GOFLAGS: "", GOWORK: "off", CGO_ENABLED: "0", GOOS: "linux", GOAMD64: "v1", GOARM64: "v8.0" };
@@ -67,6 +98,14 @@ export function packageRelease({ out = join(ROOT, "release/native"), extension, 
       const bundledFlavors = command("unzip", ["-p", join(out, XPI), "flavors.js"], { encoding: null });
       if (!bundledFlavors.equals(readFileSync(join(extensionData, "flavors.js")))) throw new Error("Extension palette differs from the freshly compiled source palette");
     }
+    // A signed artifact is validated before the archives are assembled, so the archives can
+    // carry it next to the reproducible unsigned candidate they already contain.
+    const signedName = `${STEM}-signed.xpi`;
+    const signed = signedXpi ? signedArtifact(resolve(signedXpi), resolve(signedEvidence), join(out, XPI)) : null;
+    if (signed) {
+      if (signed.manifest.version !== RELEASE.version || signed.manifest.browser_specific_settings?.gecko?.id !== RELEASE.extensionId) throw new Error("the signed artifact does not carry the release version or extension id");
+      copyFileSync(resolve(signedXpi), join(out, signedName));
+    }
     const goroot = command("go", ["env", "GOROOT"], { env: goEnv }).trim();
     for (const arch of RELEASE.architectures) {
       const tree = join(stage, arch);
@@ -88,6 +127,7 @@ export function packageRelease({ out = join(ROOT, "release/native"), extension, 
       copy(tree, join(ROOT, "native/release/THIRD_PARTY_NOTICES.txt"), `${doc}/THIRD_PARTY_NOTICES.txt`);
       copy(tree, join(goroot, "LICENSE"), `${doc}/GO-LICENSE`);
       if (!nativeOnly) copy(tree, join(out, XPI), `${share}/extension/${XPI}`);
+      if (signed) copy(tree, join(out, signedName), `${share}/extension/${signedName}`);
       const names = files(tree);
       const entries = names.map((path) => {
         const body = readFileSync(join(tree, path));
@@ -103,6 +143,9 @@ export function packageRelease({ out = join(ROOT, "release/native"), extension, 
     if (!nativeOnly) {
       const body = readFileSync(join(out, XPI));
       artifacts.push({ name: XPI, size: body.length, sha256: sha256(body), signed: false, extensionId: RELEASE.extensionId });
+    }
+    if (signed) {
+      artifacts.push({ name: signedName, size: signed.body.length, sha256: sha256(signed.body), signed: true, signedState: 2, signatureBlock: signed.block, evidence: resolve(signedEvidence), extensionId: RELEASE.extensionId, reproducibleCandidate: { name: XPI, sha256: sha256(readFileSync(join(out, XPI))) } });
     }
     const metadata = { schema: 1, application: "Catpuccin-Stylus Native", version: RELEASE.version, protocol: RELEASE.protocol, extensionId: RELEASE.extensionId, complete: !nativeOnly, goToolchain: RELEASE.goToolchain, cgoEnabled: false, trimpath: true, buildVcs: false, buildTags: RELEASE.buildTags, archiveTimestamp: 0, artifacts };
     const metadataBytes = Buffer.from(`${JSON.stringify(metadata, null, 2)}\n`);
@@ -120,15 +163,15 @@ function main() {
   const args = process.argv.slice(2);
   while (args.length) {
     const arg = args.shift();
-    if (arg === "--out" || arg === "--extension") {
+    if (arg === "--out" || arg === "--extension" || arg === "--signed-xpi" || arg === "--signed-evidence") {
       if (!args[0]) throw new Error(`${arg} requires a path`);
-      options[arg === "--out" ? "out" : "extension"] = args.shift();
+      options[{ "--out": "out", "--extension": "extension", "--signed-xpi": "signedXpi", "--signed-evidence": "signedEvidence" }[arg]] = args.shift();
     } else if (arg === "--native-only") options.nativeOnly = true;
     else if (arg === "--rebuild") options.rebuild = true;
     else throw new Error(`Unknown argument: ${arg}`);
   }
   const result = packageRelease(options);
-  console.log(`Packaged Native ${result.version} with ${result.goToolchain}: ${result.artifacts.map((artifact) => artifact.name).join(", ")}${result.complete ? "" : " (native-only; no extension)"}`);
+  console.log(`Packaged Native ${result.version} with ${result.goToolchain}: ${result.artifacts.map((artifact) => `${artifact.name}${artifact.signed ? " (Mozilla-signed)" : ""}`).join(", ")}${result.complete ? "" : " (native-only; no extension)"}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

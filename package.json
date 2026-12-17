@@ -55,6 +55,7 @@
     "native:css": "node native/poc/verify-css.mjs && node native/poc/verify-coverage.mjs",
     "native:browser": "node tools/native/verify-browser.mjs",
     "native:installed": "node tools/native/verify-installed.mjs",
+    "native:signature": "node tools/native/verify-signature-enforcement.mjs",
     "native:permissions": "node native/poc/verify-permissions.mjs",
     "native:build": "node native/build/build-css.mjs --all",
     "native:package": "node tools/native/package-release.mjs",

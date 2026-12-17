@@ -1,0 +1,90 @@
+  ok the module builds one binary                           true
+
+1. every byte on stdout is a frame
+  -- the host is invoked as /data/tmp/catp16-link-usYrOL/catpuccin-stylus-host
+  ok the host exits cleanly on EOF                          0
+  ok stdout is consumed exactly by frames                   328
+  ok the daemon being unreachable is not a crash            true
+  ok a message without a type is refused                    true
+  ok …with a reason that names the problem                  type
+  ok no state is invented while the daemon is away          true
+  -- stderr carried 5 diagnostic line(s); stdout carried frames only
+
+2. a frame the host cannot read stops it, with the limit named
+  ok an oversized announcement is fatal                     true
+  ok …and the limit is named                                at most
+
+3. debug messages are refused unless the host was asked for them
+  ok the refusal is explicit                                debug messages are disabled
+
+4. the manifest Firefox reads allows exactly one extension
+  ok the host name matches what the extension asks for      catpuccin_stylus
+  ok the transport is stdio                                 stdio
+  ok the path is absolute                                   true
+  ok exactly one extension may connect                      1
+  ok …and it is the extension's own id                      catpuccin-stylus@local
+  ok the id matches the extension manifest                  catpuccin-stylus@local
+  ok the uninstall removes the manifest                     true
+
+5. the vocabulary the host reads is the repository's own
+  ok the routing table carries adapters                     true
+  ok every adapter has a status                             true
+  ok the flavour order still comes from the generator       latte,frappe,macchiato,mocha
+
+6. a request that names a site has nowhere to go
+  ok the host answers the call it was given                 error
+  ok …with the unknown-type category                        unknown message type css-for
+  ok no compiled sheet leaves the host                      false
+  ok and the reply carries nothing but the protocol         reason,request,type
+
+7. the extension is Manifest V3, with the background Firefox actually runs
+  ok the manifest is version 3                              3
+  ok the background is the event page                       flavors.js,theme-map.js,background.js
+  ok no service worker is declared                          true
+  ok the background is not persistent                       true
+  ok host permissions cover chat.google.com                 true
+  ok host permissions cover chatgpt.com                     true
+  ok host permissions cover claude.ai                       true
+  ok host permissions cover claude.com                      true
+  ok host permissions cover dictionary.cambridge.org        true
+  ok host permissions cover facebook.com                    true
+  ok host permissions cover messenger.com                   true
+  ok host permissions cover www.facebook.com                true
+  ok host permissions cover gemini.google.com               true
+  ok host permissions cover github.com                      true
+  ok host permissions cover gmail.google.com                true
+  ok host permissions cover mail.google.com                 true
+  ok host permissions cover meet.google.com                 true
+  ok host permissions cover news.ycombinator.com            true
+  ok host permissions cover old.reddit.com                  true
+  ok host permissions cover reddit.com                      true
+  ok host permissions cover www.reddit.com                  true
+  ok host permissions cover senglish.net                    true
+  ok host permissions cover www.senglish.net                true
+  ok host permissions cover tiktok.com                      true
+  ok host permissions cover www.tiktok.com                  true
+  ok host permissions cover vietnamlinuxfamily.net          true
+  ok host permissions cover web.telegram.org                true
+  ok host permissions cover twitter.com                     true
+  ok host permissions cover x.com                           true
+  ok host permissions cover www.youtube.com                 true
+  ok host permissions cover youtube.com                     true
+  ok api permissions carry scripting                        true
+  ok api permissions carry no origin                        true
+  ok the toolbar surface exists                             Catppuccin Stylus
+  ok the extension id is the one the host manifest allows   catpuccin-stylus@local
+
+8. the status page is the surface the badge promised
+  ok the page loads its script as a file                    <script src="status.js"></script>
+  ok …and carries no inline script                          true
+  ok the page has the report container                      true
+  ok the page has the tabs container                        true
+  ok the page has the error container                       true
+  ok the script asks the background for its report          type: "status"
+  ok …and renders flavor                                    true
+  ok …and renders revision                                  true
+  ok …and renders lastError                                 true
+  ok …and renders tabs                                      true
+  ok the background answers it without the native port      runtime.onMessage.addListener
+
+verify-host OK — 70 assertion(s)

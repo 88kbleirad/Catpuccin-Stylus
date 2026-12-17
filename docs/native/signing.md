@@ -6,12 +6,15 @@ made, no credentials exist in this repository, and no signed XPI exists. Signed
 installation and signed upgrade are **BLOCKED** until an operator authorizes the
 submission and supplies account access.
 
-Read [the compliance review](evidence/phase-21/compliance.md) and
-[the Phase 22 report](evidence/phase-22/report.md) first. The manifest now declares
+Read [the Phase 23 compliance audit](evidence/phase-23/compliance.md),
+[the compliance review](evidence/phase-21/compliance.md) and
+[the Phase 22 report](evidence/phase-22/report.md) first. The manifest declares
 `"data_collection_permissions": {"required": ["none"]}`, which AMO requires for extensions
-newly submitted from 2025-11-03, and the extension→host frames carry no data that would
-make that declaration inaccurate. What is still missing is the operator's authorization,
-account access and the signed result itself.
+newly submitted from 2025-11-03, and the audit shows that the extension→host frames carry
+no data a taxonomy category covers — the port reaches exactly three fixed categories and
+the native-messaging clause of the Add-on Policies is therefore satisfied by
+non-transmission. What is still missing is the operator's authorization, account access and
+the signed result itself.
 
 ## 1. Prerequisites
 
@@ -75,7 +78,17 @@ evidence, or a build log.
 5. Stop here for an unsigned candidate. Firefox refuses to install an unsigned XPI
    permanently, and this repository's gates never set
    `xpinstall.signatures.required=false`; there is no supported way to reach the signed
-   gates without this step.
+   gates without this step. That refusal is itself measured:
+
+   ```sh
+   FIREFOX=<firefox> NATIVE_EVIDENCE_DIR=docs/native/evidence/phase-23 npm run native:signature
+   ```
+
+   The probe drives the browser's own installer (`AddonManager.getInstallForFile` →
+   `install()`), asserts `xpinstall.signatures.required` is true, and requires the
+   permanent install of the reproducible unsigned candidate to be refused with nothing left
+   installed. PASS on this host for Firefox 162.0 and 128.0esr
+   (`signature-enforcement-162.json`, `signature-enforcement-128.json`).
 
 ## 3. Verifying the signed XPI
 
@@ -114,32 +127,42 @@ check; the signed XPI is verified by identity, payload equality and checksum ins
 
 ## 4. Final distribution gate on the signed artifact
 
-Two small changes are required before this can run, and both need a signed XPI to be
-verified, so neither is implemented yet:
-
-1. `tools/native/package-release.mjs` must accept a signed XPI as the distribution payload
-   and record it honestly: the archive member name and the inventory's `signed` flag
-   currently describe the unsigned candidate (`artifacts[].signed = false`), which would be
-   wrong for a signed release. The packager already takes `--extension <file>`.
-2. `tools/native/verify-installed.mjs` must install the XPI through the ordinary,
-   non-temporary AddonManager path and **refuse to run** when the XPI has no `META-INF`
-   directory. Today it installs the production XPI temporarily and records
-   `installMode: "temporary unsigned"` with `signedIntegration: BLOCKED`; that is the
-   correct record for an unsigned candidate and must not be reused for a signed one.
-
-Then:
+Both changes are implemented; what is missing is the artifact. The installed gate takes the
+signed file (`CATP_SIGNED_XPI`), installs it through the browser's own installer
+(`AddonManager.getInstallForFile` → `install()`), and asserts a non-temporary installation
+with `signedState: 2` (`AddonManager.SIGNEDSTATE_SIGNED`). It first repeats the control:
+the same path must refuse the reproducible unsigned candidate. The packager takes
+`--signed-xpi <file> --signed-evidence <installed.json>` and refuses unless that evidence is
+a passing installed-gate run (`signedState: 2`, `isTemporary: false`,
+`payloadMatchesCandidate: true`, matching SHA-256) **and** the artifact itself carries a
+`META-INF` signature block with a payload byte-identical to the freshly built candidate. It
+then records the artifact as `signed: true` with its signature block, and keeps the
+unsigned candidate's hash as `reproducibleCandidate.sha256`. The whole signed path is
+listed in [the Phase 23 plan](evidence/phase-23/plan.md) §2.
 
 ```sh
-npm run native:package -- --extension /var/tmp/catp-sign/out/<signed-file>.xpi
-npm run native:release-check                      # inventory and checksums of the rebuilt archives
-node tools/native/verify-installed.mjs --archive release/native/catpuccin-stylus-native-0.2.0-linux-amd64.tar.gz
+CATP_SIGNED_XPI=/var/tmp/catp-sign/out/<signed-file>.xpi \
+CATP_UNSIGNED_CONTROL=release/native/catpuccin-stylus-native-0.2.0-unsigned.xpi \
+NATIVE_EVIDENCE_DIR=/var/tmp/catp-sign/evidence \
+FIREFOX=<firefox> node tools/native/verify-installed.mjs \
+  --archive release/native/catpuccin-stylus-native-0.2.0-linux-amd64.tar.gz
+node tools/native/package-release.mjs \
+  --signed-xpi /var/tmp/catp-sign/out/<signed-file>.xpi \
+  --signed-evidence /var/tmp/catp-sign/evidence/installed.json
 ```
 
-What that gate must then establish beyond the current one: the add-on installs permanently
-on stock Firefox with no temporary-add-on loading and no signing bypass; it appears in
-`about:addons` as a signed add-on; the native host connects; all four flavours switch live;
-permissions behave (Deny, Allow, revoke) as in the unsigned gate; state survives a Firefox
-restart; and uninstall restores the effective preference.
+What that run establishes beyond the unsigned gate: the add-on installs permanently on
+stock Firefox with no temporary-add-on loading and no signing bypass; the browser reports a
+verified Mozilla signature; the payload equals the reproducible candidate except for
+`META-INF/`; then the native host connects; all four flavours switch live; permissions
+behave (Deny, Allow, revoke) as in the unsigned gate; state survives a Firefox restart; and
+uninstall restores the effective preference.
+
+Not yet exercised: the success path of the permanent install (`promptHandler` auto-accept
+and `onInstallEnded`), which needs an artifact that passes signature verification. The
+mechanism exists on both supported browsers — a chrome-context probe returned
+`hasPromptHandler: true` for the install object on Firefox 162.0 and 128.0esr. Watch the
+first authorized run; a hang there is a harness defect to fix, not a product defect.
 
 **Signed upgrade:** the gate cannot run for the first release. Upgrade semantics need a
 previously signed version of the same ID, and none exists — `0.2.0` is the first
@@ -155,9 +178,11 @@ predecessor**.
 | Step | Status |
 | --- | --- |
 | Credentials and account authorization | Not available; no secret was sought or used |
-| Compliance declaration prerequisite | **Blocked** — see [compliance review](evidence/phase-21/compliance.md) |
+| Compliance declaration prerequisite | **Resolved** — [Phase 23 audit](evidence/phase-23/compliance.md): `required: ["none"]` justified, both linter warnings explained, no unmet consent obligation on Firefox 128 |
+| Signature enforcement on the permanent install path | **PASS** — Firefox 162.0 and 128.0esr refuse the unsigned candidate (`npm run native:signature`) |
+| Signed-artifact packaging with browser evidence | Implemented; refusal branches verified; acceptance needs a real signed XPI |
 | AMO unlisted submission | Not attempted, not authorized |
 | Signed XPI obtained and verified | **BLOCKED** |
-| Permanent signed installation on stock Firefox | **BLOCKED** |
+| Permanent signed installation on stock Firefox | **BLOCKED** — the gate and its evidence contract are ready |
 | Signed upgrade | **BLOCKED** — no signed predecessor exists for the first release |
 | Public AMO listing | Not authorized and not requested |

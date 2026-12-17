@@ -41,7 +41,7 @@ const environment = {
   CATP_RELEASE_ROOT: release, CATP_RELEASE_ARCHIVE: resolve(archive), CATP_REPOSITORY_PATH: repository,
   CATP_RELEASE_SHA256: createHash("sha256").update(readFileSync(archive)).digest("hex"),
 };
-for (const name of ["PATH", "LANG", "LC_ALL", "TMPDIR", "FIREFOX", "LD_LIBRARY_PATH", "FONTCONFIG_FILE", "FONTCONFIG_PATH"])
+for (const name of ["PATH", "LANG", "LC_ALL", "TMPDIR", "FIREFOX", "LD_LIBRARY_PATH", "FONTCONFIG_FILE", "FONTCONFIG_PATH", "CATP_SIGNED_XPI", "CATP_UNSIGNED_CONTROL", "CATP_SIGNATURE_PROBE"])
   if (process.env[name]) environment[name] = process.env[name];
 if (process.env.NATIVE_EVIDENCE_DIR) environment.NATIVE_EVIDENCE_DIR = resolve(process.env.NATIVE_EVIDENCE_DIR);
 const gate = join(gateDirectory, "verify-installed.mjs");

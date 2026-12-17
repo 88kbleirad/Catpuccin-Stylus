@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // Exit 0: real isolated manager + installed chain PASS; 2: BLOCKED; 1: defect.
 import { spawn, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, chmodSync, readdirSync, lstatSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { createServer } from "node:net";
 import { once } from "node:events";
 import { expect, expectTrue, checked, waitFor, sleep, onExit } from "./lib/harness.mjs";
-import { marionette } from "./lib/marionette.mjs";
+import { INSTALL_PERMANENT, marionette } from "./lib/marionette.mjs";
 
 if (!process.env.CATP_INSTALLED_ROOT) {
   let scratch;
@@ -91,11 +92,41 @@ const release = process.env.CATP_RELEASE_ROOT;
 if (!release) throw new Error("release archive extraction required; run verify-release-installed.mjs --archive <tar.gz>");
 const source = join(release, "share/catpuccin-stylus");
 const binary = join(release, "bin/catpuccin-stylus");
-const xpi = join(source, "extension/catpuccin-stylus-native-0.2.0-unsigned.xpi");
+// The release archive carries the signed Mozilla artifact when one exists, and always
+// carries the reproducible unsigned candidate. A signed artifact is installed permanently
+// through the browser's own installer, so signature verification is enforced; the unsigned
+// candidate is loaded temporarily, which is what the unsigned evidence covers.
+const extensionDir = join(source, "extension");
+const artifacts = existsSync(extensionDir) ? readdirSync(extensionDir).filter((name) => name.endsWith(".xpi")) : [];
+const unsignedXPI = artifacts.find((name) => name.endsWith("-unsigned.xpi"));
+const supplied = process.env.CATP_SIGNED_XPI ? resolve(process.env.CATP_SIGNED_XPI) : null;
+const inArchive = artifacts.find((name) => !name.endsWith("-unsigned.xpi"));
+const xpi = supplied ?? (inArchive ? join(extensionDir, inArchive) : join(extensionDir, unsignedXPI ?? ""));
+const signed = Boolean(supplied || inArchive);
+// A signed run repeats a control first: the same permanent-install path must refuse the
+// reproducible unsigned candidate, which is what makes a successful install evidence of a
+// real signature rather than of a bypass.
+const unsignedControl = [
+  process.env.CATP_UNSIGNED_CONTROL ? resolve(process.env.CATP_UNSIGNED_CONTROL) : null,
+  unsignedXPI ? join(extensionDir, unsignedXPI) : null,
+  join(import.meta.dirname, "..", "..", "release/native", "catpuccin-stylus-native-0.2.0-unsigned.xpi"),
+].find((path) => path && existsSync(path));
+if (signed && !unsignedControl) throw new Error("signature verification needs the unsigned candidate as a control: set CATP_UNSIGNED_CONTROL");
+if (!existsSync(xpi)) throw new Error(`release archive carries no installable XPI: ${xpi}`);
 evidence.releaseRoot = release;
 evidence.repositoryUnavailable = process.env.CATP_REPOSITORY_PATH ? !existsSync(join(process.env.CATP_REPOSITORY_PATH, "native/go/go.mod")) : false;
 evidence.installerSource = source;
-evidence.extension = { path: xpi, debugInterfaces: false, installMode: "temporary unsigned" };
+evidence.extension = {
+  path: xpi,
+  debugInterfaces: false,
+  installMode: signed ? "permanent signed (browser-verified)" : "temporary unsigned",
+  sha256: createHash("sha256").update(readFileSync(xpi)).digest("hex"),
+  signedState: null,
+  isTemporary: null,
+  payloadMatchesCandidate: null,
+  signatureControl: null,
+};
+if (signed) { evidence.signedIntegration = "RUNNING"; evidence.signedIntegrationReason = "Signed XPI supplied; installing permanently through the browser's installer"; }
 const installed = join(home, ".local/bin/catpuccin-stylus");
 const stateFile = join(home, ".local/state/catpuccin-stylus/state.json");
 const configFile = join(home, ".config/catpuccin-stylus/config.json");
@@ -222,15 +253,43 @@ async function launch(firefox, extension) {
   websiteHandle = null;
   await client.call("Marionette:SetContext", { value: "chrome" });
   expect("Firefox uses the exact installer profile", (await client.call("WebDriver:ExecuteScript", { script: "return Services.dirsvc.get('ProfD', Ci.nsIFile).path", args: [] })).value, profile);
-  if (extension) {
+  const statusPath = "return WebExtensionPolicy.getByID('catpuccin-stylus@local').getURL('status.html')";
+  if (extension && signed) {
+    // A Mozilla-signed artifact goes through the browser's own installer, and the control
+    // install proves that path is not a bypass: the unsigned candidate must be refused.
+    const enforcing = (await client.call("WebDriver:ExecuteScript", { script: "return Services.prefs.getBoolPref('xpinstall.signatures.required')", args: [] })).value;
+    expect("this Firefox enforces add-on signatures", enforcing, true);
+    const refused = (await client.call("WebDriver:ExecuteAsyncScript", { script: INSTALL_PERMANENT, args: [unsignedControl], scriptTimeout: 60000 })).value;
+    expectTrue("the browser's installer refuses the unsigned candidate", Boolean(refused.refused), `an unsigned permanent install was not refused: ${JSON.stringify(refused)}`);
+    evidence.extension.signatureControl = refused;
+    const installed = (await client.call("WebDriver:ExecuteAsyncScript", { script: INSTALL_PERMANENT, args: [xpi], scriptTimeout: 60000 })).value;
+    expect("Firefox installs the signed XPI permanently", installed.id, "catpuccin-stylus@local");
+    // AddonManager.SIGNEDSTATE_SIGNED is 2: the browser verified Mozilla's signature.
+    expect("the browser reports a verified Mozilla signature", installed.signedState, 2);
+    expect("the installation is not temporary", installed.isTemporary, false);
+    const manifest = JSON.parse(command("unzip", ["-p", xpi, "manifest.json"]));
+    expect("the signed artifact carries the release version", installed.version, manifest.version);
+    const signedTree = mkdtempSync(join(tmpdir(), "catp23-signed-"));
+    const candidateTree = mkdtempSync(join(tmpdir(), "catp23-unsigned-"));
+    command("unzip", ["-q", "-o", xpi, "-d", signedTree]);
+    command("unzip", ["-q", "-o", unsignedControl, "-d", candidateTree]);
+    expectTrue("the signed artifact carries a signature block", existsSync(join(signedTree, "META-INF")));
+    const difference = spawnSync("diff", ["-r", "-x", "META-INF", candidateTree, signedTree], { encoding: "utf8" });
+    expect("the signed payload equals the reproducible candidate", difference.status, 0);
+    rmSync(signedTree, { recursive: true, force: true });
+    rmSync(candidateTree, { recursive: true, force: true });
+    Object.assign(evidence.extension, { signedState: installed.signedState, isTemporary: installed.isTemporary, version: installed.version, payloadMatchesCandidate: difference.status === 0 });
+    evidence.signedIntegration = "PASS";
+    evidence.signedIntegrationReason = "Permanent install through the browser's installer; the same path refused the unsigned candidate and the payload matches the reproducible build";
+  } else if (extension) {
     const result = await client.call("WebDriver:ExecuteAsyncScript", {
       script: "const done = arguments[arguments.length - 1]; const { AddonManager } = ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs'); const file = Cc['@mozilla.org/file/local;1'].createInstance(Ci.nsIFile); file.initWithPath(arguments[0]); AddonManager.installTemporaryAddon(file).then(addon => done({ id: addon.id }), error => done({ error: String(error) }));",
       args: [xpi],
     });
     expect("Firefox installs the production unsigned XPI temporarily", result.value.id, "catpuccin-stylus@local");
-    statusURL = (await client.call("WebDriver:ExecuteScript", {
-      script: "return WebExtensionPolicy.getByID('catpuccin-stylus@local').getURL('status.html')", args: [],
-    })).value;
+  }
+  if (extension) {
+    statusURL = (await client.call("WebDriver:ExecuteScript", { script: statusPath, args: [] })).value;
     expectTrue("production status page has an extension URL", statusURL.startsWith("moz-extension://") && statusURL.endsWith("/status.html"));
   }
   return client;

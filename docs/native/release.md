@@ -104,10 +104,25 @@ signing itself requires an authorized AMO submission.
 
 A release Firefox requires a **Mozilla-signed XPI** for permanent installation. Once
 authorized signing has produced that file, open `about:addons`, choose the gear menu
-→ **Install Add-on From File**, and select the signed XPI. The current
-`catpuccin-stylus-native-0.2.0-unsigned.xpi` is for review and temporary developer
-validation only. `about:debugging` temporary installation does not establish permanent
-signed-install compatibility and disappears at browser restart.
+→ **Install Add-on From File**, and select the signed XPI (in the archive it is
+`share/catpuccin-stylus/extension/catpuccin-stylus-native-0.2.0-signed.xpi`). The current
+`…-unsigned.xpi` is for review and temporary developer validation only: it is the
+reproducible build, it does not carry a Mozilla signature, and a release Firefox refuses it
+on the permanent path — measured on Firefox 162.0 and 128.0esr by
+`npm run native:signature`, which requires exactly that refusal.
+`about:debugging` temporary installation does not establish permanent signed-install
+compatibility and disappears at browser restart.
+
+The two artifacts are recorded separately in the release inventory:
+`catpuccin-stylus-native-0.2.0-unsigned.xpi` (`signed: false`, reproducible, hash rebuilt
+from source) and `catpuccin-stylus-native-0.2.0-signed.xpi` (`signed: true`,
+`signatureBlock`, `signedState: 2`, `evidence`, plus `reproducibleCandidate.sha256`). The
+packager accepts a signed file only with the verdict of a real browser run:
+`--signed-xpi <file> --signed-evidence <installed.json>`, where the evidence must report
+`signedState: 2`, `isTemporary: false`, `payloadMatchesCandidate: true` and a matching
+SHA-256, and the file itself must carry a `META-INF` signature block with a payload
+byte-identical to the candidate. Everything listed in
+[the signing runbook](signing.md) §3–4 applies before those flags may be used.
 
 Signing has not been submitted, and it cannot be submitted yet. The operator must
 explicitly authorize an **unlisted** AMO submission for the frozen ID, possess an AMO
@@ -121,16 +136,24 @@ and the checks on the signed bytes are in [the signing runbook](signing.md).
 
 ## Mozilla compliance boundary
 
-The metadata blockers the Phase 21 review raised are resolved: the manifest declares
-`"required": ["none"]`, which is a statement about the frames the add-on sends rather than an
-argument about whether a local native application counts. Since Phase 22 the only frames
-the extension posts to the host are `{type: "hello"}`, `{type: "ack", request}` and
-`{type: "error", request, reason: <fixed category>}` — no tab URL, no applied status, no
-flavour, no exclusion list, no interpolated diagnostic text — while the daemon's exclusion
-list travels the other way inside `inject-css`
-([decision 0008](decisions/0008-protocol-minimization.md)). Nothing the add-on collects is
-handled outside the add-on and the browser, so no consent category applies and policy 6.2.2
-does not require an in-add-on experience on Firefox 139 and earlier.
+The metadata blockers the Phase 21 review raised are resolved, and
+[the Phase 23 compliance audit](evidence/phase-23/compliance.md) states the argument against
+the current published rules: the manifest declares `"required": ["none"]`; since Phase 22
+the only frames the extension posts to the host are `{type: "hello"}`,
+`{type: "ack", request}` and `{type: "error", request, reason: <fixed category>}` — no tab
+URL, no applied status, no flavour, no exclusion list, no interpolated diagnostic text —
+while the daemon's exclusion list travels the other way inside `inject-css`
+([decision 0008](decisions/0008-protocol-minimization.md)). The port reaches exactly three
+refusal categories, none of them carries a value from an input, no packaged file opens a
+network transport, and the submission stays on the operator side all the same.
+
+The Add-on Policies §6 clause that governs this channel is explicit — "If the add-on uses
+native messaging, the Add-on Policies (including those related to user consent and control)
+apply to any data sent to the native application as well" — which is why the declaration
+rests on *what* the frames carry, not on the host being a local program. Because no taxonomy
+category is required, policy 6.2.2's "clear way to control the add-on's data transmission"
+has no subject and the older-Firefox custom-consent obligation ("if your extension collects
+data…") does not attach on 128–139.
 
 Two facts the operator must still carry into a submission:
 
@@ -256,6 +279,26 @@ See the Phase 21 report for exact artifact sizes, SHA-256 values, reproducible r
 results and final commands. The packaging workflow produces candidates and uploads
 review artifacts only; it cannot create a tag, GitHub Release or AMO submission.
 
+Without a signed artifact:
+
+```sh
+npm run native:package                       # reproducible candidates into release/native
+npm run native:release-check -- --reproduce   # independent rebuild, byte-for-byte comparison
+sha256sum release/native/*
+```
+
+With one, after the signing runbook has produced and verified it:
+
+```sh
+CATP_SIGNED_XPI=<signed>.xpi CATP_UNSIGNED_CONTROL=release/native/…-unsigned.xpi \
+  FIREFOX=<firefox> node tools/native/verify-installed.mjs \
+    --archive release/native/catpuccin-stylus-native-0.2.0-linux-amd64.tar.gz
+node tools/native/package-release.mjs \
+  --signed-xpi <signed>.xpi --signed-evidence <evidence>/installed.json
+sha256sum release/native/*
+```
+
 Release approval requires successful remote CI for the exact proposed commit, approved
-unlisted signing, signature/content validation and a final signed-XPI installation gate.
+unlisted signing, signature/content validation and a final signed-XPI installation gate —
+the commands above, with the [Phase 23 plan](evidence/phase-23/plan.md) as the checklist.
 Until those exist, signed-extension integration and public distribution are **BLOCKED**.
