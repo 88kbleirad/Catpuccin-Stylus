@@ -1,0 +1,45 @@
+{
+  "tag": "native-v0.2.0",
+  "tagObject": "90f590254ab8544b534a336ad2c776533c7d8512",
+  "commit": "6ca3120c654578da0eba39703acd09f86d9fac5f",
+  "release": {
+    "url": "https://github.com/88kbleirad/Catpuccin-Stylus/releases/tag/native-v0.2.0",
+    "tagName": "native-v0.2.0",
+    "publishedAt": "2026-12-17T18:20:25Z",
+    "isDraft": false,
+    "isPrerelease": false
+  },
+  "assets": [
+    {
+      "name": "catpuccin-stylus-native-0.2.0-linux-amd64.tar.gz",
+      "size": 2235307,
+      "sha256": "14673727fa55fd633389305e4da83608f85256fab66062ea866c3884f30a9916"
+    },
+    {
+      "name": "catpuccin-stylus-native-0.2.0-linux-arm64.tar.gz",
+      "size": 2108880,
+      "sha256": "d2d315b9ecd7b08ee1698975b59ec0bbf45c7ea887b8528c256735889d14ef16"
+    },
+    {
+      "name": "catpuccin-stylus-native-0.2.0-release.json",
+      "size": 42352,
+      "sha256": "ea8275a9736f2961c471528e2dfb10f0cd14b2f0fe34b27cb4d4b8ee8f7943b7"
+    },
+    {
+      "name": "catpuccin-stylus-native-0.2.0-signed.xpi",
+      "size": 21561,
+      "sha256": "e914e10a8586b78c86023dad2654fbc415cfa78aca12e77365badaa256718111"
+    },
+    {
+      "name": "catpuccin-stylus-native-0.2.0-unsigned.xpi",
+      "size": 13225,
+      "sha256": "04964b5040e1e69e32e7b3de80e6c1a8beaa567caccf06c27062a58aa5653b1a"
+    },
+    {
+      "name": "SHA256SUMS",
+      "size": 555,
+      "sha256": "caafecc8a7f9bfb4e4f7c48a8d5b3bc12f571f81b267372437cea9f2b1b0d6a3"
+    }
+  ],
+  "amoListing": "unlisted (no public AMO listing)"
+}

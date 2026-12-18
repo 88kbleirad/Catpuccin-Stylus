@@ -3,7 +3,30 @@
 One phase at a time; each phase ends with `npm run build && npm run check` plus
 evidence, and AGENTS.md requires a Vietnamese phase report.
 
-## Phase 23 — final compliance, signing and remote CI (partial)
+## Phase 25 — AMO unlisted signing, signed installation and publication (done)
+
+Native 0.2.0 was signed through Mozilla's **unlisted** AMO channel after explicit operator
+authorization: AMO validated and signed the reproducible candidate (`catpuccin-stylus@local`
+0.2.0, add-on `3171836`, signed file `5422049`). The signed artifact keeps the candidate's
+identity and payload (five files byte-identical; `manifest.json` is re-serialized by AMO
+and compared canonically by the new `tools/native/lib/payload.mjs`), carries Mozilla's
+`META-INF/mozilla.rsa` chain, and installs permanently on stock Firefox 162.0.1 and
+128.0esr with `signedState: 2`; permanence is proved by the extension surviving a browser
+restart because Firefox 128/162 no longer expose `isTemporary` on the add-on wrapper. The
+signed installation gate and the release-archive gate each pass 484 assertions on both
+browsers, and the release directory passes `native:release-check -- --reproduce` with the
+signed input (`reproducible: true`; the published tarballs reproduce from tag
+`native-v0.2.0`).
+
+The signed release was published as GitHub Release `native-v0.2.0` from tag `native-v0.2.0`
+(commit `6ca3120c…`) on `2026-12-17T18:20:25Z`; its assets match the recorded digests in
+`publication.json` and `SHA256SUMS`. The AMO
+listing stays unlisted (no public AMO listing). Limitations: arm64 runtime is **NOT
+VERIFIED**, signed upgrade is **NOT VERIFIED** (first signed release), Snap/Flatpak and
+authenticated website surfaces were not re-tested. Evidence:
+[`docs/native/evidence/phase-25/`](native/evidence/phase-25/report.md).
+
+## Phase 23 — final compliance, signing and remote CI (done through Phase 25)
 
 The Phase 21 review's open questions are closed as far as they can be without an account or
 an authorization. [The compliance audit](native/evidence/phase-23/compliance.md) reads the
@@ -23,10 +46,10 @@ real signature, not of a bypass); `verify-installed.mjs` gains a permanent insta
 asserts `signedState: 2`, non-temporary installation and payload equality with the
 reproducible candidate, repeating the control first; `package-release.mjs` gains
 `--signed-xpi/--signed-evidence` and records a Mozilla artifact as `signed: true` while
-keeping the unsigned hash as provenance. Push, PR, AMO submission, signing and the signed
-installation gate stay **BLOCKED** on operator authorization and credentials, and the whole
-procedure is written out in [the Phase 23 plan](native/evidence/phase-23/plan.md). No
-product file changed in this phase.
+keeping the unsigned hash as provenance. The push, PR, AMO submission, signing, signed
+installation gate and publication were completed in [Phase 25](#phase-25--amo-unlisted-signing-signed-installation-and-publication-done),
+and the whole procedure is written out in [the Phase 23 plan](native/evidence/phase-23/plan.md).
+No product file changed in this phase.
 
 ## Phase 22 — the data-collection declaration and the minimized protocol (done)
 
@@ -60,7 +83,7 @@ the archive installed gate with the new candidate on Firefox 162 and 128.0esr (3
 assertions each, full chain and cleanup); `native:package` plus
 `native:release-check -- --reproduce` (`reproducible: true`). Evidence:
 [`docs/native/evidence/phase-22/`](native/evidence/phase-22/report.md). Signed installation
-and AMO submission remain **BLOCKED** on an operator authorization; remote CI was not run.
+and AMO submission were later completed in Phase 25; remote CI was not run in Phase 22.
 
 ## Phase 19 — Linux installer, uninstaller and `doctor` (done)
 

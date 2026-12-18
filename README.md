@@ -11,9 +11,10 @@ generated from it (`npm run build`). Do not edit `dist/` by hand.
 ## Native Linux candidate
 
 A separate native Firefox channel provides terminal theme selection and browser chrome
-configuration without replacing Stylus. Native version **0.2.0** is a local release
-candidate: permanent Firefox installation is **BLOCKED pending authorized Mozilla
-signing**, and release approval requires successful remote CI for the final commit.
+configuration without replacing Stylus. Native version **0.2.0** is signed through
+Mozilla's **unlisted** AMO channel and published from tag `native-v0.2.0` (GitHub Release);
+signed permanent installation is verified on Firefox 162.0.1 and 128.0esr. The add-on is
+not publicly listed on AMO and signed upgrade is not verified yet.
 See [native installation, upgrade and rollback](docs/native/release.md) for archive
 verification, prerequisites, the initial Firefox restart, permissions, diagnostics and
 compatibility limits. Linux arm64 cross-compilation is not runtime verification;

@@ -28,13 +28,13 @@
   "artifacts": [
     {
       "name": "catpuccin-stylus-native-0.2.0-linux-amd64.tar.gz",
-      "size": 2235035,
-      "sha256": "03e8684be702dab1113a5e0ac741642ad456c606460ce3f6534fb4b2228185ec"
+      "size": 2235307,
+      "sha256": "14673727fa55fd633389305e4da83608f85256fab66062ea866c3884f30a9916"
     },
     {
       "name": "catpuccin-stylus-native-0.2.0-linux-arm64.tar.gz",
-      "size": 2108647,
-      "sha256": "394c49a20aad0bf7a378c32b094abcc40d60a6f60418add7fb8e7f64907196fa"
+      "size": 2108880,
+      "sha256": "d2d315b9ecd7b08ee1698975b59ec0bbf45c7ea887b8528c256735889d14ef16"
     },
     {
       "name": "catpuccin-stylus-native-0.2.0-unsigned.xpi",

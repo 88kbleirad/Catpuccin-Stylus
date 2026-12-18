@@ -93,16 +93,32 @@ and private tree are gone afterwards (`INSTALLED_SYSTEMD_CLEANUP … "privateTre
 | `tools/native/package-release.mjs` | the signed branch required `isTemporary: false`, so the packager refused valid evidence | as above |
 | `tools/native/verify-release.mjs` | the inventory assertion allowed only the unsigned XPI, and treated the signed XPI as an archive | the signed artifact is part of the inventory, its signature block, identity, hash, reproducible-candidate link and payload are verified, archives must carry it, and `--reproduce` rebuilds with the same signed input |
 
-## 5. Final artifacts (`release/native/`, git-ignored build output)
+## 5. Final published artifacts (`release/native/`, git-ignored build output)
 
 | Artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `catpuccin-stylus-native-0.2.0-linux-amd64.tar.gz` | 2,235,035 | `03e8684be702dab1113a5e0ac741642ad456c606460ce3f6534fb4b2228185ec` |
-| `catpuccin-stylus-native-0.2.0-linux-arm64.tar.gz` | 2,108,647 | `394c49a20aad0bf7a378c32b094abcc40d60a6f60418add7fb8e7f64907196fa` |
+| `catpuccin-stylus-native-0.2.0-linux-amd64.tar.gz` | 2,235,307 | `14673727fa55fd633389305e4da83608f85256fab66062ea866c3884f30a9916` |
+| `catpuccin-stylus-native-0.2.0-linux-arm64.tar.gz` | 2,108,880 | `d2d315b9ecd7b08ee1698975b59ec0bbf45c7ea887b8528c256735889d14ef16` |
 | `catpuccin-stylus-native-0.2.0-signed.xpi` | 21,561 | `e914e10a8586b78c86023dad2654fbc415cfa78aca12e77365badaa256718111` |
 | `catpuccin-stylus-native-0.2.0-unsigned.xpi` | 13,225 | `04964b5040e1e69e32e7b3de80e6c1a8beaa567caccf06c27062a58aa5653b1a` |
-| `catpuccin-stylus-native-0.2.0-release.json` | 42,326 | `dcfe772b178d2e346522ec7d083202e5099446d697d99e245f24e444bde944c8` |
-| `SHA256SUMS` | 555 | `e2f59fe8…` (5/5 entries verify) |
+| `catpuccin-stylus-native-0.2.0-release.json` | 42,352 | `ea8275a9736f2961c471528e2dfb10f0cd14b2f0fe34b27cb4d4b8ee8f7943b7` |
+| `SHA256SUMS` | 555 | `caafecc8a7f9bfb4e4f7c48a8d5b3bc12f571f81b267372437cea9f2b1b0d6a3` (5/5 entries verify) |
+
+These are the bytes published from tag `native-v0.2.0` (`publication.json`). An earlier
+packaging (before the release guide update in `18d6ef1`, which the archive embeds) had the
+smaller tarball sizes and hashes that `release-check.json` recorded before publication; the
+archives were rebuilt after that documentation change, while the signed XPI (`e914e10a…`)
+and unsigned candidate (`04964b50…`) stayed byte-identical. `release-check.json` now records
+`npm run native:release-check -- --reproduce` on the published directory: `reproducible:
+true`, every inventory entry and checksum verifies, the archived `release.md` equals the
+tagged `docs/native/release.md`, and the signed payload equals the unsigned candidate. The
+release-archive gates in `release-installed-{162,128}.json` ran on the earlier tarball
+(`archiveSHA256 03e8684b…`) and were not re-run on the rebuilt tarball bytes after the
+documentation-only repackage; the archive payload is covered by `release-check.json`.
+
+Documentation corrections made after the tag (this report, `README.md`,
+`docs/native/release.md`) change the files embedded in the tarballs, so reproducing the
+published tarball bytes requires the tagged tree `native-v0.2.0`, not later commits.
 
 Both archives carry `share/catpuccin-stylus/extension/…-signed.xpi` next to the reproducible
 unsigned candidate; the inventory records the signed artifact as `signed: true`,
@@ -118,7 +134,10 @@ ARM64 as `runtimeVerification: "not run by packager"`, and the release report ke
   is the first signed artifact.
 - AMO review for unlisted add-ons is automatic signing after validation; the add-on stays
   unlisted (`status: incomplete` on the public add-on record because it has no listed public
-  version). No public listing, tag or GitHub release exists.
+  version). There is no public AMO listing. The signed release is published as GitHub
+  Release `native-v0.2.0` from tag `native-v0.2.0` (commit `6ca3120c…`,
+  `2026-12-17T18:20:25Z`) with the six assets above; the five checksummed artifacts match
+  `SHA256SUMS`, whose own digest matches the GitHub asset (`publication.json`).
 - The two installed runs used Firefox 162.0.1 and 128.0esr, both verified against Mozilla's
   published checksums; Snap/Flatpak packaging and an authenticated website surface were not
   re-tested in this phase.

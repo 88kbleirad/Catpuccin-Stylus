@@ -1,10 +1,13 @@
 # Signing and signed-artifact validation
 
 Runbook for taking a reviewed candidate through Mozilla's supported signing process and
-then validating the signed artifact. Nothing here has been executed: no AMO submission was
-made, no credentials exist in this repository, and no signed XPI exists. Signed
-installation and signed upgrade are **BLOCKED** until an operator authorizes the
-submission and supplies account access.
+then validating the signed artifact. It was executed for native 0.2.0 through the
+**unlisted** channel on 2026-12-17 (Phase 25): AMO validated and signed the reproducible
+candidate (add-on `3171836`, signed file `5422049`), the signed XPI was verified and
+installed permanently on Firefox 162.0.1 and 128.0esr, and the signed release was published
+from tag `native-v0.2.0`. No credential exists in this repository. The add-on stays
+unlisted, and signed upgrade remains **NOT VERIFIED** (0.2.0 is the first signed artifact;
+no second signed version exists yet).
 
 Read [the Phase 23 compliance audit](evidence/phase-23/compliance.md),
 [the compliance review](evidence/phase-21/compliance.md) and
@@ -13,8 +16,8 @@ Read [the Phase 23 compliance audit](evidence/phase-23/compliance.md),
 newly submitted from 2025-11-03, and the audit shows that the extension→host frames carry
 no data a taxonomy category covers — the port reaches exactly three fixed categories and
 the native-messaging clause of the Add-on Policies is therefore satisfied by
-non-transmission. What is still missing is the operator's authorization, account access and
-the signed result itself.
+non-transmission. The [Phase 25 report](evidence/phase-25/report.md) records the
+submission, the signed artifact, both browser gates and the publication.
 
 ## 1. Prerequisites
 
@@ -132,7 +135,8 @@ check; the signed XPI is verified by identity, payload equality and checksum ins
 
 ## 4. Final distribution gate on the signed artifact
 
-Both changes are implemented; what is missing is the artifact. The installed gate takes the
+Both changes are implemented and were exercised on the signed 0.2.0 artifact (Phase 25).
+The installed gate takes the
 signed file (`CATP_SIGNED_XPI`), installs it through the browser's own installer
 (`AddonManager.getInstallForFile` → `install()`), and asserts a non-temporary installation
 with `signedState: 2` (`AddonManager.SIGNEDSTATE_SIGNED`). It first repeats the control:
@@ -166,31 +170,29 @@ verified Mozilla signature; the payload equals the reproducible candidate except
 behave (Deny, Allow, revoke) as in the unsigned gate; state survives a Firefox restart; and
 uninstall restores the effective preference.
 
-Not yet exercised: the success path of the permanent install (`promptHandler` auto-accept
-and `onInstallEnded`), which needs an artifact that passes signature verification. The
-mechanism exists on both supported browsers — a chrome-context probe returned
-`hasPromptHandler: true` for the install object on Firefox 162.0 and 128.0esr. Watch the
-first authorized run; a hang there is a harness defect to fix, not a product defect.
+Exercised for 0.2.0 (Phase 25): the success path of the permanent install
+(`promptHandler` auto-accept and `onInstallEnded`) completed on Firefox 162.0.1 and
+128.0esr in the signed installation gate and the release-archive gate (484 assertions
+each); the signed payload equals the candidate, `signedState: 2`, and persistence is
+proved by the extension surviving a browser restart.
 
-**Signed upgrade:** the gate cannot run for the first release. Upgrade semantics need a
-previously signed version of the same ID, and none exists — `0.2.0` is the first
-submission, so there is no signed predecessor to upgrade from. Once `0.2.0` is signed and
-installed, the procedure for the next version is: sign `0.2.1`, install it over the
-installed `0.2.0`, and assert the add-on updates in place (no second entry in
-`about:addons`), the ID is unchanged, state and exclusions survive, and uninstall still
-restores preferences. Until then, signed upgrade is **NOT VERIFIED, first release has no
-predecessor**.
+**Signed upgrade:** 0.2.0 is signed and installed, but no second signed version exists yet,
+so signed upgrade remains **NOT VERIFIED**. The procedure for the next version is: sign
+`0.2.1`, install it over the installed `0.2.0`, and assert the add-on updates in place (no
+second entry in `about:addons`), the ID is unchanged, state and exclusions survive, and
+uninstall still restores preferences.
 
 ## 5. Status
 
 | Step | Status |
 | --- | --- |
-| Credentials and account authorization | Not available; no secret was sought or used |
+| Credentials and account authorization | Operator-supplied for the unlisted submission; no credential is stored in this repository |
 | Compliance declaration prerequisite | **Resolved** — [Phase 23 audit](evidence/phase-23/compliance.md): `required: ["none"]` justified, both linter warnings explained, no unmet consent obligation on Firefox 128 |
 | Signature enforcement on the permanent install path | **PASS** — Firefox 162.0 and 128.0esr refuse the unsigned candidate (`npm run native:signature`) |
-| Signed-artifact packaging with browser evidence | Implemented; refusal branches verified; acceptance needs a real signed XPI |
-| AMO unlisted submission | Not attempted, not authorized |
-| Signed XPI obtained and verified | **BLOCKED** |
-| Permanent signed installation on stock Firefox | **BLOCKED** — the gate and its evidence contract are ready |
-| Signed upgrade | **BLOCKED** — no signed predecessor exists for the first release |
-| Public AMO listing | Not authorized and not requested |
+| Signed-artifact packaging with browser evidence | **PASS** — packaged from the AMO-signed XPI and the passing browser evidence ([Phase 25](evidence/phase-25/report.md)) |
+| AMO unlisted submission | **Done** — 0.2.0 signed by AMO at `2026-12-17T15:37:41Z` (add-on `3171836`, signed file `5422049`) |
+| Signed XPI obtained and verified | **PASS** — SHA-256 `e914e10a…`, signature block `META-INF/mozilla.rsa`, payload equal to the reproducible candidate |
+| Permanent signed installation on stock Firefox | **PASS** — Firefox 162.0.1 and 128.0esr, 484 assertions each (`signedState: 2`, restart persistence, release-archive gate) |
+| Signed upgrade | **NOT VERIFIED** — 0.2.0 is the first signed artifact; no signed successor or predecessor pair exists yet |
+| Public AMO listing | Not authorized and not requested; the add-on stays unlisted |
+| GitHub release | **Published** — `native-v0.2.0` from tag `native-v0.2.0` (`publication.json`) |
