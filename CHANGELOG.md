@@ -18,6 +18,18 @@ unverified surface here — named as unmeasured in its `statusNote`.
 
 ### Added
 
+- **Native 0.2.0 signed and published (Phase 25).** Mozilla's unlisted AMO channel
+  validated and signed the reproducible candidate (`catpuccin-stylus@local` 0.2.0, add-on
+  `3171836`, signed file `5422049`); the signed payload equals the candidate (five files
+  byte-identical, AMO's re-serialized `manifest.json` canonically equal). The signed XPI
+  installed permanently on Firefox 162.0.1 and 128.0esr with `signedState: 2` (484
+  assertions each, including the release-archive gate), and the signed release was
+  published as GitHub Release `native-v0.2.0` from tag `native-v0.2.0` after post-merge
+  CI. `tools/native/lib/payload.mjs` compares payloads canonically, and permanence is
+  proved by the extension surviving a browser restart where `isTemporary` is no longer
+  exposed. The AMO listing stays unlisted; signed upgrade and arm64 runtime remain
+  NOT VERIFIED. See [Phase 25](docs/native/evidence/phase-25/report.md).
+
 - **Phase 23 compliance, signature-enforcement and signed-artifact gates.** A published
   compliance audit of the production XPI
   ([audit](docs/native/evidence/phase-23/compliance.md)): every extension→host frame is
@@ -29,8 +41,8 @@ unverified surface here — named as unmeasured in its `statusNote`.
   128.0esr, `-5`), `verify-installed.mjs` can install a Mozilla-signed artifact permanently
   and assert `signedState: 2` plus payload equality, and `package-release.mjs` takes
   `--signed-xpi/--signed-evidence` and records a signed artifact distinctly from the
-  reproducible unsigned build. Remote CI, the AMO submission and the signed installation
-  gate remain blocked on operator authorization
+  reproducible unsigned build. Remote CI, the AMO submission, the signed installation
+  gate and publication were completed in Phase 25
   ([plan](docs/native/evidence/phase-23/plan.md)).
 
 - **A native release candidate** (Phase 21): `npm run native:package` builds
@@ -44,7 +56,7 @@ unverified surface here — named as unmeasured in its `statusNote`.
   is a separate line from the Stylus **1.4.0** artifacts, keeps the frozen ID
   `catpuccin-stylus@local`, and installs from the extracted archive without a
   checkout. Permanent Firefox installation of the unsigned candidate is not
-  supported: distribution is BLOCKED pending an authorized unlisted AMO submission. The
+  supported; the unlisted AMO signing in Phase 25 made the signed artifact installable. The
   candidate declares `"data_collection_permissions": {"required": ["none"]}` — truthful
   because the extension sends the native host no data at all (Phase 22) — and keeps
   `strict_min_version` 128.0, so the compatibility contract is unchanged. Read

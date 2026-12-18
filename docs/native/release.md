@@ -165,14 +165,15 @@ Two facts the operator must still carry into a submission:
   reports `KEY_FIREFOX_UNSUPPORTED_BY_MIN_VERSION` and its Android twin for a 128.0 minimum;
   `package-extension.mjs` allows exactly those two codes and no other diagnostic. Firefox
   128 installs and runs the artifact; the installed gate measures it.
-- **Signed distribution is unsigned here.** Every distribution in `release/native/` in this
-  repository is **unsigned**: none has been signed, submitted to AMO or published, which is
-  why the table above separates evidence scope from release approval.
-[The compliance review](evidence/phase-21/compliance.md) records the original findings and
-[the Phase 22 report](evidence/phase-22/report.md) the resolution. Until an operator
-authorizes the submission, signed distribution is **BLOCKED**, and
-[the signing runbook](signing.md) lists what the operator
-must supply to reopen it.
+- **Signing is unlisted.** Native 0.2.0 is signed through Mozilla's **unlisted** AMO
+  channel (add-on `3171836`, signed file `5422049`) and published from the GitHub release
+  tag `native-v0.2.0`; the add-on is not publicly listed on AMO. Credentials are never
+  stored in this repository, and signed upgrade from an earlier signed version is
+  **NOT VERIFIED** (0.2.0 is the first signed release).
+[The compliance review](evidence/phase-21/compliance.md) records the original findings,
+[the Phase 22 report](evidence/phase-22/report.md) the resolution, and
+[the Phase 25 report](evidence/phase-25/report.md) the submission, signed installation
+gates and publication.
 
 ## Select a theme and diagnose connection
 
